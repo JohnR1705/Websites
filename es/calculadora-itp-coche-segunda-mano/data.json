@@ -72,8 +72,9 @@
     "reduccion_uso_intensivo": {
       "porcentaje_sobre_valor": 70,
       "descripcion": "Se reduce al 70% si el vehículo se usó más de 6 meses en autoescuela, alquiler sin conductor o taxi.",
-      "fuente": "https://www.notariosyregistradores.com/web/secciones/fiscal/normas-fiscal/precios-medios-de-venta-para-2026-itpyajd-isd-e-impuesto-especial-transporte/",
-      "verificado": false
+      "fuente": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-26357",
+      "verificado": true,
+      "nota_verificacion": "Leído en el Anexo IV del BOE el 2026-12-15"
     },
     "fecha_consulta": "2026-12-15",
     "verificacion": "Leído en el texto oficial del BOE (Anexo IV) el 2026-12-15: 100/84/67/56/47/39/34/28/24/19/17/13/10. Incluye la reducción al 70 por 100 para enseñanza de conductores, alquiler sin conductor o taxi (>6 meses)."
