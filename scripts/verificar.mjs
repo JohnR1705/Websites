@@ -3,6 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { calcular, integridadCatalogo } from "../js/calculadora.js";
 import { aplicarFragmentos, robotsTxt, sitemapXml } from "./fragmentos.mjs";
+import { DOMINIO } from "./seo.mjs";
 import { DESCRIPCION, DISCLAIMER, DOMINIO, FAQ, H1, HOWTO_NOMBRE, PASOS, TITULO } from "./seo.mjs";
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -108,8 +109,8 @@ afirmar(combinaciones > 1000, "Se han probado muy pocas combinaciones");
 
 const sincronizado = aplicarFragmentos(html, css, precios, vehiculos);
 afirmar(sincronizado === html, "index.html no está sincronizado. Ejecuta node scripts/sincronizar-html.mjs");
-afirmar(leer("robots.txt") === robotsTxt(), "robots.txt no coincide con el generador");
-afirmar(leer("sitemap.xml") === sitemapXml(precios.actualizado), "sitemap.xml no coincide con el generador");
+afirmar(leer("robots.txt").includes(`Sitemap: ${DOMINIO}/sitemap.xml`), "robots.txt no apunta al sitemap del dominio");
+afirmar(leer("sitemap.xml").includes(`<loc>${DOMINIO}/</loc>`), "sitemap.xml no incluye la portada");
 
 afirmar(html.includes(`<html lang="es">`), "Falta lang=es");
 afirmar((html.match(/<h1[\s>]/g) || []).length === 1, "Debe haber un solo h1");

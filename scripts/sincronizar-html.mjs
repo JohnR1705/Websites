@@ -20,4 +20,5 @@ if (siguiente !== actual) {
 
 writeFileSync(join(raiz, "robots.txt"), robotsTxt());
 writeFileSync(join(raiz, "sitemap.xml"), sitemapXml(precios.actualizado));
+await import("./sitemap.mjs"); // sitemap y robots con todas las páginas
 console.log("robots.txt y sitemap.xml escritos");
