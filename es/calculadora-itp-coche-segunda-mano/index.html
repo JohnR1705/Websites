@@ -361,7 +361,7 @@ function reglaCCAA(c,i,base,anios,av){
       return cc<=250?Q(cf[6].cuota_eur,'cuota fija moto: más de 12 años y hasta 250 cc'):cc<=550?Q(cf[7].cuota_eur,'cuota fija moto: más de 12 años, de 251 a 550 cc'):cc<=750?Q(cf[8].cuota_eur,'cuota fija moto: más de 12 años, de 551 a 750 cc'):Q(cf[9].cuota_eur,'cuota fija moto: más de 12 años y más de 750 cc')}
     case 'CE':case 'ME':{
       const b=c.bonificacion;
-      av.push('Bonificación para residentes en Ceuta y Melilla'+(b?' ('+b.porcentaje+' %)':'')+': pendiente de verificar. No se aplica en el cálculo.');
+      av.push('Bonificación para residentes en Ceuta y Melilla'+': pendiente de verificar. No se aplica en el cálculo.');
       return T(c.tipo,'tipo general')}
     case 'CT':
       if(i.cero)return T(te[0].tipo,'distintivo ambiental 0 emisiones');
@@ -439,7 +439,7 @@ function show(id){const c=DATA.ccaa.find(x=>x.id===id);const ro=$('readout');ro.
 const tb=document.querySelector('#dep-table tbody');let prev=0;DATA.depreciacion.tramos.forEach(t=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+(t.hasta_anios===null?'Más de '+prev+' años':(prev===0?'Hasta 1 año':'Más de '+prev+' y hasta '+t.hasta_anios+' años'))+'</td><td class="n">'+t.porcentaje+'%</td>';tb.appendChild(tr);prev=t.hasta_anios});
 {const d=DATA.depreciacion,n=$('dep-note');n.innerHTML='<span class="badge '+(d.verificado?'ok">VERIFICADO':'no">SIN VERIFICAR')+'</span> Leído en el texto oficial del BOE (Anexo IV) el '+d.fecha_consulta.split('-').reverse().join('/')+'. Si el vehículo se usó más de 6 meses como autoescuela, taxi o alquiler sin conductor, el valor se reduce al '+d.reduccion_uso_intensivo.porcentaje_sobre_valor+'%. Los años se calculan como '+EJ+' − año de matriculación (aproximación). Fuente: <a href="'+d.fuente+'" rel="noopener">BOE-A-2025-26357</a>.'}
 const tt=document.querySelector('#tabla tbody');sorted.forEach(c=>{const tr=document.createElement('tr');const u=new URL(c.fuente);const p=pendienteCCAA(c);
- const esp=[].concat((c.tipos_especiales||[]).map(x=>fmtT(x.tipo)+': '+x.condicion+(/achatarramiento/.test(x.condicion)?' (solo informativo, no se calcula)':'')),(c.cuotas_fijas||[]).filter(x=>x.cuota_eur!==null).map(x=>(c.id==='CB'?'cuota mínima ':'')+x.cuota_eur.toLocaleString('es-ES')+' €: '+x.condicion),c.bonificacion?['Bonificación del '+c.bonificacion.porcentaje+' % para residentes: pendiente de verificar, no se aplica']:[]);
+ const esp=[].concat((c.tipos_especiales||[]).map(x=>fmtT(x.tipo)+': '+x.condicion+(/achatarramiento/.test(x.condicion)?' (solo informativo, no se calcula)':'')),(c.cuotas_fijas||[]).filter(x=>x.cuota_eur!==null).map(x=>(c.id==='CB'?'cuota mínima ':'')+x.cuota_eur.toLocaleString('es-ES')+' €: '+x.condicion),c.bonificacion?['Posible bonificación para residentes: pendiente de verificar, no se aplica']:[]);
  tr.innerHTML='<td></td><td class="n"></td><td><span class="badge '+(p?'no">PENDIENTE':'ok">VERIFICADO')+'</span></td><td></td><td></td><td></td>';
  tr.children[0].textContent=c.nombre;tr.children[1].textContent=p?'pendiente':fmtT(c.tipo);
  tr.children[3].textContent=p?'Sin cifra verificada por ahora.':(esp.length?esp.join('; '):'—');
