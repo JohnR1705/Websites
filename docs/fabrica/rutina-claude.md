@@ -6,6 +6,7 @@ Instrucciones de la tarea programada. El agente maestro coordina; los subagentes
 
 Trabajas en el repositorio JohnR1705/Websites (sitio costetaller.com). Lee CLAUDE.md y respétalo.
 
+0. Lee docs/fabrica/panel.md: durante toda la ejecución vas escribiendo en el panel en vivo lo que haces, paso a paso.
 1. Lista los issues abiertos con la etiqueta `nueva-calculadora` sin la etiqueta `en-curso` ni `descartada`. Toma como mucho 2, por prioridad.
 2. Antes de construir, comprueba que el tema no lo cubre ya una página del sitemap o un PR abierto. Si es duplicado, comenta en el issue, etiqueta `descartada` y ciérralo.
 3. Para cada uno que quede, marca `en-curso` y crea la rama `calc/<pais>-<slug>` desde `main`.
