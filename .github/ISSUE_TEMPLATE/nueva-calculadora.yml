@@ -1,0 +1,51 @@
+name: Nueva calculadora
+description: Propuesta de calculadora con demanda detectada (la suele crear Grok Bot)
+title: "[calc] <pais> · <tema>"
+labels: ["nueva-calculadora"]
+body:
+  - type: input
+    id: pais
+    attributes:
+      label: País (código ISO, minúsculas)
+      placeholder: es, mx, co, ar, cl, pe, us…
+    validations:
+      required: true
+  - type: input
+    id: tema
+    attributes:
+      label: Calculadora propuesta
+      placeholder: Impuesto de circulación por municipio
+    validations:
+      required: true
+  - type: input
+    id: keyword
+    attributes:
+      label: Palabra clave principal (tal como la busca la gente)
+    validations:
+      required: true
+  - type: textarea
+    id: secundarias
+    attributes:
+      label: Palabras clave secundarias (una por línea)
+  - type: textarea
+    id: demanda
+    attributes:
+      label: Evidencia de demanda
+      description: Dato concreto y su fuente (Google Trends, Keyword Planner, Search Console…). Sin evidencia no se construye.
+    validations:
+      required: true
+  - type: textarea
+    id: fuentes
+    attributes:
+      label: Fuentes oficiales candidatas para los datos
+  - type: textarea
+    id: competencia
+    attributes:
+      label: Competidores que hoy salen en Google (URL)
+  - type: dropdown
+    id: prioridad
+    attributes:
+      label: Prioridad
+      options: [alta, media, baja]
+    validations:
+      required: true
