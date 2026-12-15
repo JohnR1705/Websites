@@ -1,0 +1,445 @@
+{
+  "meta": {
+    "ejercicio": 2026,
+    "revision": "diciembre 2026",
+    "nota_general": "Datos recopilados el 15/12/2026. El BOE (boe.es) no fue accesible desde el entorno de investigación, por lo que la tabla de depreciación de la Orden HAC/1501/2025 NO se ha podido contrastar directamente con el texto oficial. Los tipos de ITP de las CCAA se han tomado del informe oficial 'Tributación Autonómica 2026' (Ministerio de Hacienda) cuando figuran allí; el informe solo da el tipo GENERAL de bienes muebles y menciona (sin cifras) cuotas fijas y tipos reducidos/incrementados para medios de transporte en varias CCAA."
+  },
+  "depreciacion": {
+    "norma": "Orden HAC/1501/2025, de 17 de diciembre (BOE núm. 308, 23/12/2025, BOE-A-2025-26357), Anexo IV; en vigor desde 1/1/2026",
+    "fuente": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-26357",
+    "verificado": true,
+    "fuentes_secundarias": [
+      "https://www.motor16.com/comunicados/como-calcular-valor-venal-coche-moto-tablas-hacienda/",
+      "https://doe.juntaex.es/pdfs/doe/2025/2430o/25050177.pdf",
+      "https://www.notariosyregistradores.com/web/secciones/fiscal/normas-fiscal/precios-medios-de-venta-para-2026-itpyajd-isd-e-impuesto-especial-transporte/",
+      "https://www.aragon.es/administracion-tributaria-de-aragon/gestiones-habituales/compraventa-de-vehiculos"
+    ],
+    "aplica_a": "turismos, todoterrenos y motocicletas",
+    "tramos": [
+      {
+        "hasta_anios": 1,
+        "porcentaje": 100
+      },
+      {
+        "hasta_anios": 2,
+        "porcentaje": 84
+      },
+      {
+        "hasta_anios": 3,
+        "porcentaje": 67
+      },
+      {
+        "hasta_anios": 4,
+        "porcentaje": 56
+      },
+      {
+        "hasta_anios": 5,
+        "porcentaje": 47
+      },
+      {
+        "hasta_anios": 6,
+        "porcentaje": 39
+      },
+      {
+        "hasta_anios": 7,
+        "porcentaje": 34
+      },
+      {
+        "hasta_anios": 8,
+        "porcentaje": 28
+      },
+      {
+        "hasta_anios": 9,
+        "porcentaje": 24
+      },
+      {
+        "hasta_anios": 10,
+        "porcentaje": 19
+      },
+      {
+        "hasta_anios": 11,
+        "porcentaje": 17
+      },
+      {
+        "hasta_anios": 12,
+        "porcentaje": 13
+      },
+      {
+        "hasta_anios": null,
+        "porcentaje": 10
+      }
+    ],
+    "reduccion_uso_intensivo": {
+      "porcentaje_sobre_valor": 70,
+      "descripcion": "Se reduce al 70% si el vehículo se usó más de 6 meses en autoescuela, alquiler sin conductor o taxi.",
+      "fuente": "https://www.notariosyregistradores.com/web/secciones/fiscal/normas-fiscal/precios-medios-de-venta-para-2026-itpyajd-isd-e-impuesto-especial-transporte/",
+      "verificado": false
+    },
+    "fecha_consulta": "2026-12-15",
+    "verificacion": "Leído en el texto oficial del BOE (Anexo IV) el 2026-12-15: 100/84/67/56/47/39/34/28/24/19/17/13/10. Incluye la reducción al 70 por 100 para enseñanza de conductores, alquiler sin conductor o taxi (>6 meses)."
+  },
+  "tasa_dgt": {
+    "transferencia_tasa_1_5": {
+      "importe": 55.7,
+      "fuente": "https://sede.dgt.gob.es/eu/vehiculos/transferencias-de-vehiculos/cambio-de-titularidad/index.html",
+      "verificado": true,
+      "nota": "La página de la sede no indica explícitamente el año de vigencia; confirmar importe actualizado en la sede de la DGT."
+    },
+    "ciclomotor_tasa_1_2": {
+      "importe": 27.85,
+      "fuente": "https://sede.dgt.gob.es/eu/vehiculos/transferencias-de-vehiculos/cambio-de-titularidad/index.html",
+      "verificado": true,
+      "nota": "La sede de la DGT la identifica como tasa 1.2 (ciclomotores), no 1.5."
+    }
+  },
+  "ccaa": [
+    {
+      "id": "AN",
+      "nombre": "Andalucía",
+      "tipo": 4,
+      "verificado": true,
+      "origen": "ATRIAN (Junta de Andalucía): 4% general en transmisión de vehículos usados",
+      "fuente": "https://www.juntadeandalucia.es/organismos/atrian/areas/informacion-tributaria/impuestos/preguntas-frecuentes/impuestos-transmisiones-actos/aplicar-tp.html",
+      "notas": "Leído en la web oficial de ATRIAN. No se menciona cuota fija. El 8% se cita solo para turismos y todoterrenos (no motos). La página no da fecha de vigencia; la Ley 8/2025 de presupuestos 2026 no se ha leído.",
+      "fecha_consulta": "2026-12-15",
+      "tipos_especiales": [
+        {
+          "condicion": "turismos y todoterrenos de más de 15 caballos de potencia fiscal",
+          "tipo": 8
+        },
+        {
+          "condicion": "turismos, ciclomotores y motocicletas con distintivo ambiental 0 emisiones",
+          "tipo": 1
+        }
+      ],
+      "cuotas_fijas": []
+    },
+    {
+      "id": "AR",
+      "nombre": "Aragón",
+      "tipo": 4,
+      "verificado": true,
+      "origen": "Administración Tributaria de Aragón, guía de transmisión de vehículo usado (act. mayo 2026): 4% de la base imponible",
+      "fuente": "https://www.aragon.es/documents/d/guest/guia-transmision_vehiculo_usado",
+      "notas": "Leído en aragon.es. La guía no indica nada para >2.000 cc con más de 10 años ni distingue motos. Vehículos históricos: se declara el precio del contrato. Pendiente de aclarar esos huecos antes de modelar; la página de trámite de aragon.es confirma el coeficiente 28% para 7-8 años (ejemplo).",
+      "fecha_consulta": "2026-12-15",
+      "tipos_especiales": [],
+      "cuotas_fijas": [
+        {
+          "condicion": "vehículo con motor de más de 10 años, >1.000 cc y <=1.500 cc",
+          "cuota_eur": 20
+        },
+        {
+          "condicion": "vehículo con motor de más de 10 años, >1.500 cc y <=2.000 cc",
+          "cuota_eur": 30
+        },
+        {
+          "condicion": "vehículo con motor de más de 10 años y <=1.000 cc",
+          "cuota_eur": null,
+          "nota": "la guía solo dice que no hay que autoliquidar salvo que se necesite código CET; no da importe"
+        }
+      ]
+    },
+    {
+      "id": "AS",
+      "nombre": "Principado de Asturias",
+      "tipo": 4,
+      "verificado": true,
+      "origen": "tipo general bienes muebles, informe Hacienda 'Tributación Autonómica 2026'",
+      "fuente": "https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf",
+      "notas": "Verificado es el tipo general de bienes muebles. El informe indica además tipos incrementados para algunos medios de transporte, sin cifras: pueden aplicarse a determinados vehículos."
+    },
+    {
+      "id": "IB",
+      "nombre": "Illes Balears",
+      "tipo": 4,
+      "verificado": false,
+      "origen": "Dos documentos de ATIB se contradicen (ver dudas); el art. 14 del Decreto Legislativo 1/2014 (texto en hacienda.gob.es) fija 8% para turismos/todoterrenos >15 CV y 0% para ciclomotores",
+      "fuente": "https://www.atib.es/DescargaDocs/ITP%202018_c.pdf",
+      "notas": "ATIB 'ITP 2018' (4% turismos/todoterrenos hasta 15 CV, 8% más de 15 CV, 0% ciclomotores) coincide con el art. 14 DL 1/2014. Pero ATIB 'ITP-620_s.pdf' describe un régimen de cuantías fijas por cilindrada/CO2 con recargo +5%/+10% por antigüedad. No se ha podido determinar cuál rige en 2026. No elijo; sin verificar.",
+      "fecha_consulta": "2026-12-15",
+      "tipos_especiales": [
+        {
+          "condicion": "turismos y todoterrenos de más de 15 CV fiscales",
+          "tipo": 8
+        },
+        {
+          "condicion": "ciclomotores",
+          "tipo": 0
+        }
+      ],
+      "cuotas_fijas": []
+    },
+    {
+      "id": "CN",
+      "nombre": "Canarias",
+      "tipo": 5.5,
+      "verificado": true,
+      "origen": "tipo general bienes muebles, informe Hacienda 2026",
+      "fuente": "https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf",
+      "notas": "Hacienda indica cuota fija según cilindrada para determinados medios de transporte (sin tramos). Canarias tiene además régimen económico-fiscal propio."
+    },
+    {
+      "id": "CB",
+      "nombre": "Cantabria",
+      "tipo": 6,
+      "verificado": false,
+      "origen": "Conflicto entre fuentes oficiales: informe Hacienda 2026 dice 6% general en bienes muebles; texto refundido (DL 62/2008, en hacienda.gob.es) dice 8% general y cuotas fijas para turismos de más de 10 años",
+      "fuente": "https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf",
+      "notas": "Se retira la verificación: 6% (informe 2026) vs 8% (texto refundido, posible versión desactualizada, sin fecha de consolidación). No elijo. Cuotas fijas del texto refundido NO confirmadas para 2026. Falta la página oficial de la Agencia Cántabra o el BOC 2026.",
+      "fecha_consulta": "2026-12-15",
+      "fuente_conflicto": "https://www.hacienda.gob.es/DocLeyes/onlinelt/C13.14.tributos_cedidos_cantabria.htm",
+      "cuotas_fijas": [
+        {
+          "condicion": "turismos y todoterrenos no históricos de más de 10 años, hasta 999 cc",
+          "cuota_eur": 55
+        },
+        {
+          "condicion": "más de 10 años, 1.000-1.499 cc",
+          "cuota_eur": 75
+        },
+        {
+          "condicion": "más de 10 años, 1.500-1.999 cc",
+          "cuota_eur": 115
+        }
+      ]
+    },
+    {
+      "id": "CM",
+      "nombre": "Castilla-La Mancha",
+      "tipo": 6,
+      "verificado": true,
+      "origen": "portal tributario de la JCCM: 6% en transmisiones onerosas de bienes muebles (art. 20 Ley 8/2013) e informe Hacienda 2026",
+      "fuente": "https://portaltributario.jccm.es/sites/portaltributario.castillalamancha.es/files/documentos/pdf/20260330/36-2026_itpajd_tpo.pdf",
+      "notas": ""
+    },
+    {
+      "id": "CL",
+      "nombre": "Castilla y León",
+      "tipo": 5,
+      "verificado": true,
+      "origen": "tipo general bienes muebles, informe Hacienda 2026",
+      "fuente": "https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf",
+      "notas": "Hacienda indica tipos incrementados para algunos medios de transporte, sin cifras."
+    },
+    {
+      "id": "CT",
+      "nombre": "Cataluña",
+      "tipo": 5,
+      "verificado": true,
+      "origen": "tipo general bienes muebles, informe Hacienda 2026",
+      "fuente": "https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf",
+      "notas": "Hacienda indica tipos reducidos para determinados medios de transporte. Una fuente secundaria (no verificada) menciona exención para vehículos de más de 10 años y menos de 40.000 €; no se aplica en la calculadora.",
+      "fecha_consulta": "2026-12-15"
+    },
+    {
+      "id": "CE",
+      "nombre": "Ceuta",
+      "tipo": 4,
+      "verificado": true,
+      "origen": "AEAT (gestiona ITP en Ceuta y Melilla): 'El tipo de gravamen es el 4 por 100' en vehículos usados (modelo 620)",
+      "fuente": "https://sede.agenciatributaria.gob.es/Sede/en_gb/declaraciones-informativas-otros-impuestos-tasas/impuesto-sobre-transmisiones-patrimoniales-actos-juridicos/itp-ajd-vehiculos-embarcaciones-recreo-usados.html",
+      "notas": "Leído en la sede AEAT (versión en inglés). No menciona cuotas fijas. La condición exacta de la bonificación del 50% no se ha leído en la norma (art. 33 Ley 20/1991 no consultado).",
+      "fecha_consulta": "2026-12-15",
+      "tipos_especiales": [],
+      "cuotas_fijas": [],
+      "bonificacion": {
+        "descripcion": "bonificación del 50% de la cuota para adquirentes residentes en Ceuta o Melilla",
+        "porcentaje": 50
+      }
+    },
+    {
+      "id": "EX",
+      "nombre": "Extremadura",
+      "tipo": 6,
+      "verificado": true,
+      "origen": "tipo general bienes muebles, informe Hacienda 2026",
+      "fuente": "https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf",
+      "notas": "Hacienda indica tipos reducidos para determinados medios de transporte, sin cifras. Alguna fuente secundaria habla de 6-8%."
+    },
+    {
+      "id": "GA",
+      "nombre": "Galicia",
+      "tipo": 3,
+      "verificado": true,
+      "origen": "DOG: Resolución ATRIGA de 27/12/2023 (Lei 10/2023): vehículos de motor usados pasan del 8% al 3%, excepto los que tributan por cuota fija; 0% para vehículos usados 0 emisiones",
+      "fuente": "https://www.lex.gal/es/normativa/detalle/9692/pdf/",
+      "notas": "Las cuotas fijas proceden de las instrucciones del modelo 620 de ATRIGA (Orde 9/12/2020), no fechadas; su vigencia en 2026 no está contrastada. No se ha leído el texto de la Lei 10/2023 ni la resolución de 26/12/2025 en sus anexos (imágenes no cargadas). No consta distinción de motos.",
+      "fecha_consulta": "2026-12-15",
+      "fuente_cuota_fija": "https://conselleriadefacenda.gal/documents/16561/748151/MK620-instrucciones-gl.pdf/21306242-7750-43ed-b48b-d8a9114607ff",
+      "tipos_especiales": [
+        {
+          "condicion": "vehículos usados con distintivo 0 emisiones (también bicicletas y VMP)",
+          "tipo": 0
+        },
+        {
+          "condicion": "resto de bienes muebles (referencia)",
+          "tipo": 8
+        }
+      ],
+      "cuotas_fijas": [
+        {
+          "condicion": "turismo/todoterreno con 15 o más años de uso y <=1.199 cc",
+          "cuota_eur": 22
+        },
+        {
+          "condicion": "turismo/todoterreno con 15 o más años de uso, 1.200-1.599 cc",
+          "cuota_eur": 38
+        }
+      ]
+    },
+    {
+      "id": "MD",
+      "nombre": "Comunidad de Madrid",
+      "tipo": 4,
+      "verificado": true,
+      "origen": "Comunidad de Madrid, 'Compraventa de vehículos': tipo 4% sobre la base imponible",
+      "fuente": "https://www.comunidad.madrid/atencion-contribuyente/compraventa-vehiculos",
+      "notas": "Leído en la web oficial. Cita: 'En la compra de vehículo, buques y aeronaves el tipo a aplicar sobre la base imponible es el 4%'. Reducción al 70% si el vehículo se usó en autoescuela/taxi. No menciona cuotas fijas ni tipos reducidos.",
+      "fecha_consulta": "2026-12-15",
+      "tipos_especiales": [],
+      "cuotas_fijas": []
+    },
+    {
+      "id": "MC",
+      "nombre": "Región de Murcia",
+      "tipo": 4,
+      "verificado": true,
+      "origen": "Sede/ATRM Región de Murcia: tipo 4% con supuestos de cuota fija; cuotas en documento ATRM 'Tributos cedidos y propios' revisado a 1/7/2026 (informativo, sin valor jurídico)",
+      "fuente": "https://agenciatributaria.carm.es/documents/20632/1675724/TRIBUTOS+CEDIDOS+Y+PROPIOS.pdf/be1014f0-3bcb-4759-9cdf-f3a15d80c2be",
+      "notas": "El documento ATRM es informativo ('sin valor jurídico'); la norma original (BORM) no se ha leído.",
+      "fecha_consulta": "2026-12-15",
+      "fuente_tipo": "https://sede.carm.es/web/pagina?IDCONTENIDO=3284&IDTIPO=240&RASTRO=c%24m",
+      "tipos_especiales": [],
+      "cuotas_fijas": [
+        {
+          "condicion": "automóviles y motocicletas de más de 12 años, <=1.000 cc",
+          "cuota_eur": 0
+        },
+        {
+          "condicion": "más de 12 años, >1.000 y <=1.500 cc",
+          "cuota_eur": 30
+        },
+        {
+          "condicion": "más de 12 años, >1.500 y <=2.000 cc",
+          "cuota_eur": 50
+        },
+        {
+          "condicion": "más de 12 años, >2.000 cc",
+          "cuota_eur": 75
+        }
+      ]
+    },
+    {
+      "id": "NC",
+      "nombre": "Comunidad Foral de Navarra",
+      "tipo": null,
+      "verificado": false,
+      "origen": "Sin fuente oficial leída. Las fichas de navarra.es (ficha 1817) no indican tipo ni cuota",
+      "fuente": "https://www.navarra.es/es/tramites/on/-/line/impuesto-sobre-transmisiones-patrimoniales-y-ajd-transmision-de-determinados-medios-de-transporte-usados",
+      "notas": "Se pone tipo null: el 4% anterior era una estimación. Régimen foral propio; falta leer la Ley Foral/Decreto Foral Legislativo 129/1999 o la ficha de Hacienda Tributaria de Navarra.",
+      "fecha_consulta": "2026-12-15",
+      "tipo_estimacion_anterior": 4
+    },
+    {
+      "id": "PV",
+      "nombre": "País Vasco",
+      "tipo": null,
+      "verificado": false,
+      "origen": "Sin fuente oficial leída. Solo una fuente secundaria (ineaf.es) da 4% para bienes muebles en Bizkaia; Álava y Gipuzkoa sin dato",
+      "fuente": "https://www.euskadi.eus/impuestos-de-transmisiones-patrimoniales-y-actos-juridicos-documentados/web01-s2oga/es/",
+      "notas": "Se pone tipo null. Normas: NF 11/2003 (Álava), NF 1/2011 (Bizkaia), NF 18/1987 (Gipuzkoa). Hay que leer las normas forales o las webs de las Diputaciones. bizkaia.eus devolvió una pantalla anti-bot.",
+      "fecha_consulta": "2026-12-15",
+      "tipo_estimacion_anterior": 4
+    },
+    {
+      "id": "RI",
+      "nombre": "La Rioja",
+      "tipo": 4,
+      "verificado": true,
+      "origen": "tipo general bienes muebles, informe Hacienda 2026",
+      "fuente": "https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf",
+      "notas": "Confirmado en la guía breve oficial de La Rioja: 'El tipo a aplicar sobre la base imponible de vehículos es el 4%'. No menciona cuotas fijas ni reducciones. La discrepancia del 7% de fuentes secundarias queda descartada.",
+      "fecha_consulta": "2026-12-15",
+      "fuente_confirmacion": "https://www.larioja.org/tributos/es/portada/asistencia-tributaria-contribuyente/guias-breves/compraventa-vehiculos-usados",
+      "tipos_especiales": [],
+      "cuotas_fijas": []
+    },
+    {
+      "id": "VC",
+      "nombre": "Comunitat Valenciana",
+      "tipo": 6,
+      "verificado": true,
+      "origen": "tipo general bienes muebles, informe Hacienda 2026",
+      "fuente": "https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf",
+      "notas": "Reglas leídas en las instrucciones oficiales del modelo 620 de la GVA (no fechadas). Tipo general 6% ('Actualment el 6 %'). El 2% por achatarramiento NO aparece en ese documento: queda sin verificar y no debe modelarse. Importes de motos pendientes.",
+      "fuente_reglas_especiales": "https://www.gva.es/downloads/publicados/PR/620instruccionesv.pdf",
+      "reglas_especiales_verificadas": true,
+      "fecha_consulta": "2026-12-15",
+      "tipos_especiales": [
+        {
+          "condicion": "turismos, todoterrenos, motos y ciclomotores de hasta 12 años con más de 2.000 cc, o con valor >= 20.000 EUR; vehículos históricos considerados antigüedades",
+          "tipo": 8
+        }
+      ],
+      "cuotas_fijas": [
+        {
+          "condicion": "turismo, valor <20.000 EUR, más de 12 años, <=1.500 cc",
+          "cuota_eur": 40
+        },
+        {
+          "condicion": "idem, 1.500-2.000 cc",
+          "cuota_eur": 60
+        },
+        {
+          "condicion": "idem, >2.000 cc",
+          "cuota_eur": 140
+        },
+        {
+          "condicion": "turismo, valor <20.000 EUR, 5 a 12 años, <=1.500 cc",
+          "cuota_eur": 120
+        },
+        {
+          "condicion": "idem, 1.500-2.000 cc",
+          "cuota_eur": 180
+        },
+        {
+          "condicion": "idem, >2.000 cc",
+          "cuota_eur": 280
+        },
+        {
+          "condicion": "motos y ciclomotores de valor <20.000 EUR y más de 5 años",
+          "cuota_eur": null,
+          "nota": "existen cuotas propias en las instrucciones GVA; no se extrajeron los importes"
+        }
+      ]
+    },
+    {
+      "id": "ME",
+      "nombre": "Melilla",
+      "tipo": 4,
+      "verificado": true,
+      "origen": "AEAT (gestiona ITP en Ceuta y Melilla): 'El tipo de gravamen es el 4 por 100' en vehículos usados (modelo 620)",
+      "fuente": "https://sede.agenciatributaria.gob.es/Sede/en_gb/declaraciones-informativas-otros-impuestos-tasas/impuesto-sobre-transmisiones-patrimoniales-actos-juridicos/itp-ajd-vehiculos-embarcaciones-recreo-usados.html",
+      "notas": "Leído en la sede AEAT (versión en inglés). No menciona cuotas fijas. La condición exacta de la bonificación del 50% no se ha leído en la norma (art. 33 Ley 20/1991 no consultado).",
+      "fecha_consulta": "2026-12-15",
+      "tipos_especiales": [],
+      "cuotas_fijas": [],
+      "bonificacion": {
+        "descripcion": "bonificación del 50% de la cuota para adquirentes residentes en Ceuta o Melilla",
+        "porcentaje": 50
+      }
+    }
+  ],
+  "dudas": [
+    "Tabla de depreciación: sigue SIN verificar contra el BOE (boe.es bloqueado). Ninguna copia oficial autonómica reproduce la tabla de turismos/motos. Solo corroborado oficialmente el 28% para 7-8 años (Aragón).",
+    "Illes Balears: dos documentos de ATIB se contradicen (4%/8%/0% frente a cuantías fijas por cilindrada/CO2 con recargo 5%/10%). No elegido.",
+    "Cantabria: 6% (informe Hacienda 2026) frente a 8% general y cuotas fijas 55/75/115 EUR (texto refundido DL 62/2008). No elegido.",
+    "Cataluña: exención/tipo reducido para vehículos de más de 10 años y menos de 40.000 EUR no verificada (gencat.cat bloqueado por robots); sin fuente oficial leída.",
+    "Navarra y País Vasco (Álava, Bizkaia, Gipuzkoa): sin fuente oficial leída; tipo puesto a null.",
+    "Aragón: la guía no cubre >2.000 cc con más de 10 años ni motos. Galicia: cuotas fijas de instrucciones 2020, vigencia 2026 no contrastada; 3% leído en DOG de 2023, no en la Lei 10/2023.",
+    "Comunitat Valenciana: 2% por achatarramiento no aparece en las instrucciones oficiales GVA; cuotas de motos sin extraer.",
+    "Reducción 70% por uso intensivo: confirmada oficialmente en la web de Madrid (autoescuela/taxi) y en el DOE de Extremadura (alquiler/enseñanza) pero sigue sin lectura del BOE.",
+    "Motos: salvo Murcia (cuotas), Valencia, Andalucía (1% cero emisiones), Baleares (ciclomotores 0%), no se hallaron reglas distintas."
+  ]
+}

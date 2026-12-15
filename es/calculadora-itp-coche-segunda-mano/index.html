@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora ITP coche segunda mano por comunidad 2026</title>
+<meta name="description" content="Calcula el ITP de un coche o moto usado según tu comunidad autónoma, con cuotas fijas, tasa de la DGT y coste total de la transferencia. Datos: dic. 2026.">
+<link rel="canonical" href="https://costetaller.com/es/calculadora-itp-coche-segunda-mano/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="costetaller.com">
+<meta property="og:title" content="Calculadora del ITP al comprar un coche de segunda mano">
+<meta property="og:description" content="ITP por comunidad autónoma, tasa DGT y coste total de la transferencia, en vivo y con comparativa entre comunidades.">
+<meta property="og:url" content="https://costetaller.com/es/calculadora-itp-coche-segunda-mano/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b0d10">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora del ITP de coche de segunda mano","url":"https://costetaller.com/es/calculadora-itp-coche-segunda-mano/","description":"Calcula el ITP por comunidad autónoma, la tasa de la DGT y el coste total de la transferencia de un coche o moto de segunda mano.","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"es-ES","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"costetaller.com","url":"https://costetaller.com/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿Cuánto es el ITP al comprar un coche de segunda mano?","acceptedAnswer":{"@type":"Answer","text":"Depende de la comunidad autónoma donde resides: en la mayoría va del 3% al 6% sobre la base imponible, que es el mayor entre el precio pagado y el valor fiscal depreciado según las tablas de Hacienda. Algunas comunidades aplican cuotas fijas o tipos distintos según cilindrada, potencia fiscal, valor o antigüedad."}},
+{"@type":"Question","name":"¿Quién paga el ITP, comprador o vendedor?","acceptedAnswer":{"@type":"Answer","text":"Lo paga el comprador, que es el sujeto pasivo del impuesto. Se presenta el modelo 620 (o 600 según la comunidad) en el plazo de 30 días hábiles desde la compraventa."}},
+{"@type":"Question","name":"¿Qué es el valor fiscal y dónde lo consulto?","acceptedAnswer":{"@type":"Answer","text":"Es el valor de referencia que Hacienda asigna a cada modelo en la orden anual de precios medios de venta. Se consulta en la sede electrónica de la Agencia Tributaria, en el servicio de valoración de vehículos, indicando marca, modelo y año."}},
+{"@type":"Question","name":"¿Qué pasa si pago menos que el valor fiscal?","acceptedAnswer":{"@type":"Answer","text":"El ITP se calcula sobre el mayor de los dos importes: el precio declarado o el valor fiscal depreciado por antigüedad. Declarar un precio inferior no reduce el impuesto y Hacienda puede comprobar el valor."}},
+{"@type":"Question","name":"¿Cuánto cuesta la tasa de la DGT por el cambio de titularidad?","acceptedAnswer":{"@type":"Answer","text":"La tasa 1.5 de transferencia es de 55,70 euros según la sede electrónica de la DGT. Para ciclomotores la DGT aplica la tasa 1.2, de 27,85 euros."}},
+{"@type":"Question","name":"¿Pago ITP si compro a un profesional con IVA?","acceptedAnswer":{"@type":"Answer","text":"No. Si compras a un concesionario o profesional que factura con IVA, la operación tributa por IVA y no por ITP. El ITP se aplica a compraventas entre particulares."}}
+]}
+</script>
+<style>
+:root{--bg:#0b0d10;--panel:#14181d;--panel2:#1a2027;--line:#2a323c;--tx:#e9edf2;--mut:#a3adb9;--amb:#ffb000;--amb2:#ffd166;--red:#ff5a4d;--grn:#3ddc97;--cy:#5cd6ff;--r:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--tx);background-color:var(--bg);
+background-image:
+ linear-gradient(135deg,rgba(255,255,255,.035) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.035) 50%,rgba(255,255,255,.035) 75%,transparent 75%),
+ linear-gradient(45deg,rgba(0,0,0,.45) 25%,transparent 25%,transparent 50%,rgba(0,0,0,.45) 50%,rgba(0,0,0,.45) 75%,transparent 75%);
+background-size:6px 6px,6px 6px}
+.road{position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(90deg,transparent 49.7%,rgba(255,176,0,.07) 49.7%,rgba(255,176,0,.07) 50.3%,transparent 50.3%);-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 16px}
+a{color:var(--cy)}
+:focus-visible{outline:3px solid var(--amb2);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--amb);color:#000;padding:8px 12px;border-radius:6px;z-index:9}
+.skip:focus{left:8px}
+header.hero{padding:32px 0 8px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--amb)}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--amb);box-shadow:0 0 10px var(--amb)}
+h1{font-size:clamp(1.7rem,5.2vw,3rem);line-height:1.1;margin:.5rem 0 .6rem;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--amb)}
+.lead{color:var(--mut);max-width:62ch;margin:0}
+h2{font-size:1.5rem;margin:0 0 .6rem}
+h3{font-size:1.05rem;margin:0 0 .4rem}
+.grid{display:grid;gap:16px;margin:24px 0;grid-template-columns:1fr}
+@media(min-width:900px){.grid{grid-template-columns:1.05fr .95fr}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:18px;min-width:0}
+.card.dash{border-color:#3a3322;box-shadow:0 0 0 1px rgba(255,176,0,.08),0 20px 50px -25px rgba(255,176,0,.25)}
+label,.lbl{display:block;font-size:.85rem;color:var(--mut);margin:12px 0 4px;font-weight:600}
+input,select{width:100%;min-height:44px;background:#0d1115;color:var(--tx);border:1px solid #3a4553;border-radius:10px;padding:8px 12px;font:inherit}
+input:hover,select:hover{border-color:#566273}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:420px){.row2{grid-template-columns:1fr}}
+.hint{font-size:.8rem;color:var(--mut);margin:4px 0 0}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{margin:0;flex:1 1 90px;text-align:center;border:1px solid #3a4553;border-radius:10px;padding:10px 6px;cursor:pointer;color:var(--tx);font-weight:600;min-height:44px}
+.seg input:checked+label{background:var(--amb);color:#111;border-color:var(--amb)}
+.seg input:focus-visible+label{outline:3px solid var(--amb2);outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:.88rem;color:var(--mut)}
+.chk input{width:22px;min-height:22px;margin-top:2px;accent-color:var(--amb)}
+details{margin-top:12px;border:1px dashed #3a4553;border-radius:10px;padding:8px 12px;color:var(--mut);font-size:.88rem}
+summary{cursor:pointer;color:var(--tx);font-weight:600}
+/* dashboard */
+.gauge{position:relative;width:100%;max-width:340px;margin:0 auto}
+.gauge svg{width:100%;height:auto;display:block}
+.gauge .arc{fill:none;stroke-width:14;stroke-linecap:round}
+.gauge .bg{stroke:#262d36}
+.gauge .fg{stroke:var(--amb);filter:drop-shadow(0 0 6px rgba(255,176,0,.7));transition:stroke-dashoffset .6s ease}
+.gauge .ticks line{stroke:#3a4553;stroke-width:2}
+.total{position:absolute;left:0;right:0;bottom:6%;text-align:center}
+.total small{display:block;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.total output{display:block;font:700 clamp(2rem,9vw,2.8rem)/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amb2);text-shadow:0 0 18px rgba(255,176,0,.45);font-variant-numeric:tabular-nums}
+.rows{list-style:none;margin:14px 0 0;padding:0}
+.rows li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rows li:last-child{border:0;font-weight:700}
+.rows span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.rule{font-size:.85rem;color:var(--mut);background:#0d1115;border-left:3px solid var(--amb);padding:8px 12px;border-radius:6px;margin:12px 0 0}
+.warn{font-size:.85rem;color:#ffd7a0;background:#2a1f0c;border:1px solid #5a4318;border-radius:8px;padding:8px 12px;margin:10px 0 0}
+.err{color:var(--red);font-size:.9rem;min-height:1.3em;margin:8px 0 0}
+.badge{display:inline-block;font:700 11px/1 ui-monospace,Menlo,monospace;padding:4px 6px;border-radius:5px;letter-spacing:.04em;white-space:nowrap}
+.badge.ok{background:#12372a;color:var(--grn);border:1px solid #1f6b4e}
+.badge.no{background:#3a2a0a;color:var(--amb2);border:1px solid #6b5014}
+/* map */
+.map{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.tile{aspect-ratio:1;min-height:42px;border-radius:8px;border:1px solid #3a4553;background:#10151a;color:var(--tx);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 12px/1.1 ui-monospace,Menlo,monospace;padding:2px;position:relative}
+.tile b{font-size:.95rem;font-weight:700}
+.tile small{font-size:.66rem;font-weight:600;opacity:.95}
+.tile:hover{transform:translateY(-2px);border-color:var(--amb2)}
+.tile[aria-pressed=true]{outline:3px solid #fff;outline-offset:1px}
+.tile.u{border-style:dashed}
+.tile.e{visibility:hidden}
+.readout{margin-top:12px;min-height:3.6em;background:#0d1115;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.92rem}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.78rem;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+/* bars */
+.bars{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(96px,150px) 1fr auto;gap:8px;align-items:center;font-size:.85rem}
+.bar button{all:unset;cursor:pointer;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 2px;border-radius:4px}
+.bar button:focus-visible{outline:3px solid var(--amb2)}
+.bar .tr{height:14px;background:#10151a;border-radius:7px;overflow:hidden}
+.bar .fl{height:100%;background:linear-gradient(90deg,#7a5600,var(--amb));border-radius:7px;transition:width .5s ease;min-width:2px}
+.bar.sel .fl{background:linear-gradient(90deg,#1c6f93,var(--cy))}
+.bar.sel button{font-weight:700;color:var(--cy)}
+.bar span.v{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:var(--amb);color:#111;border:0;border-radius:10px;padding:10px 16px;font:700 .95rem system-ui;cursor:pointer}
+.btn:hover{background:var(--amb2)}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid #3a4553}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.live{font-size:.85rem;color:var(--grn)}
+/* content */
+section.c{margin:36px 0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.88rem}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#171d23;position:sticky;top:0;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+td.n{font-variant-numeric:tabular-nums;font-weight:700}
+.faq details{margin:8px 0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--tx);font-size:1rem}
+.faq p{color:var(--mut);margin:.6rem 0 0}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 48px;color:var(--mut);font-size:.85rem}
+.disc{border:1px solid #5a4318;background:#1d1608;border-radius:var(--r);padding:14px 16px;color:#ffd7a0}
+[hidden]{display:none!important}
+.badge.pe{background:#2a323c;color:var(--mut)}
+.pend{font-size:.9rem;color:#ffd7a0;background:#2a1f0c;border:1px solid var(--amb);border-radius:8px;padding:10px 12px;margin:10px 0 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.tile:hover{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#calc">Ir a la calculadora</a>
+<div class="road" aria-hidden="true"></div>
+<div class="wrap">
+<header class="hero">
+  <span class="kicker"><i></i><a href="/" style="color:inherit;text-decoration:none">costetaller.com</a> · Herramientas</span>
+  <h1>Calculadora del <em>ITP</em> de un coche de segunda mano</h1>
+  <p class="lead">Elige tu comunidad autónoma, introduce el precio o el valor fiscal y ve en directo el ITP, la tasa de la DGT y el coste total de la transferencia. Datos revisados: diciembre 2026.</p>
+</header>
+
+<main id="calc">
+<div class="grid">
+  <section class="card" aria-labelledby="t-datos">
+    <h2 id="t-datos">Tus datos</h2>
+    <form id="f" novalidate autocomplete="off">
+      <div class="lbl" id="l-tipo">Tipo de vehículo</div>
+      <div class="seg" role="radiogroup" aria-labelledby="l-tipo">
+        <input type="radio" name="t" id="t1" value="turismo" checked><label for="t1">Turismo</label>
+        <input type="radio" name="t" id="t2" value="moto"><label for="t2">Moto</label>
+        <input type="radio" name="t" id="t3" value="ciclomotor"><label for="t3">Ciclomotor</label>
+      </div>
+
+      <label for="ca">Comunidad autónoma de residencia del comprador</label>
+      <select id="ca"></select>
+
+      <div class="row2">
+        <div><label for="p">Precio de compra (€)</label><input id="p" inputmode="decimal" placeholder="Ej. 9.500"></div>
+        <div><label for="y">Año de matriculación</label><input id="y" inputmode="numeric" placeholder="Ej. 2018" maxlength="4"></div>
+      </div>
+      <label for="vf">Valor fiscal de Hacienda (€) <span style="font-weight:400">(opcional)</span></label>
+      <input id="vf" inputmode="decimal" placeholder="Precio medio de venta del modelo">
+      <p class="hint">Cada modelo tiene un precio medio de venta en la orden anual de Hacienda. Lo encuentras en la sede electrónica de la AEAT, buscando «valoración de vehículos» (Ayuda → Valoración de medios de transporte), con marca, modelo y año.</p>
+      <label class="chk" style="margin-top:8px"><input type="checkbox" id="dep"><span>El valor que he puesto ya está depreciado por antigüedad (no aplicar el porcentaje otra vez)</span></label>
+      <label class="chk"><input type="checkbox" id="uso"><span>Uso en autoescuela, taxi o alquiler sin conductor durante más de 6 meses (el valor se reduce al 70%)</span></label>
+      <label class="chk" id="x-cero" hidden><input type="checkbox" id="cero"><span>Vehículo con distintivo ambiental 0 emisiones</span></label>
+      <label class="chk" id="x-res" hidden><input type="checkbox" id="res"><span>Soy residente en Ceuta o Melilla (bonificación del 50% de la cuota)</span></label>
+      <div id="x-cv" hidden><label for="cv">Potencia fiscal (CV fiscales)</label><input id="cv" inputmode="decimal" placeholder="Ej. 11,5"><p class="hint">Aparece en la ficha técnica y el permiso de circulación. Andalucía aplica un tipo mayor por encima de 15 CV fiscales.</p></div>
+      <div id="x-cc" hidden><label for="cc">Cilindrada (cc)</label><input id="cc" inputmode="numeric" placeholder="Ej. 1.600"><p class="hint">Tu comunidad fija cuotas por cilindrada y antigüedad en algunos casos.</p></div>
+
+      <label for="g">Gestoría (opcional, €)</label>
+      <input id="g" inputmode="decimal" placeholder="0 si lo haces tú mismo">
+      <p class="hint">Importe editable: las gestorías fijan sus honorarios libremente.</p>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+    <div class="rule" id="rule"><strong>Regla:</strong> base imponible = el mayor entre el precio de compra y el valor fiscal × porcentaje de depreciación según los años desde la matriculación. El ITP es el tipo de tu comunidad aplicado a esa base.</div>
+  </section>
+
+  <section class="card dash" aria-labelledby="t-res">
+    <h2 id="t-res">Coste de la transferencia</h2>
+    <div class="gauge">
+      <svg viewBox="0 0 240 150" aria-hidden="true">
+        <g class="ticks" id="ticks"></g>
+        <path class="arc bg" d="M 30 130 A 90 90 0 1 1 210 130"/>
+        <path class="arc fg" id="fg" d="M 30 130 A 90 90 0 1 1 210 130" stroke-dasharray="424" stroke-dashoffset="424"/>
+      </svg>
+      <div class="total"><small>Total a pagar</small><output id="tot" for="p y vf ca g" aria-live="polite">0,00 €</output></div>
+    </div>
+    <ul class="rows" aria-label="Desglose">
+      <li><span>Base imponible</span><span id="r-base">–</span></li>
+      <li><span>ITP (<span id="r-tipo">–</span>)</span><span id="r-itp">–</span></li>
+      <li><span>Tasa DGT <span id="r-tasan">1.5</span></span><span id="r-tasa">–</span></li>
+      <li><span>Gestoría</span><span id="r-ges">–</span></li>
+      <li><span>Total</span><span id="r-tot">–</span></li>
+    </ul>
+    <p class="warn" id="warn" hidden></p>
+    <p class="pend" id="pend" role="status" hidden></p>
+    <div class="actions">
+      <button class="btn" id="share" type="button">Copiar enlace con mis datos</button>
+      <span class="live" id="msg" role="status"></span>
+    </div>
+  </section>
+</div>
+
+<div class="grid">
+  <section class="card" aria-labelledby="t-map">
+    <h2 id="t-map">Mapa de tipos por comunidad</h2>
+    <p class="hint" style="margin-top:0">Cuadrícula orientativa (no a escala). Pasa el ratón o toca una comunidad para ver su tipo y elegirla.</p>
+    <div class="map" id="map" role="group" aria-label="Comunidades autónomas"></div>
+    <div class="readout" id="readout" aria-live="polite">Selecciona una comunidad.</div>
+    <div class="legend" aria-hidden="true"><span><i style="background:#2f6f4f"></i>≤4%</span><span><i style="background:#8a7a1f"></i>5-5,5%</span><span><i style="background:#a4561f"></i>6%+</span><span><i style="background:#2a323c"></i>pendiente de verificar</span><span>Borde discontinuo = sin cifra verificada</span></div>
+  </section>
+  <section class="card" aria-labelledby="t-cmp">
+    <h2 id="t-cmp">Lo que pagarías en otras comunidades</h2>
+    <p class="hint" style="margin-top:0" id="cmp-sub">ITP con la misma base imponible. Toca una barra para cambiar de comunidad.</p>
+    <ol class="bars" id="bars"></ol>
+  </section>
+</div>
+
+<section class="c" aria-labelledby="t-exp">
+  <h2 id="t-exp">Cómo se calcula el ITP de un coche usado</h2>
+  <p>El Impuesto de Transmisiones Patrimoniales (ITP) grava la compraventa de vehículos entre particulares y lo paga el comprador. Es un impuesto cedido: cada comunidad fija su tipo. La base imponible no es solo el precio que pones en el contrato: Hacienda compara ese precio con el valor de referencia del modelo, que se actualiza cada año en una orden ministerial y se reduce según los años desde la primera matriculación. Se tributa por el mayor de los dos.</p>
+  <p>A ese ITP se suma la tasa de Tráfico por el cambio de titularidad y, si no lo haces tú, los honorarios de la gestoría. Si compras a un profesional con IVA, no hay ITP.</p>
+  <h3>Porcentajes de depreciación (Orden HAC/1501/2025, ejercicio 2026)</h3>
+  <div class="tbl"><table id="dep-table"><thead><tr><th>Años de uso</th><th>% del valor</th></tr></thead><tbody></tbody></table></div>
+  <p class="hint" id="dep-note"></p>
+</section>
+
+<section class="c" aria-labelledby="t-tab">
+  <h2 id="t-tab">Tipos de ITP por comunidad (revisión: diciembre 2026)</h2>
+  <div class="tbl"><table id="tabla"><thead><tr><th>Comunidad</th><th>Tipo</th><th>Estado</th><th>Reglas especiales modeladas</th><th>Origen y notas</th><th>Fuente y fecha</th></tr></thead><tbody></tbody></table></div>
+  <p class="hint"><span class="badge ok">VERIFICADO</span> leído en Hacienda, boletín oficial, sede de la comunidad o DGT. <span class="badge no">PENDIENTE</span> no hay cifra con fuente oficial verificada y la calculadora no calcula con ella: te remite a la web de la hacienda correspondiente. Las cuotas fijas y tipos especiales listados se aplican según cilindrada, antigüedad, potencia fiscal o valor; los huecos sin importe verificado también se marcan como pendientes.</p>
+</section>
+
+<section class="c faq" aria-labelledby="t-faq">
+  <h2 id="t-faq">Preguntas frecuentes</h2>
+  <details><summary>¿Cuánto es el ITP al comprar un coche de segunda mano?</summary><p>Depende de la comunidad autónoma donde resides: en la mayoría va del 3% al 6% sobre la base imponible, que es el mayor entre el precio pagado y el valor fiscal depreciado. Algunas comunidades aplican cuotas fijas o tipos distintos según cilindrada, valor o antigüedad.</p></details>
+  <details><summary>¿Quién paga el ITP, comprador o vendedor?</summary><p>El comprador. Se presenta el modelo 620 (o 600 según la comunidad) en el plazo de 30 días hábiles desde la compraventa.</p></details>
+  <details><summary>¿Qué es el valor fiscal y dónde lo consulto?</summary><p>Es el precio medio de venta que Hacienda asigna a cada modelo en su orden anual. Se consulta en la sede electrónica de la Agencia Tributaria, en el servicio de valoración de vehículos, con marca, modelo y año.</p></details>
+  <details><summary>¿Qué pasa si pago menos que el valor fiscal?</summary><p>El ITP se calcula sobre el mayor de los dos importes. Declarar un precio inferior no reduce el impuesto y Hacienda puede comprobar el valor.</p></details>
+  <details><summary>¿Cuánto cuesta la tasa de la DGT?</summary><p>La tasa 1.5 de transferencia es de 55,70 €. Para ciclomotores la DGT aplica la tasa 1.2, de 27,85 €.</p></details>
+  <details><summary>¿Pago ITP si compro a un profesional con IVA?</summary><p>No. La compra a un concesionario o profesional que factura con IVA tributa por IVA y no por ITP.</p></details>
+</section>
+
+<section class="disc" aria-labelledby="t-av"><strong id="t-av">Aviso:</strong> esta calculadora es orientativa y no sustituye al asesoramiento fiscal. Los tipos y las reglas especiales pueden cambiar o variar según el vehículo; comprueba siempre el dato con la hacienda de tu comunidad antes de pagar. Datos revisados: diciembre 2026.</section>
+</main>
+<footer>
+  <p><a href="/">Portada: calculadora de mantenimiento del coche</a></p>
+  <p>Fuentes principales: <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-26357" rel="noopener">Orden HAC/1501/2025 (BOE)</a>, <a href="https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf" rel="noopener">Tributación Autonómica 2026 (Ministerio de Hacienda)</a>, <a href="https://sede.dgt.gob.es/eu/vehiculos/transferencias-de-vehiculos/cambio-de-titularidad/index.html" rel="noopener">sede electrónica de la DGT</a>.</p>
+  <p>© costetaller.com</p>
+</footer>
+</div>
+<script>
+const DATA={"meta":{"ejercicio":2026,"revision":"diciembre 2026","nota_general":"Datos recopilados el 15/12/2026. El BOE (boe.es) no fue accesible desde el entorno de investigación, por lo que la tabla de depreciación de la Orden HAC/1501/2025 NO se ha podido contrastar directamente con el texto oficial. Los tipos de ITP de las CCAA se han tomado del informe oficial 'Tributación Autonómica 2026' (Ministerio de Hacienda) cuando figuran allí; el informe solo da el tipo GENERAL de bienes muebles y menciona (sin cifras) cuotas fijas y tipos reducidos/incrementados para medios de transporte en varias CCAA."},"depreciacion":{"norma":"Orden HAC/1501/2025, de 17 de diciembre (BOE núm. 308, 23/12/2025, BOE-A-2025-26357), Anexo IV; en vigor desde 1/1/2026","fuente":"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-26357","verificado":true,"fuentes_secundarias":["https://www.motor16.com/comunicados/como-calcular-valor-venal-coche-moto-tablas-hacienda/","https://doe.juntaex.es/pdfs/doe/2025/2430o/25050177.pdf","https://www.notariosyregistradores.com/web/secciones/fiscal/normas-fiscal/precios-medios-de-venta-para-2026-itpyajd-isd-e-impuesto-especial-transporte/","https://www.aragon.es/administracion-tributaria-de-aragon/gestiones-habituales/compraventa-de-vehiculos"],"aplica_a":"turismos, todoterrenos y motocicletas","tramos":[{"hasta_anios":1,"porcentaje":100},{"hasta_anios":2,"porcentaje":84},{"hasta_anios":3,"porcentaje":67},{"hasta_anios":4,"porcentaje":56},{"hasta_anios":5,"porcentaje":47},{"hasta_anios":6,"porcentaje":39},{"hasta_anios":7,"porcentaje":34},{"hasta_anios":8,"porcentaje":28},{"hasta_anios":9,"porcentaje":24},{"hasta_anios":10,"porcentaje":19},{"hasta_anios":11,"porcentaje":17},{"hasta_anios":12,"porcentaje":13},{"hasta_anios":null,"porcentaje":10}],"reduccion_uso_intensivo":{"porcentaje_sobre_valor":70,"descripcion":"Se reduce al 70% si el vehículo se usó más de 6 meses en autoescuela, alquiler sin conductor o taxi.","fuente":"https://www.notariosyregistradores.com/web/secciones/fiscal/normas-fiscal/precios-medios-de-venta-para-2026-itpyajd-isd-e-impuesto-especial-transporte/","verificado":false},"fecha_consulta":"2026-12-15","verificacion":"Leído en el texto oficial del BOE (Anexo IV) el 2026-12-15: 100/84/67/56/47/39/34/28/24/19/17/13/10. Incluye la reducción al 70 por 100 para enseñanza de conductores, alquiler sin conductor o taxi (>6 meses)."},"tasa_dgt":{"transferencia_tasa_1_5":{"importe":55.7,"fuente":"https://sede.dgt.gob.es/eu/vehiculos/transferencias-de-vehiculos/cambio-de-titularidad/index.html","verificado":true,"nota":"La página de la sede no indica explícitamente el año de vigencia; confirmar importe actualizado en la sede de la DGT."},"ciclomotor_tasa_1_2":{"importe":27.85,"fuente":"https://sede.dgt.gob.es/eu/vehiculos/transferencias-de-vehiculos/cambio-de-titularidad/index.html","verificado":true,"nota":"La sede de la DGT la identifica como tasa 1.2 (ciclomotores), no 1.5."}},"ccaa":[{"id":"AN","nombre":"Andalucía","tipo":4,"verificado":true,"origen":"ATRIAN (Junta de Andalucía): 4% general en transmisión de vehículos usados","fuente":"https://www.juntadeandalucia.es/organismos/atrian/areas/informacion-tributaria/impuestos/preguntas-frecuentes/impuestos-transmisiones-actos/aplicar-tp.html","notas":"Leído en la web oficial de ATRIAN. No se menciona cuota fija. El 8% se cita solo para turismos y todoterrenos (no motos). La página no da fecha de vigencia; la Ley 8/2025 de presupuestos 2026 no se ha leído.","fecha_consulta":"2026-12-15","tipos_especiales":[{"condicion":"turismos y todoterrenos de más de 15 caballos de potencia fiscal","tipo":8},{"condicion":"turismos, ciclomotores y motocicletas con distintivo ambiental 0 emisiones","tipo":1}],"cuotas_fijas":[]},{"id":"AR","nombre":"Aragón","tipo":4,"verificado":true,"origen":"Administración Tributaria de Aragón, guía de transmisión de vehículo usado (act. mayo 2026): 4% de la base imponible","fuente":"https://www.aragon.es/documents/d/guest/guia-transmision_vehiculo_usado","notas":"Leído en aragon.es. La guía no indica nada para >2.000 cc con más de 10 años ni distingue motos. Vehículos históricos: se declara el precio del contrato. Pendiente de aclarar esos huecos antes de modelar; la página de trámite de aragon.es confirma el coeficiente 28% para 7-8 años (ejemplo).","fecha_consulta":"2026-12-15","tipos_especiales":[],"cuotas_fijas":[{"condicion":"vehículo con motor de más de 10 años, >1.000 cc y <=1.500 cc","cuota_eur":20},{"condicion":"vehículo con motor de más de 10 años, >1.500 cc y <=2.000 cc","cuota_eur":30},{"condicion":"vehículo con motor de más de 10 años y <=1.000 cc","cuota_eur":null,"nota":"la guía solo dice que no hay que autoliquidar salvo que se necesite código CET; no da importe"}]},{"id":"AS","nombre":"Principado de Asturias","tipo":4,"verificado":true,"origen":"tipo general bienes muebles, informe Hacienda 'Tributación Autonómica 2026'","fuente":"https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf","notas":"Verificado es el tipo general de bienes muebles. El informe indica además tipos incrementados para algunos medios de transporte, sin cifras: pueden aplicarse a determinados vehículos."},{"id":"IB","nombre":"Illes Balears","tipo":4,"verificado":false,"origen":"Dos documentos de ATIB se contradicen (ver dudas); el art. 14 del Decreto Legislativo 1/2014 (texto en hacienda.gob.es) fija 8% para turismos/todoterrenos >15 CV y 0% para ciclomotores","fuente":"https://www.atib.es/DescargaDocs/ITP%202018_c.pdf","notas":"ATIB 'ITP 2018' (4% turismos/todoterrenos hasta 15 CV, 8% más de 15 CV, 0% ciclomotores) coincide con el art. 14 DL 1/2014. Pero ATIB 'ITP-620_s.pdf' describe un régimen de cuantías fijas por cilindrada/CO2 con recargo +5%/+10% por antigüedad. No se ha podido determinar cuál rige en 2026. No elijo; sin verificar.","fecha_consulta":"2026-12-15","tipos_especiales":[{"condicion":"turismos y todoterrenos de más de 15 CV fiscales","tipo":8},{"condicion":"ciclomotores","tipo":0}],"cuotas_fijas":[]},{"id":"CN","nombre":"Canarias","tipo":5.5,"verificado":true,"origen":"tipo general bienes muebles, informe Hacienda 2026","fuente":"https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf","notas":"Hacienda indica cuota fija según cilindrada para determinados medios de transporte (sin tramos). Canarias tiene además régimen económico-fiscal propio."},{"id":"CB","nombre":"Cantabria","tipo":6,"verificado":false,"origen":"Conflicto entre fuentes oficiales: informe Hacienda 2026 dice 6% general en bienes muebles; texto refundido (DL 62/2008, en hacienda.gob.es) dice 8% general y cuotas fijas para turismos de más de 10 años","fuente":"https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf","notas":"Se retira la verificación: 6% (informe 2026) vs 8% (texto refundido, posible versión desactualizada, sin fecha de consolidación). No elijo. Cuotas fijas del texto refundido NO confirmadas para 2026. Falta la página oficial de la Agencia Cántabra o el BOC 2026.","fecha_consulta":"2026-12-15","fuente_conflicto":"https://www.hacienda.gob.es/DocLeyes/onlinelt/C13.14.tributos_cedidos_cantabria.htm","cuotas_fijas":[{"condicion":"turismos y todoterrenos no históricos de más de 10 años, hasta 999 cc","cuota_eur":55},{"condicion":"más de 10 años, 1.000-1.499 cc","cuota_eur":75},{"condicion":"más de 10 años, 1.500-1.999 cc","cuota_eur":115}]},{"id":"CM","nombre":"Castilla-La Mancha","tipo":6,"verificado":true,"origen":"portal tributario de la JCCM: 6% en transmisiones onerosas de bienes muebles (art. 20 Ley 8/2013) e informe Hacienda 2026","fuente":"https://portaltributario.jccm.es/sites/portaltributario.castillalamancha.es/files/documentos/pdf/20260330/36-2026_itpajd_tpo.pdf","notas":""},{"id":"CL","nombre":"Castilla y León","tipo":5,"verificado":true,"origen":"tipo general bienes muebles, informe Hacienda 2026","fuente":"https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf","notas":"Hacienda indica tipos incrementados para algunos medios de transporte, sin cifras."},{"id":"CT","nombre":"Cataluña","tipo":5,"verificado":true,"origen":"tipo general bienes muebles, informe Hacienda 2026","fuente":"https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf","notas":"Hacienda indica tipos reducidos para determinados medios de transporte. Una fuente secundaria (no verificada) menciona exención para vehículos de más de 10 años y menos de 40.000 €; no se aplica en la calculadora.","fecha_consulta":"2026-12-15"},{"id":"CE","nombre":"Ceuta","tipo":4,"verificado":true,"origen":"AEAT (gestiona ITP en Ceuta y Melilla): 'El tipo de gravamen es el 4 por 100' en vehículos usados (modelo 620)","fuente":"https://sede.agenciatributaria.gob.es/Sede/en_gb/declaraciones-informativas-otros-impuestos-tasas/impuesto-sobre-transmisiones-patrimoniales-actos-juridicos/itp-ajd-vehiculos-embarcaciones-recreo-usados.html","notas":"Leído en la sede AEAT (versión en inglés). No menciona cuotas fijas. La condición exacta de la bonificación del 50% no se ha leído en la norma (art. 33 Ley 20/1991 no consultado).","fecha_consulta":"2026-12-15","tipos_especiales":[],"cuotas_fijas":[],"bonificacion":{"descripcion":"bonificación del 50% de la cuota para adquirentes residentes en Ceuta o Melilla","porcentaje":50}},{"id":"EX","nombre":"Extremadura","tipo":6,"verificado":true,"origen":"tipo general bienes muebles, informe Hacienda 2026","fuente":"https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf","notas":"Hacienda indica tipos reducidos para determinados medios de transporte, sin cifras. Alguna fuente secundaria habla de 6-8%."},{"id":"GA","nombre":"Galicia","tipo":3,"verificado":true,"origen":"DOG: Resolución ATRIGA de 27/12/2023 (Lei 10/2023): vehículos de motor usados pasan del 8% al 3%, excepto los que tributan por cuota fija; 0% para vehículos usados 0 emisiones","fuente":"https://www.lex.gal/es/normativa/detalle/9692/pdf/","notas":"Las cuotas fijas proceden de las instrucciones del modelo 620 de ATRIGA (Orde 9/12/2020), no fechadas; su vigencia en 2026 no está contrastada. No se ha leído el texto de la Lei 10/2023 ni la resolución de 26/12/2025 en sus anexos (imágenes no cargadas). No consta distinción de motos.","fecha_consulta":"2026-12-15","fuente_cuota_fija":"https://conselleriadefacenda.gal/documents/16561/748151/MK620-instrucciones-gl.pdf/21306242-7750-43ed-b48b-d8a9114607ff","tipos_especiales":[{"condicion":"vehículos usados con distintivo 0 emisiones (también bicicletas y VMP)","tipo":0},{"condicion":"resto de bienes muebles (referencia)","tipo":8}],"cuotas_fijas":[{"condicion":"turismo/todoterreno con 15 o más años de uso y <=1.199 cc","cuota_eur":22},{"condicion":"turismo/todoterreno con 15 o más años de uso, 1.200-1.599 cc","cuota_eur":38}]},{"id":"MD","nombre":"Comunidad de Madrid","tipo":4,"verificado":true,"origen":"Comunidad de Madrid, 'Compraventa de vehículos': tipo 4% sobre la base imponible","fuente":"https://www.comunidad.madrid/atencion-contribuyente/compraventa-vehiculos","notas":"Leído en la web oficial. Cita: 'En la compra de vehículo, buques y aeronaves el tipo a aplicar sobre la base imponible es el 4%'. Reducción al 70% si el vehículo se usó en autoescuela/taxi. No menciona cuotas fijas ni tipos reducidos.","fecha_consulta":"2026-12-15","tipos_especiales":[],"cuotas_fijas":[]},{"id":"MC","nombre":"Región de Murcia","tipo":4,"verificado":true,"origen":"Sede/ATRM Región de Murcia: tipo 4% con supuestos de cuota fija; cuotas en documento ATRM 'Tributos cedidos y propios' revisado a 1/7/2026 (informativo, sin valor jurídico)","fuente":"https://agenciatributaria.carm.es/documents/20632/1675724/TRIBUTOS+CEDIDOS+Y+PROPIOS.pdf/be1014f0-3bcb-4759-9cdf-f3a15d80c2be","notas":"El documento ATRM es informativo ('sin valor jurídico'); la norma original (BORM) no se ha leído.","fecha_consulta":"2026-12-15","fuente_tipo":"https://sede.carm.es/web/pagina?IDCONTENIDO=3284&IDTIPO=240&RASTRO=c%24m","tipos_especiales":[],"cuotas_fijas":[{"condicion":"automóviles y motocicletas de más de 12 años, <=1.000 cc","cuota_eur":0},{"condicion":"más de 12 años, >1.000 y <=1.500 cc","cuota_eur":30},{"condicion":"más de 12 años, >1.500 y <=2.000 cc","cuota_eur":50},{"condicion":"más de 12 años, >2.000 cc","cuota_eur":75}]},{"id":"NC","nombre":"Comunidad Foral de Navarra","tipo":null,"verificado":false,"origen":"Sin fuente oficial leída. Las fichas de navarra.es (ficha 1817) no indican tipo ni cuota","fuente":"https://www.navarra.es/es/tramites/on/-/line/impuesto-sobre-transmisiones-patrimoniales-y-ajd-transmision-de-determinados-medios-de-transporte-usados","notas":"Se pone tipo null: el 4% anterior era una estimación. Régimen foral propio; falta leer la Ley Foral/Decreto Foral Legislativo 129/1999 o la ficha de Hacienda Tributaria de Navarra.","fecha_consulta":"2026-12-15","tipo_estimacion_anterior":4},{"id":"PV","nombre":"País Vasco","tipo":null,"verificado":false,"origen":"Sin fuente oficial leída. Solo una fuente secundaria (ineaf.es) da 4% para bienes muebles en Bizkaia; Álava y Gipuzkoa sin dato","fuente":"https://www.euskadi.eus/impuestos-de-transmisiones-patrimoniales-y-actos-juridicos-documentados/web01-s2oga/es/","notas":"Se pone tipo null. Normas: NF 11/2003 (Álava), NF 1/2011 (Bizkaia), NF 18/1987 (Gipuzkoa). Hay que leer las normas forales o las webs de las Diputaciones. bizkaia.eus devolvió una pantalla anti-bot.","fecha_consulta":"2026-12-15","tipo_estimacion_anterior":4},{"id":"RI","nombre":"La Rioja","tipo":4,"verificado":true,"origen":"tipo general bienes muebles, informe Hacienda 2026","fuente":"https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf","notas":"Confirmado en la guía breve oficial de La Rioja: 'El tipo a aplicar sobre la base imponible de vehículos es el 4%'. No menciona cuotas fijas ni reducciones. La discrepancia del 7% de fuentes secundarias queda descartada.","fecha_consulta":"2026-12-15","fuente_confirmacion":"https://www.larioja.org/tributos/es/portada/asistencia-tributaria-contribuyente/guias-breves/compraventa-vehiculos-usados","tipos_especiales":[],"cuotas_fijas":[]},{"id":"VC","nombre":"Comunitat Valenciana","tipo":6,"verificado":true,"origen":"tipo general bienes muebles, informe Hacienda 2026","fuente":"https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf","notas":"Reglas leídas en las instrucciones oficiales del modelo 620 de la GVA (no fechadas). Tipo general 6% ('Actualment el 6 %'). El 2% por achatarramiento NO aparece en ese documento: queda sin verificar y no debe modelarse. Importes de motos pendientes.","fuente_reglas_especiales":"https://www.gva.es/downloads/publicados/PR/620instruccionesv.pdf","reglas_especiales_verificadas":true,"fecha_consulta":"2026-12-15","tipos_especiales":[{"condicion":"turismos, todoterrenos, motos y ciclomotores de hasta 12 años con más de 2.000 cc, o con valor >= 20.000 EUR; vehículos históricos considerados antigüedades","tipo":8}],"cuotas_fijas":[{"condicion":"turismo, valor <20.000 EUR, más de 12 años, <=1.500 cc","cuota_eur":40},{"condicion":"idem, 1.500-2.000 cc","cuota_eur":60},{"condicion":"idem, >2.000 cc","cuota_eur":140},{"condicion":"turismo, valor <20.000 EUR, 5 a 12 años, <=1.500 cc","cuota_eur":120},{"condicion":"idem, 1.500-2.000 cc","cuota_eur":180},{"condicion":"idem, >2.000 cc","cuota_eur":280},{"condicion":"motos y ciclomotores de valor <20.000 EUR y más de 5 años","cuota_eur":null,"nota":"existen cuotas propias en las instrucciones GVA; no se extrajeron los importes"}]},{"id":"ME","nombre":"Melilla","tipo":4,"verificado":true,"origen":"AEAT (gestiona ITP en Ceuta y Melilla): 'El tipo de gravamen es el 4 por 100' en vehículos usados (modelo 620)","fuente":"https://sede.agenciatributaria.gob.es/Sede/en_gb/declaraciones-informativas-otros-impuestos-tasas/impuesto-sobre-transmisiones-patrimoniales-actos-juridicos/itp-ajd-vehiculos-embarcaciones-recreo-usados.html","notas":"Leído en la sede AEAT (versión en inglés). No menciona cuotas fijas. La condición exacta de la bonificación del 50% no se ha leído en la norma (art. 33 Ley 20/1991 no consultado).","fecha_consulta":"2026-12-15","tipos_especiales":[],"cuotas_fijas":[],"bonificacion":{"descripcion":"bonificación del 50% de la cuota para adquirentes residentes en Ceuta o Melilla","porcentaje":50}}],"dudas":["Tabla de depreciación: sigue SIN verificar contra el BOE (boe.es bloqueado). Ninguna copia oficial autonómica reproduce la tabla de turismos/motos. Solo corroborado oficialmente el 28% para 7-8 años (Aragón).","Illes Balears: dos documentos de ATIB se contradicen (4%/8%/0% frente a cuantías fijas por cilindrada/CO2 con recargo 5%/10%). No elegido.","Cantabria: 6% (informe Hacienda 2026) frente a 8% general y cuotas fijas 55/75/115 EUR (texto refundido DL 62/2008). No elegido.","Cataluña: exención/tipo reducido para vehículos de más de 10 años y menos de 40.000 EUR no verificada (gencat.cat bloqueado por robots); sin fuente oficial leída.","Navarra y País Vasco (Álava, Bizkaia, Gipuzkoa): sin fuente oficial leída; tipo puesto a null.","Aragón: la guía no cubre >2.000 cc con más de 10 años ni motos. Galicia: cuotas fijas de instrucciones 2020, vigencia 2026 no contrastada; 3% leído en DOG de 2023, no en la Lei 10/2023.","Comunitat Valenciana: 2% por achatarramiento no aparece en las instrucciones oficiales GVA; cuotas de motos sin extraer.","Reducción 70% por uso intensivo: confirmada oficialmente en la web de Madrid (autoescuela/taxi) y en el DOE de Extremadura (alquiler/enseñanza) pero sigue sin lectura del BOE.","Motos: salvo Murcia (cuotas), Valencia, Andalucía (1% cero emisiones), Baleares (ciclomotores 0%), no se hallaron reglas distintas."]};
+/*LOGIC*/
+const EJ=DATA.meta.ejercicio;
+function pctDep(anios){for(const t of DATA.depreciacion.tramos){if(t.hasta_anios===null||anios<=t.hasta_anios)return t.porcentaje}return DATA.depreciacion.tramos[DATA.depreciacion.tramos.length-1].porcentaje}
+function num(s){if(s===null||s===undefined)return NaN;s=String(s).trim();if(!s)return NaN;s=s.replace(/\s|€/g,'');if(/,/.test(s))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const v=parseFloat(s);return isFinite(v)?v:NaN}
+function pendienteCCAA(c){return c.tipo===null||c.tipo===undefined||c.verificado!==true}
+const NOMBRE_NECESITA={cv:'los CV fiscales',cc:'la cilindrada (cc)',anyo:'el año de matriculación'};
+/* Reglas por comunidad. Las cifras salen siempre de DATA (tipos_especiales, cuotas_fijas, tipo). Aquí solo van los umbrales de la condición. */
+function reglaCCAA(c,i,base,anios,av){
+  const te=c.tipos_especiales||[],cf=c.cuotas_fijas||[];
+  const tur=i.tipo==='turismo';
+  const cv=num(i.cv),cc=num(i.cc);
+  const hayCC=isFinite(cc)&&cc>0,hayCV=isFinite(cv)&&cv>0;
+  const T=(tipo,txt)=>({tipo,regla:txt});
+  const Q=(cuota,txt)=>({cuota,regla:txt});
+  const falta=k=>({faltan:k});
+  const pend=m=>({pendiente:true,motivo:m});
+  const lim=(n)=>{if(anios===n)av.push('Estás justo en el límite de antigüedad ('+n+' años): la antigüedad se calcula como '+EJ+' − año de matriculación, y la norma puede contarla por fechas exactas.')};
+  const needAnyo=()=>!(anios!==null&&isFinite(anios));
+  switch(c.id){
+    case 'AN':
+      if(i.cero)return T(te[1].tipo,'distintivo ambiental 0 emisiones');
+      if(tur){if(!hayCV)return falta('cv');if(cv>15)return T(te[0].tipo,'más de 15 CV fiscales')}
+      return T(c.tipo,'tipo general');
+    case 'GA':
+      if(i.cero)return T(te[0].tipo,'distintivo ambiental 0 emisiones');
+      if(tur){
+        if(needAnyo())return falta('anyo');
+        if(anios>=15){lim(15);if(!hayCC)return falta('cc');
+          if(cc<1200)return Q(cf[0].cuota_eur,'cuota fija: 15 o más años y hasta 1.199 cc');
+          if(cc<1600)return Q(cf[1].cuota_eur,'cuota fija: 15 o más años y 1.200-1.599 cc');
+          av.push('Para turismos de 15 o más años y 1.600 cc o más no hay cuota fija en nuestra fuente: se aplica el tipo general.')}
+        else lim(15)}
+      return T(c.tipo,'tipo general');
+    case 'AR':
+      if(!tur)return pend('Aragón: la guía oficial no distingue motos ni ciclomotores');
+      if(needAnyo())return falta('anyo');
+      if(anios>10){lim(10);if(!hayCC)return falta('cc');
+        if(cc>1000&&cc<=1500)return Q(cf[0].cuota_eur,'cuota fija: más de 10 años, de 1.001 a 1.500 cc');
+        if(cc>1500&&cc<=2000)return Q(cf[1].cuota_eur,'cuota fija: más de 10 años, de 1.501 a 2.000 cc');
+        return pend(cc>2000?'Aragón: la guía oficial no indica la cuota de vehículos de más de 10 años y más de 2.000 cc':'Aragón: la guía oficial no indica importe para vehículos de más de 10 años y hasta 1.000 cc')}
+      lim(10);return T(c.tipo,'tipo general');
+    case 'MC':
+      if(i.tipo==='ciclomotor'&&!(anios!==null&&isFinite(anios)&&anios<=12)){if(needAnyo())return falta('anyo');return pend('Murcia: las cuotas fijas de nuestra fuente se citan para automóviles y motocicletas, no para ciclomotores')}
+      if(needAnyo())return falta('anyo');
+      if(anios>12){lim(12);if(!hayCC)return falta('cc');
+        if(cc<=1000)return Q(cf[0].cuota_eur,'cuota fija: más de 12 años y hasta 1.000 cc');
+        if(cc<=1500)return Q(cf[1].cuota_eur,'cuota fija: más de 12 años, de 1.001 a 1.500 cc');
+        if(cc<=2000)return Q(cf[2].cuota_eur,'cuota fija: más de 12 años, de 1.501 a 2.000 cc');
+        return Q(cf[3].cuota_eur,'cuota fija: más de 12 años y más de 2.000 cc')}
+      lim(12);return T(c.tipo,'tipo general');
+    case 'VC':
+      if(!tur)return pend('Comunitat Valenciana: faltan los importes de motos y ciclomotores en nuestra fuente');
+      if(needAnyo())return falta('anyo');
+      if(base>=20000)return T(te[0].tipo,'valor de 20.000 € o más');
+      if(!hayCC)return falta('cc');
+      if(anios<5){lim(5);return cc>2000?T(te[0].tipo,'menos de 5 años y más de 2.000 cc'):T(c.tipo,'tipo general')}
+      if(anios<=12){lim(5);lim(12);
+        if(cc>2000)return pend('Comunitat Valenciana: para 5 a 12 años y más de 2.000 cc nuestras fuentes dan reglas que se solapan (tipo del 8 % y cuota fija)');
+        return cc<=1500?Q(cf[3].cuota_eur,'cuota fija: de 5 a 12 años y hasta 1.500 cc'):Q(cf[4].cuota_eur,'cuota fija: de 5 a 12 años, de 1.501 a 2.000 cc')}
+      lim(12);
+      if(cc<=1500)return Q(cf[0].cuota_eur,'cuota fija: más de 12 años y hasta 1.500 cc');
+      if(cc<=2000)return Q(cf[1].cuota_eur,'cuota fija: más de 12 años, de 1.501 a 2.000 cc');
+      return Q(cf[2].cuota_eur,'cuota fija: más de 12 años y más de 2.000 cc');
+    case 'CE':case 'ME':
+      return T(c.tipo,'tipo general');
+    case 'AS':case 'CN':case 'CL':case 'EX':
+      av.push('Según Hacienda, '+c.nombre+' aplica reglas especiales a algunos vehículos (cuota fija o tipos distintos) pero la fuente no publica cifras: aquí se aplica el tipo general.');
+      return T(c.tipo,'tipo general');
+    case 'CT':
+      av.push('Cataluña podría aplicar un tipo reducido o una exención a algunos vehículos antiguos; no hay fuente oficial verificada y no se aplica ninguna.');
+      return T(c.tipo,'tipo general');
+    default:
+      return T(c.tipo,'tipo general');
+  }
+}
+function calcular(i){
+  const out={ok:false,estado:'',error:'',aviso:[],avisos:[]};
+  const c=DATA.ccaa.find(x=>x.id===i.ca);
+  if(!c){out.error='Elige una comunidad.';return out}
+  const precio=num(i.precio),vf=num(i.vf),ges=isFinite(num(i.ges))?Math.max(0,num(i.ges)):0;
+  const anyo=parseInt(i.anyo,10);
+  const hayP=isFinite(precio)&&precio>0,hayV=isFinite(vf)&&vf>0;
+  if(!hayP&&!hayV){out.error='Introduce el precio de compra o el valor fiscal.';return out}
+  const anyoOk=anyo>=1950&&anyo<=EJ;
+  let vdep=NaN,pct=null;
+  const anios=anyoOk?EJ-anyo:null;
+  if(hayV){
+    if(i.depreciado){vdep=vf;pct=100}
+    else{
+      if(!anyoOk){out.error='Para depreciar el valor fiscal indica un año de matriculación válido (1950-'+EJ+').';return out}
+      pct=pctDep(anios);vdep=vf*pct/100;
+    }
+    if(i.uso)vdep=vdep*DATA.depreciacion.reduccion_uso_intensivo.porcentaje_sobre_valor/100;
+  }
+  const base=Math.max(hayP?precio:0,isFinite(vdep)?vdep:0);
+  const tasa=i.tipo==='ciclomotor'?DATA.tasa_dgt.ciclomotor_tasa_1_2.importe:DATA.tasa_dgt.transferencia_tasa_1_5.importe;
+  Object.assign(out,{c,base,tasa,ges,pct,anios,vdep:isFinite(vdep)?vdep:null,precio:hayP?precio:null,tasaNombre:i.tipo==='ciclomotor'?'1.2':'1.5',baseOrigen:(isFinite(vdep)&&vdep>(hayP?precio:0))?'valor fiscal depreciado':'precio de compra'});
+  if(pendienteCCAA(c)){out.estado='pendiente';out.motivo='Estamos verificando la normativa de '+c.nombre+'; consulta la web de su hacienda.';out.enlace=c.fuente;return out}
+  const av=[];
+  const r=reglaCCAA(c,i,base,anios,av);
+  if(r.pendiente){out.estado='pendiente';out.motivo='Estamos verificando la normativa de '+c.nombre+' para este caso ('+r.motivo.replace(/^[^:]*:\s*/,'')+'); consulta la web de su hacienda.';out.enlace=c.fuente;return out}
+  if(r.faltan){out.estado='faltan';out.faltan=r.faltan;out.error='Para '+c.nombre+' indica '+NOMBRE_NECESITA[r.faltan]+'.';return out}
+  let itp,tipoTxt;
+  if(r.cuota!==undefined){itp=r.cuota;tipoTxt='cuota fija'}
+  else{itp=base*r.tipo/100;tipoTxt=r.tipo}
+  let boni=0;
+  if(c.bonificacion&&i.residente){boni=itp*c.bonificacion.porcentaje/100;itp-=boni;av.push('Bonificación del '+c.bonificacion.porcentaje+' % por residencia aplicada; la condición exacta no está verificada en la norma: confirma con la AEAT.')}
+  const total=itp+tasa+ges;
+  Object.assign(out,{ok:true,estado:'ok',itp,boni,total,tipoAplicado:r.tipo!==undefined?r.tipo:null,cuota:r.cuota!==undefined?r.cuota:null,regla:r.regla,avisos:av});
+  return out;
+}
+/*ENDLOGIC*/
+if(typeof document!=='undefined'){
+const $=id=>document.getElementById(id);
+const eur=n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(n);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sel=$('ca');
+const sorted=DATA.ccaa.slice().sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+sorted.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.nombre+(pendienteCCAA(c)?' (pendiente de verificar)':'');sel.appendChild(o)});
+sel.value='MD';
+const tk=$('ticks');for(let k=0;k<=10;k++){const a=(-225+k*27)*Math.PI/180,r1=100,r2=k%5?104:108;const cx=120,cy=130;const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',cx+r1*Math.cos(a));l.setAttribute('y1',cy+r1*Math.sin(a));l.setAttribute('x2',cx+r2*Math.cos(a));l.setAttribute('y2',cy+r2*Math.sin(a));tk.appendChild(l)}
+const LAY=[['GA','AS','CB','PV','NC','CT',null],[null,'CL','RI','AR',null,null,'IB'],[null,'EX','MD','CM','VC',null,null],[null,'AN',null,'MC',null,null,null],['CN',null,'CE','ME',null,null,null]];
+const SHORT={AN:'AND',AR:'ARA',AS:'AST',IB:'BAL',CN:'CAN',CB:'CTB',CM:'CLM',CL:'CYL',CT:'CAT',CE:'CEU',EX:'EXT',GA:'GAL',MD:'MAD',MC:'MUR',NC:'NAV',PV:'PV',RI:'RIO',VC:'VAL',ME:'MEL'};
+const map=$('map');const fmtT=t=>String(t).replace('.',',')+'%';
+const col=c=>pendienteCCAA(c)?'#2a323c':c.tipo<=4?'#2f6f4f':c.tipo<=5.5?'#8a7a1f':'#a4561f';
+const tag=c=>pendienteCCAA(c)?'pendiente':fmtT(c.tipo);
+const nEsp=c=>((c.tipos_especiales||[]).length+(c.cuotas_fijas||[]).filter(x=>x.cuota_eur!==null).length);
+LAY.flat().forEach(id=>{const b=document.createElement('button');if(!id){b.className='tile e';b.disabled=true;b.tabIndex=-1;b.setAttribute('aria-hidden','true');map.appendChild(b);return}
+ const c=DATA.ccaa.find(x=>x.id===id);b.type='button';b.className='tile'+(c.verificado===true&&c.tipo!==null?'':' u');b.dataset.id=id;b.style.background=col(c);
+ b.setAttribute('aria-label',c.nombre+': '+(pendienteCCAA(c)?'pendiente de verificar':fmtT(c.tipo)));
+ b.innerHTML='<b>'+(pendienteCCAA(c)?'pend.':fmtT(c.tipo))+'</b><small>'+SHORT[id]+'</small>';
+ b.addEventListener('mouseenter',()=>show(id));b.addEventListener('focus',()=>show(id));
+ b.addEventListener('click',()=>{sel.value=id;show(id);update(true)});map.appendChild(b)});
+function show(id){const c=DATA.ccaa.find(x=>x.id===id);const ro=$('readout');ro.textContent='';
+ const s=document.createElement('strong');s.textContent=c.nombre;ro.appendChild(s);
+ const bd=document.createElement('span');
+ if(pendienteCCAA(c)){ro.append(': pendiente de verificar ');bd.className='badge no';bd.textContent='PENDIENTE'}
+ else{ro.append(': '+fmtT(c.tipo)+' ');bd.className='badge ok';bd.textContent='VERIFICADO'}
+ ro.appendChild(bd);ro.appendChild(document.createElement('br'));
+ const sm=document.createElement('span');sm.style.cssText='color:var(--mut);font-size:.82rem';
+ sm.textContent=pendienteCCAA(c)?'Estamos verificando la normativa de '+c.nombre+'; consulta la web de su hacienda.':(nEsp(c)?'Con reglas especiales por vehículo (cuota fija o tipos distintos), modeladas en la calculadora.':(c.notas||c.origen));ro.appendChild(sm)}
+const tb=document.querySelector('#dep-table tbody');let prev=0;DATA.depreciacion.tramos.forEach(t=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+(t.hasta_anios===null?'Más de '+prev+' años':(prev===0?'Hasta 1 año':'Más de '+prev+' y hasta '+t.hasta_anios+' años'))+'</td><td class="n">'+t.porcentaje+'%</td>';tb.appendChild(tr);prev=t.hasta_anios});
+{const d=DATA.depreciacion,n=$('dep-note');n.innerHTML='<span class="badge '+(d.verificado?'ok">VERIFICADO':'no">SIN VERIFICAR')+'</span> Leído en el texto oficial del BOE (Anexo IV) el '+d.fecha_consulta.split('-').reverse().join('/')+'. Si el vehículo se usó más de 6 meses como autoescuela, taxi o alquiler sin conductor, el valor se reduce al '+d.reduccion_uso_intensivo.porcentaje_sobre_valor+'%. Los años se calculan como '+EJ+' − año de matriculación (aproximación). Fuente: <a href="'+d.fuente+'" rel="noopener">BOE-A-2025-26357</a>.'}
+const tt=document.querySelector('#tabla tbody');sorted.forEach(c=>{const tr=document.createElement('tr');const u=new URL(c.fuente);const p=pendienteCCAA(c);
+ const esp=[].concat((c.tipos_especiales||[]).map(x=>fmtT(x.tipo)+': '+x.condicion),(c.cuotas_fijas||[]).filter(x=>x.cuota_eur!==null).map(x=>x.cuota_eur.toLocaleString('es-ES')+' €: '+x.condicion),c.bonificacion?[c.bonificacion.descripcion]:[]);
+ tr.innerHTML='<td></td><td class="n"></td><td><span class="badge '+(p?'no">PENDIENTE':'ok">VERIFICADO')+'</span></td><td></td><td></td><td></td>';
+ tr.children[0].textContent=c.nombre;tr.children[1].textContent=p?'pendiente':fmtT(c.tipo);
+ tr.children[3].textContent=p?'Sin cifra verificada por ahora.':(esp.length?esp.join('; '):'—');
+ tr.children[4].textContent=c.origen+(c.notas?'. '+c.notas:'');
+ const a=document.createElement('a');a.rel='noopener';a.href=c.fuente;a.textContent=u.hostname.replace('www.','');tr.children[5].appendChild(a);
+ if(c.fecha_consulta)tr.children[5].append(' · '+c.fecha_consulta.split('-').reverse().join('/'));
+ tt.appendChild(tr)});
+const P=new URLSearchParams(location.search);
+function setFromURL(){if(P.get('ca')&&DATA.ccaa.some(c=>c.id===P.get('ca')))sel.value=P.get('ca');const t=P.get('t');if(t&&['turismo','moto','ciclomotor'].includes(t))document.querySelector('input[name=t][value='+t+']').checked=true;
+ ['p','y','vf','g','cv','cc'].forEach(k=>{if(P.get(k))$(k).value=P.get(k).slice(0,12)});$('dep').checked=P.get('d')==='1';$('uso').checked=P.get('u')==='1';$('cero').checked=P.get('z')==='1';$('res').checked=P.get('r')==='1'}
+setFromURL();
+function inputs(){return{ca:sel.value,tipo:document.querySelector('input[name=t]:checked').value,precio:$('p').value,anyo:$('y').value,vf:$('vf').value,ges:$('g').value,depreciado:$('dep').checked,uso:$('uso').checked,cv:$('cv').value,cc:$('cc').value,cero:$('cero').checked,residente:$('res').checked}}
+function campos(i){const id=i.ca;$('x-cc').hidden=!['AR','MC','GA','VC'].includes(id);$('x-cv').hidden=!(id==='AN'&&i.tipo==='turismo');$('x-cero').hidden=!['AN','GA'].includes(id);$('x-res').hidden=!['CE','ME'].includes(id)}
+let shown=0,raf=0;
+function animate(to){cancelAnimationFrame(raf);const from=shown;if(reduce||from===to){shown=to;$('tot').textContent=eur(to);return}const t0=performance.now(),d=600;(function f(t){const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);shown=from+(to-from)*e;$('tot').textContent=eur(shown);if(k<1)raf=requestAnimationFrame(f);else{shown=to;$('tot').textContent=eur(to)}})(t0)}
+function setGauge(total){const f=Math.min(1,total/2000);$('fg').style.strokeDashoffset=String(424*(1-f))}
+const REGLA0='<strong>Regla:</strong> base imponible = el mayor entre el precio de compra y el valor fiscal × porcentaje de depreciación según los años desde la matriculación. El ITP es el tipo de tu comunidad aplicado a esa base, o una cuota fija si tu comunidad la fija para ese vehículo.';
+function update(){
+  const i=inputs(),r=calcular(i);campos(i);
+  document.querySelectorAll('.tile').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===i.ca)));
+  const cc=DATA.ccaa.find(c=>c.id===i.ca);
+  $('r-tasan').textContent=i.tipo==='ciclomotor'?'1.2':'1.5';
+  const w=$('warn'),pe=$('pend');
+  pe.hidden=true;pe.textContent='';
+  const reset=()=>{animate(0);setGauge(0);['base','itp','tasa','ges','tot'].forEach(k=>$('r-'+k).textContent='–')};
+  if(r.estado==='pendiente'){
+    $('err').textContent='';reset();
+    pe.hidden=false;pe.textContent=r.motivo+' ';const a=document.createElement('a');a.href=r.enlace;a.rel='noopener';a.textContent='Fuente oficial';pe.appendChild(a);
+    $('r-base').textContent=eur(r.base)+' ('+r.baseOrigen+')';$('r-tipo').textContent='pendiente · '+cc.nombre;$('r-itp').textContent='pendiente';
+    w.hidden=true;$('rule').innerHTML=REGLA0;bars(r);history.replaceState(null,'',location.pathname+'?'+qs(i));return}
+  if(!r.ok){$('err').textContent=(i.precio||i.vf||i.anyo||r.faltan)?r.error:'';reset();$('r-tipo').textContent=cc?(pendienteCCAA(cc)?'pendiente':fmtT(cc.tipo)):'–';w.hidden=true;$('rule').innerHTML=REGLA0;bars(r.base!==undefined?r:null);history.replaceState(null,'',location.pathname+'?'+qs(i));return}
+  $('err').textContent='';
+  $('r-base').textContent=eur(r.base)+' ('+r.baseOrigen+')';
+  $('r-tipo').textContent=(r.cuota!==null?'cuota fija':fmtT(r.tipoAplicado))+' · '+r.c.nombre;
+  $('r-itp').textContent=eur(r.itp);$('r-tasa').textContent=eur(r.tasa);$('r-ges').textContent=eur(r.ges);$('r-tot').textContent=eur(r.total);
+  animate(r.total);setGauge(r.total);
+  let rule='';
+  if(r.pct!==null&&!i.depreciado&&r.anios!==null)rule='<strong>Regla aplicada:</strong> valor fiscal '+eur(num(i.vf))+' × '+r.pct+'% ('+r.anios+' años de uso)'+(i.uso?' × '+DATA.depreciacion.reduccion_uso_intensivo.porcentaje_sobre_valor+'% (uso intensivo)':'')+' = '+eur(r.vdep)+(r.precio!==null?'; precio de compra '+eur(r.precio):'')+'. Se toma el mayor: <strong>'+eur(r.base)+'</strong>.';
+  else rule=REGLA0;
+  $('rule').innerHTML=rule+' <br><strong>'+r.c.nombre+':</strong> '+r.regla+'.';
+  w.hidden=!r.avisos.length;w.textContent=r.avisos.join(' ');
+  bars(r);
+  history.replaceState(null,'',location.pathname+'?'+qs(i));
+}
+function bars(r){const ol=$('bars');ol.innerHTML='';if(!r){ol.innerHTML='<li class="hint">Introduce datos para ver la comparativa.</li>';return}
+ const i=inputs();
+ const list=DATA.ccaa.map(c=>({c,r:calcular(Object.assign({},i,{ca:c.id}))})).map(x=>({c:x.c,st:x.r.estado,itp:x.r.ok?x.r.itp:null,falta:x.r.faltan}));
+ const mx=Math.max(...list.filter(x=>x.itp!==null).map(x=>x.itp),1);
+ list.sort((a,b)=>(a.itp===null)-(b.itp===null)||(a.itp-b.itp)||a.c.nombre.localeCompare(b.c.nombre,'es'));
+ list.forEach(x=>{const li=document.createElement('li');li.className='bar'+(x.c.id===r.c.id?' sel':'');const b=document.createElement('button');b.type='button';b.textContent=x.c.nombre;
+  const txt=x.itp!==null?eur(x.itp):(x.st==='pendiente'?'pendiente':'falta '+(x.falta==='cv'?'CV':x.falta==='cc'?'cc':'año'));
+  b.setAttribute('aria-label','Elegir '+x.c.nombre+': ITP '+txt);b.addEventListener('click',()=>{sel.value=x.c.id;show(x.c.id);update(true)});
+  li.innerHTML='<span class="tr"><span class="fl" style="display:block;width:'+(x.itp!==null?(x.itp/mx*100).toFixed(1):0)+'%"></span></span><span class="v">'+txt+'</span>';li.insertBefore(b,li.firstChild);ol.appendChild(li)})}
+function qs(i){const q=new URLSearchParams();q.set('ca',i.ca);q.set('t',i.tipo);if(i.precio)q.set('p',i.precio);if(i.anyo)q.set('y',i.anyo);if(i.vf)q.set('vf',i.vf);if(i.ges)q.set('g',i.ges);if(i.cv)q.set('cv',i.cv);if(i.cc)q.set('cc',i.cc);if(i.depreciado)q.set('d','1');if(i.uso)q.set('u','1');if(i.cero)q.set('z','1');if(i.residente)q.set('r','1');return q.toString()}
+$('f').addEventListener('input',()=>update(true));$('f').addEventListener('submit',e=>e.preventDefault());
+$('share').addEventListener('click',async()=>{const url='https://costetaller.com/es/calculadora-itp-coche-segunda-mano/?'+qs(inputs());const m=$('msg');
+ try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:document.title,url});m.textContent='Enlace compartido.'}else{await navigator.clipboard.writeText(url);m.textContent='Enlace copiado al portapapeles.'}}
+ catch(e){const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy');m.textContent='Enlace copiado.'}catch(_){m.textContent=url}t.remove()}
+ setTimeout(()=>{m.textContent=''},4000)});
+show(sel.value);update();
+sel.addEventListener('change',()=>show(sel.value));
+}
+</script>
+</body>
+</html>
