@@ -1,0 +1,3 @@
+# No servir los archivos internos de la fábrica
+RedirectMatch 404 ^/(\.claude|\.github|docs|scripts)(/|$)
+RedirectMatch 404 ^/(CLAUDE|README)\.md$
