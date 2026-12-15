@@ -3,7 +3,6 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { calcular, integridadCatalogo } from "../js/calculadora.js";
 import { aplicarFragmentos, robotsTxt, sitemapXml } from "./fragmentos.mjs";
-import { DOMINIO } from "./seo.mjs";
 import { DESCRIPCION, DISCLAIMER, DOMINIO, FAQ, H1, HOWTO_NOMBRE, PASOS, TITULO } from "./seo.mjs";
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
