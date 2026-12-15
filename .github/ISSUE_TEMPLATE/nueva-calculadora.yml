@@ -3,6 +3,13 @@ description: Propuesta de calculadora con demanda detectada (la suele crear Grok
 title: "[calc] <pais> · <tema>"
 labels: ["nueva-calculadora"]
 body:
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de página
+      options: [calculadora, guía]
+    validations:
+      required: true
   - type: input
     id: pais
     attributes:
@@ -13,7 +20,7 @@ body:
   - type: input
     id: tema
     attributes:
-      label: Calculadora propuesta
+      label: Calculadora o guía propuesta
       placeholder: Impuesto de circulación por municipio
     validations:
       required: true
