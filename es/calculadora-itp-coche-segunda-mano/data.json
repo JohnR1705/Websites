@@ -1,0 +1,522 @@
+{
+  "meta": {
+    "ejercicio": 2026,
+    "revision": "diciembre 2026",
+    "nota_general": "Datos revisados el 15/12/2026. Depreciación (Orden HAC/1501/2025, Anexo IV) y tasas DGT leídas en fuente oficial. Tipos y cuotas autonómicos de Valencia, Murcia, Galicia, Cantabria, Baleares, Asturias, Canarias, Castilla y León y Extremadura leídos en el texto consolidado vigente de la norma autonómica publicada en el BOE (API de legislación consolidada de boe.es); Cataluña leída en la Agencia Tributaria de Cataluña. El tipo general de bienes muebles de las CCAA sin norma propia es el 4% supletorio estatal (art. 11.1.a RDLeg 1/1993, BOE-A-1993-25359). Siguen sin verificar Navarra, País Vasco y la bonificación del 50% de Ceuta y Melilla."
+  },
+  "depreciacion": {
+    "norma": "Orden HAC/1501/2025, de 17 de diciembre (BOE núm. 308, 23/12/2025, BOE-A-2025-26357), Anexo IV; en vigor desde 1/1/2026",
+    "fuente": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-26357",
+    "verificado": true,
+    "fuentes_secundarias": [
+      "https://www.motor16.com/comunicados/como-calcular-valor-venal-coche-moto-tablas-hacienda/",
+      "https://doe.juntaex.es/pdfs/doe/2025/2430o/25050177.pdf",
+      "https://www.notariosyregistradores.com/web/secciones/fiscal/normas-fiscal/precios-medios-de-venta-para-2026-itpyajd-isd-e-impuesto-especial-transporte/",
+      "https://www.aragon.es/administracion-tributaria-de-aragon/gestiones-habituales/compraventa-de-vehiculos"
+    ],
+    "aplica_a": "turismos, todoterrenos y motocicletas",
+    "tramos": [
+      {
+        "hasta_anios": 1,
+        "porcentaje": 100
+      },
+      {
+        "hasta_anios": 2,
+        "porcentaje": 84
+      },
+      {
+        "hasta_anios": 3,
+        "porcentaje": 67
+      },
+      {
+        "hasta_anios": 4,
+        "porcentaje": 56
+      },
+      {
+        "hasta_anios": 5,
+        "porcentaje": 47
+      },
+      {
+        "hasta_anios": 6,
+        "porcentaje": 39
+      },
+      {
+        "hasta_anios": 7,
+        "porcentaje": 34
+      },
+      {
+        "hasta_anios": 8,
+        "porcentaje": 28
+      },
+      {
+        "hasta_anios": 9,
+        "porcentaje": 24
+      },
+      {
+        "hasta_anios": 10,
+        "porcentaje": 19
+      },
+      {
+        "hasta_anios": 11,
+        "porcentaje": 17
+      },
+      {
+        "hasta_anios": 12,
+        "porcentaje": 13
+      },
+      {
+        "hasta_anios": null,
+        "porcentaje": 10
+      }
+    ],
+    "reduccion_uso_intensivo": {
+      "porcentaje_sobre_valor": 70,
+      "descripcion": "Se reduce al 70% si el vehículo se usó más de 6 meses en autoescuela, alquiler sin conductor o taxi.",
+      "fuente": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-26357",
+      "verificado": true,
+      "nota_verificacion": "Leído en el Anexo IV del BOE el 2026-12-15"
+    },
+    "fecha_consulta": "2026-12-15",
+    "verificacion": "Leído en el texto oficial del BOE (Anexo IV) el 2026-12-15: 100/84/67/56/47/39/34/28/24/19/17/13/10. Incluye la reducción al 70 por 100 para enseñanza de conductores, alquiler sin conductor o taxi (>6 meses)."
+  },
+  "tasa_dgt": {
+    "transferencia_tasa_1_5": {
+      "importe": 55.7,
+      "fuente": "https://sede.dgt.gob.es/eu/vehiculos/transferencias-de-vehiculos/cambio-de-titularidad/index.html",
+      "verificado": true,
+      "nota": "Leído en la sede de la DGT el 2026-12-15 (55,70 EUR (tasa 1.5)); la página no muestra año de vigencia, pero era la vigente a esa fecha.",
+      "fecha_consulta": "2026-12-15"
+    },
+    "ciclomotor_tasa_1_2": {
+      "importe": 27.85,
+      "fuente": "https://sede.dgt.gob.es/eu/vehiculos/transferencias-de-vehiculos/cambio-de-titularidad/index.html",
+      "verificado": true,
+      "nota": "Leído en la sede de la DGT el 2026-12-15 (27,85 EUR (tasa 1.2)); la página no muestra año de vigencia, pero era la vigente a esa fecha.",
+      "fecha_consulta": "2026-12-15"
+    }
+  },
+  "ccaa": [
+    {
+      "id": "AN",
+      "nombre": "Andalucía",
+      "tipo": 4,
+      "verificado": true,
+      "origen": "ATRIAN (Junta de Andalucía): 4% general en transmisión de vehículos usados",
+      "fuente": "https://www.juntadeandalucia.es/organismos/atrian/areas/informacion-tributaria/impuestos/preguntas-frecuentes/impuestos-transmisiones-actos/aplicar-tp.html",
+      "notas": "Leído en la web oficial de ATRIAN. No se menciona cuota fija. El 8% se cita solo para turismos y todoterrenos (no motos). La página no da fecha de vigencia; la Ley 8/2025 de presupuestos 2026 no se ha leído.",
+      "fecha_consulta": "2026-12-15",
+      "tipos_especiales": [
+        {
+          "condicion": "turismos y todoterrenos de más de 15 caballos de potencia fiscal",
+          "tipo": 8
+        },
+        {
+          "condicion": "turismos, ciclomotores y motocicletas con distintivo ambiental 0 emisiones",
+          "tipo": 1
+        }
+      ],
+      "cuotas_fijas": []
+    },
+    {
+      "id": "AR",
+      "nombre": "Aragón",
+      "tipo": 4,
+      "verificado": true,
+      "origen": "Administración Tributaria de Aragón, guía de transmisión de vehículo usado (act. mayo 2026): 4% de la base imponible",
+      "fuente": "https://www.aragon.es/documents/d/guest/guia-transmision_vehiculo_usado",
+      "notas": "Leído en aragon.es. La guía no indica nada para >2.000 cc con más de 10 años ni distingue motos. Vehículos históricos: se declara el precio del contrato. Pendiente de aclarar esos huecos antes de modelar; la página de trámite de aragon.es confirma el coeficiente 28% para 7-8 años (ejemplo).",
+      "fecha_consulta": "2026-12-15",
+      "tipos_especiales": [],
+      "cuotas_fijas": [
+        {
+          "condicion": "vehículo con motor de más de 10 años, >1.000 cc y <=1.500 cc",
+          "cuota_eur": 20
+        },
+        {
+          "condicion": "vehículo con motor de más de 10 años, >1.500 cc y <=2.000 cc",
+          "cuota_eur": 30
+        },
+        {
+          "condicion": "vehículo con motor de más de 10 años y <=1.000 cc",
+          "cuota_eur": null,
+          "nota": "la guía solo dice que no hay que autoliquidar salvo que se necesite código CET; no da importe"
+        }
+      ]
+    },
+    {
+      "id": "AS",
+      "nombre": "Principado de Asturias",
+      "tipo": 4,
+      "verificado": true,
+      "origen": "Decreto Legislativo 2/2014 (Asturias), art. 32, consolidado en BOE-A-2015-945: 4% tipo general de bienes muebles; 8% para turismos y todoterrenos de más de 15 CV fiscales.",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945",
+      "notas": "Leído en el BOE consolidado. Sin cuotas fijas.",
+      "fecha_consulta": "2026-12-15",
+      "tipos_especiales": [
+        {
+          "condicion": "turismos y todoterrenos de más de 15 CV fiscales",
+          "tipo": 8
+        }
+      ],
+      "cuotas_fijas": []
+    },
+    {
+      "id": "IB",
+      "nombre": "Illes Balears",
+      "tipo": 4,
+      "verificado": true,
+      "origen": "Decreto Legislativo 1/2014 (Illes Balears), art. 14, consolidado en BOE-A-2014-6925 (apartados 3 y 4 añadidos por Decreto-ley 4/2022, vigente desde 2022-03-31). La norma no fija tipo general para muebles: se aplica el 4% supletorio estatal.",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925",
+      "notas": "Leído en el BOE consolidado. La norma no contiene cuantías fijas por cilindrada/CO2 ni recargos por antigüedad: el documento ATIB ITP-620 con ese régimen no se corresponde con el texto consolidado. Específicos: 0% ciclomotores; 8% turismos y todoterrenos de más de 15 CV fiscales (según orden de precios medios); 0% cero emisiones; 2% para ECO.",
+      "fecha_consulta": "2026-12-15",
+      "tipos_especiales": [
+        {
+          "condicion": "ciclomotores",
+          "tipo": 0
+        },
+        {
+          "condicion": "turismos y todoterrenos de más de 15 CV fiscales",
+          "tipo": 8
+        },
+        {
+          "condicion": "vehículos con distintivo ambiental 0 emisiones",
+          "tipo": 0
+        },
+        {
+          "condicion": "vehículos con distintivo ambiental ECO",
+          "tipo": 2
+        }
+      ],
+      "cuotas_fijas": []
+    },
+    {
+      "id": "CN",
+      "nombre": "Canarias",
+      "tipo": 5.5,
+      "verificado": true,
+      "origen": "Decreto Legislativo 1/2009 (Canarias), art. 31.1.d (5,5% bienes muebles; vigente desde 2026-01-01) y art. 38 ter (vehículos de turismo usados), consolidado en boe.es.",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008",
+      "notas": "Leído. Art. 38 ter: el tipo es el de bienes muebles salvo cuotas fijas para turismos a motor usados con más de 10 años: <=1.000 cc 40 EUR; 1.001-1.500 cc 70 EUR; 1.501-2.000 cc 115 EUR. Más de 2.000 cc: 5,5%. Vehículos históricos: tipo de muebles.",
+      "fecha_consulta": "2026-12-15",
+      "tipos_especiales": [],
+      "cuotas_fijas": [
+        {
+          "condicion": "turismo a motor con más de 10 años, <=1.000 cc",
+          "cuota_eur": 40
+        },
+        {
+          "condicion": "más de 10 años, >1.000 y <=1.500 cc",
+          "cuota_eur": 70
+        },
+        {
+          "condicion": "más de 10 años, >1.500 y <=2.000 cc",
+          "cuota_eur": 115
+        }
+      ]
+    },
+    {
+      "id": "CB",
+      "nombre": "Cantabria",
+      "tipo": 6,
+      "verificado": true,
+      "origen": "Decreto Legislativo 62/2008 (Cantabria), art. 11, consolidado en boe.es (versión vigente desde 2025-01-01 por Ley 3/2024, BOE-A-2025-643): tipo general 6% en bienes muebles y semovientes; cuotas mínimas para vehículos usados.",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028",
+      "notas": "Resuelto el conflicto: el 6% es el vigente; el 8% y las cuotas 55/75/115 del texto antiguo ya no rigen. La norma habla de 'cuotas mínimas' (no 'cuotas fijas'); se modela como cuota fija pero conviene contrastar su redacción. Para turismos/todoterrenos no históricos de más de 10 años: 45/60/90 EUR. Más de 1.999 cc: sin cuota, 6%. El resto de vehículos tributan al 6%.",
+      "fecha_consulta": "2026-12-15",
+      "cuotas_fijas": [
+        {
+          "condicion": "turismos y todoterrenos no históricos de más de 10 años, hasta 999 cc",
+          "cuota_eur": 45
+        },
+        {
+          "condicion": "más de 10 años, 1.000-1.499 cc",
+          "cuota_eur": 60
+        },
+        {
+          "condicion": "más de 10 años, 1.500-1.999 cc",
+          "cuota_eur": 90
+        }
+      ]
+    },
+    {
+      "id": "CM",
+      "nombre": "Castilla-La Mancha",
+      "tipo": 6,
+      "verificado": true,
+      "origen": "portal tributario de la JCCM: 6% en transmisiones onerosas de bienes muebles (art. 20 Ley 8/2013) e informe Hacienda 2026",
+      "fuente": "https://portaltributario.jccm.es/sites/portaltributario.castillalamancha.es/files/documentos/pdf/20260330/36-2026_itpajd_tpo.pdf",
+      "notas": ""
+    },
+    {
+      "id": "CL",
+      "nombre": "Castilla y León",
+      "tipo": 5,
+      "verificado": true,
+      "origen": "Decreto Legislativo 1/2013 (Castilla y León), art. 24.1.b (5% bienes muebles) y art. 25 (8% turismos y todoterrenos de más de 15 CV fiscales; versión BOE-A-2022-21578), consolidado en boe.es.",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254",
+      "notas": "Leído. Sin cuotas fijas.",
+      "fecha_consulta": "2026-12-15",
+      "tipos_especiales": [
+        {
+          "condicion": "turismos y todoterrenos de más de 15 CV fiscales",
+          "tipo": 8
+        }
+      ],
+      "cuotas_fijas": []
+    },
+    {
+      "id": "CT",
+      "nombre": "Cataluña",
+      "tipo": 5,
+      "verificado": true,
+      "origen": "Agencia Tributaria de Cataluña (modelo 620, vehículos usados): 5% sobre el valor; 0% vehículos 0 emisiones (BEV, REEV, PHEV con autonomía >=40 km, FCEV) desde 27/06/2025.",
+      "fuente": "https://atc.gencat.cat/es/tributs/itpajd/tpo/tramit-compravenda-vehicle/",
+      "notas": "Leído en la sede ATC. Los vehículos de 10 o más años y los ciclomotores (<=50 cc o <=4 kW eléctricos) NO están obligados a presentar el modelo 620 (la norma 'exonera' de presentar, no establece una exención), salvo históricos o vehículos cuyo valor en el primer año era >=40.000 EUR. Texto legal de origen (no localizado en el BOE consolidado) sin leer.",
+      "fecha_consulta": "2026-12-15",
+      "tipos_especiales": [
+        {
+          "condicion": "vehículos con distintivo ambiental 0 emisiones (desde 27/06/2025)",
+          "tipo": 0
+        }
+      ],
+      "cuotas_fijas": []
+    },
+    {
+      "id": "CE",
+      "nombre": "Ceuta",
+      "tipo": 4,
+      "verificado": true,
+      "origen": "AEAT (gestiona ITP en Ceuta y Melilla): 'El tipo de gravamen es el 4 por 100' en vehículos usados (modelo 620)",
+      "fuente": "https://sede.agenciatributaria.gob.es/Sede/en_gb/declaraciones-informativas-otros-impuestos-tasas/impuesto-sobre-transmisiones-patrimoniales-actos-juridicos/itp-ajd-vehiculos-embarcaciones-recreo-usados.html",
+      "notas": "Tipo 4% leído en la sede AEAT (también es el supletorio estatal, art. 11.1.a RDLeg 1/1993). Bonificación del 50% NO verificada: el art. 57 bis del RDLeg 1/1993 (BOE-A-1993-25359) bonifica el 50% solo la cuota gradual de AJD documentos notariales y operaciones societarias, no la transmisión de vehículos; el art. 45 mantiene las bonificaciones de la Ley de 22/12/1955 sin detallar condición. No se debe modelar.",
+      "fecha_consulta": "2026-12-15",
+      "tipos_especiales": [],
+      "cuotas_fijas": [],
+      "bonificacion": {
+        "descripcion": "bonificación del 50% de la cuota para adquirentes residentes en Ceuta o Melilla",
+        "porcentaje": 50,
+        "verificado": false,
+        "nota": "Sin fuente oficial leída que establezca 50% para la compraventa de vehículos usados."
+      }
+    },
+    {
+      "id": "EX",
+      "nombre": "Extremadura",
+      "tipo": 6,
+      "verificado": true,
+      "origen": "Decreto Legislativo 1/2018 (Extremadura), art. 38 (6% bienes muebles y semovientes) y art. 45, consolidado en BOE-A-2018-8159.",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159",
+      "notas": "Leído. Único tipo reducido de vehículos: 4% para vehículos comerciales e industriales ligeros usados (hasta 3.500 kg) adquiridos por quien los afecte a una actividad económica (art. 45); no aplica a turismos de particulares. Sin cuotas fijas.",
+      "fecha_consulta": "2026-12-15",
+      "tipos_especiales": [],
+      "cuotas_fijas": []
+    },
+    {
+      "id": "GA",
+      "nombre": "Galicia",
+      "tipo": 3,
+      "verificado": true,
+      "origen": "Decreto Legislativo 1/2011 (Galicia), art. 14, consolidado en BOE-A-2011-18161 (versión vigente desde 2026-01-01, BOE-A-2026-3385): apartado Seis.1, 3% en transmisiones de medios de transporte terrestre usados; Seis.2, 0% en vehículos 0 emisiones, bicicletas y VMP; Seis.3, cuotas fijas para turismos y todoterrenos con uso >=15 años.",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161",
+      "notas": "Leído en el BOE consolidado. Solo hay cuota fija para <=1.199 cc y 1.200-1.599 cc; para >=1.600 cc no hay cuota fija en la norma: se aplica el 3%. La norma habla de turismos y todoterrenos; no distingue motos (3%).",
+      "fecha_consulta": "2026-12-15",
+      "tipos_especiales": [
+        {
+          "condicion": "vehículos usados con distintivo ambiental 0 emisiones (también bicicletas y VMP)",
+          "tipo": 0
+        }
+      ],
+      "cuotas_fijas": [
+        {
+          "condicion": "turismo/todoterreno con uso igual o superior a 15 años, <=1.199 cc",
+          "cuota_eur": 22
+        },
+        {
+          "condicion": "turismo/todoterreno con uso igual o superior a 15 años, 1.200-1.599 cc",
+          "cuota_eur": 38
+        }
+      ]
+    },
+    {
+      "id": "MD",
+      "nombre": "Comunidad de Madrid",
+      "tipo": 4,
+      "verificado": true,
+      "origen": "Comunidad de Madrid, 'Compraventa de vehículos': tipo 4% sobre la base imponible",
+      "fuente": "https://www.comunidad.madrid/atencion-contribuyente/compraventa-vehiculos",
+      "notas": "Leído en la web oficial. Cita: 'En la compra de vehículo, buques y aeronaves el tipo a aplicar sobre la base imponible es el 4%'. Reducción al 70% si el vehículo se usó en autoescuela/taxi. No menciona cuotas fijas ni tipos reducidos.",
+      "fecha_consulta": "2026-12-15",
+      "tipos_especiales": [],
+      "cuotas_fijas": []
+    },
+    {
+      "id": "MC",
+      "nombre": "Región de Murcia",
+      "tipo": 4,
+      "verificado": true,
+      "origen": "Decreto Legislativo 1/2010 (Región de Murcia), art. 6.10, consolidado en BOE-A-2011-10542 (versión vigente desde 2025-07-25, BOE-A-2025-16147). El texto no fija tipo propio para bienes muebles: se aplica el 4% supletorio estatal (art. 11.1.a RDLeg 1/1993).",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542",
+      "notas": "Cuotas leídas en el BOE consolidado: transmisiones onerosas inter vivos de turismos, todoterrenos, motocicletas y demás vehículos con más de 12 años. Con cilindrada <=1.000 cc la cuota es 0 EUR y no hay obligación de presentar autoliquidación.",
+      "fecha_consulta": "2026-12-15",
+      "tipos_especiales": [],
+      "cuotas_fijas": [
+        {
+          "condicion": "automóviles y motocicletas de más de 12 años, <=1.000 cc",
+          "cuota_eur": 0
+        },
+        {
+          "condicion": "más de 12 años, >1.000 y <=1.500 cc",
+          "cuota_eur": 30
+        },
+        {
+          "condicion": "más de 12 años, >1.500 y <=2.000 cc",
+          "cuota_eur": 50
+        },
+        {
+          "condicion": "más de 12 años, >2.000 cc",
+          "cuota_eur": 75
+        }
+      ]
+    },
+    {
+      "id": "NC",
+      "nombre": "Comunidad Foral de Navarra",
+      "tipo": null,
+      "verificado": false,
+      "origen": "Sin fuente oficial leída. Las fichas de navarra.es (ficha 1817) no indican tipo ni cuota",
+      "fuente": "https://www.navarra.es/es/tramites/on/-/line/impuesto-sobre-transmisiones-patrimoniales-y-ajd-transmision-de-determinados-medios-de-transporte-usados",
+      "notas": "Se pone tipo null: el 4% anterior era una estimación. Régimen foral propio; falta leer la Ley Foral/Decreto Foral Legislativo 129/1999 o la ficha de Hacienda Tributaria de Navarra.",
+      "fecha_consulta": "2026-12-15",
+      "tipo_estimacion_anterior": 4
+    },
+    {
+      "id": "PV",
+      "nombre": "País Vasco",
+      "tipo": null,
+      "verificado": false,
+      "origen": "Sin fuente oficial leída. Solo una fuente secundaria (ineaf.es) da 4% para bienes muebles en Bizkaia; Álava y Gipuzkoa sin dato",
+      "fuente": "https://www.euskadi.eus/impuestos-de-transmisiones-patrimoniales-y-actos-juridicos-documentados/web01-s2oga/es/",
+      "notas": "Se pone tipo null. Normas: NF 11/2003 (Álava), NF 1/2011 (Bizkaia), NF 18/1987 (Gipuzkoa). Hay que leer las normas forales o las webs de las Diputaciones. bizkaia.eus devolvió una pantalla anti-bot.",
+      "fecha_consulta": "2026-12-15",
+      "tipo_estimacion_anterior": 4
+    },
+    {
+      "id": "RI",
+      "nombre": "La Rioja",
+      "tipo": 4,
+      "verificado": true,
+      "origen": "tipo general bienes muebles, informe Hacienda 2026",
+      "fuente": "https://www.hacienda.gob.es/SGFAL/FinanciacionTerritorial/Autonomica/Capitulo-I-Tributacion-Autonomica-2026.pdf",
+      "notas": "Confirmado en la guía breve oficial de La Rioja: 'El tipo a aplicar sobre la base imponible de vehículos es el 4%'. No menciona cuotas fijas ni reducciones. La discrepancia del 7% de fuentes secundarias queda descartada.",
+      "fecha_consulta": "2026-12-15",
+      "fuente_confirmacion": "https://www.larioja.org/tributos/es/portada/asistencia-tributaria-contribuyente/guias-breves/compraventa-vehiculos-usados",
+      "tipos_especiales": [],
+      "cuotas_fijas": []
+    },
+    {
+      "id": "VC",
+      "nombre": "Comunitat Valenciana",
+      "tipo": 6,
+      "verificado": true,
+      "origen": "Ley 13/1997 (Generalitat Valenciana), art. 13, texto consolidado en BOE-A-1998-8202; versión vigente desde 2026-08-11 (BOE-A-2026-19331). Tipo general de bienes muebles 6%.",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202",
+      "notas": "Leído en el BOE consolidado. Se aplica el 6% a muebles incluidos los híbridos de menos de 2.000 cc. Excepciones: 8% si turismo/mixto adaptable/todoterreno/moto/ciclomotor con antigüedad <=5 años y >2.000 cc (incluidos híbridos) o valor >=20.000 EUR; 2% para vehículos adquiridos al final de su vida útil para valorización/eliminación (achatarramiento). Cuotas fijas solo si valor <20.000 EUR y no histórico. CORRECCIÓN: el 8% es para <=5 años, no <=12.",
+      "fuente_reglas_especiales": "https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202",
+      "fecha_consulta": "2026-12-15",
+      "tipos_especiales": [
+        {
+          "condicion": "turismos, mixtos adaptables, todoterrenos, motocicletas y ciclomotores de hasta 5 años (antigüedad <=5) con más de 2.000 cc (incluidos híbridos), o de valor >= 20.000 EUR",
+          "tipo": 8
+        },
+        {
+          "condicion": "vehículos adquiridos al final de su vida útil para valorización y eliminación (achatarramiento)",
+          "tipo": 2
+        }
+      ],
+      "cuotas_fijas": [
+        {
+          "condicion": "turismo/mixto adaptable/todoterreno, valor <20.000 EUR, no histórico, más de 12 años, <=1.500 cc",
+          "cuota_eur": 40
+        },
+        {
+          "condicion": "idem, >1.500 y <=2.000 cc",
+          "cuota_eur": 60
+        },
+        {
+          "condicion": "idem, >2.000 cc",
+          "cuota_eur": 140
+        },
+        {
+          "condicion": "turismo/mixto adaptable/todoterreno, valor <20.000 EUR, no histórico, más de 5 y hasta 12 años, <=1.500 cc",
+          "cuota_eur": 120
+        },
+        {
+          "condicion": "idem, >1.500 y <=2.000 cc",
+          "cuota_eur": 180
+        },
+        {
+          "condicion": "idem, >2.000 cc",
+          "cuota_eur": 280
+        },
+        {
+          "condicion": "moto/ciclomotor, valor <20.000 EUR, más de 12 años, <=250 cc",
+          "cuota_eur": 10
+        },
+        {
+          "condicion": "moto, más de 12 años, >250 y <=550 cc",
+          "cuota_eur": 20
+        },
+        {
+          "condicion": "moto, más de 12 años, >550 y <=750 cc",
+          "cuota_eur": 35
+        },
+        {
+          "condicion": "moto, más de 12 años, >750 cc",
+          "cuota_eur": 55
+        },
+        {
+          "condicion": "moto/ciclomotor, valor <20.000 EUR, más de 5 y hasta 12 años, <=250 cc",
+          "cuota_eur": 30
+        },
+        {
+          "condicion": "moto, más de 5 y hasta 12 años, >250 y <=550 cc",
+          "cuota_eur": 60
+        },
+        {
+          "condicion": "moto, más de 5 y hasta 12 años, >550 y <=750 cc",
+          "cuota_eur": 90
+        },
+        {
+          "condicion": "moto, más de 5 y hasta 12 años, >750 cc",
+          "cuota_eur": 140
+        }
+      ]
+    },
+    {
+      "id": "ME",
+      "nombre": "Melilla",
+      "tipo": 4,
+      "verificado": true,
+      "origen": "AEAT (gestiona ITP en Ceuta y Melilla): 'El tipo de gravamen es el 4 por 100' en vehículos usados (modelo 620)",
+      "fuente": "https://sede.agenciatributaria.gob.es/Sede/en_gb/declaraciones-informativas-otros-impuestos-tasas/impuesto-sobre-transmisiones-patrimoniales-actos-juridicos/itp-ajd-vehiculos-embarcaciones-recreo-usados.html",
+      "notas": "Tipo 4% leído en la sede AEAT (también es el supletorio estatal, art. 11.1.a RDLeg 1/1993). Bonificación del 50% NO verificada: el art. 57 bis del RDLeg 1/1993 (BOE-A-1993-25359) bonifica el 50% solo la cuota gradual de AJD documentos notariales y operaciones societarias, no la transmisión de vehículos; el art. 45 mantiene las bonificaciones de la Ley de 22/12/1955 sin detallar condición. No se debe modelar.",
+      "fecha_consulta": "2026-12-15",
+      "tipos_especiales": [],
+      "cuotas_fijas": [],
+      "bonificacion": {
+        "descripcion": "bonificación del 50% de la cuota para adquirentes residentes en Ceuta o Melilla",
+        "porcentaje": 50,
+        "verificado": false,
+        "nota": "Sin fuente oficial leída que establezca 50% para la compraventa de vehículos usados."
+      }
+    }
+  ],
+  "dudas": [
+    "Navarra y País Vasco (Álava, Bizkaia, Gipuzkoa): sin fuente oficial leída; tipo puesto a null.",
+    "Ceuta y Melilla: la bonificación del 50% no se ha podido verificar para compraventa de vehículos (art. 57 bis RDLeg 1/1993 no la recoge); no modelar.",
+    "Cataluña: tipo 5% y 0% leídos en la web de la ATC, no en el texto legal consolidado.",
+    "Cantabria: la norma usa 'cuotas mínimas' para turismos de más de 10 años (45/60/90 EUR); confirmar interpretación (cuota fija o mínimo) antes de modelar.",
+    "Aragón: la guía no cubre >2.000 cc con más de 10 años ni motos.",
+    "Motos: reglas propias solo verificadas en Valencia (cuotas), Murcia, Andalucía (cero emisiones) y Baleares (ciclomotores 0%)."
+  ]
+}

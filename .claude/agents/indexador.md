@@ -11,6 +11,6 @@ Antes del pull request:
 - Enlaza la página desde la portada del país (`/<pais>/index.html` si existe) y desde 2 calculadoras relacionadas.
 
 Después de que la persona fusione el pull request (y Hostinger haya desplegado):
-- Notifica a IndexNow (Bing, Yandex, Seznam) las URL nuevas con la clave guardada en el entorno, nunca en el repositorio.
+- IndexNow (Bing, Yandex, Seznam) es automático: `.github/workflows/indexnow.yml` avisa de cada `index.html` que cambia en `main`. La clave de IndexNow es pública por diseño (archivo `<clave>.txt` en la raíz); no la borres.
 - Google: no existe un aviso instantáneo legítimo para estas páginas. La Indexing API solo admite ofertas de empleo y retransmisiones en directo; no la uses. Google descubre las páginas por el sitemap enviado en Search Console y por los enlaces internos.
 - Si tienes acceso a los datos de Search Console, informa de qué URL siguen sin indexar y por qué.
