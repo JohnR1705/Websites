@@ -1,4 +1,4 @@
-name: Avisar a IndexNow y Google
+name: Avisar a IndexNow
 on:
   push:
     branches: [main]
@@ -20,10 +20,3 @@ jobs:
           [ "$URLS" = "[]" ] && exit 0
           jq -n --arg k "$KEY" --argjson u "$URLS" '{host:"costetaller.com",key:$k,keyLocation:("https://costetaller.com/"+$k+".txt"),urlList:$u}' > cuerpo.json
           curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -H "Content-Type: application/json; charset=utf-8" -d @cuerpo.json https://api.indexnow.org/indexnow
-          echo "$URLS" | jq -r '.[]' > urls.txt
-      - name: Avisar a Google (Indexing API, solo si existe el secreto)
-        env:
-          GOOGLE_INDEXING_KEY: ${{ secrets.GOOGLE_INDEXING_KEY }}
-        run: |
-          [ -s urls.txt ] || exit 0
-          node scripts/google-indexing.mjs $(cat urls.txt)

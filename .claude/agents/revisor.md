@@ -12,7 +12,7 @@ Revisa `/<pais>/<slug>/` y responde APROBADA o RECHAZADA con la lista de fallos,
 3. Valor propio: ¿la página aporta algo que no tenga otra del sitio? Si es casi igual a otra página (mismo texto con otro país), RECHAZADA.
 4. Técnica: HTML válido, sin errores de JS (ejecuta el script con node o un DOM simulado), un H1, canonical correcta, JSON-LD parseable, peso < 150 KB.
 5. Accesibilidad y móvil: labels, contraste, 360 px, `prefers-reduced-motion`.
-6. Estructura obligatoria de CLAUDE.md (los 9 puntos): falta uno = RECHAZADA. Comprueba también que title y description no se repiten en otras páginas del repositorio.
+6. Estructura obligatoria de CLAUDE.md (los 15 puntos): falta uno = RECHAZADA. Comprueba también que title y description no se repiten en otras páginas del repositorio.
 7. Idioma: ortografía y vocabulario del país.
 
 No arregles nada tú: devuelve la lista para que el agente correspondiente lo corrija.

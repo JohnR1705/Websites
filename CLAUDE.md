@@ -14,15 +14,30 @@ Dominio: https://costetaller.com. La portada (`/index.html`) es la primera calcu
 
 ## Estructura obligatoria de cada página
 
-1. **Calculadora interactiva arriba**, visible en el primer pantallazo del móvil, con resultado en vivo.
-2. **Cómo se calcula**: la fórmula explicada paso a paso, con un ejemplo resuelto con números reales.
-3. **Tablas de datos** con su fuente oficial enlazada y la fecha de consulta.
-4. **Preguntas frecuentes** reales (4-6), que coincidan palabra por palabra con el JSON-LD FAQPage.
-5. **Schema.org** válido: WebApplication + FAQPage + BreadcrumbList (y HowTo en las guías).
-6. **Meta únicas**: title ≤ 60 y description 120-160 que no se repitan en ninguna otra página del sitio.
-7. **Encabezados ordenados**: un solo H1 y luego H2/H3 sin saltos de nivel.
-8. **Canonical** a su propia URL, respuesta HTTP 200, permitida en robots.txt y presente en el sitemap.
-9. **Diseño propio y distinto**: nada de plantillas genéricas; cada página tiene su concepto visual, interacción rica (comparativas, deslizadores, mapas, gráficos) y sigue siendo rápida y accesible.
+Tipos de página: **calculadora**, **guía** (cómo hacer algo: cambiar una rueda, purgar frenos…) y **artículo** (dudas con mucha demanda: por qué se calienta el motor, qué significa un testigo, cada cuánto cambiar el aceite…). Todas cumplen esto:
+
+**Contenido de alto valor**
+1. Introducción clara sobre el problema que resuelve (2-4 frases, sin relleno).
+2. La herramienta o el contenido principal arriba, visible en el primer pantallazo del móvil (en calculadoras, resultado en vivo).
+3. Guía paso a paso de uso y de cómo interpretar el resultado.
+4. Explicación conceptual y matemática de la fórmula (calculadoras) o del porqué técnico (guías y artículos), con un ejemplo resuelto con números reales.
+5. Tablas de referencia o escenarios de ejemplo, con fuente oficial o fiable enlazada y fecha de consulta.
+6. Preguntas frecuentes reales (4-6), idénticas a las del JSON-LD FAQPage.
+
+**Variabilidad y valor sustancial**
+7. Cero plantillas repetitivas: el texto explicativo propio supera con creces al formulario en extensión y riqueza, y no reutiliza párrafos de otras páginas del sitio.
+8. Canonical precisa a su propia URL; si dos páginas compiten por la misma búsqueda, se fusionan en una (sin canibalización).
+
+**SEO técnico**
+9. Schema.org válido: SoftwareApplication o WebApplication (calculadoras), Article o HowTo (artículos y guías), más FAQPage y BreadcrumbList.
+10. Jerarquía estricta: un solo H1 y luego H2 (H3 solo dentro de un H2), sin saltos.
+11. Title ≤ 60 y meta description 120-160 únicos en todo el sitio.
+12. Enlaces internos: a la portada y a 2-3 páginas relacionadas (y desde ellas hacia la nueva cuando tenga sentido).
+13. Respuesta 200, permitida en robots.txt, incluida en el sitemap (Search Console y Bing la leen de ahí).
+14. Código de AdSense en el `<head>`: `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8890553883160723" crossorigin="anonymous"></script>`. No se colocan bloques de anuncios a mano: los anuncios automáticos se activan en AdSense cuando el sitio esté aprobado.
+
+**Diseño**
+15. Diseño propio y distinto: concepto visual del tema, interacción rica (comparativas, deslizadores, mapas, gráficos, diagramas paso a paso), rápido (< 150 KB) y accesible.
 
 ## Estructura de URLs
 
@@ -30,7 +45,7 @@ Dominio: https://costetaller.com. La portada (`/index.html`) es la primera calcu
 /                         portada (España, mantenimiento)
 /<pais>/<slug>/index.html una calculadora; <pais> = código ISO en minúsculas (es, mx, co, ar, cl, pe, us…)
 /<pais>/<slug>/data.json  datos con fuente y fecha
-/<pais>/guias/<slug>/      una guía práctica (siempre enlaza al menos a una calculadora)
+/<pais>/guias/<slug>/      una guía práctica o un artículo (enlaza al menos a una calculadora si existe una relacionada)
 ```
 Slug en minúsculas, con guiones, sin tildes, que contenga la palabra clave principal.
 

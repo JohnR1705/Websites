@@ -7,7 +7,7 @@ body:
     id: tipo
     attributes:
       label: Tipo de página
-      options: [calculadora, guía]
+      options: [calculadora, guía, artículo]
     validations:
       required: true
   - type: input
@@ -20,7 +20,7 @@ body:
   - type: input
     id: tema
     attributes:
-      label: Calculadora o guía propuesta
+      label: Página propuesta (calculadora, guía o artículo)
       placeholder: Impuesto de circulación por municipio
     validations:
       required: true
