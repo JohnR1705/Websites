@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<!--
+  DOMINIO DE EJEMPLO: la URL canónica es https://www.ejemplo.com
+  Cámbiala en scripts/seo.mjs (constante DOMINIO) y ejecuta
+  node scripts/sincronizar-html.mjs
+  antes de orientar el posicionamiento a tu dominio real.
+-->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- metas:inicio -->
+<title>Coste de mantenimiento del coche | Calculadora CifraTaller</title>
+  <meta name="description" content="Estima el coste de mantenimiento de tu coche: rango mínimo, medio y máximo con piezas y mano de obra, según marca, modelo, año y servicio. Cifras orientativas.">
+  <link rel="canonical" href="https://www.ejemplo.com/">
+  <link rel="alternate" hreflang="es" href="https://www.ejemplo.com/">
+  <link rel="alternate" hreflang="x-default" href="https://www.ejemplo.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="CifraTaller">
+  <meta name="theme-color" content="#1c1712">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="CifraTaller">
+  <meta property="og:title" content="Coste de mantenimiento del coche | Calculadora CifraTaller">
+  <meta property="og:description" content="Estima el coste de mantenimiento de tu coche: rango mínimo, medio y máximo con piezas y mano de obra, según marca, modelo, año y servicio. Cifras orientativas.">
+  <meta property="og:url" content="https://www.ejemplo.com/">
+  <meta property="og:image" content="https://www.ejemplo.com/og-imagen.png">
+  <meta property="og:image:alt" content="CifraTaller, calculadora de coste de mantenimiento del coche">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Coste de mantenimiento del coche | Calculadora CifraTaller">
+  <meta name="twitter:description" content="Estima el coste de mantenimiento de tu coche: rango mínimo, medio y máximo con piezas y mano de obra, según marca, modelo, año y servicio. Cifras orientativas.">
+  <meta name="twitter:image" content="https://www.ejemplo.com/og-imagen.png">
+  <meta name="twitter:image:alt" content="CifraTaller, calculadora de coste de mantenimiento del coche">
+  <!-- fecha de contenido: 2026-12-14 -->
+<!-- metas:fin -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="data/precios.json" as="fetch" crossorigin>
+  <link rel="preload" href="data/vehiculos.json" as="fetch" crossorigin>
+  <link rel="preload" href="css/estilos.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="css/estilos.css"></noscript>
+  <style id="css-critico">
+:root {
+  --ink: #1c1712;
+  --ink-soft: #3d352c;
+  --muted: #5c5348;
+  --paper: #f3eee4;
+  --paper-deep: #e6dece;
+  --card: #fffdf9;
+  --line: #d2c7b4;
+  --copper: #8a3a14;
+  --copper-bright: #c4622d;
+  --pine: #163c2e;
+  --pine-soft: #e4f0ea;
+  --danger: #7a2430;
+  --danger-bg: #f8e8e6;
+  --header: #1c1712;
+  --cream: #f7f1e6;
+  --focus: #ffbf47;
+  --shadow: 0 18px 40px rgba(28, 23, 18, 0.08);
+  --serif: Palatino, "Palatino Linotype", "Iowan Old Style", "Times New Roman", serif;
+  --sans: "Segoe UI", "Helvetica Neue", Roboto, system-ui, sans-serif;
+  --max: 72rem;
+  --radio: 14px;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 1px 1px, rgba(28, 23, 18, 0.045) 1px, transparent 0) 0 0 / 14px 14px,
+    var(--paper);
+  line-height: 1.55;
+  font-size: 1.0625rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+::selection { background: #f0c7a4; color: var(--ink); }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+#contenido:focus { outline: none; }
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  transform: translateY(-140%);
+  background: var(--focus);
+  color: var(--ink);
+  padding: 0.75rem 1rem;
+  z-index: 30;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0 0 10px 10px;
+}
+
+.skip-link:focus { transform: none; }
+
+.wrap {
+  width: min(100% - 2rem, var(--max));
+  margin-inline: auto;
+}
+
+img { max-width: 100%; height: auto; }
+
+.site-header {
+  background: var(--header);
+  color: var(--cream);
+  border-top: 6px solid var(--copper-bright);
+}
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1rem 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  background: var(--copper-bright);
+  color: var(--header);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.5rem;
+  border-radius: 8px;
+}
+
+.brand-name {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.brand-kicker {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f0d2bc;
+}
+
+.nav-principal ul,
+.migas ol,
+.nav-pie ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.site-header a { color: var(--cream); text-underline-offset: 0.2em; }
+.nav-principal a { text-decoration-thickness: 1px; }
+.nav-principal a:hover { text-decoration: none; color: #ffd7bc; }
+
+.migas {
+  padding: 0.85rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.migas a { color: var(--copper); }
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0.35rem 0 0.8rem;
+  font-size: clamp(2.05rem, 5vw, 3.55rem);
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+}
+
+h3 { margin: 0 0 0.4rem; font-size: 1.28rem; }
+
+.hero { padding: 1.4rem 0 0.4rem; }
+
+.kicker {
+  margin: 0;
+  color: var(--copper);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.lead {
+  max-width: 42rem;
+  margin: 0 0 1rem;
+  font-size: 1.12rem;
+  color: var(--ink-soft);
+}
+
+.prosa { max-width: 68ch; }
+.prosa p, .paso p, .faq-item p { margin: 0 0 0.8rem; }
+
+.aviso {
+  background: #fff6ea;
+  border: 1px solid #e2c4a4;
+  border-left: 5px solid var(--copper);
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  color: var(--ink);
+}
+
+.aviso strong { font-weight: 750; }
+
+.fichas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+  padding: 1rem 0 0;
+  margin: 0;
+}
+
+.fichas li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.8rem 0.9rem;
+}
+
+.fichas strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  letter-spacing: -0.03em;
+}
+
+.fichas span { color: var(--muted); font-size: 0.92rem; }
+
+.seccion { padding: 2.4rem 0; }
+
+.seccion-calculadora { padding-top: 1.4rem; }
+
+.calculadora-grid {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  padding: 0;
+  margin-bottom: 0.85rem;
+}
+
+.panel-form,
+.panel-resultado {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radio);
+  box-shadow: var(--shadow);
+  padding: 1.15rem;
+}
+
+.panel-form { border-top: 5px solid var(--copper-bright); }
+
+.campos {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.campo { min-width: 0; }
+
+label, legend { font-weight: 650; }
+
+.ayuda {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.error-campo {
+  margin: 0.35rem 0 0;
+  color: var(--danger);
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+
+#errores {
+  background: var(--danger-bg);
+  border: 1px solid #e3b4b4;
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  margin: 0 0 1rem;
+}
+
+#errores p { margin: 0 0 0.4rem; font-weight: 700; }
+#errores ul { margin: 0; padding-left: 1.1rem; }
+
+select,
+input[type="text"] {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0.35rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #b7ad9c;
+  border-radius: 10px;
+  background-color: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%231c1712' stroke-width='1.8' stroke-linecap='round' d='M1 1.2l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+}
+
+select[aria-invalid="true"],
+input[aria-invalid="true"] { border-color: var(--danger); background-color: #fff7f6; }
+
+.acciones { margin-top: 1rem; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.primario,
+.secundario {
+  min-height: 48px;
+  border-radius: 10px;
+  padding: 0.75rem 1.15rem;
+  font-weight: 700;
+}
+
+.primario {
+  width: 100%;
+  border: 0;
+  background: var(--copper);
+  color: #fffaf5;
+}
+
+.primario:hover { background: #6e2e10; }
+
+a.enlace-boton {
+  display: inline-block;
+  width: auto;
+  text-align: center;
+  text-decoration: none;
+}
+
+.secundario {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.secundario:hover { border-color: var(--ink); }
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.placa {
+  display: inline-block;
+  margin: 0 0 0.55rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--copper);
+  border-radius: 999px;
+  color: var(--copper);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.resultado-coche {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+}
+
+.resultado-servicio { margin: 0.15rem 0 0; font-weight: 700; }
+
+.cifra-bloque { margin: 1rem 0 0.4rem; }
+
+.cifra-etiqueta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cifra-media {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2.3rem, 5vw, 3.3rem);
+  color: var(--pine);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+
+.cifra-rango {
+  margin: 0.25rem 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.rango { margin: 0.8rem 0 1rem; }
+
+.rango-pista {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--paper-deep), var(--copper-bright));
+}
+
+.rango-marca {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--pine);
+  border: 2px solid #fff;
+  transform: translate(-50%, -50%);
+}
+
+.matriz {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.matriz caption {
+  text-align: left;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.matriz th,
+.matriz td {
+  padding: 0.5rem 0.35rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+.matriz th:first-child,
+.matriz td:first-child { text-align: left; }
+
+.matriz .col-media { background: var(--pine-soft); }
+
+.fila-total th,
+.fila-total td { font-weight: 750; }
+
+.factores-resultado {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1rem 0 0;
+}
+
+.factores-resultado div {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.factores-resultado dt { color: var(--muted); font-size: 0.85rem; }
+.factores-resultado dd { margin: 0; font-weight: 650; }
+
+.aviso-resultado { margin-top: 1rem; }
+
+.bloque-enlace { margin-top: 1rem; }
+.bloque-enlace label { font-weight: 650; }
+
+.ejemplos {
+  margin: 1.15rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.ejemplos a { font-weight: 650; }
+
+.pasos { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.paso {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.8rem;
+  align-items: start;
+}
+
+.paso-num {
+  width: 2.2rem;
+  height: 2.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--header);
+  color: var(--cream);
+  font-family: var(--serif);
+  font-weight: 700;
+}
+
+.formula {
+  margin: 1rem 0;
+  padding: 0.9rem 1rem;
+  background: var(--header);
+  color: var(--cream);
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabla-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.tabla-datos {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  min-width: 36rem;
+}
+
+.tabla-datos caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0.9rem 1rem 0.4rem;
+  font-weight: 650;
+  color: var(--ink-soft);
+}
+
+.tabla-datos th,
+.tabla-datos td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabla-datos th { font-weight: 700; }
+.tabla-compacta { min-width: 0; }
+
+.marcas-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem 1.25rem;
+}
+
+.marcas-lista section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.85rem 1rem 0.4rem;
+}
+
+.marcas-lista ul { margin: 0.35rem 0 0.6rem; padding-left: 1.1rem; }
+.seg { color: var(--muted); }
+
+.consejos { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.7rem; }
+.consejos li { padding-left: 0.25rem; }
+
+.faq-item {
+  border-top: 1px solid var(--line);
+  padding: 0.9rem 0;
+}
+
+.faq-item:last-child { border-bottom: 1px solid var(--line); }
+
+.nota-dominio { font-size: 0.92rem; color: #f0d2bc; }
+
+.site-footer {
+  background: var(--header);
+  color: var(--cream);
+  padding: 2rem 0;
+  margin-top: 1rem;
+}
+
+.site-footer a { color: var(--cream); }
+.pie-grid { display: grid; gap: 1rem; }
+.pie-marca {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+}
+
+abbr { text-decoration: underline dotted; text-underline-offset: 0.15em; }
+
+code {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.92em;
+  background: var(--paper-deep);
+  padding: 0.05em 0.35em;
+  border-radius: 4px;
+}
+
+a { color: var(--copper); }
+.site-footer a:hover,
+.nav-principal a:hover { text-decoration-thickness: 2px; }
+
+@media (max-width: 39.99rem) {
+  .nav-principal { flex-basis: 100%; }
+}
+
+@media (min-width: 40rem) {
+  .fichas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .campos { grid-template-columns: 1fr 1fr; }
+  .primario { width: auto; min-width: 16rem; }
+}
+
+@media (min-width: 62rem) {
+  .calculadora-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
+  .pie-grid { grid-template-columns: 1.4fr 1fr; align-items: start; }
+}
+</style>
+  <!-- jsonld:inicio -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.ejemplo.com/#sitio",
+      "name": "CifraTaller",
+      "url": "https://www.ejemplo.com/",
+      "inLanguage": "es",
+      "description": "Estima el coste de mantenimiento de tu coche: rango mínimo, medio y máximo con piezas y mano de obra, según marca, modelo, año y servicio. Cifras orientativas."
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ejemplo.com/#pagina",
+      "url": "https://www.ejemplo.com/",
+      "name": "Coste de mantenimiento del coche | Calculadora CifraTaller",
+      "description": "Estima el coste de mantenimiento de tu coche: rango mínimo, medio y máximo con piezas y mano de obra, según marca, modelo, año y servicio. Cifras orientativas.",
+      "inLanguage": "es",
+      "dateModified": "2026-12-14",
+      "isPartOf": {
+        "@id": "https://www.ejemplo.com/#sitio"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://www.ejemplo.com/og-imagen.png"
+      },
+      "breadcrumb": {
+        "@id": "https://www.ejemplo.com/#migas"
+      },
+      "mainEntity": {
+        "@id": "https://www.ejemplo.com/#aplicacion"
+      }
+    },
+    {
+      "@type": [
+        "WebApplication",
+        "SoftwareApplication"
+      ],
+      "@id": "https://www.ejemplo.com/#aplicacion",
+      "name": "CifraTaller",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "url": "https://www.ejemplo.com/",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "description": "Estima el coste de mantenimiento de tu coche: rango mínimo, medio y máximo con piezas y mano de obra, según marca, modelo, año y servicio. Cifras orientativas.",
+      "browserRequirements": "Requiere JavaScript para calcular. La guía, los precios base y las preguntas frecuentes se leen sin JavaScript.",
+      "featureList": "Rango mínimo, medio y máximo; desglose de piezas y mano de obra; ajuste por segmento y antigüedad; monedas de ejemplo.",
+      "image": "https://www.ejemplo.com/og-imagen.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ejemplo.com/#migas",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://www.ejemplo.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculadora de mantenimiento",
+          "item": "https://www.ejemplo.com/#calculadora"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Cómo estimar el coste de mantenimiento de un coche",
+      "description": "Pasos para obtener un rango orientativo de mantenimiento con CifraTaller.",
+      "inLanguage": "es",
+      "totalTime": "PT2M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Elige el vehículo",
+          "text": "Elige la marca, el modelo y el año. El modelo depende de la marca. El catálogo asigna a cada modelo un segmento: económico, medio, premium o SUV/pickup.",
+          "url": "https://www.ejemplo.com/#como-funciona"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Elige el servicio",
+          "text": "Elige el servicio. El listado cubre cambio de aceite, frenos y pastillas, neumáticos, batería, filtros, alineación y balanceo, correa de distribución, revisión general previa a la ITV, líquido refrigerante, bujías, amortiguadores y embrague.",
+          "url": "https://www.ejemplo.com/#como-funciona"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Elige la moneda",
+          "text": "Elige la moneda. El euro es la base del catálogo. Dólar y pesos usan un tipo de cambio de ejemplo, no una cotización en tiempo real.",
+          "url": "https://www.ejemplo.com/#como-funciona"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Lee el rango y el desglose",
+          "text": "Pulsa Calcular estimación. Verás el mínimo, la media y el máximo, con piezas y mano de obra por separado. La cifra es orientativa: no es un presupuesto de taller.",
+          "url": "https://www.ejemplo.com/#como-funciona"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Las cifras son un presupuesto de taller?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Son un rango orientativo calculado con un catálogo de precios de ejemplo. Un taller puede cobrar más o menos según el estado del coche, la marca del recambio, la zona y el tiempo real de trabajo. Usa el resultado para comparar órdenes de magnitud, no como una oferta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Los importes incluyen IVA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Los precios base están en euros e incluyen un IVA ilustrativo del 21 %, habitual en España. Si cambias de moneda, solo se aplica el tipo de cambio de ejemplo: no se recalcula el impuesto de otro país. En México, Colombia, Chile u otros lugares la tasa y la tarifa de taller son distintas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué cambia el precio según el año del coche?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El año sirve para estimar la antigüedad: año de referencia del catálogo menos año del vehículo. Un coche muy nuevo se acerca a precios de recambio reciente. Uno más antiguo suele pedir más tiempo de mano de obra y, a veces, piezas menos habituales. El factor no inspecciona tu coche: dos vehículos del mismo año pueden costar distinto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué significa el segmento del vehículo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cada modelo está clasificado como económico, medio, premium o SUV/pickup, y ese segmento multiplica el precio base. Un recambio premium o de un SUV generalista suele costar más que el de un utilitario. Los SUV de marcas premium están en el segmento premium, porque la marca del recambio pesa más que la carrocería. Puedes cambiar la clasificación editando el catálogo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo ver el resultado en otra moneda?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. La moneda por defecto es el euro. En el formulario puedes pasar a dólar estadounidense, peso mexicano, peso colombiano o peso chileno. Los tipos de cambio son de ejemplo, editables en el catálogo, y no son una cotización en tiempo real."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿La preparación para la ITV incluye la tasa de la inspección?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. El servicio de revisión general estima una visita de taller previa: luces, frenos, niveles y una diagnosis sencilla. No incluye la tasa oficial de la ITV ni el equivalente en otros países, como la revisión técnica, la verificación vehicular o la RTO."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cada cuánto conviene hacer estos mantenimientos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En la sección de intervalos hay una orientación general en kilómetros y tiempo. Es una guía divulgativa, no el plan de mantenimiento de tu coche. Manda el manual del fabricante y el uso real: ciudad, remolque, clima o recorridos cortos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Sirve para un híbrido o un eléctrico?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sirve como orden de magnitud del mantenimiento mecánico clásico. No calcula la batería de alta tensión, el inversor ni una revisión específica de eléctrico. En un híbrido, el desgaste de freno suele ser menor. Si tu coche es eléctrico, toma el resultado como una referencia floja y pide presupuesto al taller."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Para qué sirven los parámetros del enlace?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La página lee los parámetros marca, modelo, anio, servicio y moneda, rellena el formulario y, si son válidos, calcula la estimación. Así puedes compartir el enlace de un caso concreto. La dirección canónica que conviene indexar sigue siendo la portada, sin parámetros, para no publicar miles de variantes casi iguales."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- jsonld:fin -->
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap cabecera">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>
+          <span class="brand-name">CifraTaller</span>
+          <span class="brand-kicker">Coste de mantenimiento</span>
+        </span>
+      </a>
+      <nav class="nav-principal" aria-label="Secciones">
+        <ul>
+          <li><a href="#calculadora">Calculadora</a></li>
+          <li><a href="#como-funciona">Cómo se calcula</a></li>
+          <li><a href="#precios-base">Precios base</a></li>
+          <li><a href="#preguntas">Preguntas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <div class="wrap">
+      <nav class="migas" aria-label="Migas de pan">
+        <ol>
+          <li><a href="./">Inicio</a></li>
+          <li aria-current="page">Calculadora de mantenimiento</li>
+        </ol>
+      </nav>
+    </div>
+
+    <section class="hero">
+      <div class="wrap">
+        <p class="kicker">Taller · estimación orientativa</p>
+        <h1><!-- h1:inicio -->Calculadora de coste de mantenimiento del coche<!-- h1:fin --></h1>
+        <p class="lead">Obtén un rango de coste —mínimo, medio y máximo— para el mantenimiento de tu vehículo, con el desglose de piezas y mano de obra. El cálculo se ajusta al segmento del modelo y a la antigüedad, y puedes verlo en euros o en otras monedas de ejemplo.</p>
+        <p class="aviso"><!-- aviso-hero:inicio -->Aviso: estas cifras son estimaciones orientativas calculadas con un catálogo de precios de ejemplo. No son un presupuesto de taller, ni una oferta, ni una tarifa oficial. El coste real depende del estado del vehículo, del recambio, de la zona y de los impuestos.<!-- aviso-hero:fin --></p>
+        <ul class="fichas">
+          <li><strong><!-- num-servicios:inicio -->12<!-- num-servicios:fin --></strong> <span>servicios de mantenimiento</span></li>
+          <li><strong><!-- num-marcas:inicio -->20<!-- num-marcas:fin --></strong> <span>marcas en el catálogo</span></li>
+          <li><strong><!-- num-modelos:inicio -->96<!-- num-modelos:fin --></strong> <span>modelos con segmento</span></li>
+          <li><strong><!-- num-anio-min:inicio -->1995<!-- num-anio-min:fin -->–<!-- num-anio-max:inicio -->2026<!-- num-anio-max:fin --></strong> <span>años que puedes elegir</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="calculadora" class="seccion seccion-calculadora" aria-labelledby="titulo-calculadora">
+      <div class="wrap">
+        <h2 id="titulo-calculadora">Calcula una estimación</h2>
+        <p class="prosa">El segmento (económico, medio, premium o SUV/pickup) lo marca el modelo, no hace falta elegirlo. Los importes salen del catálogo de ejemplo actualizado el <!-- fecha-catalogo:inicio -->14 de diciembre de 2026<!-- fecha-catalogo:fin -->.</p>
+        <noscript>
+          <p class="aviso">La estimación interactiva necesita JavaScript. Sin él puedes leer cómo se calcula, los precios base y las preguntas frecuentes. Si envías el formulario, el enlace guardará la marca y el servicio, pero el rango no se calculará hasta abrir la página con JavaScript.</p>
+        </noscript>
+        <div class="calculadora-grid">
+          <form id="form-calculadora" class="panel-form" method="get" action="" novalidate>
+            <p class="ayuda" id="nota-obligatorios">Los campos marcados con <abbr title="obligatorio">*</abbr> son obligatorios.</p>
+            <div id="errores" role="alert" tabindex="-1" hidden></div>
+            <p id="aviso-parametros" class="aviso" hidden></p>
+            <fieldset>
+              <legend>Datos del vehículo y del servicio</legend>
+              <div class="campos">
+                <div class="campo">
+                  <label for="marca">Marca <abbr title="obligatorio">*</abbr></label>
+                  <select id="marca" name="marca" required aria-required="true" data-ayuda="ayuda-marca" aria-describedby="ayuda-marca">
+                    <option value="">Selecciona una marca</option>
+                    <!-- opciones-marca:inicio -->
+<option value="toyota">Toyota</option>
+            <option value="volkswagen">Volkswagen</option>
+            <option value="seat">SEAT</option>
+            <option value="renault">Renault</option>
+            <option value="dacia">Dacia</option>
+            <option value="ford">Ford</option>
+            <option value="hyundai">Hyundai</option>
+            <option value="kia">Kia</option>
+            <option value="peugeot">Peugeot</option>
+            <option value="citroen">Citroën</option>
+            <option value="nissan">Nissan</option>
+            <option value="honda">Honda</option>
+            <option value="mazda">Mazda</option>
+            <option value="bmw">BMW</option>
+            <option value="mercedes-benz">Mercedes-Benz</option>
+            <option value="audi">Audi</option>
+            <option value="skoda">Škoda</option>
+            <option value="opel">Opel</option>
+            <option value="fiat">Fiat</option>
+            <option value="chevrolet">Chevrolet</option>
+<!-- opciones-marca:fin -->
+                  </select>
+                  <p class="ayuda" id="ayuda-marca">Al elegir marca, el modelo se limita a esa marca.</p>
+                  <p class="error-campo" id="error-marca" hidden></p>
+                </div>
+                <div class="campo">
+                  <label for="modelo">Modelo <abbr title="obligatorio">*</abbr></label>
+                  <select id="modelo" name="modelo" required aria-required="true" data-ayuda="ayuda-modelo" aria-describedby="ayuda-modelo">
+                    <option value="">Selecciona un modelo</option>
+                    <!-- opciones-modelo:inicio -->
+<optgroup label="Toyota" data-marca="toyota">
+              <option value="yaris">Yaris</option>
+              <option value="corolla">Corolla</option>
+              <option value="camry">Camry</option>
+              <option value="prius">Prius</option>
+              <option value="rav4">RAV4</option>
+              <option value="c-hr">C-HR</option>
+              <option value="hilux">Hilux</option>
+              <option value="land-cruiser">Land Cruiser</option>
+            </optgroup>
+            <optgroup label="Volkswagen" data-marca="volkswagen">
+              <option value="polo">Polo</option>
+              <option value="golf">Golf</option>
+              <option value="passat">Passat</option>
+              <option value="t-cross">T-Cross</option>
+              <option value="tiguan">Tiguan</option>
+              <option value="amarok">Amarok</option>
+            </optgroup>
+            <optgroup label="SEAT" data-marca="seat">
+              <option value="ibiza">Ibiza</option>
+              <option value="leon">León</option>
+              <option value="arona">Arona</option>
+              <option value="ateca">Ateca</option>
+              <option value="tarraco">Tarraco</option>
+            </optgroup>
+            <optgroup label="Renault" data-marca="renault">
+              <option value="clio">Clio</option>
+              <option value="megane">Mégane</option>
+              <option value="captur">Captur</option>
+              <option value="austral">Austral</option>
+              <option value="kangoo">Kangoo</option>
+            </optgroup>
+            <optgroup label="Dacia" data-marca="dacia">
+              <option value="sandero">Sandero</option>
+              <option value="duster">Duster</option>
+              <option value="jogger">Jogger</option>
+            </optgroup>
+            <optgroup label="Ford" data-marca="ford">
+              <option value="fiesta">Fiesta</option>
+              <option value="focus">Focus</option>
+              <option value="puma">Puma</option>
+              <option value="kuga">Kuga</option>
+              <option value="ranger">Ranger</option>
+            </optgroup>
+            <optgroup label="Hyundai" data-marca="hyundai">
+              <option value="i20">i20</option>
+              <option value="i30">i30</option>
+              <option value="tucson">Tucson</option>
+              <option value="kona">Kona</option>
+              <option value="santa-fe">Santa Fe</option>
+            </optgroup>
+            <optgroup label="Kia" data-marca="kia">
+              <option value="picanto">Picanto</option>
+              <option value="ceed">Ceed</option>
+              <option value="sportage">Sportage</option>
+              <option value="niro">Niro</option>
+              <option value="sorento">Sorento</option>
+            </optgroup>
+            <optgroup label="Peugeot" data-marca="peugeot">
+              <option value="208">208</option>
+              <option value="308">308</option>
+              <option value="2008">2008</option>
+              <option value="3008">3008</option>
+              <option value="5008">5008</option>
+            </optgroup>
+            <optgroup label="Citroën" data-marca="citroen">
+              <option value="c3">C3</option>
+              <option value="c4">C4</option>
+              <option value="c3-aircross">C3 Aircross</option>
+              <option value="c5-aircross">C5 Aircross</option>
+            </optgroup>
+            <optgroup label="Nissan" data-marca="nissan">
+              <option value="micra">Micra</option>
+              <option value="qashqai">Qashqai</option>
+              <option value="juke">Juke</option>
+              <option value="x-trail">X-Trail</option>
+              <option value="navara">Navara</option>
+            </optgroup>
+            <optgroup label="Honda" data-marca="honda">
+              <option value="jazz">Jazz</option>
+              <option value="civic">Civic</option>
+              <option value="hr-v">HR-V</option>
+              <option value="cr-v">CR-V</option>
+            </optgroup>
+            <optgroup label="Mazda" data-marca="mazda">
+              <option value="mazda2">Mazda2</option>
+              <option value="mazda3">Mazda3</option>
+              <option value="cx-30">CX-30</option>
+              <option value="cx-5">CX-5</option>
+            </optgroup>
+            <optgroup label="BMW" data-marca="bmw">
+              <option value="serie-1">Serie 1</option>
+              <option value="serie-3">Serie 3</option>
+              <option value="x1">X1</option>
+              <option value="x3">X3</option>
+              <option value="x5">X5</option>
+            </optgroup>
+            <optgroup label="Mercedes-Benz" data-marca="mercedes-benz">
+              <option value="clase-a">Clase A</option>
+              <option value="clase-c">Clase C</option>
+              <option value="clase-e">Clase E</option>
+              <option value="gla">GLA</option>
+              <option value="glc">GLC</option>
+            </optgroup>
+            <optgroup label="Audi" data-marca="audi">
+              <option value="a1">A1</option>
+              <option value="a3">A3</option>
+              <option value="a4">A4</option>
+              <option value="q3">Q3</option>
+              <option value="q5">Q5</option>
+            </optgroup>
+            <optgroup label="Škoda" data-marca="skoda">
+              <option value="fabia">Fabia</option>
+              <option value="octavia">Octavia</option>
+              <option value="kamiq">Kamiq</option>
+              <option value="kodiaq">Kodiaq</option>
+            </optgroup>
+            <optgroup label="Opel" data-marca="opel">
+              <option value="corsa">Corsa</option>
+              <option value="astra">Astra</option>
+              <option value="mokka">Mokka</option>
+              <option value="grandland">Grandland</option>
+            </optgroup>
+            <optgroup label="Fiat" data-marca="fiat">
+              <option value="panda">Panda</option>
+              <option value="500">500</option>
+              <option value="tipo">Tipo</option>
+              <option value="500x">500X</option>
+            </optgroup>
+            <optgroup label="Chevrolet" data-marca="chevrolet">
+              <option value="spark">Spark</option>
+              <option value="onix">Onix</option>
+              <option value="aveo">Aveo</option>
+              <option value="tracker">Tracker</option>
+              <option value="silverado">Silverado</option>
+            </optgroup>
+<!-- opciones-modelo:fin -->
+                  </select>
+                  <p class="ayuda" id="ayuda-modelo">Cada modelo lleva ya asignado su segmento.</p>
+                  <p class="error-campo" id="error-modelo" hidden></p>
+                </div>
+                <div class="campo">
+                  <label for="anio">Año <abbr title="obligatorio">*</abbr></label>
+                  <select id="anio" name="anio" required aria-required="true" data-ayuda="ayuda-anio" aria-describedby="ayuda-anio">
+                    <option value="">Selecciona un año</option>
+                    <!-- opciones-anio:inicio -->
+<option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+            <option value="2020">2020</option>
+            <option value="2019">2019</option>
+            <option value="2018">2018</option>
+            <option value="2017">2017</option>
+            <option value="2016">2016</option>
+            <option value="2015">2015</option>
+            <option value="2014">2014</option>
+            <option value="2013">2013</option>
+            <option value="2012">2012</option>
+            <option value="2011">2011</option>
+            <option value="2010">2010</option>
+            <option value="2009">2009</option>
+            <option value="2008">2008</option>
+            <option value="2007">2007</option>
+            <option value="2006">2006</option>
+            <option value="2005">2005</option>
+            <option value="2004">2004</option>
+            <option value="2003">2003</option>
+            <option value="2002">2002</option>
+            <option value="2001">2001</option>
+            <option value="2000">2000</option>
+            <option value="1999">1999</option>
+            <option value="1998">1998</option>
+            <option value="1997">1997</option>
+            <option value="1996">1996</option>
+            <option value="1995">1995</option>
+<!-- opciones-anio:fin -->
+                  </select>
+                  <p class="ayuda" id="ayuda-anio">Del <!-- num-anio-min:inicio -->1995<!-- num-anio-min:fin --> al <!-- num-anio-max:inicio -->2026<!-- num-anio-max:fin -->. La antigüedad se mide contra <!-- num-anio-ref:inicio -->2026<!-- num-anio-ref:fin -->, el año de referencia del catálogo.</p>
+                  <p class="error-campo" id="error-anio" hidden></p>
+                </div>
+                <div class="campo">
+                  <label for="servicio">Servicio <abbr title="obligatorio">*</abbr></label>
+                  <select id="servicio" name="servicio" required aria-required="true" data-ayuda="ayuda-servicio" aria-describedby="ayuda-servicio">
+                    <option value="">Selecciona un servicio</option>
+                    <!-- opciones-servicio:inicio -->
+<option value="aceite">Cambio de aceite</option>
+            <option value="frenos">Frenos y pastillas</option>
+            <option value="neumaticos">Neumáticos</option>
+            <option value="bateria">Batería</option>
+            <option value="filtros">Filtros (aire, combustible y habitáculo)</option>
+            <option value="alineacion">Alineación y balanceo</option>
+            <option value="distribucion">Correa de distribución</option>
+            <option value="revision">Revisión general y preparación para la ITV</option>
+            <option value="refrigerante">Líquido refrigerante</option>
+            <option value="bujias">Bujías</option>
+            <option value="amortiguadores">Amortiguadores</option>
+            <option value="embrague">Kit de embrague</option>
+<!-- opciones-servicio:fin -->
+                  </select>
+                  <p class="ayuda" id="ayuda-servicio">El rango de cada servicio ya separa piezas y mano de obra.</p>
+                  <p class="error-campo" id="error-servicio" hidden></p>
+                </div>
+                <div class="campo">
+                  <label for="moneda">Moneda</label>
+                  <select id="moneda" name="moneda" data-ayuda="ayuda-moneda" aria-describedby="ayuda-moneda">
+                    <!-- opciones-moneda:inicio -->
+<option value="EUR" selected>Euro (EUR)</option>
+            <option value="USD">Dólar estadounidense (USD)</option>
+            <option value="MXN">Peso mexicano (MXN)</option>
+            <option value="COP">Peso colombiano (COP)</option>
+            <option value="CLP">Peso chileno (CLP)</option>
+<!-- opciones-moneda:fin -->
+                  </select>
+                  <p class="ayuda" id="ayuda-moneda">El euro es la base. El resto usa un tipo de cambio de ejemplo, no una cotización del día.</p>
+                  <p class="error-campo" id="error-moneda" hidden></p>
+                </div>
+              </div>
+            </fieldset>
+            <div class="acciones">
+              <button type="submit" id="calcular" class="primario">Calcular estimación</button>
+            </div>
+            <p id="estado-carga" class="ayuda" role="status">Cargando el catálogo de precios de ejemplo…</p>
+          </form>
+
+          <section id="resultado" class="panel-resultado" aria-labelledby="titulo-resultado">
+            <h3 id="titulo-resultado" tabindex="-1">Resultado de la estimación</h3>
+            <p id="resultado-vivo" aria-live="polite" aria-atomic="true">Aún no hay una estimación. Completa marca, modelo, año y servicio, y pulsa Calcular estimación.</p>
+            <div id="resultado-detalle"></div>
+            <p class="aviso aviso-resultado"><!-- aviso-resultado:inicio -->Aviso: estas cifras son estimaciones orientativas calculadas con un catálogo de precios de ejemplo. No son un presupuesto de taller, ni una oferta, ni una tarifa oficial. El coste real depende del estado del vehículo, del recambio, de la zona y de los impuestos.<!-- aviso-resultado:fin --></p>
+            <div id="bloque-enlace" class="bloque-enlace" hidden>
+              <button type="button" id="copiar-enlace" class="secundario" disabled>Copiar enlace de esta estimación</button>
+              <p id="enlace-estado" class="ayuda" aria-live="polite"></p>
+              <label for="enlace-compartible">Enlace para compartir</label>
+              <input id="enlace-compartible" type="text" readonly spellcheck="false" value="">
+            </div>
+          </section>
+        </div>
+        <h3>Abre un ejemplo ya relleno</h3>
+        <ul class="ejemplos">
+          <li><a href="?marca=toyota&amp;modelo=corolla&amp;anio=2018&amp;servicio=aceite">Toyota Corolla 2018, cambio de aceite</a></li>
+          <li><a href="?marca=volkswagen&amp;modelo=golf&amp;anio=2016&amp;servicio=frenos">Volkswagen Golf 2016, frenos y pastillas</a></li>
+          <li><a href="?marca=seat&amp;modelo=leon&amp;anio=2014&amp;servicio=distribucion">SEAT León 2014, correa de distribución</a></li>
+          <li><a href="?marca=nissan&amp;modelo=qashqai&amp;anio=2020&amp;servicio=neumaticos&amp;moneda=MXN">Nissan Qashqai 2020, neumáticos en pesos mexicanos</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="seccion" aria-labelledby="titulo-como">
+      <div class="wrap prosa">
+        <h2 id="titulo-como"><!-- titulo-como:inicio -->Cómo estimar el coste de mantenimiento de un coche<!-- titulo-como:fin --></h2>
+        <p>CifraTaller no consulta un taller ni el historial de tu coche. Parte de un precio base de ejemplo para un vehículo de segmento medio y lo multiplica por dos factores que sí dependen de lo que eliges: el segmento del modelo y la antigüedad. Después convierte el resultado a la moneda elegida y redondea cada importe al entero.</p>
+        <p class="formula">Importe estimado = redondeo(precio base × factor de segmento × factor de antigüedad × tipo de cambio). El total de cada columna suma las piezas y la mano de obra ya redondeadas.</p>
+        <ol class="pasos">
+          <!-- pasos:inicio -->
+<li class="paso">
+          <span class="paso-num" aria-hidden="true">1</span>
+          <div>
+            <h3>Elige el vehículo</h3>
+            <p>Elige la marca, el modelo y el año. El modelo depende de la marca. El catálogo asigna a cada modelo un segmento: económico, medio, premium o SUV/pickup.</p>
+          </div>
+        </li>
+        <li class="paso">
+          <span class="paso-num" aria-hidden="true">2</span>
+          <div>
+            <h3>Elige el servicio</h3>
+            <p>Elige el servicio. El listado cubre cambio de aceite, frenos y pastillas, neumáticos, batería, filtros, alineación y balanceo, correa de distribución, revisión general previa a la ITV, líquido refrigerante, bujías, amortiguadores y embrague.</p>
+          </div>
+        </li>
+        <li class="paso">
+          <span class="paso-num" aria-hidden="true">3</span>
+          <div>
+            <h3>Elige la moneda</h3>
+            <p>Elige la moneda. El euro es la base del catálogo. Dólar y pesos usan un tipo de cambio de ejemplo, no una cotización en tiempo real.</p>
+          </div>
+        </li>
+        <li class="paso">
+          <span class="paso-num" aria-hidden="true">4</span>
+          <div>
+            <h3>Lee el rango y el desglose</h3>
+            <p>Pulsa Calcular estimación. Verás el mínimo, la media y el máximo, con piezas y mano de obra por separado. La cifra es orientativa: no es un presupuesto de taller.</p>
+          </div>
+        </li>
+<!-- pasos:fin -->
+        </ol>
+        <div id="ejemplo">
+          <!-- ejemplo-calculo:inicio -->
+<p>Ejemplo con este catálogo: un Toyota Corolla de 2018 (segmento Medio, factor 1,00; 8 años, banda 4 a 8 años, factor 1,00) en un cambio de aceite queda en una media de 96 €, con un mínimo de 54 € y un máximo de 165 €. Esa media se reparte en 58 € de piezas y 38 € de mano de obra. Con factores 1,00 el redondeo no altera el precio base.</p>
+        <p>El mismo cambio de aceite en un BMW Serie 3 de 2011 (segmento Premium, factor 1,72; 15 años, factor 1,32) sube a una media de 218 € (132 € de piezas y 86 € de mano de obra). La diferencia sale de los factores de segmento y antigüedad aplicados al mismo precio base.</p>
+<!-- ejemplo-calculo:fin -->
+        </div>
+        <p>El cálculo ocurre en tu navegador, con el catálogo que se descarga junto a la página. No pedimos matrícula, nombre ni correo. Sin JavaScript la guía sigue siendo legible; el rango numérico, no.</p>
+      </div>
+    </section>
+
+    <section id="factores" class="seccion" aria-labelledby="titulo-factores">
+      <div class="wrap">
+        <h2 id="titulo-factores">Qué hace variar el precio</h2>
+        <div class="prosa">
+          <h3>Segmento</h3>
+          <p>No todos los recambios cuestan lo mismo. Un utilitario y un premium comparten el mismo precio base en el catálogo, y el factor del segmento abre o cierra esa cifra. Los SUV y pickup generalistas tienen su propio factor. Un SUV de marca premium (un X5, un Q5, un GLC o un Land Cruiser) está en premium: la marca del recambio pesa más que la carrocería.</p>
+        </div>
+        <div class="tabla-scroll">
+          <table class="tabla-datos tabla-compacta">
+            <caption>Factores de segmento del catálogo de ejemplo. 1,00 es la referencia.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Segmento</th>
+                <th scope="col">Factor</th>
+                <th scope="col">Cuándo se aplica</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- tabla-segmentos:inicio -->
+<tr>
+            <th scope="row">Económico</th>
+            <td>0,82</td>
+            <td>Utilitarios y urbanos con recambio asequible.</td>
+          </tr>
+          <tr>
+            <th scope="row">Medio</th>
+            <td>1,00</td>
+            <td>Referencia del catálogo: compactos y berlinas generalistas.</td>
+          </tr>
+          <tr>
+            <th scope="row">Premium</th>
+            <td>1,72</td>
+            <td>Marcas con recambio y mano de obra más caros. Incluye los SUV de marca premium.</td>
+          </tr>
+          <tr>
+            <th scope="row">SUV / pickup</th>
+            <td>1,28</td>
+            <td>SUV, crossover y pickup de marcas generalistas.</td>
+          </tr>
+<!-- tabla-segmentos:fin -->
+            </tbody>
+          </table>
+        </div>
+        <div class="prosa">
+          <h3>Antigüedad</h3>
+          <p>La edad es el año de referencia del catálogo menos el año del vehículo. No miramos si el coche ha hecho 20.000 o 200.000 kilómetros: el factor solo representa que, con los años, la mano de obra suele alargarse y algunas piezas escasean. Un coche nuevo no sale siempre más barato, porque el recambio reciente también empuja el precio hacia arriba.</p>
+        </div>
+        <div class="tabla-scroll">
+          <table class="tabla-datos tabla-compacta">
+            <caption>Factores de antigüedad. Se aplican además del segmento.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Antigüedad</th>
+                <th scope="col">Factor</th>
+                <th scope="col">Qué representa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- tabla-antiguedad:inicio -->
+<tr>
+            <th scope="row">0 a 3 años</th>
+            <td>1,08</td>
+            <td>Recambio reciente. El factor acerca el precio a una pieza nueva; no inspecciona el coche.</td>
+          </tr>
+          <tr>
+            <th scope="row">4 a 8 años</th>
+            <td>1,00</td>
+            <td>Banda de referencia del catálogo de ejemplo.</td>
+          </tr>
+          <tr>
+            <th scope="row">9 a 14 años</th>
+            <td>1,15</td>
+            <td>Suele aumentar el tiempo de mano de obra.</td>
+          </tr>
+          <tr>
+            <th scope="row">15 a 20 años</th>
+            <td>1,32</td>
+            <td>Más desmontaje y piezas menos habituales.</td>
+          </tr>
+          <tr>
+            <th scope="row">21 años o más</th>
+            <td>1,48</td>
+            <td>Mayor incertidumbre. El factor abre el rango; no predice una avería.</td>
+          </tr>
+<!-- tabla-antiguedad:fin -->
+            </tbody>
+          </table>
+        </div>
+        <div class="prosa">
+          <h3>Moneda y tipo de cambio</h3>
+          <p>Los precios base están pensados como referencia en euros, con un IVA ilustrativo del 21 %. Dólar estadounidense, peso mexicano, peso colombiano y peso chileno se obtienen multiplicando por un tipo de cambio fijo de ejemplo. No es el cambio del día y no adapta el impuesto local. Si quieres otra moneda, añádela en <code>data/precios.json</code>.</p>
+          <h3>Lo que esta guía no tiene en cuenta</h3>
+          <p>No distingue gasolina, diésel, híbrido o eléctrico. No sabe si el motor lleva correa o cadena, ni si el embrague arrastra un volante bimasa. No suma la tasa de la ITV ni el desplazamiento del taller. Tampoco baja el precio porque vivas en una ciudad más barata o lo sube por una isla. Por eso el resultado es un rango y no una cifra única: el mínimo y el máximo dejan sitio a esa incertidumbre.</p>
+          <p>La batería del formulario es la de arranque de 12 V. La batería de alta tensión de un híbrido o un eléctrico queda fuera. En un diésel, las bujías no aplican: el equivalente habitual son los calentadores.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="precios-base" class="seccion" aria-labelledby="titulo-precios">
+      <div class="wrap">
+        <h2 id="titulo-precios">Precios base de ejemplo</h2>
+        <p class="prosa">Estos importes son el punto de partida, en euros, para un coche de segmento medio y antes de aplicar antigüedad y tipo de cambio. El orden dentro de cada celda es mínimo / media / máximo. El catálogo completo, fácil de editar, está en <code>data/precios.json</code>.</p>
+        <p class="aviso"><!-- aviso-tabla:inicio -->Aviso: estas cifras son estimaciones orientativas calculadas con un catálogo de precios de ejemplo. No son un presupuesto de taller, ni una oferta, ni una tarifa oficial. El coste real depende del estado del vehículo, del recambio, de la zona y de los impuestos.<!-- aviso-tabla:fin --></p>
+        <div class="tabla-scroll">
+          <table class="tabla-datos">
+            <caption>Catálogo de ejemplo actualizado el <!-- fecha-catalogo:inicio -->14 de diciembre de 2026<!-- fecha-catalogo:fin -->. Importes base en euros.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Servicio</th>
+                <th scope="col">Piezas (mín. / media / máx.)</th>
+                <th scope="col">Mano de obra (mín. / media / máx.)</th>
+                <th scope="col">Qué incluye el precio de ejemplo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- tabla-servicios:inicio -->
+<tr>
+            <th scope="row">Cambio de aceite</th>
+            <td>32 € / 58 € / 105 €</td>
+            <td>22 € / 38 € / 60 €</td>
+            <td>Aceite según una especificación habitual del segmento y filtro de aceite. No incluye otros fluidos.</td>
+          </tr>
+          <tr>
+            <th scope="row">Frenos y pastillas</th>
+            <td>40 € / 130 € / 310 €</td>
+            <td>45 € / 85 € / 160 €</td>
+            <td>El mínimo cubre pastillas de un eje. La media y el máximo abren el rango hasta discos y sensores habituales.</td>
+          </tr>
+          <tr>
+            <th scope="row">Neumáticos</th>
+            <td>240 € / 420 € / 780 €</td>
+            <td>48 € / 80 € / 130 €</td>
+            <td>Cuatro cubiertas de medida habitual, montaje, válvula y equilibrado. No incluye llantas ni alineación.</td>
+          </tr>
+          <tr>
+            <th scope="row">Batería</th>
+            <td>65 € / 125 € / 240 €</td>
+            <td>18 € / 32 € / 55 €</td>
+            <td>Batería de arranque y sustitución. No incluye batería híbrida ni de coche eléctrico.</td>
+          </tr>
+          <tr>
+            <th scope="row">Filtros (aire, combustible y habitáculo)</th>
+            <td>28 € / 62 € / 130 €</td>
+            <td>22 € / 42 € / 85 €</td>
+            <td>Filtro de aire, de habitáculo y de combustible. En algunos motores el de combustible es de por vida y el rango bajo lo refleja.</td>
+          </tr>
+          <tr>
+            <th scope="row">Alineación y balanceo</th>
+            <td>0 € / 8 € / 20 €</td>
+            <td>32 € / 55 € / 95 €</td>
+            <td>Alineación y balanceo. Las piezas del mínimo son cero porque el trabajo es casi todo mano de obra; el máximo deja margen a contrapesas.</td>
+          </tr>
+          <tr>
+            <th scope="row">Correa de distribución</th>
+            <td>140 € / 310 € / 620 €</td>
+            <td>200 € / 360 € / 580 €</td>
+            <td>Kit de correa y tensores. El máximo incluye bomba de agua, un emparejamiento habitual. Si tu motor lleva cadena, este precio no sirve: pide presupuesto aparte.</td>
+          </tr>
+          <tr>
+            <th scope="row">Revisión general y preparación para la ITV</th>
+            <td>18 € / 48 € / 130 €</td>
+            <td>45 € / 75 € / 140 €</td>
+            <td>Inspección, diagnosis sencilla y pequeños consumibles. La ITV es la Inspección Técnica de Vehículos en España; en otros países equivale a la revisión técnica, la verificación o la RTO. No incluye la tasa oficial.</td>
+          </tr>
+          <tr>
+            <th scope="row">Líquido refrigerante</th>
+            <td>18 € / 35 € / 70 €</td>
+            <td>28 € / 45 € / 80 €</td>
+            <td>Líquido refrigerante y purga. No incluye radiador, bomba ni termostato.</td>
+          </tr>
+          <tr>
+            <th scope="row">Bujías</th>
+            <td>24 € / 52 € / 150 €</td>
+            <td>28 € / 50 € / 110 €</td>
+            <td>Juego de bujías. No equivale a calentadores de diésel: si tu motor es diésel, pide ese presupuesto aparte.</td>
+          </tr>
+          <tr>
+            <th scope="row">Amortiguadores</th>
+            <td>90 € / 190 € / 450 €</td>
+            <td>80 € / 130 € / 220 €</td>
+            <td>Dos amortiguadores de un eje. El mínimo no incluye copelas ni topes; el máximo deja margen a ese material.</td>
+          </tr>
+          <tr>
+            <th scope="row">Kit de embrague</th>
+            <td>180 € / 360 € / 720 €</td>
+            <td>220 € / 400 € / 680 €</td>
+            <td>Kit de embrague. No incluye volante bimasa: si hay que cambiarlo, el máximo de esta guía se queda corto.</td>
+          </tr>
+<!-- tabla-servicios:fin -->
+            </tbody>
+          </table>
+        </div>
+        <p class="ayuda">Si la tabla no cabe en la pantalla, desplázala de lado. Los encabezados de cada columna siguen visibles en la primera fila.</p>
+      </div>
+    </section>
+
+    <section id="intervalos" class="seccion" aria-labelledby="titulo-intervalos">
+      <div class="wrap">
+        <h2 id="titulo-intervalos">Cada cuánto se suele hacer cada servicio</h2>
+        <p class="prosa">Orientación general para ordenar el mantenimiento, no el plan de tu coche. El manual del fabricante y el uso real mandan más que esta tabla: ciudad, remolque, polvo, recorridos cortos y clima cambian los plazos.</p>
+        <div class="tabla-scroll">
+          <table class="tabla-datos tabla-compacta">
+            <caption>Intervalos divulgativos. Confírmalos en el manual de tu vehículo.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Servicio</th>
+                <th scope="col">Orientación habitual</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- tabla-periodicidad:inicio -->
+<tr>
+            <th scope="row">Cambio de aceite</th>
+            <td>Cada 10.000 a 15.000 km o cada 12 meses, lo que antes ocurra.</td>
+          </tr>
+          <tr>
+            <th scope="row">Frenos y pastillas</th>
+            <td>Sin intervalo fijo. Conviene revisarlas en cada cambio de aceite y sustituirlas según desgaste.</td>
+          </tr>
+          <tr>
+            <th scope="row">Neumáticos</th>
+            <td>Al llegar al testigo o por debajo de 1,6 mm. Revisa la presión cada mes.</td>
+          </tr>
+          <tr>
+            <th scope="row">Batería</th>
+            <td>Suele durar de 4 a 6 años. Antes, si el arranque se vuelve lento.</td>
+          </tr>
+          <tr>
+            <th scope="row">Filtros (aire, combustible y habitáculo)</th>
+            <td>Aire y habitáculo cada 15.000 a 30.000 km. Combustible, según el fabricante.</td>
+          </tr>
+          <tr>
+            <th scope="row">Alineación y balanceo</th>
+            <td>Tras un golpe, un bordillazo o si el desgaste de la banda es irregular.</td>
+          </tr>
+          <tr>
+            <th scope="row">Correa de distribución</th>
+            <td>Según el fabricante, a menudo entre 60.000 y 160.000 km, o entre 5 y 10 años.</td>
+          </tr>
+          <tr>
+            <th scope="row">Revisión general y preparación para la ITV</th>
+            <td>La periodicidad legal depende del país y de la edad del vehículo. La revisión de taller puede hacerse cada año.</td>
+          </tr>
+          <tr>
+            <th scope="row">Líquido refrigerante</th>
+            <td>Cada 2 a 5 años, o antes si el nivel baja sin una causa clara.</td>
+          </tr>
+          <tr>
+            <th scope="row">Bujías</th>
+            <td>Cada 30.000 a 120.000 km, según sean convencionales o de larga duración.</td>
+          </tr>
+          <tr>
+            <th scope="row">Amortiguadores</th>
+            <td>Revisión a partir de unos 80.000 km, o antes si el coche rebota o se tumba en curva.</td>
+          </tr>
+          <tr>
+            <th scope="row">Kit de embrague</th>
+            <td>Sin intervalo fijo. Depende del uso: ciudad, remolque y habitillo de embragar acortan la vida.</td>
+          </tr>
+<!-- tabla-periodicidad:fin -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="modelos-incluidos" class="seccion" aria-labelledby="titulo-modelos">
+      <div class="wrap">
+        <h2 id="titulo-modelos">Modelos incluidos en el catálogo de ejemplo</h2>
+        <p class="prosa">Si no aparece el tuyo, se añade en <code>data/vehiculos.json</code> con un identificador estable y un segmento. La lista de abajo es la misma que usa la calculadora.</p>
+        <div class="marcas-lista">
+          <!-- lista-modelos:inicio -->
+<section>
+          <h3>Toyota</h3>
+          <ul>
+            <li>Yaris <span class="seg">Económico</span></li>
+            <li>Corolla <span class="seg">Medio</span></li>
+            <li>Camry <span class="seg">Medio</span></li>
+            <li>Prius <span class="seg">Medio</span></li>
+            <li>RAV4 <span class="seg">SUV / pickup</span></li>
+            <li>C-HR <span class="seg">SUV / pickup</span></li>
+            <li>Hilux <span class="seg">SUV / pickup</span></li>
+            <li>Land Cruiser <span class="seg">Premium</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Volkswagen</h3>
+          <ul>
+            <li>Polo <span class="seg">Económico</span></li>
+            <li>Golf <span class="seg">Medio</span></li>
+            <li>Passat <span class="seg">Medio</span></li>
+            <li>T-Cross <span class="seg">SUV / pickup</span></li>
+            <li>Tiguan <span class="seg">SUV / pickup</span></li>
+            <li>Amarok <span class="seg">SUV / pickup</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>SEAT</h3>
+          <ul>
+            <li>Ibiza <span class="seg">Económico</span></li>
+            <li>León <span class="seg">Medio</span></li>
+            <li>Arona <span class="seg">SUV / pickup</span></li>
+            <li>Ateca <span class="seg">SUV / pickup</span></li>
+            <li>Tarraco <span class="seg">SUV / pickup</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Renault</h3>
+          <ul>
+            <li>Clio <span class="seg">Económico</span></li>
+            <li>Mégane <span class="seg">Medio</span></li>
+            <li>Captur <span class="seg">SUV / pickup</span></li>
+            <li>Austral <span class="seg">SUV / pickup</span></li>
+            <li>Kangoo <span class="seg">Económico</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Dacia</h3>
+          <ul>
+            <li>Sandero <span class="seg">Económico</span></li>
+            <li>Duster <span class="seg">SUV / pickup</span></li>
+            <li>Jogger <span class="seg">Económico</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Ford</h3>
+          <ul>
+            <li>Fiesta <span class="seg">Económico</span></li>
+            <li>Focus <span class="seg">Medio</span></li>
+            <li>Puma <span class="seg">SUV / pickup</span></li>
+            <li>Kuga <span class="seg">SUV / pickup</span></li>
+            <li>Ranger <span class="seg">SUV / pickup</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Hyundai</h3>
+          <ul>
+            <li>i20 <span class="seg">Económico</span></li>
+            <li>i30 <span class="seg">Medio</span></li>
+            <li>Tucson <span class="seg">SUV / pickup</span></li>
+            <li>Kona <span class="seg">SUV / pickup</span></li>
+            <li>Santa Fe <span class="seg">SUV / pickup</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Kia</h3>
+          <ul>
+            <li>Picanto <span class="seg">Económico</span></li>
+            <li>Ceed <span class="seg">Medio</span></li>
+            <li>Sportage <span class="seg">SUV / pickup</span></li>
+            <li>Niro <span class="seg">Medio</span></li>
+            <li>Sorento <span class="seg">SUV / pickup</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Peugeot</h3>
+          <ul>
+            <li>208 <span class="seg">Económico</span></li>
+            <li>308 <span class="seg">Medio</span></li>
+            <li>2008 <span class="seg">SUV / pickup</span></li>
+            <li>3008 <span class="seg">SUV / pickup</span></li>
+            <li>5008 <span class="seg">SUV / pickup</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Citroën</h3>
+          <ul>
+            <li>C3 <span class="seg">Económico</span></li>
+            <li>C4 <span class="seg">Medio</span></li>
+            <li>C3 Aircross <span class="seg">SUV / pickup</span></li>
+            <li>C5 Aircross <span class="seg">SUV / pickup</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Nissan</h3>
+          <ul>
+            <li>Micra <span class="seg">Económico</span></li>
+            <li>Qashqai <span class="seg">SUV / pickup</span></li>
+            <li>Juke <span class="seg">SUV / pickup</span></li>
+            <li>X-Trail <span class="seg">SUV / pickup</span></li>
+            <li>Navara <span class="seg">SUV / pickup</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Honda</h3>
+          <ul>
+            <li>Jazz <span class="seg">Económico</span></li>
+            <li>Civic <span class="seg">Medio</span></li>
+            <li>HR-V <span class="seg">SUV / pickup</span></li>
+            <li>CR-V <span class="seg">SUV / pickup</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Mazda</h3>
+          <ul>
+            <li>Mazda2 <span class="seg">Económico</span></li>
+            <li>Mazda3 <span class="seg">Medio</span></li>
+            <li>CX-30 <span class="seg">SUV / pickup</span></li>
+            <li>CX-5 <span class="seg">SUV / pickup</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>BMW</h3>
+          <ul>
+            <li>Serie 1 <span class="seg">Premium</span></li>
+            <li>Serie 3 <span class="seg">Premium</span></li>
+            <li>X1 <span class="seg">Premium</span></li>
+            <li>X3 <span class="seg">Premium</span></li>
+            <li>X5 <span class="seg">Premium</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Mercedes-Benz</h3>
+          <ul>
+            <li>Clase A <span class="seg">Premium</span></li>
+            <li>Clase C <span class="seg">Premium</span></li>
+            <li>Clase E <span class="seg">Premium</span></li>
+            <li>GLA <span class="seg">Premium</span></li>
+            <li>GLC <span class="seg">Premium</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Audi</h3>
+          <ul>
+            <li>A1 <span class="seg">Premium</span></li>
+            <li>A3 <span class="seg">Premium</span></li>
+            <li>A4 <span class="seg">Premium</span></li>
+            <li>Q3 <span class="seg">Premium</span></li>
+            <li>Q5 <span class="seg">Premium</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Škoda</h3>
+          <ul>
+            <li>Fabia <span class="seg">Económico</span></li>
+            <li>Octavia <span class="seg">Medio</span></li>
+            <li>Kamiq <span class="seg">SUV / pickup</span></li>
+            <li>Kodiaq <span class="seg">SUV / pickup</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Opel</h3>
+          <ul>
+            <li>Corsa <span class="seg">Económico</span></li>
+            <li>Astra <span class="seg">Medio</span></li>
+            <li>Mokka <span class="seg">SUV / pickup</span></li>
+            <li>Grandland <span class="seg">SUV / pickup</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Fiat</h3>
+          <ul>
+            <li>Panda <span class="seg">Económico</span></li>
+            <li>500 <span class="seg">Económico</span></li>
+            <li>Tipo <span class="seg">Medio</span></li>
+            <li>500X <span class="seg">SUV / pickup</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Chevrolet</h3>
+          <ul>
+            <li>Spark <span class="seg">Económico</span></li>
+            <li>Onix <span class="seg">Económico</span></li>
+            <li>Aveo <span class="seg">Económico</span></li>
+            <li>Tracker <span class="seg">SUV / pickup</span></li>
+            <li>Silverado <span class="seg">SUV / pickup</span></li>
+          </ul>
+        </section>
+<!-- lista-modelos:fin -->
+        </div>
+      </div>
+    </section>
+
+    <section id="consejos" class="seccion" aria-labelledby="titulo-consejos">
+      <div class="wrap prosa">
+        <h2 id="titulo-consejos">Consejos para no llevarte sorpresas en el taller</h2>
+        <ol class="consejos">
+          <li>Pide el presupuesto desglosado en piezas y mano de obra, y pregunta si el recambio es original, equivalente o de la marca del componente.</li>
+          <li>Agrupa el aceite, los filtros y una revisión visual de frenos en la misma visita: parte de la mano de obra se solapa.</li>
+          <li>Anota fecha, kilómetros y precio de cada intervención. Sirve para el próximo presupuesto y para explicar el historial si vendes el coche.</li>
+          <li>La correa de distribución no avisa antes de romperse. Si desconoces el último cambio y el coche ya pasó el intervalo del manual, prioriza ese presupuesto frente a detalles estéticos.</li>
+          <li>En neumáticos, compara el precio montado y equilibrado, no solo la cubierta. Una goma barata con mala nota en mojado puede salir cara.</li>
+          <li>Antes de la ITV, o de la revisión técnica de tu país, revisa luces, escobillas, testigos del cuadro y niveles. Muchos rechazos son por fallos menores.</li>
+          <li>Un precio muy por debajo del mínimo de esta guía a veces deja fuera los discos, la tornillería o el impuesto. Pregunta qué no está incluido.</li>
+          <li>Un ruido, un testigo encendido o una fuga no se resuelven con un promedio. Esta página no diagnostica: para eso hace falta el coche delante de un taller.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="preguntas" class="seccion" aria-labelledby="titulo-preguntas">
+      <div class="wrap">
+        <h2 id="titulo-preguntas">Preguntas frecuentes</h2>
+        <p class="prosa">Respuestas cortas sobre el alcance de las cifras. El mismo texto está marcado como datos estructurados para los buscadores.</p>
+        <!-- faq:inicio -->
+<article class="faq-item">
+        <h3>¿Las cifras son un presupuesto de taller?</h3>
+        <p>No. Son un rango orientativo calculado con un catálogo de precios de ejemplo. Un taller puede cobrar más o menos según el estado del coche, la marca del recambio, la zona y el tiempo real de trabajo. Usa el resultado para comparar órdenes de magnitud, no como una oferta.</p>
+      </article>
+      <article class="faq-item">
+        <h3>¿Los importes incluyen IVA?</h3>
+        <p>Los precios base están en euros e incluyen un IVA ilustrativo del 21 %, habitual en España. Si cambias de moneda, solo se aplica el tipo de cambio de ejemplo: no se recalcula el impuesto de otro país. En México, Colombia, Chile u otros lugares la tasa y la tarifa de taller son distintas.</p>
+      </article>
+      <article class="faq-item">
+        <h3>¿Por qué cambia el precio según el año del coche?</h3>
+        <p>El año sirve para estimar la antigüedad: año de referencia del catálogo menos año del vehículo. Un coche muy nuevo se acerca a precios de recambio reciente. Uno más antiguo suele pedir más tiempo de mano de obra y, a veces, piezas menos habituales. El factor no inspecciona tu coche: dos vehículos del mismo año pueden costar distinto.</p>
+      </article>
+      <article class="faq-item">
+        <h3>¿Qué significa el segmento del vehículo?</h3>
+        <p>Cada modelo está clasificado como económico, medio, premium o SUV/pickup, y ese segmento multiplica el precio base. Un recambio premium o de un SUV generalista suele costar más que el de un utilitario. Los SUV de marcas premium están en el segmento premium, porque la marca del recambio pesa más que la carrocería. Puedes cambiar la clasificación editando el catálogo.</p>
+      </article>
+      <article class="faq-item">
+        <h3>¿Puedo ver el resultado en otra moneda?</h3>
+        <p>Sí. La moneda por defecto es el euro. En el formulario puedes pasar a dólar estadounidense, peso mexicano, peso colombiano o peso chileno. Los tipos de cambio son de ejemplo, editables en el catálogo, y no son una cotización en tiempo real.</p>
+      </article>
+      <article class="faq-item">
+        <h3>¿La preparación para la ITV incluye la tasa de la inspección?</h3>
+        <p>No. El servicio de revisión general estima una visita de taller previa: luces, frenos, niveles y una diagnosis sencilla. No incluye la tasa oficial de la ITV ni el equivalente en otros países, como la revisión técnica, la verificación vehicular o la RTO.</p>
+      </article>
+      <article class="faq-item">
+        <h3>¿Cada cuánto conviene hacer estos mantenimientos?</h3>
+        <p>En la sección de intervalos hay una orientación general en kilómetros y tiempo. Es una guía divulgativa, no el plan de mantenimiento de tu coche. Manda el manual del fabricante y el uso real: ciudad, remolque, clima o recorridos cortos.</p>
+      </article>
+      <article class="faq-item">
+        <h3>¿Sirve para un híbrido o un eléctrico?</h3>
+        <p>Sirve como orden de magnitud del mantenimiento mecánico clásico. No calcula la batería de alta tensión, el inversor ni una revisión específica de eléctrico. En un híbrido, el desgaste de freno suele ser menor. Si tu coche es eléctrico, toma el resultado como una referencia floja y pide presupuesto al taller.</p>
+      </article>
+      <article class="faq-item">
+        <h3>¿Para qué sirven los parámetros del enlace?</h3>
+        <p>La página lee los parámetros marca, modelo, anio, servicio y moneda, rellena el formulario y, si son válidos, calcula la estimación. Así puedes compartir el enlace de un caso concreto. La dirección canónica que conviene indexar sigue siendo la portada, sin parámetros, para no publicar miles de variantes casi iguales.</p>
+      </article>
+<!-- faq:fin -->
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap pie-grid">
+      <div>
+        <p class="pie-marca">CifraTaller</p>
+        <p>Estimaciones orientativas de mantenimiento. No vendemos recambios ni concertamos citas con talleres.</p>
+        <p class="nota-dominio"><!-- nota-dominio:inicio -->Dominio de ejemplo en los metadatos SEO: https://www.ejemplo.com. Cámbialo en scripts/seo.mjs (constante DOMINIO) y vuelve a sincronizar antes de posicionar el sitio.<!-- nota-dominio:fin --></p>
+      </div>
+      <nav class="nav-pie" aria-label="Pie de página">
+        <ul>
+          <li><a href="#calculadora">Volver a la calculadora</a></li>
+          <li><a href="#como-funciona">Cómo se calcula</a></li>
+          <li><a href="#precios-base">Precios base</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

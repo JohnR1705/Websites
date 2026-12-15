@@ -1,0 +1,221 @@
+{
+  "_comentario": "CATÁLOGO DE EJEMPLO. segmento: economy, mid, premium o suv. El segmento suv agrupa SUV, crossover y pickup generalistas. Un SUV de marca premium va en premium porque el recambio pesa más que la carrocería. Los id se usan en el enlace (?marca=toyota&modelo=corolla) y no deben cambiarse a la ligera si ya compartiste URLs.",
+  "marcas": [
+    {
+      "id": "toyota",
+      "nombre": "Toyota",
+      "modelos": [
+        { "id": "yaris", "nombre": "Yaris", "segmento": "economy" },
+        { "id": "corolla", "nombre": "Corolla", "segmento": "mid" },
+        { "id": "camry", "nombre": "Camry", "segmento": "mid" },
+        { "id": "prius", "nombre": "Prius", "segmento": "mid" },
+        { "id": "rav4", "nombre": "RAV4", "segmento": "suv" },
+        { "id": "c-hr", "nombre": "C-HR", "segmento": "suv" },
+        { "id": "hilux", "nombre": "Hilux", "segmento": "suv" },
+        { "id": "land-cruiser", "nombre": "Land Cruiser", "segmento": "premium" }
+      ]
+    },
+    {
+      "id": "volkswagen",
+      "nombre": "Volkswagen",
+      "modelos": [
+        { "id": "polo", "nombre": "Polo", "segmento": "economy" },
+        { "id": "golf", "nombre": "Golf", "segmento": "mid" },
+        { "id": "passat", "nombre": "Passat", "segmento": "mid" },
+        { "id": "t-cross", "nombre": "T-Cross", "segmento": "suv" },
+        { "id": "tiguan", "nombre": "Tiguan", "segmento": "suv" },
+        { "id": "amarok", "nombre": "Amarok", "segmento": "suv" }
+      ]
+    },
+    {
+      "id": "seat",
+      "nombre": "SEAT",
+      "modelos": [
+        { "id": "ibiza", "nombre": "Ibiza", "segmento": "economy" },
+        { "id": "leon", "nombre": "León", "segmento": "mid" },
+        { "id": "arona", "nombre": "Arona", "segmento": "suv" },
+        { "id": "ateca", "nombre": "Ateca", "segmento": "suv" },
+        { "id": "tarraco", "nombre": "Tarraco", "segmento": "suv" }
+      ]
+    },
+    {
+      "id": "renault",
+      "nombre": "Renault",
+      "modelos": [
+        { "id": "clio", "nombre": "Clio", "segmento": "economy" },
+        { "id": "megane", "nombre": "Mégane", "segmento": "mid" },
+        { "id": "captur", "nombre": "Captur", "segmento": "suv" },
+        { "id": "austral", "nombre": "Austral", "segmento": "suv" },
+        { "id": "kangoo", "nombre": "Kangoo", "segmento": "economy" }
+      ]
+    },
+    {
+      "id": "dacia",
+      "nombre": "Dacia",
+      "modelos": [
+        { "id": "sandero", "nombre": "Sandero", "segmento": "economy" },
+        { "id": "duster", "nombre": "Duster", "segmento": "suv" },
+        { "id": "jogger", "nombre": "Jogger", "segmento": "economy" }
+      ]
+    },
+    {
+      "id": "ford",
+      "nombre": "Ford",
+      "modelos": [
+        { "id": "fiesta", "nombre": "Fiesta", "segmento": "economy" },
+        { "id": "focus", "nombre": "Focus", "segmento": "mid" },
+        { "id": "puma", "nombre": "Puma", "segmento": "suv" },
+        { "id": "kuga", "nombre": "Kuga", "segmento": "suv" },
+        { "id": "ranger", "nombre": "Ranger", "segmento": "suv" }
+      ]
+    },
+    {
+      "id": "hyundai",
+      "nombre": "Hyundai",
+      "modelos": [
+        { "id": "i20", "nombre": "i20", "segmento": "economy" },
+        { "id": "i30", "nombre": "i30", "segmento": "mid" },
+        { "id": "tucson", "nombre": "Tucson", "segmento": "suv" },
+        { "id": "kona", "nombre": "Kona", "segmento": "suv" },
+        { "id": "santa-fe", "nombre": "Santa Fe", "segmento": "suv" }
+      ]
+    },
+    {
+      "id": "kia",
+      "nombre": "Kia",
+      "modelos": [
+        { "id": "picanto", "nombre": "Picanto", "segmento": "economy" },
+        { "id": "ceed", "nombre": "Ceed", "segmento": "mid" },
+        { "id": "sportage", "nombre": "Sportage", "segmento": "suv" },
+        { "id": "niro", "nombre": "Niro", "segmento": "mid" },
+        { "id": "sorento", "nombre": "Sorento", "segmento": "suv" }
+      ]
+    },
+    {
+      "id": "peugeot",
+      "nombre": "Peugeot",
+      "modelos": [
+        { "id": "208", "nombre": "208", "segmento": "economy" },
+        { "id": "308", "nombre": "308", "segmento": "mid" },
+        { "id": "2008", "nombre": "2008", "segmento": "suv" },
+        { "id": "3008", "nombre": "3008", "segmento": "suv" },
+        { "id": "5008", "nombre": "5008", "segmento": "suv" }
+      ]
+    },
+    {
+      "id": "citroen",
+      "nombre": "Citroën",
+      "modelos": [
+        { "id": "c3", "nombre": "C3", "segmento": "economy" },
+        { "id": "c4", "nombre": "C4", "segmento": "mid" },
+        { "id": "c3-aircross", "nombre": "C3 Aircross", "segmento": "suv" },
+        { "id": "c5-aircross", "nombre": "C5 Aircross", "segmento": "suv" }
+      ]
+    },
+    {
+      "id": "nissan",
+      "nombre": "Nissan",
+      "modelos": [
+        { "id": "micra", "nombre": "Micra", "segmento": "economy" },
+        { "id": "qashqai", "nombre": "Qashqai", "segmento": "suv" },
+        { "id": "juke", "nombre": "Juke", "segmento": "suv" },
+        { "id": "x-trail", "nombre": "X-Trail", "segmento": "suv" },
+        { "id": "navara", "nombre": "Navara", "segmento": "suv" }
+      ]
+    },
+    {
+      "id": "honda",
+      "nombre": "Honda",
+      "modelos": [
+        { "id": "jazz", "nombre": "Jazz", "segmento": "economy" },
+        { "id": "civic", "nombre": "Civic", "segmento": "mid" },
+        { "id": "hr-v", "nombre": "HR-V", "segmento": "suv" },
+        { "id": "cr-v", "nombre": "CR-V", "segmento": "suv" }
+      ]
+    },
+    {
+      "id": "mazda",
+      "nombre": "Mazda",
+      "modelos": [
+        { "id": "mazda2", "nombre": "Mazda2", "segmento": "economy" },
+        { "id": "mazda3", "nombre": "Mazda3", "segmento": "mid" },
+        { "id": "cx-30", "nombre": "CX-30", "segmento": "suv" },
+        { "id": "cx-5", "nombre": "CX-5", "segmento": "suv" }
+      ]
+    },
+    {
+      "id": "bmw",
+      "nombre": "BMW",
+      "modelos": [
+        { "id": "serie-1", "nombre": "Serie 1", "segmento": "premium" },
+        { "id": "serie-3", "nombre": "Serie 3", "segmento": "premium" },
+        { "id": "x1", "nombre": "X1", "segmento": "premium" },
+        { "id": "x3", "nombre": "X3", "segmento": "premium" },
+        { "id": "x5", "nombre": "X5", "segmento": "premium" }
+      ]
+    },
+    {
+      "id": "mercedes-benz",
+      "nombre": "Mercedes-Benz",
+      "modelos": [
+        { "id": "clase-a", "nombre": "Clase A", "segmento": "premium" },
+        { "id": "clase-c", "nombre": "Clase C", "segmento": "premium" },
+        { "id": "clase-e", "nombre": "Clase E", "segmento": "premium" },
+        { "id": "gla", "nombre": "GLA", "segmento": "premium" },
+        { "id": "glc", "nombre": "GLC", "segmento": "premium" }
+      ]
+    },
+    {
+      "id": "audi",
+      "nombre": "Audi",
+      "modelos": [
+        { "id": "a1", "nombre": "A1", "segmento": "premium" },
+        { "id": "a3", "nombre": "A3", "segmento": "premium" },
+        { "id": "a4", "nombre": "A4", "segmento": "premium" },
+        { "id": "q3", "nombre": "Q3", "segmento": "premium" },
+        { "id": "q5", "nombre": "Q5", "segmento": "premium" }
+      ]
+    },
+    {
+      "id": "skoda",
+      "nombre": "Škoda",
+      "modelos": [
+        { "id": "fabia", "nombre": "Fabia", "segmento": "economy" },
+        { "id": "octavia", "nombre": "Octavia", "segmento": "mid" },
+        { "id": "kamiq", "nombre": "Kamiq", "segmento": "suv" },
+        { "id": "kodiaq", "nombre": "Kodiaq", "segmento": "suv" }
+      ]
+    },
+    {
+      "id": "opel",
+      "nombre": "Opel",
+      "modelos": [
+        { "id": "corsa", "nombre": "Corsa", "segmento": "economy" },
+        { "id": "astra", "nombre": "Astra", "segmento": "mid" },
+        { "id": "mokka", "nombre": "Mokka", "segmento": "suv" },
+        { "id": "grandland", "nombre": "Grandland", "segmento": "suv" }
+      ]
+    },
+    {
+      "id": "fiat",
+      "nombre": "Fiat",
+      "modelos": [
+        { "id": "panda", "nombre": "Panda", "segmento": "economy" },
+        { "id": "500", "nombre": "500", "segmento": "economy" },
+        { "id": "tipo", "nombre": "Tipo", "segmento": "mid" },
+        { "id": "500x", "nombre": "500X", "segmento": "suv" }
+      ]
+    },
+    {
+      "id": "chevrolet",
+      "nombre": "Chevrolet",
+      "modelos": [
+        { "id": "spark", "nombre": "Spark", "segmento": "economy" },
+        { "id": "onix", "nombre": "Onix", "segmento": "economy" },
+        { "id": "aveo", "nombre": "Aveo", "segmento": "economy" },
+        { "id": "tracker", "nombre": "Tracker", "segmento": "suv" },
+        { "id": "silverado", "nombre": "Silverado", "segmento": "suv" }
+      ]
+    }
+  ]
+}

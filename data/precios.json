@@ -1,0 +1,233 @@
+{
+  "_comentario": "CATÁLOGO DE EJEMPLO. Precios base en EUR para un coche de segmento medio, antes de aplicar segmento, antigüedad y tipo de cambio. IVA ilustrativo del 21 % incluido (referencia España). No son tarifas de un taller real. Edita los números y ejecuta node scripts/sincronizar-html.mjs para refrescar las tablas visibles.",
+  "actualizado": "2026-12-14",
+  "anioReferencia": 2026,
+  "anioMin": 1995,
+  "anioMax": 2026,
+  "monedaPorDefecto": "EUR",
+  "monedas": [
+    {
+      "codigo": "EUR",
+      "nombre": "Euro",
+      "enPalabras": "euros",
+      "enPalabrasSingular": "euro",
+      "simbolo": "€",
+      "locale": "es-ES",
+      "tipoCambioDesdeEUR": 1
+    },
+    {
+      "codigo": "USD",
+      "nombre": "Dólar estadounidense",
+      "enPalabras": "dólares",
+      "enPalabrasSingular": "dólar",
+      "simbolo": "US$",
+      "locale": "es-ES",
+      "tipoCambioDesdeEUR": 1.08
+    },
+    {
+      "codigo": "MXN",
+      "nombre": "Peso mexicano",
+      "enPalabras": "pesos mexicanos",
+      "enPalabrasSingular": "peso mexicano",
+      "simbolo": "MX$",
+      "locale": "es-ES",
+      "tipoCambioDesdeEUR": 21.5
+    },
+    {
+      "codigo": "COP",
+      "nombre": "Peso colombiano",
+      "enPalabras": "pesos colombianos",
+      "enPalabrasSingular": "peso colombiano",
+      "simbolo": "COL$",
+      "locale": "es-ES",
+      "tipoCambioDesdeEUR": 4500
+    },
+    {
+      "codigo": "CLP",
+      "nombre": "Peso chileno",
+      "enPalabras": "pesos chilenos",
+      "enPalabrasSingular": "peso chileno",
+      "simbolo": "CLP$",
+      "locale": "es-ES",
+      "tipoCambioDesdeEUR": 1100
+    }
+  ],
+  "segmentos": [
+    {
+      "id": "economy",
+      "nombre": "Económico",
+      "factor": 0.82,
+      "descripcion": "Utilitarios y urbanos con recambio asequible."
+    },
+    {
+      "id": "mid",
+      "nombre": "Medio",
+      "factor": 1,
+      "descripcion": "Referencia del catálogo: compactos y berlinas generalistas."
+    },
+    {
+      "id": "premium",
+      "nombre": "Premium",
+      "factor": 1.72,
+      "descripcion": "Marcas con recambio y mano de obra más caros. Incluye los SUV de marca premium."
+    },
+    {
+      "id": "suv",
+      "nombre": "SUV / pickup",
+      "factor": 1.28,
+      "descripcion": "SUV, crossover y pickup de marcas generalistas."
+    }
+  ],
+  "factoresAntiguedad": [
+    {
+      "id": "0-3",
+      "desdeAnios": 0,
+      "hastaAnios": 3,
+      "factor": 1.08,
+      "etiqueta": "0 a 3 años",
+      "nota": "Recambio reciente. El factor acerca el precio a una pieza nueva; no inspecciona el coche."
+    },
+    {
+      "id": "4-8",
+      "desdeAnios": 4,
+      "hastaAnios": 8,
+      "factor": 1,
+      "etiqueta": "4 a 8 años",
+      "nota": "Banda de referencia del catálogo de ejemplo."
+    },
+    {
+      "id": "9-14",
+      "desdeAnios": 9,
+      "hastaAnios": 14,
+      "factor": 1.15,
+      "etiqueta": "9 a 14 años",
+      "nota": "Suele aumentar el tiempo de mano de obra."
+    },
+    {
+      "id": "15-20",
+      "desdeAnios": 15,
+      "hastaAnios": 20,
+      "factor": 1.32,
+      "etiqueta": "15 a 20 años",
+      "nota": "Más desmontaje y piezas menos habituales."
+    },
+    {
+      "id": "21-mas",
+      "desdeAnios": 21,
+      "hastaAnios": 80,
+      "factor": 1.48,
+      "etiqueta": "21 años o más",
+      "nota": "Mayor incertidumbre. El factor abre el rango; no predice una avería."
+    }
+  ],
+  "servicios": [
+    {
+      "id": "aceite",
+      "nombre": "Cambio de aceite",
+      "resumen": "Aceite de motor y filtro de aceite.",
+      "incluye": "Aceite según una especificación habitual del segmento y filtro de aceite. No incluye otros fluidos.",
+      "periodicidad": "Cada 10.000 a 15.000 km o cada 12 meses, lo que antes ocurra.",
+      "piezas": { "min": 32, "media": 58, "max": 105 },
+      "manoObra": { "min": 22, "media": 38, "max": 60 }
+    },
+    {
+      "id": "frenos",
+      "nombre": "Frenos y pastillas",
+      "resumen": "Pastillas de freno; el máximo orienta un eje con discos.",
+      "incluye": "El mínimo cubre pastillas de un eje. La media y el máximo abren el rango hasta discos y sensores habituales.",
+      "periodicidad": "Sin intervalo fijo. Conviene revisarlas en cada cambio de aceite y sustituirlas según desgaste.",
+      "piezas": { "min": 40, "media": 130, "max": 310 },
+      "manoObra": { "min": 45, "media": 85, "max": 160 }
+    },
+    {
+      "id": "neumaticos",
+      "nombre": "Neumáticos",
+      "resumen": "Juego de 4 neumáticos de turismo, montaje incluido en la mano de obra.",
+      "incluye": "Cuatro cubiertas de medida habitual, montaje, válvula y equilibrado. No incluye llantas ni alineación.",
+      "periodicidad": "Al llegar al testigo o por debajo de 1,6 mm. Revisa la presión cada mes.",
+      "piezas": { "min": 240, "media": 420, "max": 780 },
+      "manoObra": { "min": 48, "media": 80, "max": 130 }
+    },
+    {
+      "id": "bateria",
+      "nombre": "Batería",
+      "resumen": "Batería de arranque de 12 V, no la batería de alta tensión.",
+      "incluye": "Batería de arranque y sustitución. No incluye batería híbrida ni de coche eléctrico.",
+      "periodicidad": "Suele durar de 4 a 6 años. Antes, si el arranque se vuelve lento.",
+      "piezas": { "min": 65, "media": 125, "max": 240 },
+      "manoObra": { "min": 18, "media": 32, "max": 55 }
+    },
+    {
+      "id": "filtros",
+      "nombre": "Filtros (aire, combustible y habitáculo)",
+      "resumen": "Conjunto de filtros de aire, combustible y habitáculo.",
+      "incluye": "Filtro de aire, de habitáculo y de combustible. En algunos motores el de combustible es de por vida y el rango bajo lo refleja.",
+      "periodicidad": "Aire y habitáculo cada 15.000 a 30.000 km. Combustible, según el fabricante.",
+      "piezas": { "min": 28, "media": 62, "max": 130 },
+      "manoObra": { "min": 22, "media": 42, "max": 85 }
+    },
+    {
+      "id": "alineacion",
+      "nombre": "Alineación y balanceo",
+      "resumen": "Geometría de la dirección y equilibrado de ruedas.",
+      "incluye": "Alineación y balanceo. Las piezas del mínimo son cero porque el trabajo es casi todo mano de obra; el máximo deja margen a contrapesas.",
+      "periodicidad": "Tras un golpe, un bordillazo o si el desgaste de la banda es irregular.",
+      "piezas": { "min": 0, "media": 8, "max": 20 },
+      "manoObra": { "min": 32, "media": 55, "max": 95 }
+    },
+    {
+      "id": "distribucion",
+      "nombre": "Correa de distribución",
+      "resumen": "Kit de distribución. En el tramo alto, con bomba de agua.",
+      "incluye": "Kit de correa y tensores. El máximo incluye bomba de agua, un emparejamiento habitual. Si tu motor lleva cadena, este precio no sirve: pide presupuesto aparte.",
+      "periodicidad": "Según el fabricante, a menudo entre 60.000 y 160.000 km, o entre 5 y 10 años.",
+      "piezas": { "min": 140, "media": 310, "max": 620 },
+      "manoObra": { "min": 200, "media": 360, "max": 580 }
+    },
+    {
+      "id": "revision",
+      "nombre": "Revisión general y preparación para la ITV",
+      "resumen": "Revisión de taller previa a la inspección técnica.",
+      "incluye": "Inspección, diagnosis sencilla y pequeños consumibles. La ITV es la Inspección Técnica de Vehículos en España; en otros países equivale a la revisión técnica, la verificación o la RTO. No incluye la tasa oficial.",
+      "periodicidad": "La periodicidad legal depende del país y de la edad del vehículo. La revisión de taller puede hacerse cada año.",
+      "piezas": { "min": 18, "media": 48, "max": 130 },
+      "manoObra": { "min": 45, "media": 75, "max": 140 }
+    },
+    {
+      "id": "refrigerante",
+      "nombre": "Líquido refrigerante",
+      "resumen": "Sustitución del líquido refrigerante y purga del circuito.",
+      "incluye": "Líquido refrigerante y purga. No incluye radiador, bomba ni termostato.",
+      "periodicidad": "Cada 2 a 5 años, o antes si el nivel baja sin una causa clara.",
+      "piezas": { "min": 18, "media": 35, "max": 70 },
+      "manoObra": { "min": 28, "media": 45, "max": 80 }
+    },
+    {
+      "id": "bujias",
+      "nombre": "Bujías",
+      "resumen": "Juego de bujías de encendido.",
+      "incluye": "Juego de bujías. No equivale a calentadores de diésel: si tu motor es diésel, pide ese presupuesto aparte.",
+      "periodicidad": "Cada 30.000 a 120.000 km, según sean convencionales o de larga duración.",
+      "piezas": { "min": 24, "media": 52, "max": 150 },
+      "manoObra": { "min": 28, "media": 50, "max": 110 }
+    },
+    {
+      "id": "amortiguadores",
+      "nombre": "Amortiguadores",
+      "resumen": "Pareja de amortiguadores de un eje.",
+      "incluye": "Dos amortiguadores de un eje. El mínimo no incluye copelas ni topes; el máximo deja margen a ese material.",
+      "periodicidad": "Revisión a partir de unos 80.000 km, o antes si el coche rebota o se tumba en curva.",
+      "piezas": { "min": 90, "media": 190, "max": 450 },
+      "manoObra": { "min": 80, "media": 130, "max": 220 }
+    },
+    {
+      "id": "embrague",
+      "nombre": "Kit de embrague",
+      "resumen": "Disco, plato y collarín, con mano de obra de desmontaje de la caja.",
+      "incluye": "Kit de embrague. No incluye volante bimasa: si hay que cambiarlo, el máximo de esta guía se queda corto.",
+      "periodicidad": "Sin intervalo fijo. Depende del uso: ciudad, remolque y habitillo de embragar acortan la vida.",
+      "piezas": { "min": 180, "media": 360, "max": 720 },
+      "manoObra": { "min": 220, "media": 400, "max": 680 }
+    }
+  ]
+}
