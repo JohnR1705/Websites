@@ -3,7 +3,7 @@
  * El dominio canónico se sustituye aquí y se vuelca con scripts/sincronizar-html.mjs.
  */
 
-export const DOMINIO = "https://www.ejemplo.com";
+export const DOMINIO = "https://costetaller.com";
 
 export const TITULO = "Coste de mantenimiento del coche | Calculadora CifraTaller";
 

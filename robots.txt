@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /scripts/
 
-Sitemap: https://www.ejemplo.com/sitemap.xml
+Sitemap: https://costetaller.com/sitemap.xml
