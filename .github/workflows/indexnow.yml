@@ -1,0 +1,22 @@
+name: Avisar a IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ["**/index.html"]
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Esperar al despliegue de Hostinger
+        run: sleep 90
+      - name: Enviar URL cambiadas
+        run: |
+          KEY=eef1117a18fa271ff5ee262c40b46e78
+          URLS=$(git diff --name-only HEAD~1 HEAD -- '*/index.html' 'index.html' | sed -E 's#(^|/)index\.html$#/#; s#^#https://costetaller.com/#; s#//$#/#' | sed 's#costetaller.com//#costetaller.com/#' | jq -R . | jq -sc .)
+          echo "URL: $URLS"
+          [ "$URLS" = "[]" ] && exit 0
+          jq -n --arg k "$KEY" --argjson u "$URLS" '{host:"costetaller.com",key:$k,keyLocation:("https://costetaller.com/"+$k+".txt"),urlList:$u}' > cuerpo.json
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -H "Content-Type: application/json; charset=utf-8" -d @cuerpo.json https://api.indexnow.org/indexnow
