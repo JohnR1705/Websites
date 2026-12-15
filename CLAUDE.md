@@ -12,6 +12,18 @@ Dominio: https://costetaller.com. La portada (`/index.html`) es la primera calcu
 5. Sin contraseñas, tokens ni claves en el repositorio (es público).
 6. Español natural del país de destino (vosotros/ustedes, moneda, términos locales: ITV, verificación vehicular, tenencia, SOAT, RTM…).
 
+## Estructura obligatoria de cada página
+
+1. **Calculadora interactiva arriba**, visible en el primer pantallazo del móvil, con resultado en vivo.
+2. **Cómo se calcula**: la fórmula explicada paso a paso, con un ejemplo resuelto con números reales.
+3. **Tablas de datos** con su fuente oficial enlazada y la fecha de consulta.
+4. **Preguntas frecuentes** reales (4-6), que coincidan palabra por palabra con el JSON-LD FAQPage.
+5. **Schema.org** válido: WebApplication + FAQPage + BreadcrumbList (y HowTo en las guías).
+6. **Meta únicas**: title ≤ 60 y description 120-160 que no se repitan en ninguna otra página del sitio.
+7. **Encabezados ordenados**: un solo H1 y luego H2/H3 sin saltos de nivel.
+8. **Canonical** a su propia URL, respuesta HTTP 200, permitida en robots.txt y presente en el sitemap.
+9. **Diseño propio y distinto**: nada de plantillas genéricas; cada página tiene su concepto visual, interacción rica (comparativas, deslizadores, mapas, gráficos) y sigue siendo rápida y accesible.
+
 ## Estructura de URLs
 
 ```
