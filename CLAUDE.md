@@ -35,7 +35,7 @@ Tipos de página: **calculadora**, **guía** (cómo hacer algo: cambiar una rued
 11. Title ≤ 60 y meta description 120-160 únicos en todo el sitio.
 12. Enlaces internos: a la portada y a 2-3 páginas relacionadas (y desde ellas hacia la nueva cuando tenga sentido).
 13. Respuesta 200, permitida en robots.txt, incluida en el sitemap (Search Console y Bing la leen de ahí).
-14. Código de AdSense en el `<head>`: `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8890553883160723" crossorigin="anonymous"></script>`. No se colocan bloques de anuncios a mano: los anuncios automáticos se activan en AdSense cuando el sitio esté aprobado.
+14. Código de AdSense en el `<head>`: `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8890553883160723" crossorigin="anonymous"></script>`. Y la etiqueta de Google Analytics 4 (ID `G-230DP62TQ4`, copiar el bloque de cualquier página existente). No se colocan bloques de anuncios a mano: los anuncios automáticos se activan en AdSense cuando el sitio esté aprobado.
 
 **Diseño**
 15. Diseño propio y distinto: concepto visual del tema, interacción rica (comparativas, deslizadores, mapas, gráficos, diagramas paso a paso), rápido (< 150 KB) y accesible.
