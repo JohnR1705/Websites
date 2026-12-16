@@ -30,3 +30,9 @@ Valores de `enCurso.paso`: `investigando`, `disenando`, `construyendo`, `seo`, `
 Lo escribe la tarea "Panel: visitas cada hora" con `node scripts/visitas-ga4.mjs` (lee Google Analytics 4, propiedad 570377518, con la cuenta de servicio de solo lectura `panel-visitas@granja-webs-panel.iam.gserviceaccount.com`; la clave está en la variable de entorno `GA_SA_KEY` del entorno del proyecto, nunca en el repositorio).
 Campos: `actualizado`, `ahora` (usuarios activos en los últimos 30 min), `hoy`/`ayer`/`d7`/`d28` = `{usuarios, vistas}`, `serie` = 28 × `{fecha, usuarios, vistas}`, `paginas` = top 10 `{ruta, vistas}`, `fuentes` = top 6 `{fuente, usuarios}`, `paises` = top 8 `{pais, usuarios}`.
 Se escribe con `set` (documento entero). Si el script falla, no se toca el documento y se registra un evento con el motivo.
+
+## Nichos (`nichos/<id>`)
+
+El panel tiene un selector de nicho. `automotriz` (costetaller.com) usa las rutas de arriba tal cual (`panel/estado`, `cola/*`, `paginas/*`…). Cualquier otro nicho usa las mismas rutas con el prefijo `nichos/<id>/` (p. ej. `nichos/mascotas/cola/12`, `nichos/mascotas/panel/estado`).
+Documento `nichos/<id>`: `id`, `nombre`, `dominio`, `paises`, `estado` (`activo` / `solicitado` / `investigando` / `esperando tus pasos` / `en marcha`), `creado`, `pasos` = lista de `{id, t, quien: "Claude"|"Tú", ok}`, `investigacion` = `{resumen, temas:[{tema, pais, prueba}], dominios:[...]}`, `actualizado`.
+La persona crea un nicho desde el panel (estado `solicitado`) y marca sus propios pasos; la rutina hace los de Claude (ver PLAYBOOK sección 3).
