@@ -36,3 +36,13 @@ Se escribe con `set` (documento entero). Si el script falla, no se toca el docum
 El panel tiene un selector de nicho. `automotriz` (costetaller.com) usa las rutas de arriba tal cual (`panel/estado`, `cola/*`, `paginas/*`…). Cualquier otro nicho usa las mismas rutas con el prefijo `nichos/<id>/` (p. ej. `nichos/mascotas/cola/12`, `nichos/mascotas/panel/estado`).
 Documento `nichos/<id>`: `id`, `nombre`, `dominio`, `paises`, `estado` (`activo` / `solicitado` / `investigando` / `esperando tus pasos` / `en marcha`), `creado`, `pasos` = lista de `{id, t, quien: "Claude"|"Tú", ok}`, `investigacion` = `{resumen, temas:[{tema, pais, prueba}], dominios:[...]}`, `actualizado`.
 La persona crea un nicho desde el panel (estado `solicitado`) y marca sus propios pasos; la rutina hace los de Claude (ver PLAYBOOK sección 3).
+
+## panel/indexacion (sección Indexación)
+
+Estado real de cada URL del sitemap según la inspección de URL de Search Console. Lo actualiza cada día a las 18:47 (hora de Santo Domingo) la sesión que tiene acceso a Chrome; esa misma tarea pide la indexación de las que faltan (máximo 10 al día) y avisa a IndexNow. Se escribe con `set`.
+
+```json
+{"actualizado":"ISO","paginas":[{"url":"https://costetaller.com/...","titulo":"...","estado":"indexada|descubierta|rastreada|desconocida|error|sin comprobar","ultimoRastreo":"dd-mm-aaaa","solicitada":"dd-mm-aaaa","detalle":"texto de Google"}]}
+```
+
+No se usa la Indexing API de Google: Google la limita a ofertas de empleo y emisiones en directo.
