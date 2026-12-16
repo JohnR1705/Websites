@@ -22,3 +22,9 @@ Valores de `enCurso.paso`: `investigando`, `disenando`, `construyendo`, `seo`, `
 4. Al abrir el PR: `prs/<n>` abierto, issue a `esperando tu visto bueno`, evento.
 5. Al acabar la ejecución: `enCurso.activo = false`, `actualizado` = ahora.
 6. Si hay más de 60 eventos, borra los más antiguos.
+
+## Visitas (`panel/visitas`)
+
+Lo escribe la tarea "Panel: visitas cada hora" con `node scripts/visitas-ga4.mjs` (lee Google Analytics 4, propiedad 570377518, con la cuenta de servicio de solo lectura `panel-visitas@granja-webs-panel.iam.gserviceaccount.com`; la clave está en la variable de entorno `GA_SA_KEY` del entorno del proyecto, nunca en el repositorio).
+Campos: `actualizado`, `ahora` (usuarios activos en los últimos 30 min), `hoy`/`ayer`/`d7`/`d28` = `{usuarios, vistas}`, `serie` = 28 × `{fecha, usuarios, vistas}`, `paginas` = top 10 `{ruta, vistas}`, `fuentes` = top 6 `{fuente, usuarios}`, `paises` = top 8 `{pais, usuarios}`.
+Se escribe con `set` (documento entero). Si el script falla, no se toca el documento y se registra un evento con el motivo.
