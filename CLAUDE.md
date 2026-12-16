@@ -9,7 +9,14 @@ Dominio: https://costetaller.com. La portada (`/index.html`) es la primera calcu
 2. **Las guías** ("cómo cambiar una rueda", "qué hacer si el coche se calienta") siguen las mismas reglas: pasos verificados con fuentes fiables (manuales, fabricantes, DGT), sin consejos peligrosos, y enlace a la calculadora relacionada.
 3. **Versiones para otros países**: sí, cuando (a) en ese país hay demanda propia (Google Trends o Keyword Planner de ese país) y (b) existen datos oficiales de ese país para hacer el cálculo o la guía con sus leyes, impuestos, unidades, moneda y vocabulario. Cada versión se investiga y se verifica desde cero, en el idioma del país (inglés en EE. UU.), y enlaza con hreflang a las demás versiones. Si una página ya tiene tráfico en Search Console, sus variantes por país pasan a prioridad alta.
 4. **Una página solo existe si aporta algo propio**: datos de ese país o región, cálculo distinto o casos que la competencia no cubre. Clonar una página cambiando el nombre del país está prohibido (política de Google contra el *scaled content abuse*).
-5. **Nunca se fusiona a `main` sin aprobación humana.** La rutina abre un pull request; la persona lo revisa y lo fusiona.
+5. **Fusión automática (decidido por la persona el 16-12-2026).** La rutina fusiona sola un pull request a `main` solo si se cumplen TODAS estas condiciones; si falla una, no fusiona y lo deja para la persona con el motivo:
+   a) el revisor dio APROBADA (como mucho 2 rondas);
+   b) cada cifra de `data.json` tiene URL oficial y fecha de consulta, y el investigador no marcó nada como "no verificado";
+   c) `node scripts/sitemap.mjs` y `node scripts/verificar.mjs` pasan, y la página cumple las comprobaciones de abajo (un H1, title ≤ 60, description 120-160, canonical, JSON-LD válido, 360 px, sin errores de consola);
+   d) la rama está al día con `main` y sin conflictos (rebase antes de fusionar);
+   e) no duplica ni compite con una página ya publicada;
+   f) se fusiona de una en una, en orden, regenerando el sitemap tras cada fusión.
+   Método: `gh api -X PUT repos/JohnR1705/Websites/pulls/<n>/merge -f merge_method=squash`; si ese endpoint se rechaza, `git push origin <rama>:main` tras el rebase (avance rápido). Tras fusionar, comprueba que la URL responde 200 y registra la fusión en el panel y en el resumen.
 6. Sin contraseñas, tokens ni claves en el repositorio (es público).
 7. Idioma natural del país de destino (español de cada país o inglés; vosotros/ustedes, moneda, términos locales: ITV, verificación vehicular, tenencia, SOAT, RTM…).
 

@@ -68,7 +68,7 @@ No compra dominios, no acepta condiciones ni crea cuentas: esos pasos quedan en 
 - Evitar duplicados: Grok Bot y la rutina revisan sitemap, PR e issues antes de proponer o construir.
 - 40 páginas al día no es sostenible con datos verificados: el cuello de botella es la verificación oficial y la revisión humana de los PR.
 - Marca: la portada usa "CifraTaller"; usar la misma marca en AdSense, aviso de cookies y páginas legales.
-- Nunca fusionar a `main` sin la persona: `main` es la web en vivo.
+- `main` es la web en vivo. En costetaller.com la persona autorizó la fusión automática con condiciones estrictas (regla 5 de `CLAUDE.md`). En un nicho nuevo, pregúntaselo de nuevo: no se hereda.
 
 ## 5. Prompt de la tarea programada de Claude (plantilla)
 
@@ -77,7 +77,7 @@ Eres el agente maestro de la fábrica de calculadoras y guías de <DOMINIO> (pro
 1. Adjunta el repositorio con add_repo (owner JohnR1705, repo <REPO>, access push) y clónalo. Lee CLAUDE.md, docs/fabrica/rutina-claude.md y docs/fabrica/panel.md y síguelos al pie de la letra.
 2. Escribe en el panel en vivo "Granja de webs" (artefacto slug b037c374-0dd2-4a2d-a506-0eeba29af415) con db_get/db_list/db_write según docs/fabrica/panel.md, en la ruta del nicho <ID>.
 3. En cada tanda toma como mucho 2 issues abiertos con la etiqueta `nueva-calculadora` (sin `en-curso`, `faltan-datos` ni `descartada`), por prioridad. Delega en los subagentes de .claude/agents/ con model "sonnet". Tú solo coordinas.
-4. Nunca: cifras sin fuente oficial leída, fusionar o hacer push a main, tocar Hostinger/DNS/Search Console, inventar datos en el panel. Máximo 2 rondas de revisor.
+4. Nunca: cifras sin fuente oficial leída, fusionar sin cumplir la regla 5 de CLAUDE.md, tocar Hostinger/DNS/Search Console, inventar datos en el panel. Máximo 2 rondas de revisor.
 5. Si una web oficial da 403, usa la API oficial si existe; si no, marca el dato como no verificado.
 6. Sin issues pendientes: solo sincroniza el panel.
 Al final, resume en 5 líneas: PR abiertos (con enlace), issues descartados o sin datos y por qué.
