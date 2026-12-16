@@ -1,0 +1,65 @@
+{
+  "pais": "es",
+  "slug": "guias/presion-neumaticos",
+  "tipo": "guia",
+  "fecha_consulta": "2026-12-16",
+  "nota": "La guia NO contiene ninguna presion concreta de ningun modelo: remite a la etiqueta del fabricante. Las cifras usadas en la pagina son solo las 4 de 'cifras'.",
+  "cifras": {
+    "profundidad_minima_dibujo_mm": {
+      "valor": 1.6,
+      "unidad": "mm",
+      "alcance": "Categorias M1, N1, O1 y O2 (turismos y furgonetas ligeras), en las ranuras principales de la banda de rodadura, durante toda su utilizacion en vias publicas",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "detalle": "Real Decreto 2822/1998 (Reglamento General de Vehiculos), Anexo VII 'Neumaticos', apartado 2. Leido el texto consolidado en el BOE. El apartado 3 exige indicadores de desgaste en neumaticos de turismo.",
+      "fecha_consulta": "2026-12-16",
+      "verificado": true
+    },
+    "reglamento_ue_2019_2144_tpms": {
+      "valor": "exige sistema de control de presion de neumaticos (arts. 5.1 y 5.2)",
+      "unidad": "requisito",
+      "alcance": "Art. 5.1: los vehiculos estaran equipados con un sistema de control de la presion de los neumaticos que advierta al conductor de una perdida de presion en cualquier neumatico; art. 5.2: el sistema se disenara para evitar su reajuste o recalibrado en caso de baja presion. La fecha 6-07-2022 (art. 19) es solo la de aplicacion general del Reglamento; la pagina NO la usa ni la presenta como fecha de obligatoriedad del TPMS.",
+      "fuente": "https://publications.europa.eu/resource/celex/32019R2144",
+      "fuente_equivalente": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32019R2144",
+      "detalle": "EUR-Lex devolvio una pagina vacia (reto antirrobots, HTTP 202) a todas las variantes de URL; el texto oficial se leyo en la version XHTML en espanol de la Oficina de Publicaciones de la UE (Cellar, mismo CELEX 32019R2144), articulos 2.2, 5.1, 5.2 y 19.",
+      "fecha_consulta": "2026-12-16",
+      "verificado": true
+    },
+    "frecuencia_revision_presion": {
+      "valor": "al menos una vez al mes y antes de un viaje largo",
+      "unidad": "frecuencia",
+      "alcance": "Recomendacion de la Revista DGT (Direccion General de Trafico). Tambien: comprobar siempre en frio y con el coche completamente estacionado.",
+      "fuente": "https://revista.dgt.es/es/motor/noticias/2019/09SEPTIEMBRE/0930-Presion-Neumaticos.shtml",
+      "detalle": "Articulo 'Neumaticos: presion, la justa' (Revista DGT, 30-09-2019). El texto recoge consejos de Norauto publicados en la revista de la DGT. Tambien: la presion la fija el fabricante; se encuentra en la documentacion, a veces en las puertas delanteras, la guantera o la tapa del combustible; depende de si el coche va vacio o cargado; delanteras y traseras pueden llevar presion distinta; presion baja = mas desgaste y mas consumo; presion alta = menos agarre; los coches nuevos suelen llevar sistemas que avisan.",
+      "fecha_consulta": "2026-12-16",
+      "verificado": true
+    },
+    "equivalencia_bar_kpa": {
+      "valor": "1 bar = 100 kPa",
+      "unidad": "conversion",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+      "detalle": "Real Decreto 2032/2009 (unidades legales de medida), tabla 8: 1 bar = 0,1 MPa = 100 kPa = 10^5 Pa. Leido en el BOE.",
+      "fecha_consulta": "2026-12-16",
+      "verificado": true
+    }
+  },
+  "verificadas_usadas_en_pagina": "4 de 4",
+  "normativa_cualitativa_leida": [
+    {
+      "texto": "La presion de inflado debe revisarse regularmente con manometros homologados y verificados",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "detalle": "RD 2822/1998, Anexo VII, apartado 6. Anexo VII apartado 4: los neumaticos no deben presentar ampollas, deformaciones anormales, roturas, cables al descubierto ni grietas.",
+      "verificado": true
+    }
+  ],
+  "dudas": [
+    "EUR-Lex bloquea clientes automaticos (HTTP 202 vacio); se uso la copia oficial de la Oficina de Publicaciones (Cellar)."
+  ],
+  "criterio_editorial": {
+    "nota": "Notas internas sin cifra ni bandera de verificacion. No son datos de fuente oficial; la pagina lo dice explicitamente y remite siempre a la etiqueta y al manual del fabricante.",
+    "consejos_seguridad": "Parar en lugar seguro, inspeccion visual, no soltar aire en caliente, no superar maximos del fabricante, la cifra del flanco no es la presion del coche, inflar en tandas con compresor, consultar el manual para el testigo. Criterio editorial prudente declarado en la pagina.",
+    "no_usado_en_pagina": [
+      "Fecha de prohibicion de matricular turismos nuevos sin TPMS (7-07-2024): leida en el anexo II del Reglamento (UE) 2019/2144 pero sin poder asignar con certeza la fecha a M1/N1; no se usa.",
+      "Factor bar a psi: sin fuente oficial leida; la pagina remite a la conversion del propio manometro."
+    ]
+  }
+}
