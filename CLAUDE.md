@@ -7,10 +7,11 @@ Dominio: https://costetaller.com. La portada (`/index.html`) es la primera calcu
 
 1. **Nada de datos inventados.** Cada cifra fiscal o de precio lleva fuente (URL) y fecha en `data/` de su página. Si una cifra no tiene fuente oficial verificada, la página no se publica.
 2. **Las guías** ("cómo cambiar una rueda", "qué hacer si el coche se calienta") siguen las mismas reglas: pasos verificados con fuentes fiables (manuales, fabricantes, DGT), sin consejos peligrosos, y enlace a la calculadora relacionada.
-3. **Una página solo existe si aporta algo propio**: datos de ese país o región, cálculo distinto o casos que la competencia no cubre. Clonar una página cambiando el nombre del país está prohibido (política de Google contra el *scaled content abuse*).
-4. **Nunca se fusiona a `main` sin aprobación humana.** La rutina abre un pull request; la persona lo revisa y lo fusiona.
-5. Sin contraseñas, tokens ni claves en el repositorio (es público).
-6. Español natural del país de destino (vosotros/ustedes, moneda, términos locales: ITV, verificación vehicular, tenencia, SOAT, RTM…).
+3. **Versiones para otros países**: sí, cuando (a) en ese país hay demanda propia (Google Trends o Keyword Planner de ese país) y (b) existen datos oficiales de ese país para hacer el cálculo o la guía con sus leyes, impuestos, unidades, moneda y vocabulario. Cada versión se investiga y se verifica desde cero, en el idioma del país (inglés en EE. UU.), y enlaza con hreflang a las demás versiones. Si una página ya tiene tráfico en Search Console, sus variantes por país pasan a prioridad alta.
+4. **Una página solo existe si aporta algo propio**: datos de ese país o región, cálculo distinto o casos que la competencia no cubre. Clonar una página cambiando el nombre del país está prohibido (política de Google contra el *scaled content abuse*).
+5. **Nunca se fusiona a `main` sin aprobación humana.** La rutina abre un pull request; la persona lo revisa y lo fusiona.
+6. Sin contraseñas, tokens ni claves en el repositorio (es público).
+7. Idioma natural del país de destino (español de cada país o inglés; vosotros/ustedes, moneda, términos locales: ITV, verificación vehicular, tenencia, SOAT, RTM…).
 
 ## Estructura obligatoria de cada página
 
