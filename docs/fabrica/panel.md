@@ -1,6 +1,8 @@
 # Panel en vivo "Granja de webs"
 
 Artefacto: slug `b037c374-0dd2-4a2d-a506-0eeba29af415` (https://claude.ai/artifact/Nm65BK1MnGoNHM1Db4GVBS).
+
+El panel está organizado en pestañas: Resumen, Procesos, Visitas, Páginas, AdSense e Historial. Cualquier función nueva va en su propia pestaña o dentro de la que le corresponde; nunca se añade al final de otra.
 El panel lee una base de datos en vivo: lo que escribas con `db_write` aparece al instante, sin recargar.
 Lee antes con `db_get`/`db_list` para tener el `version` de cada documento (obligatorio como `ifVersion` al modificar uno existente). Usa `merge`. Un `db_write` cada vez. **Nunca inventes datos.** Fechas en ISO con zona `-04:00`.
 
