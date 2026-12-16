@@ -1,0 +1,26 @@
+// Pruebas de /es/calculadora-coste-cargar-coche-electrico/ (node scripts/test-coche-electrico-es.mjs)
+import fs from 'node:fs';
+const html=fs.readFileSync(new URL('../es/calculadora-coste-cargar-coche-electrico/index.html',import.meta.url),'utf8');
+const src=html.slice(html.indexOf('const DATA='),html.indexOf('/*ENDLOGIC*/'));
+const {calcular,num,DATA}=new Function(src+';return{calcular,num,DATA}')();
+const j=JSON.parse(fs.readFileSync(new URL('../es/calculadora-coste-cargar-coche-electrico/data.json',import.meta.url),'utf8'));
+const T=[];const cl=(a,b)=>a!==null&&Math.abs(a-b)<0.005;
+const t=(n,inp,chk)=>{const r=calcular(inp);let ok=false,m='';try{ok=!!chk(r)}catch(e){m=e.message}T.push(ok);console.log((ok?'OK  ':'FAIL')+' '+n+' -> coste='+r.coste+' por100='+r.por100+(m?' '+m:''))};
+const b={cap:'60',desde:'20',hasta:'80',consumo:'16',precio:'0,20'};
+t('1 base: 36 kWh, 7,20 EUR, 3,20/100 km, 225 km',b,r=>cl(r.kwhBat,36)&&cl(r.coste,7.2)&&cl(r.por100,3.2)&&cl(r.autonomia,225)&&cl(r.porKm,0.032));
+t('2 pérdidas 10 %: 40 kWh red; 0,25 -> 10 EUR; 100 km 4,44',{...b,precio:'0,25',perdidas:'10'},r=>cl(r.kwhRed,40)&&cl(r.coste,10)&&cl(r.por100,16/0.9*0.25));
+t('3 impuestos 20 % sobre base',{...b,impuestos:'20'},r=>cl(r.coste,8.64)&&cl(r.por100,3.84));
+t('4 coma decimal en todo y PVPC de data',{cap:'52,5',desde:'10',hasta:'90',consumo:'15,5',precio:String(DATA.pvpc.m.precio).replace('.',',')},r=>cl(r.kwhBat,42)&&cl(r.coste,42*0.2364)&&cl(r.por100,15.5*0.2364));
+t('5 objetivo <= actual -> error pct, sin coste',{...b,desde:'80',hasta:'80'},r=>r.errores.pct&&r.coste===null);
+t('6 0 a 100 % (borde)',{...b,desde:'0',hasta:'100'},r=>cl(r.kwhBat,60)&&cl(r.coste,12));
+t('7 batería 0 -> error, sin coste, pero 100 km sí',{...b,cap:'0'},r=>r.errores.cap&&r.coste===null&&cl(r.por100,3.2)&&r.faltan.includes('cap'));
+t('8 pérdidas 100 % -> error y se ignora',{...b,perdidas:'100'},r=>r.errores.pe&&cl(r.coste,7.2));
+t('9 consumo vacío -> sin 100 km ni autonomía (sin valor por defecto)',{...b,consumo:''},r=>r.por100===null&&r.autonomia===null&&cl(r.coste,7.2)&&r.faltan.includes('consumo'));
+t('10 precio vacío (tarifa fija sin rellenar) -> sin coste',{...b,precio:''},r=>r.coste===null&&r.por100===null&&r.faltan.includes('precio'));
+t('11 térmico 6 l x 1,445 = 8,67; ahorro 5,47; equilibrio 0,5419',{...b,tconsumo:'6',tprecio:'1,445'},r=>cl(r.termico100,8.67)&&cl(r.ahorro100,5.47)&&Math.abs(r.equilibrio-8.67/16)<1e-9);
+t('12 ahorro anual 15.000 km (punto como miles) = 820,5',{...b,tconsumo:'6',tprecio:'1,445',km:'15.000'},r=>cl(r.ahorroAnual,5.47*150));
+t('13 eléctrico más caro que térmico -> ahorro negativo',{...b,precio:'0,60',tconsumo:'5',tprecio:'1,4'},r=>r.ahorro100<0);
+t('14 texto no numérico -> error',{...b,cap:'abc'},r=>r.errores.cap&&r.coste===null);
+t('15 data.json = DATA de la página',b,()=>DATA.pvpc.m.precio===j.pvpc_eur_kwh.media_24h.valor&&DATA.pvpc.n.precio===j.pvpc_eur_kwh.noche_00_08.valor&&DATA.pvpc.v.precio===j.pvpc_eur_kwh.tarde_18_22.valor&&DATA.comb.g95.precio===j.combustibles_eur_litro.gasolina_95.valor&&DATA.comb.die.precio===j.combustibles_eur_litro.gasoleo_a.valor);
+t('16 ejemplo de la página: 11,35 / 5,04 / 3,63',{cap:'60',desde:'20',hasta:'80',consumo:'16',precio:'0,2364',perdidas:'10',impuestos:'20',tconsumo:'6',tprecio:'1,445'},r=>cl(r.coste,11.35)&&cl(r.por100,5.04)&&cl(r.ahorro100,3.63));
+const f=T.filter(x=>!x).length;console.log(f?`${f} FALLOS`:`Todas OK (${T.length})`);process.exit(f?1:0);
