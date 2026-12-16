@@ -7,6 +7,10 @@ const raiz = new URL("..", import.meta.url).pathname;
 const hoy = new Date().toISOString().slice(0, 10);
 const urls = [{ loc: `${DOMINIO}/`, prioridad: "1.0" }];
 
+for (const fija of ["aviso-legal", "privacidad", "contacto"]) {
+  if (existsSync(join(raiz, fija, "index.html"))) urls.push({ loc: `${DOMINIO}/${fija}/`, prioridad: "0.3" });
+}
+
 for (const pais of readdirSync(raiz)) {
   if (!/^[a-z]{2}$/.test(pais) || !statSync(join(raiz, pais)).isDirectory()) continue;
   for (const slug of readdirSync(join(raiz, pais))) {
