@@ -1,0 +1,322 @@
+{
+ "calculadora": "Impuesto de matriculación (IEDMT, modelo 576) - España",
+ "fecha_consulta": "2026-12-16",
+ "alcance_publicable": "Turismos (vehículos de motor sujetos por art. 65.1.a Ley 38/1992), nuevos y usados importados, matriculados en Península e Illes Balears, Ceuta/Melilla y en las comunidades con tipo verificado (ver tipos_autonomicos). Año de devengo 2026. Excluidos: motos, quads, embarcaciones, aeronaves, autocaravanas (solo se cita la reducción), Canarias, y comunidades de régimen común no verificadas. Navarra y País Vasco (régimen foral) fuera de alcance.",
+ "ley_base": {
+  "norma": "Ley 38/1992, de 28 de diciembre, de Impuestos Especiales (texto consolidado, actualizado por BOE el 2026-12-01)",
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741",
+  "fuente_api": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1992-28741/texto",
+  "verificado": true
+ },
+ "tramos_co2_art70_1": {
+  "nota": "Art. 70.1 en redacción vigente. Los tramos 144/192/240 g/km de la DA 5.ª Ley 11/2021 solo rigieron hasta el 31-12-2021 y NO se aplican. Los epígrafes 1.º a 4.º se aplican por CO2 a vehículos de motor (no hay columna distinta para turismos); el epígrafe 5.º (12 %) es residual y no CO2 (embarcaciones, aeronaves y vehículos no incluidos en otros epígrafes). Epígrafes 6.º-9.º son motocicletas.",
+  "epigrafe_1": {
+   "valor": {
+    "co2_g_km": "<= 120",
+    "tambien": "vehículos con un solo motor que no sea de combustión interna (eléctricos), salvo quads"
+   },
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741",
+   "fecha_consulta": "2026-12-16",
+   "verificado": true
+  },
+  "epigrafe_2": {
+   "valor": {
+    "co2_g_km": "> 120 y < 160"
+   },
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741",
+   "fecha_consulta": "2026-12-16",
+   "verificado": true
+  },
+  "epigrafe_3": {
+   "valor": {
+    "co2_g_km": ">= 160 y < 200"
+   },
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741",
+   "fecha_consulta": "2026-12-16",
+   "verificado": true
+  },
+  "epigrafe_4": {
+   "valor": {
+    "co2_g_km": ">= 200",
+    "tambien": "CO2 exigible y no acreditado; N2/N3 acondicionados como vivienda; quads; motos náuticas"
+   },
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741",
+   "fecha_consulta": "2026-12-16",
+   "verificado": true
+  },
+  "acreditacion_co2": {
+   "valor": "Certificado del fabricante o importador, salvo que conste en la ficha técnica u otro documento oficial (art. 70.7)",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741",
+   "fecha_consulta": "2026-12-16",
+   "verificado": true
+  }
+ },
+ "tipos_estatales_art70_2_b": {
+  "nota": "Se aplican solo si la comunidad no ha aprobado tipos propios (art. 70.2.a). Tipo vigente en el devengo (art. 70.3).",
+  "peninsula_e_illes_balears_pct": {
+   "valor": {
+    "ep1": 0.0,
+    "ep2": 4.75,
+    "ep3": 9.75,
+    "ep4": 14.75,
+    "ep5": 12.0
+   },
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741",
+   "fecha_consulta": "2026-12-16",
+   "verificado": true
+  },
+  "canarias_pct": {
+   "valor": {
+    "ep1": 0.0,
+    "ep2": 3.75,
+    "ep3": 8.75,
+    "ep4": 13.75,
+    "ep5": 11.0
+   },
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741",
+   "fecha_consulta": "2026-12-16",
+   "verificado": true,
+   "nota": "Solo si Canarias no aprobó tipos propios: NO verificado, Canarias fuera de alcance",
+   "usable_en_calculadora": false
+  },
+  "ceuta_melilla_pct": {
+   "valor": {
+    "ep1": 0,
+    "ep2": 0,
+    "ep3": 0,
+    "ep4": 0,
+    "ep5": 0
+   },
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741",
+   "fecha_consulta": "2026-12-16",
+   "verificado": true,
+   "nota": "Art. 70.2.c; ver art. 70.4 para importación definitiva posterior en península/Canarias (coef. 1,00 / 0,67 / 0,42), fuera de alcance"
+  }
+ },
+ "tipos_autonomicos": {
+  "nota": "Solo comunidades cuya norma he leído en el texto consolidado del BOE. Epígrafes no citados = tipo estatal. Resto de comunidades: no verificadas, la calculadora NO debe ofrecerlas.",
+  "verificadas": [
+   {
+    "comunidad": "Andalucía",
+    "norma": "Ley 5/2021, art. 57",
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915",
+    "fecha_consulta": "2026-12-16",
+    "verificado": true,
+    "tipos_propios": {
+     "ep4": 14.75,
+     "ep5": 12.0
+    },
+    "nota": "Coincide con el tipo estatal (sin incremento)."
+   },
+   {
+    "comunidad": "Principado de Asturias",
+    "norma": "D. Leg. 2/2014, art. 50",
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945",
+    "fecha_consulta": "2026-12-16",
+    "verificado": true,
+    "tipos_propios": {
+     "ep4": 16.0,
+     "ep9": 16.0
+    },
+    "nota": null
+   },
+   {
+    "comunidad": "Illes Balears",
+    "norma": "D. Leg. 1/2014, art. 74",
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925",
+    "fecha_consulta": "2026-12-16",
+    "verificado": true,
+    "tipos_propios": {
+     "ep4": 16.0
+    },
+    "nota": "Solo epígrafe 4.º; ep2, ep3 estatales."
+   },
+   {
+    "comunidad": "Cantabria",
+    "norma": "D. Leg. 62/2008, art. 18 (red. Ley 9/2017)",
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028",
+    "fecha_consulta": "2026-12-16",
+    "verificado": true,
+    "tipos_propios": {
+     "ep3": 9.75,
+     "ep4": 15.0,
+     "ep9": 15.0,
+     "ep5": 12.0
+    },
+    "nota": "Ep3 coincide con estatal; ep4 15 % (inferior a 16 %)."
+   },
+   {
+    "comunidad": "Cataluña",
+    "norma": "Código tributario, libro sexto (D. Leg. 1/2024), art. 661-1",
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2024-6951",
+    "fecha_consulta": "2026-12-16",
+    "verificado": true,
+    "tipos_propios": {
+     "ep4": 16.0,
+     "ep9": 16.0
+    },
+    "nota": null
+   },
+   {
+    "comunidad": "Región de Murcia",
+    "norma": "D. Leg. 1/2010, art. 14",
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542",
+    "fecha_consulta": "2026-12-16",
+    "verificado": true,
+    "tipos_propios": {
+     "ep4": 15.9,
+     "ep9": 15.9
+    },
+    "nota": null
+   },
+   {
+    "comunidad": "Comunitat Valenciana",
+    "norma": "Ley 13/1997, art. 17",
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202",
+    "fecha_consulta": "2026-12-16",
+    "verificado": true,
+    "tipos_propios": {
+     "ep4": 16.0,
+     "ep9": 16.0
+    },
+    "nota": null
+   },
+   {
+    "comunidad": "Extremadura",
+    "norma": "D. Leg. 1/2018, art. 65",
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159",
+    "fecha_consulta": "2026-12-16",
+    "verificado": true,
+    "tipos_propios": {},
+    "nota": "El art. 65 (antes 5,20/11/16 %) figura derogado desde el 2023-10-01 por Decreto-ley 4/2023: tipos estatales."
+   }
+  ],
+  "no_verificadas": {
+   "comunidades": [
+    "Aragón",
+    "Canarias",
+    "Castilla y León",
+    "Castilla-La Mancha",
+    "Galicia",
+    "La Rioja",
+    "Comunidad de Madrid"
+   ],
+   "valor": null,
+   "motivo": "No he leído su norma en el BOE; cualquier tipo sería una suposición. Madrid, Aragón, Galicia, CyL, CLM y La Rioja podrían aplicar el tipo estatal pero no está comprobado. Excluidas de la calculadora."
+  },
+  "pista_no_oficial_de_la_lista": {
+   "fuente": "https://www.hacienda.gob.es/GabineteMinistro/Varios/31-03-22-Estudio-sobre-impuesto-a-vehiculos-de-traccion-mecanica.pdf",
+   "nota": "Estudio de Hacienda de marzo de 2022 usado solo para saber qué normas autonómicas buscar; sus cifras no se usan (Extremadura, p. ej., ha cambiado).",
+   "verificado": false
+  }
+ },
+ "base_imponible": {
+  "nuevo": {
+   "valor": "Importe de la base imponible del IVA (sin IVA) de la adquisición; a falta de IVA/impuesto equivalente, contraprestación total (art. 69.a)",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741",
+   "fecha_consulta": "2026-12-16",
+   "verificado": true
+  },
+  "usado": {
+   "valor": "Valor de mercado a la fecha de devengo (art. 69.b). Pueden usarse los precios medios aprobados por Hacienda; Hacienda no puede comprobar por otros medios el valor así declarado.",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741",
+   "fecha_consulta": "2026-12-16",
+   "verificado": true
+  },
+  "usado_importado_formula": {
+   "valor": "BI = VM / (1 + (tipo_IVA + tipo_IEDMT + tipos_OTROS))",
+   "fuente": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2025-26357",
+   "fecha_consulta": "2026-12-16",
+   "verificado": true,
+   "nota": "Art. 5, regla segunda, Orden HAC/1501/2025; la fórmula es una imagen en el BOE (https://www.boe.es/datos/imagenes/disp/2025/308/26357_16384872_1.png), leída visualmente. VM = precio medio del anexo I x porcentaje del anexo IV. tipo_IVA y tipo_IEDMT: los que habrían sido exigibles en la primera matriculación en el ámbito territorial de la matriculación en España. 'Se podrá utilizar' (no obligatoria)."
+  },
+  "orden_vigente": {
+   "id": "Orden HAC/1501/2025, de 17 de diciembre (BOE-A-2025-26357, BOE 23-12-2025)",
+   "vigencia": "desde 2026-01-01 (ejercicio 2026)",
+   "fuente": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2025-26357",
+   "pdf": "https://www.boe.es/boe/dias/2025/12/23/pdfs/BOE-A-2025-26357.pdf",
+   "fecha_consulta": "2026-12-16",
+   "verificado": true,
+   "nota": "El anexo I (precios medios por marca/modelo, 'primer año') tiene miles de filas: la calculadora debe pedir al usuario el precio del anexo I, no incrustarlo. A 2026-12-16 no hay orden para 2027 publicada en el BOE (revisados sumarios 2026-11-20 a 2026-12-16): para devengos de 2027 habrá que actualizar."
+  },
+  "coeficientes_depreciacion_turismos_anexo_IV": {
+   "valor": {
+    "hasta 1 año": 100,
+    "más de 1 hasta 2": 84,
+    "más de 2 hasta 3": 67,
+    "más de 3 hasta 4": 56,
+    "más de 4 hasta 5": 47,
+    "más de 5 hasta 6": 39,
+    "más de 6 hasta 7": 34,
+    "más de 7 hasta 8": 28,
+    "más de 8 hasta 9": 24,
+    "más de 9 hasta 10": 19,
+    "más de 10 hasta 11": 17,
+    "más de 11 hasta 12": 13,
+    "más de 12": 10
+   },
+   "fuente": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2025-26357",
+   "fecha_consulta": "2026-12-16",
+   "verificado": true,
+   "nota": "Porcentajes en %. Se reducen al 70 % si el vehículo estuvo >6 meses exclusivamente en autoescuela, alquiler o taxi/autotaxi/autoturismo."
+  },
+  "base_usado_importado_antiguedad_como_se_cuenta": {
+   "valor": null,
+   "fuente": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2025-26357",
+   "fecha_consulta": "2026-12-16",
+   "verificado": false,
+   "nota": "La orden dice 'años de utilización' sin precisar aquí el cómputo desde la fecha de primera matriculación; no lo he comprobado en otra fuente."
+  }
+ },
+ "exenciones_y_reducciones": {
+  "discapacidad_art66_1_d": {
+   "valor": "Exención: vehículos matriculados a nombre de minusválidos para su uso exclusivo, si (1) han pasado >=4 años desde otro vehículo en análogas condiciones (no se exige en siniestro total) y (2) no se transmite inter vivos en 4 años. Requiere reconocimiento previo de la Administración y certificación previa de la minusvalía/invalidez (art. 66.2). El grado de discapacidad NO figura en el art. 66.",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741",
+   "fecha_consulta": "2026-12-16",
+   "verificado": true
+  },
+  "familia_numerosa_art66_4": {
+   "valor": {
+    "reduccion_base_imponible_pct": 50,
+    "plazas": "capacidad homologada de 5 a 9 plazas incluido conductor",
+    "condiciones": "uso exclusivo de la familia; matrícula a nombre del padre/madre o ambos; >=4 años desde otro vehículo con esta reducción (salvo siniestro total); no transmitir inter vivos en 4 años; reconocimiento previo + certificado de familia numerosa"
+   },
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741",
+   "fecha_consulta": "2026-12-16",
+   "verificado": true
+  },
+  "autocaravanas_art66_5": {
+   "valor": {
+    "reduccion_base_imponible_pct": 30
+   },
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741",
+   "fecha_consulta": "2026-12-16",
+   "verificado": true,
+   "nota": "Autocaravanas y vehículos acondicionados como vivienda; fuera de alcance de la calculadora salvo mención."
+  },
+  "otras_exenciones_art66_1": {
+   "valor": "Taxis/autotaxis/autoturismos (a), autoescuelas (b), alquiler (c), matrícula diplomática (e), puesta a disposición desde otro Estado miembro (f), traslado de residencia desde el extranjero (n, con 12 meses de residencia previa, 6 meses de uso y sin transmisión en 12 meses), alquiler corto desde otro Estado miembro (ñ)",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741",
+   "fecha_consulta": "2026-12-16",
+   "verificado": true
+  },
+  "electricos_y_hasta_120_g": {
+   "valor": "No es exención sino tipo 0 % (epígrafe 1.º); no hay reducción de base específica para eléctricos en los arts. 65-70",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741",
+   "fecha_consulta": "2026-12-16",
+   "verificado": true
+  },
+  "no_sujecion_resumen": {
+   "valor": "N1/N2/N3 afectos a actividad económica, M2/M3, ciclomotores, motos <=250 cc o <=16 kW, vehículos para movilidad reducida, vehículos especiales, etc. (art. 65.1.a)",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741",
+   "fecha_consulta": "2026-12-16",
+   "verificado": true
+  }
+ },
+ "dudas": [
+  "Familia numerosa y discapacidad: las condiciones de familia numerosa y minusvalía remiten a normativa externa (no leída).",
+  "Comunidades no verificadas (7) y Canarias: sin datos; la calculadora debe indicar que solo cubre las comunidades listadas.",
+  "Tipos autonómicos: se ha leído el texto consolidado del BOE de cada norma (última versión consolidada); no se ha comprobado si hay leyes autonómicas de 2026 aún no consolidadas (p. ej. leyes de medidas fiscales de Valencia y Cataluña de julio 2026).",
+  "Instrucciones del modelo 576 de la AEAT leídas solo como confirmación de los tipos estatales (https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/impuesto-matriculacion/modelo-576-impue_____eterminados-medios-transporte-autoliquidacion_/instrucciones.html); casillas no extraídas."
+ ]
+}

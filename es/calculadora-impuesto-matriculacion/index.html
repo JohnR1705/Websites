@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impuesto de matriculación 2026: calculadora por CO2</title>
+<meta name="description" content="Calcula el impuesto de matriculación (modelo 576) de un turismo según sus g/km de CO2 y la comunidad. Tipos leídos en el BOE, devengos de 2026.">
+<link rel="canonical" href="https://costetaller.com/es/calculadora-impuesto-matriculacion/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="costetaller.com">
+<meta property="og:title" content="Calculadora del impuesto de matriculación 2026">
+<meta property="og:description" content="Impuesto de matriculación de un turismo por CO2 y comunidad, con comparativa entre comunidades y por tramos.">
+<meta property="og:url" content="https://costetaller.com/es/calculadora-impuesto-matriculacion/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0a3a8c">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora del impuesto de matriculación","url":"https://costetaller.com/es/calculadora-impuesto-matriculacion/","description":"Calcula el impuesto especial sobre determinados medios de transporte (modelo 576) de un turismo según sus emisiones de CO2 y la comunidad, para devengos de 2026.","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"es-ES","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuánto es el impuesto de matriculación según el CO2 del coche?","acceptedAnswer":{"@type":"Answer","text":"Depende del tramo de emisiones: hasta 120 g/km, o un solo motor eléctrico, el tipo es 0 %; de más de 120 y menos de 160 g/km, el tipo estatal es 4,75 %; de 160 a menos de 200 g/km, 9,75 %; y desde 200 g/km, 14,75 %. Algunas comunidades suben el último tramo (16 % en Asturias, Baleares, Cataluña y C. Valenciana; 15 % en Cantabria; 15,9 % en Murcia). Fuente: art. 70 de la Ley 38/1992."}},{"@type":"Question","name":"¿Qué comunidades calcula esta calculadora y por qué no todas?","acceptedAnswer":{"@type":"Answer","text":"Calcula turismos matriculados en Andalucía, Asturias, Illes Balears, Cantabria, Cataluña, Región de Murcia, Comunitat Valenciana, Extremadura y Ceuta y Melilla, porque su tipo está leído en el BOE. No calcula Madrid, Galicia, Aragón, Castilla y León, Castilla-La Mancha, La Rioja, Canarias, Navarra ni País Vasco: o no hemos verificado su norma o tienen régimen foral. Los resultados son para devengos de 2026."}},{"@type":"Question","name":"¿Pagan impuesto de matriculación los coches eléctricos?","acceptedAnswer":{"@type":"Answer","text":"No pagan cuota, pero no es una exención sino un tipo del 0 %: el epígrafe 1.º del art. 70.1 incluye los vehículos con un solo motor que no sea de combustión interna y los de hasta 120 g/km de CO2. Por eso la calculadora devuelve 0 € para un eléctrico en cualquier comunidad calculada."}},{"@type":"Question","name":"¿Qué valor de CO2 debo introducir?","acceptedAnswer":{"@type":"Answer","text":"El de emisiones del propio vehículo. Según el art. 70.7 se acredita con el certificado del fabricante o importador, salvo que conste en la ficha técnica u otro documento oficial. Si el CO2 es exigible y no se acredita, el vehículo tributa en el epígrafe 4.º, el de mayor tipo."}},{"@type":"Question","name":"¿Qué reducción tiene una familia numerosa?","acceptedAnswer":{"@type":"Answer","text":"El art. 66.4 reduce un 50 % la base imponible en vehículos de 5 a 9 plazas (conductor incluido) de uso exclusivo de la familia, a nombre del padre, la madre o ambos. Exige reconocimiento previo de la Administración y certificado de familia numerosa, que hayan pasado al menos 4 años desde otro vehículo con esta reducción (salvo siniestro total) y no transmitirlo en 4 años. La calculadora aplica el 50 % si marcas la casilla; no comprueba las condiciones."}},{"@type":"Question","name":"¿Cómo se calcula la base de un coche usado importado?","acceptedAnswer":{"@type":"Answer","text":"Se puede usar el valor de mercado: precio medio del anexo I de la Orden HAC/1501/2025 por el porcentaje del anexo IV según los años de utilización, y base = valor de mercado / (1 + tipo de IVA + tipo del impuesto de matriculación + otros tipos). Esta calculadora aplica el cálculo con el IVA que tú indicas, pero no calcula los otros tipos ni cómo se cuenta la antigüedad desde la primera matriculación: ese cómputo no está verificado y debes elegir tú el tramo."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://costetaller.com/","name":"Calculadora de mantenimiento"}},{"@type":"ListItem","position":2,"item":{"@id":"https://costetaller.com/es/calculadora-impuesto-matriculacion/","name":"Impuesto de matriculación"}}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Overpass+Mono:wght@600&display=swap">
+<style>
+:root{--bg:#e3ece6;--card:#fdfefd;--tx:#14231b;--mut:#4a5a51;--blue:#0a3a8c;--line:#c3d3c8;--g1:#1f7a45;--g2:#7a6a00;--g3:#b45309;--g4:#b3261e;--r:14px;--mono:"Overpass Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background-color:var(--bg);background-image:radial-gradient(#c9d8cd 1.5px,transparent 1.5px);background-size:14px 14px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 14px}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;box-shadow:0 0 0 2px #fff;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--blue);color:#fff;padding:8px 12px;border-radius:6px;z-index:9}.skip:focus{left:8px}
+header{padding:20px 0 6px}
+.kicker{font:600 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.kicker a{color:inherit;text-decoration:none}
+h1{font-size:clamp(1.55rem,5vw,2.6rem);line-height:1.12;margin:.4rem 0 .5rem;letter-spacing:-.01em}
+h2{font-size:1.45rem;margin:0 0 .6rem;line-height:1.25}
+h3{font-size:1.05rem;margin:1rem 0 .3rem}
+p{margin:.5rem 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0;margin:14px 0}
+.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.intro{margin:.2rem 0 .4rem;font-size:.98rem;line-height:1.45}
+.calc{margin-top:8px}.calc .card{margin:0}
+.ca{grid-area:a}.cr{grid-area:r}.cb{grid-area:b}
+.calc{grid-template-areas:"a" "r" "b"}
+@media(min-width:860px){.calc{grid-template-areas:"a r" "b r";grid-template-rows:auto 1fr;align-items:start}}
+@media(max-width:859px){
+header{padding:10px 0 0}.kicker{font-size:11px}
+h1{font-size:1.4rem;margin:.25rem 0}
+.intro{font-size:.9rem;line-height:1.35;margin:.2rem 0}
+.aviso{margin:6px 0;padding:6px 10px;font-size:.88rem;line-height:1.3}
+.calc{gap:8px}.calc .card{padding:10px 12px}
+.ca label,.ca legend{margin:6px 0 2px;font-size:.92rem}
+.ca input[type=text],.ca select{min-height:40px;padding:4px 10px}
+.ca input[type=range]{min-height:28px}
+.ca .chk{margin:2px 0;min-height:36px;font-size:.9rem;line-height:1.3}
+.seg label{min-height:38px}
+.cr h2,.lg{position:absolute;left:-9999px}.seg label{font-size:.92rem}
+.cr{padding:0!important;border:0;background:none}
+.rs{position:sticky;bottom:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 10px;box-shadow:0 -4px 12px rgba(0,0,0,.12)}
+.rs .plate{min-height:56px;margin:0}
+.rs .est{margin:4px 0 0;padding:2px 8px;font-size:.88rem;line-height:1.3}
+.cr>p,.cr>details{margin-left:2px;margin-right:2px}
+}
+.alc{margin:8px 0}.alc p{margin:.3rem 0 .6rem;font-size:.95rem}
+.aviso{background:#fff7e0;border:1px solid #d9b44a;border-radius:var(--r);padding:10px 14px;margin:10px 0;font-size:.95rem}
+label,legend{display:block;font-weight:700;margin:12px 0 4px;font-size:.98rem}
+input[type=text],input[type=number],select{width:100%;min-height:46px;font:inherit;padding:8px 10px;border:2px solid #8aa194;border-radius:10px;background:#fff;color:var(--tx)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:8px 0;min-height:44px}
+.chk input{width:24px;height:24px;margin-top:3px;accent-color:var(--blue);flex:none}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{margin:0;font-weight:700;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:2px solid #8aa194;border-radius:10px;background:#fff}
+.seg input{accent-color:var(--blue);width:20px;height:20px}
+.plate{display:flex;align-items:stretch;border:3px solid #111;border-radius:10px;background:#fff;overflow:hidden;margin:6px 0 4px;min-height:84px}
+.plate b{flex:none;width:46px;background:var(--blue);color:#fff;font:600 1.1rem var(--mono);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px}
+.plate output{flex:1;display:flex;align-items:center;justify-content:center;font:600 clamp(1.7rem,8vw,2.8rem) var(--mono);font-variant-numeric:tabular-nums;padding:6px;min-width:0;word-break:break-word}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.meta{color:var(--mut);font-size:.95rem}
+.est{border-left:6px solid var(--blue);padding:6px 10px;margin:8px 0;background:#eef3fb;border-radius:6px}
+.bars{display:grid;gap:6px;margin:8px 0}
+.bar{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:.92rem}
+.bar .tr{background:#e8efea;border-radius:6px;height:16px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:#7d93b8;border-radius:6px;transition:width .3s}
+.bar.on .tr{outline:2px solid var(--blue)}.bar.on .tr i{background:var(--blue)}
+.bar.on span:first-child{font-weight:700}
+.bar em{font:600 .88rem var(--mono);font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar .tr{grid-column:1/-1;order:3}}
+svg{max-width:100%;height:auto;display:block}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--blue)}
+details{border:1px solid var(--line);border-radius:10px;padding:2px 12px;margin:8px 0;background:#fff}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:520px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+thead th{background:#e8efea}
+td{font-variant-numeric:tabular-nums}
+.ejemplo{background:#eef3fb;border-radius:10px;padding:10px 14px;margin:10px 0}
+code{font-family:var(--mono);font-size:.9em;background:#eef3fb;padding:1px 4px;border-radius:4px}
+nav.rel ul{margin:.3rem 0;padding-left:1.2rem}
+footer{padding:20px 0 40px;font-size:.95rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8890553883160723" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-230DP62TQ4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-230DP62TQ4");</script>
+</head>
+<body>
+<a class="skip" href="#calc">Ir a la calculadora</a>
+<div class="wrap">
+<header>
+  <div class="kicker"><a href="/">costetaller.com</a> · Ley 38/1992, 16/12/2026</div>
+  <h1>Calculadora del impuesto de matriculación 2026</h1>
+  <p class="intro">El IEDMT (modelo 576) se paga una vez al matricular un turismo y su tipo sube por tramos de CO2: unos pocos g/km de más pueden costar miles de euros. Aquí ves la cuota y su cambio por tramo y comunidad.</p>
+</header>
+<main id="main">
+
+<p class="aviso" role="note"><strong>Alcance:</strong> turismos, devengos de 2026 y 9 comunidades. <a href="#alcance">Ver cuáles</a>.</p>
+
+<form id="f" class="grid calc" autocomplete="off" onsubmit="return false" aria-labelledby="h-calc">
+  <div class="card ca" id="calc">
+    <h2 id="h-calc" class="sr">Tu vehículo</h2>
+    <fieldset><legend class="lg">Tipo de matriculación</legend>
+      <div class="seg"><label><input type="radio" name="modo" value="nuevo" checked> Nuevo</label><label><input type="radio" name="modo" value="usado"> Usado importado</label></div>
+    </fieldset>
+    <div id="bx-nuevo">
+      <label for="v">Base imponible: precio sin IVA (€)</label>
+      <input id="v" type="text" inputmode="decimal" placeholder="Ej.: 20.000">
+    </div>
+    <div id="bx-usado" hidden>
+      <label for="pm">Precio medio del anexo I de la orden (€)</label>
+      <input id="pm" type="text" inputmode="decimal" placeholder="Precio de tu modelo en el anexo I">
+      <label for="tr">Años de utilización (tramo del anexo IV)</label>
+      <select id="tr"></select>
+      <p class="meta">Elige tú el tramo: cómo se cuentan los años desde la primera matriculación no está verificado.</p>
+      <label for="iva">Tipo de IVA aplicable (%)</label>
+      <input id="iva" type="text" inputmode="decimal" placeholder="Dato que debes consultar">
+      <label class="chk"><input id="u70" type="checkbox"> Más de 6 meses solo en autoescuela, alquiler o taxi (valor al 70 %)</label>
+    </div>
+    <label for="co2n">Emisiones de CO2 (g/km)</label>
+    <input id="co2n" type="text" inputmode="decimal" placeholder="Ej.: 135">
+    <input id="co2r" type="range" min="0" max="300" step="1" value="0" aria-label="Deslizador de emisiones de CO2 en g/km">
+    <label class="chk"><input id="el" type="checkbox"> Eléctrico (un solo motor no de combustión): 0 %</label>
+    <label for="cc">Comunidad de matriculación</label>
+    <select id="cc"></select>
+  </div>
+  <div class="card cr" aria-labelledby="h-res">
+    <h2 id="h-res">Resultado</h2>
+    <div class="rs">
+      <div class="plate"><b aria-hidden="true">E</b><output id="out" aria-hidden="true">-</output></div>
+      <p class="sr" id="live" aria-live="polite"></p>
+      <div id="est" class="est">Introduce el valor y las emisiones para ver el importe.</div>
+    </div>
+    <p id="tipo" class="meta"></p>
+    <details id="det"><summary>Ver cálculo</summary><div id="detc" class="meta">-</div></details>
+    <p><button type="button" id="cp" class="sec">Copiar enlace</button> <span id="cpm" class="meta" role="status"></span></p>
+  </div>
+  <div class="card cb">
+    <fieldset><legend>Reducción o exención (art. 66)</legend>
+      <label class="chk"><input id="fn" type="checkbox"> Familia numerosa, 5 a 9 plazas: reduce un 50 % la base (art. 66.4)</label>
+      <label class="chk"><input id="dis" type="checkbox"> Exención por discapacidad, uso exclusivo (art. 66.1.d)</label>
+      <p class="meta">Ambas exigen reconocimiento previo y otras condiciones; la calculadora no las comprueba.</p>
+    </fieldset>
+  </div>
+</form>
+<details id="alcance" class="alc"><summary>Alcance: qué comunidades se calculan y cuáles no</summary><p>Solo turismos y devengos de 2026. Se calculan Andalucía, Asturias, Illes Balears, Cantabria, Cataluña, Murcia, C. Valenciana, Extremadura, Ceuta y Melilla. <strong>No se calculan</strong> Madrid, Galicia, Aragón, Castilla y León, Castilla-La Mancha, La Rioja, Canarias, Navarra ni País Vasco (norma no verificada o régimen foral): consulta su hacienda autonómica.</p></details>
+
+<section class="grid" aria-labelledby="h-vis">
+  <div class="card">
+    <h2 id="h-vis">Escalera de CO2</h2>
+    <svg id="esc" viewBox="0 0 320 190" role="img" aria-label="Escalera de cuatro tramos de CO2"></svg>
+    <p id="dist" class="meta"></p>
+  </div>
+  <div class="card">
+    <h2>Mismo coche en otros tramos</h2>
+    <div id="bt" class="bars"></div>
+    <p class="meta">Importe con tu valor y tu comunidad en cada tramo.</p>
+  </div>
+</section>
+<section class="card" aria-labelledby="h-com">
+  <h2 id="h-com">Comparativa por comunidad</h2>
+  <div id="bc" class="bars"></div>
+  <p class="meta">Mismo valor y emisiones en cada comunidad calculada, de menor a mayor.</p>
+</section>
+
+<section class="card" aria-labelledby="h-uso">
+  <h2 id="h-uso">Cómo usar la calculadora e interpretar el resultado</h2>
+  <ol>
+    <li>Elige si el coche es nuevo o usado importado. En un nuevo, escribe el precio sin IVA; en un usado importado, el precio medio del anexo I, el tramo de años y el IVA.</li>
+    <li>Escribe las emisiones de CO2 de la ficha técnica o del certificado del fabricante, o marca la casilla de motor eléctrico.</li>
+    <li>Elige la comunidad donde se matricula. Marca la reducción o exención solo si tienes el reconocimiento previo.</li>
+    <li>La matrícula muestra la cuota. Debajo ves el tipo aplicado y la norma. La escalera indica cuántos g/km faltan para subir de tramo, que es el cambio que más encarece el impuesto.</li>
+  </ol>
+  <p>El resultado es una estimación para planificar la compra: la liquidación real se presenta con el modelo 576 y puede variar si la Administración comprueba la base o el CO2.</p>
+  <p>Si tu comunidad no aparece, no hay cifra: los tipos de Madrid, Galicia, Aragón, Castilla y León, Castilla-La Mancha, La Rioja y Canarias no están verificados, y Navarra y País Vasco tienen régimen foral.</p>
+</section>
+
+<section class="card" aria-labelledby="h-form">
+  <h2 id="h-form">Cómo se calcula</h2>
+  <p>El impuesto se devenga en la primera matriculación definitiva del vehículo. La cuota es la base imponible por el tipo del epígrafe que corresponde a sus emisiones, en la comunidad donde se matricula:</p>
+  <p><code>cuota = base imponible × tipo (%) ÷ 100</code></p>
+  <h3>Qué base se usa</h3>
+  <p>En un vehículo nuevo, la base es la base imponible del IVA de la adquisición, es decir, el precio sin IVA (art. 69.a). Con la reducción de familia numerosa, la base se multiplica por 0,5.</p>
+  <p>En un usado importado se puede usar el valor de mercado: precio medio del anexo I por el porcentaje de depreciación del anexo IV (y por 0,70 si estuvo más de 6 meses en autoescuela, alquiler o taxi). Después:</p>
+  <p><code>base = valor de mercado ÷ (1 + (IVA + tipo del impuesto + otros tipos))</code></p>
+  <p>La calculadora aplica esa fórmula con el IVA que escribes y con el tipo que resulta de tu CO2 y tu comunidad. No incluye "otros tipos" ni calcula la antigüedad por ti, porque no están verificados. Es una posibilidad ("se podrá utilizar"), no una obligación.</p>
+  <h3>Qué tipo se usa</h3>
+  <p>El art. 70.1 asigna el epígrafe por CO2: hasta 120 g/km (o motor único no de combustión) es el 1.º; más de 120 y menos de 160, el 2.º; de 160 a menos de 200, el 3.º; y desde 200, el 4.º. Cada comunidad puede fijar sus propios tipos; si no lo hace, rige el estatal. Los bordes importan: 120 g/km paga 0 % y 121 g/km paga 4,75 % en tipo estatal; 159 g/km está en el 2.º y 160 g/km en el 3.º; 199 g/km está en el 3.º y 200 g/km en el 4.º.</p>
+  <div class="ejemplo"><strong>Ejemplo resuelto.</strong> Un turismo nuevo con base de 20.000 € y 135 g/km de CO2 cae en el epígrafe 2.º. En Andalucía el tipo es 4,75 %: 20.000 × 4,75 ÷ 100 = <strong>950 €</strong>. Si emitiera 160 g/km, pasaría al epígrafe 3.º (9,75 %) y pagaría 1.950 €. Con 210 g/km en Cataluña (16 %) y una base de 30.000 €, la cuota sería 4.800 €. Con familia numerosa, la base de 20.000 € pasa a 10.000 € y la cuota del primer caso baja a 475 €. Estos importes son un ejemplo de cálculo, no precios de coches.</div>
+</section>
+
+<section class="card" aria-labelledby="h-tab">
+  <h2 id="h-tab">Tablas de referencia (consultadas el 16/12/2026)</h2>
+  <h3>Tipos por comunidad y epígrafe</h3>
+  <div class="tw"><table><thead><tr><th>Ámbito</th><th>1.º (hasta 120 g)</th><th>2.º (121-159 g)</th><th>3.º (160-199 g)</th><th>4.º (desde 200 g)</th><th>Norma</th></tr></thead><tbody>
+<tr><th scope="row">Tipo estatal (art. 70.2.b)</th><td>0 %</td><td>4,75 %</td><td>9,75 %</td><td>14,75 %</td><td><a href="https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741" rel="noopener">Ley 38/1992</a></td></tr>
+<tr><th scope="row">Ceuta y Melilla (art. 70.2.c)</th><td>0 %</td><td>0 %</td><td>0 %</td><td>0 %</td><td><a href="https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741" rel="noopener">Ley 38/1992</a></td></tr>
+<tr><th scope="row">Andalucía</th><td>0 %</td><td>4,75 %</td><td>9,75 %</td><td>14,75 %</td><td><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915" rel="noopener">Ley 5/2021, art. 57</a></td></tr>
+<tr><th scope="row">Principado de Asturias</th><td>0 %</td><td>4,75 %</td><td>9,75 %</td><td>16 %</td><td><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-945" rel="noopener">D. Leg. 2/2014, art. 50</a></td></tr>
+<tr><th scope="row">Illes Balears</th><td>0 %</td><td>4,75 %</td><td>9,75 %</td><td>16 %</td><td><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925" rel="noopener">D. Leg. 1/2014, art. 74</a></td></tr>
+<tr><th scope="row">Cantabria</th><td>0 %</td><td>4,75 %</td><td>9,75 %</td><td>15 %</td><td><a href="https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028" rel="noopener">D. Leg. 62/2008, art. 18 (red. Ley 9/2017)</a></td></tr>
+<tr><th scope="row">Cataluña</th><td>0 %</td><td>4,75 %</td><td>9,75 %</td><td>16 %</td><td><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2024-6951" rel="noopener">Código tributario, libro sexto (D. Leg. 1/2024), art. 661-1</a></td></tr>
+<tr><th scope="row">Región de Murcia</th><td>0 %</td><td>4,75 %</td><td>9,75 %</td><td>15,9 %</td><td><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542" rel="noopener">D. Leg. 1/2010, art. 14</a></td></tr>
+<tr><th scope="row">Comunitat Valenciana</th><td>0 %</td><td>4,75 %</td><td>9,75 %</td><td>16 %</td><td><a href="https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202" rel="noopener">Ley 13/1997, art. 17</a></td></tr>
+<tr><th scope="row">Extremadura</th><td>0 %</td><td>4,75 %</td><td>9,75 %</td><td>14,75 %</td><td><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159" rel="noopener">D. Leg. 1/2018, art. 65</a></td></tr>
+  </tbody></table></div>
+  <p class="meta">Los epígrafes que una comunidad no cita tienen el tipo estatal. Extremadura derogó sus tipos propios en octubre de 2023. Fuente de los tipos estatales y de los tramos: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741" rel="noopener">Ley 38/1992 en el BOE</a> (texto consolidado de 1/12/2026). No se han comprobado leyes autonómicas de 2026 aún no consolidadas.</p>
+  <h3>Depreciación de turismos usados importados (anexo IV)</h3>
+  <div class="tw"><table style="min-width:320px"><thead><tr><th>Años de utilización</th><th>% del precio medio</th></tr></thead><tbody>
+<tr><th scope="row">hasta 1 año</th><td>100 %</td></tr>
+<tr><th scope="row">más de 1 hasta 2</th><td>84 %</td></tr>
+<tr><th scope="row">más de 2 hasta 3</th><td>67 %</td></tr>
+<tr><th scope="row">más de 3 hasta 4</th><td>56 %</td></tr>
+<tr><th scope="row">más de 4 hasta 5</th><td>47 %</td></tr>
+<tr><th scope="row">más de 5 hasta 6</th><td>39 %</td></tr>
+<tr><th scope="row">más de 6 hasta 7</th><td>34 %</td></tr>
+<tr><th scope="row">más de 7 hasta 8</th><td>28 %</td></tr>
+<tr><th scope="row">más de 8 hasta 9</th><td>24 %</td></tr>
+<tr><th scope="row">más de 9 hasta 10</th><td>19 %</td></tr>
+<tr><th scope="row">más de 10 hasta 11</th><td>17 %</td></tr>
+<tr><th scope="row">más de 11 hasta 12</th><td>13 %</td></tr>
+<tr><th scope="row">más de 12</th><td>10 %</td></tr>
+  </tbody></table></div>
+  <p class="meta">Fuente: <a href="https://www.boe.es/diario_boe/xml.php?id=BOE-A-2025-26357" rel="noopener">Orden HAC/1501/2025 (BOE-A-2025-26357)</a>, vigente desde el 1/1/2026; consultada el 16/12/2026. A esa fecha no hay orden publicada para 2027.</p>
+  <h3>Reducciones y exenciones</h3>
+  <ul>
+    <li>Familia numerosa (art. 66.4): reducción del 50 % de la base, de 5 a 9 plazas, con reconocimiento previo, 4 años entre vehículos y 4 años sin transmitir.</li>
+    <li>Discapacidad (art. 66.1.d): exención con reconocimiento previo, uso exclusivo, 4 años desde otro vehículo en condiciones análogas y sin transmitir en 4 años.</li>
+    <li>Otras exenciones del art. 66.1: taxis, autoescuelas, alquiler, matrícula diplomática y traslado de residencia desde el extranjero, entre otras; no se calculan aquí.</li>
+    <li>Autocaravanas: reducción del 30 % de la base (art. 66.5); fuera del alcance de esta calculadora.</li>
+  </ul>
+  <p class="meta">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741" rel="noopener">Ley 38/1992, arts. 66 y 70</a>, consultada el 16/12/2026.</p>
+</section>
+
+<section class="card" aria-labelledby="h-faq">
+  <h2 id="h-faq">Preguntas frecuentes</h2>
+  <details><summary>¿Cuánto es el impuesto de matriculación según el CO2 del coche?</summary><p>Depende del tramo de emisiones: hasta 120 g/km, o un solo motor eléctrico, el tipo es 0 %; de más de 120 y menos de 160 g/km, el tipo estatal es 4,75 %; de 160 a menos de 200 g/km, 9,75 %; y desde 200 g/km, 14,75 %. Algunas comunidades suben el último tramo (16 % en Asturias, Baleares, Cataluña y C. Valenciana; 15 % en Cantabria; 15,9 % en Murcia). Fuente: art. 70 de la Ley 38/1992.</p></details>
+  <details><summary>¿Qué comunidades calcula esta calculadora y por qué no todas?</summary><p>Calcula turismos matriculados en Andalucía, Asturias, Illes Balears, Cantabria, Cataluña, Región de Murcia, Comunitat Valenciana, Extremadura y Ceuta y Melilla, porque su tipo está leído en el BOE. No calcula Madrid, Galicia, Aragón, Castilla y León, Castilla-La Mancha, La Rioja, Canarias, Navarra ni País Vasco: o no hemos verificado su norma o tienen régimen foral. Los resultados son para devengos de 2026.</p></details>
+  <details><summary>¿Pagan impuesto de matriculación los coches eléctricos?</summary><p>No pagan cuota, pero no es una exención sino un tipo del 0 %: el epígrafe 1.º del art. 70.1 incluye los vehículos con un solo motor que no sea de combustión interna y los de hasta 120 g/km de CO2. Por eso la calculadora devuelve 0 € para un eléctrico en cualquier comunidad calculada.</p></details>
+  <details><summary>¿Qué valor de CO2 debo introducir?</summary><p>El de emisiones del propio vehículo. Según el art. 70.7 se acredita con el certificado del fabricante o importador, salvo que conste en la ficha técnica u otro documento oficial. Si el CO2 es exigible y no se acredita, el vehículo tributa en el epígrafe 4.º, el de mayor tipo.</p></details>
+  <details><summary>¿Qué reducción tiene una familia numerosa?</summary><p>El art. 66.4 reduce un 50 % la base imponible en vehículos de 5 a 9 plazas (conductor incluido) de uso exclusivo de la familia, a nombre del padre, la madre o ambos. Exige reconocimiento previo de la Administración y certificado de familia numerosa, que hayan pasado al menos 4 años desde otro vehículo con esta reducción (salvo siniestro total) y no transmitirlo en 4 años. La calculadora aplica el 50 % si marcas la casilla; no comprueba las condiciones.</p></details>
+  <details><summary>¿Cómo se calcula la base de un coche usado importado?</summary><p>Se puede usar el valor de mercado: precio medio del anexo I de la Orden HAC/1501/2025 por el porcentaje del anexo IV según los años de utilización, y base = valor de mercado / (1 + tipo de IVA + tipo del impuesto de matriculación + otros tipos). Esta calculadora aplica el cálculo con el IVA que tú indicas, pero no calcula los otros tipos ni cómo se cuenta la antigüedad desde la primera matriculación: ese cómputo no está verificado y debes elegir tú el tramo.</p></details>
+</section>
+
+<section class="aviso" aria-labelledby="t-av"><strong id="t-av">Aviso:</strong> esta calculadora es orientativa y no sustituye al asesoramiento fiscal. Cubre turismos y devengos de 2026 en las comunidades indicadas; los tipos pueden cambiar. Comprueba el dato con la Agencia Tributaria o la hacienda de tu comunidad antes de presentar el modelo 576.</section>
+
+<nav class="card rel" aria-labelledby="h-rel">
+  <h2 id="h-rel">Calculadoras relacionadas</h2>
+  <ul>
+    <li><a href="/es/calculadora-itp-coche-segunda-mano/">Calculadora del ITP al comprar un coche de segunda mano</a></li>
+    <li><a href="/">Portada: calculadora de mantenimiento del coche</a></li>
+  </ul>
+</nav>
+</main>
+<footer>
+  <p><a href="/">Portada: calculadora de mantenimiento del coche</a></p>
+  <p><a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad y cookies</a> · <a href="/contacto/">Contacto</a></p>
+  <p>© costetaller.com</p>
+</footer>
+</div>
+<script>
+const DATA={"ej":2026,"consulta":"2026-12-16","estatal":{"ep1":0,"ep2":4.75,"ep3":9.75,"ep4":14.75},"ceuta":{"ep1":0,"ep2":0,"ep3":0,"ep4":0},"ccaa":[{"n":"Andalucía","norma":"Ley 5/2021, art. 57","url":"https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915","own":{"ep4":14.75}},{"n":"Principado de Asturias","norma":"D. Leg. 2/2014, art. 50","url":"https://www.boe.es/buscar/act.php?id=BOE-A-2015-945","own":{"ep4":16}},{"n":"Illes Balears","norma":"D. Leg. 1/2014, art. 74","url":"https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925","own":{"ep4":16}},{"n":"Cantabria","norma":"D. Leg. 62/2008, art. 18 (red. Ley 9/2017)","url":"https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028","own":{"ep3":9.75,"ep4":15}},{"n":"Cataluña","norma":"Código tributario, libro sexto (D. Leg. 1/2024), art. 661-1","url":"https://www.boe.es/buscar/act.php?id=BOE-A-2024-6951","own":{"ep4":16}},{"n":"Región de Murcia","norma":"D. Leg. 1/2010, art. 14","url":"https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542","own":{"ep4":15.9}},{"n":"Comunitat Valenciana","norma":"Ley 13/1997, art. 17","url":"https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202","own":{"ep4":16}},{"n":"Extremadura","norma":"D. Leg. 1/2018, art. 65","url":"https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159","own":{}}],"dep":[{"t":"hasta 1 año","c":100},{"t":"más de 1 hasta 2","c":84},{"t":"más de 2 hasta 3","c":67},{"t":"más de 3 hasta 4","c":56},{"t":"más de 4 hasta 5","c":47},{"t":"más de 5 hasta 6","c":39},{"t":"más de 6 hasta 7","c":34},{"t":"más de 7 hasta 8","c":28},{"t":"más de 8 hasta 9","c":24},{"t":"más de 9 hasta 10","c":19},{"t":"más de 10 hasta 11","c":17},{"t":"más de 11 hasta 12","c":13},{"t":"más de 12","c":10}],"uso70":0.7,"fn":0.5};
+/*LOGIC*/
+function num(s){if(typeof s==='number')return isFinite(s)?s:NaN;s=String(s==null?'':s).trim().replace(/\s/g,'');if(s==='')return NaN;if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return /^-?\d+(\.\d+)?$/.test(s)?parseFloat(s):NaN}
+function epigrafe(co2,electrico){if(electrico)return 'ep1';if(co2<=120)return 'ep1';if(co2<160)return 'ep2';if(co2<200)return 'ep3';return 'ep4'}
+function tipoDe(ccaa,ep){if(ccaa==='CEUTA')return 0;if(ep==='ep1')return 0;var c=DATA.ccaa.find(function(x){return x.n===ccaa});if(!c)return null;return c.own[ep]!==undefined?c.own[ep]:DATA.estatal[ep]}
+function r2(x){return Math.round((x+Number.EPSILON)*100)/100}
+function calcular(i){
+ var usado=i.modo==='usado';
+ if(i.ccaa!=='CEUTA'&&!DATA.ccaa.some(function(x){return x.n===i.ccaa}))return{estado:'faltan',faltan:'ccaa'};
+ var co2=num(i.co2);
+ if(!i.electrico&&!(co2>=0))return{estado:'faltan',faltan:'co2'};
+ var ep=epigrafe(co2,i.electrico),tipo=tipoDe(i.ccaa,ep),base,vm=null,pasos=[];
+ if(usado){
+  var pm=num(i.valor),iva=num(i.iva),c=DATA.dep[i.tramo];
+  if(!(pm>0))return{estado:'faltan',faltan:'valor'};
+  if(!c)return{estado:'faltan',faltan:'tramo'};
+  if(!(iva>=0))return{estado:'faltan',faltan:'iva'};
+  vm=pm*c.c/100*(i.uso70?DATA.uso70:1);
+  base=vm/(1+(iva+tipo)/100);
+ }else{
+  base=num(i.valor);
+  if(!(base>0))return{estado:'faltan',faltan:'valor'};
+ }
+ var baseRed=i.famnum?base*DATA.fn:base;
+ var cuota=i.exencion?0:r2(baseRed*tipo/100);
+ return{estado:'ok',ok:true,ep:ep,tipo:tipo,vm:vm,base:base,baseRed:baseRed,cuota:cuota,exencion:!!i.exencion,famnum:!!i.famnum,co2:co2}
+}
+/*ENDLOGIC*/
+(function(){
+if(typeof document==='undefined')return;
+var $=function(id){return document.getElementById(id)};
+var fe=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
+var fp=new Intl.NumberFormat('es-ES',{maximumFractionDigits:2});
+var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+var CC=[].concat(DATA.ccaa.map(function(c){return{k:c.n,n:c.n}}),[{k:'CEUTA',n:'Ceuta y Melilla'}]);
+$('cc').innerHTML='<option value="">Elige comunidad</option>'+CC.map(function(c){return'<option value="'+c.k+'">'+c.n+'</option>'}).join('');
+$('tr').innerHTML='<option value="">Elige tramo</option>'+DATA.dep.map(function(d,k){return'<option value="'+k+'">'+d.t+' ('+d.c+' %)</option>'}).join('');
+var EPN=['ep1','ep2','ep3','ep4'],LIGHT=['#d6ebde','#efe6b8','#f7dcc2','#f4cfcb'],COL=['#1f7a45','#7a6a00','#b45309','#b3261e'],RNG=['hasta 120 g/km','121 a 159 g/km','160 a 199 g/km','desde 200 g/km'];
+function inp(){var m=document.querySelector('input[name=modo]:checked').value;return{modo:m,valor:m==='usado'?$('pm').value:$('v').value,iva:$('iva').value,tramo:$('tr').value===''?null:+$('tr').value,uso70:$('u70').checked,co2:$('co2n').value,electrico:$('el').checked,ccaa:$('cc').value,famnum:$('fn').checked,exencion:$('dis').checked}}
+function euros(x){return fe.format(x)}
+var shown=0,raf;
+function show(v){var o=$('out');if(v==null){cancelAnimationFrame(raf);o.textContent='-';shown=0;return}
+ if(reduced){o.textContent=euros(v);shown=v;return}
+ var a=shown,t0=performance.now();cancelAnimationFrame(raf);
+ (function st(t){var p=Math.min(1,(t-t0)/300);o.textContent=euros(a+(v-a)*p);if(p<1)raf=requestAnimationFrame(st);else shown=v})(t0)}
+function ladder(ep,co2,ccaa){var s='',y=0,act=EPN.indexOf(ep);
+ for(var k=0;k<4;k++){var w=150+k*28,tp=ccaa?tipoDe(ccaa,EPN[k]):null,on=k===act;
+  s+='<g><rect x="0" y="'+(k*46)+'" width="'+w+'" height="40" rx="6" fill="'+(on?COL[k]:LIGHT[k])+'"'+(on?' stroke="#0a3a8c" stroke-width="3"':' stroke="'+COL[k]+'" stroke-width="1"')+'/><text x="10" y="'+(k*46+25)+'" font-size="13" font-weight="700" fill="'+(on?'#fff':'#14231b')+'" font-family="Atkinson Hyperlegible,sans-serif">'+'ABCD'[k]+' · '+RNG[k]+'</text><text x="'+(w+8)+'" y="'+(k*46+25)+'" font-size="14" font-weight="700" fill="#14231b" font-family="Overpass Mono,monospace">'+(tp==null?'':fp.format(tp)+' %')+'</text></g>'}
+ $('esc').innerHTML=s;
+ var d='';if(ep&&!isNaN(co2)){var nx=[120,159,199][act];if(act<3&&nx!==undefined&&ep!=='ep4'){var lim=[120,159,199][act],falta=Math.floor(lim-co2)+1;d='Estás en el tramo '+'ABCD'[act]+' ('+fp.format(co2)+' g/km). Con '+(falta>0?falta:1)+' g/km más sube de tramo.'}else d='Estás en el tramo '+'ABCD'[act]+', el más alto.'}
+ $('dist').textContent=d}
+function bars(el,rows,sel){var mx=Math.max.apply(null,rows.map(function(r){return r.v}).concat([1]));
+ el.innerHTML=rows.map(function(r){return'<div class="bar'+(r.k===sel?' on':'')+'"><span>'+r.n+'</span><span class="tr"><i style="width:'+(r.v/mx*100)+'%"></i></span><em>'+euros(r.v)+'</em></div>'}).join('')}
+var tmr;
+function run(){
+ var i=inp(),usado=i.modo==='usado';
+ $('bx-nuevo').hidden=usado;$('bx-usado').hidden=!usado;
+ var r=calcular(i),msg;
+ if(r.estado!=='ok'){
+  show(null);ladder(null,NaN,i.ccaa);$('bt').innerHTML='';$('bc').innerHTML='';$('tipo').textContent='';$('detc').textContent='-';
+  var m={valor:'Introduce el valor del vehículo.',co2:'Introduce las emisiones de CO2 o marca motor eléctrico.',ccaa:'Elige una comunidad.',tramo:'Elige el tramo de años de utilización.',iva:'Introduce el tipo de IVA aplicable.'};
+  msg=m[r.faltan]||'';$('est').textContent=msg;queue(msg);
+  var c=num(i.co2);if(!isNaN(c)&&!i.electrico){var e=epigrafe(c,false);ladder(e,c,i.ccaa)}
+  return}
+ show(r.cuota);
+ ladder(r.ep,r.co2,i.ccaa);
+ var nom=CC.find(function(c){return c.k===i.ccaa}).n;
+ $('est').textContent=r.exencion?'Exención por discapacidad: cuota 0 €, si se cumplen las condiciones del art. 66.':'Impuesto estimado: '+euros(r.cuota)+' ('+nom+', tipo '+fp.format(r.tipo)+' %).';
+ $('tipo').innerHTML='Tipo aplicado: <strong>'+fp.format(r.tipo)+' %</strong> ('+({ep1:'epígrafe 1.º',ep2:'epígrafe 2.º',ep3:'epígrafe 3.º',ep4:'epígrafe 4.º'})[r.ep]+') · '+(i.ccaa==='CEUTA'?'<a href="https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741" rel="noopener">Ley 38/1992, art. 70.2.c</a>':'<a href="'+DATA.ccaa.find(function(x){return x.n===i.ccaa}).url+'" rel="noopener">'+DATA.ccaa.find(function(x){return x.n===i.ccaa}).norma+'</a> y <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741" rel="noopener">Ley 38/1992</a>');
+ var d='';if(usado)d+='<p>Valor de mercado: '+euros(r.vm)+'<br>Base = valor ÷ (1 + (IVA + tipo)) = '+euros(r.base)+'</p>';else d+='<p>Base imponible: '+euros(r.base)+'</p>';
+ if(r.famnum)d+='<p>Familia numerosa: base × 0,5 = '+euros(r.baseRed)+'</p>';
+ d+='<p>Cuota = '+euros(r.baseRed)+' × '+fp.format(r.tipo)+' % = <strong>'+euros(r.cuota)+'</strong>'+(r.exencion?' (exención: 0 €)':'')+'</p>';
+ $('detc').innerHTML=d;
+ var rows=CC.map(function(c){var x=calcular(Object.assign({},i,{ccaa:c.k}));return{k:c.k,n:c.n,v:x.cuota}}).sort(function(a,b){return a.v-b.v});
+ bars($('bc'),rows,i.ccaa);
+ var tr=EPN.map(function(e,k){var x=calcular(Object.assign({},i,{electrico:false,co2:[0,121,160,200][k]}));return{k:e,n:'Tramo '+'ABCD'[k]+' ('+RNG[k]+')',v:x.cuota}});
+ bars($('bt'),tr,r.ep);
+ queue('Impuesto estimado '+euros(r.cuota)+', tipo '+fp.format(r.tipo)+' por ciento en '+nom);
+ var q=new URLSearchParams();q.set('m',i.modo);q.set('v',i.valor);if(usado){q.set('iva',i.iva);if(i.tramo!=null)q.set('tr',i.tramo);if(i.uso70)q.set('u70','1')}q.set('co2',i.co2);if(i.electrico)q.set('el','1');q.set('ccaa',i.ccaa);if(i.famnum)q.set('fn','1');if(i.exencion)q.set('dis','1');
+ history.replaceState(null,'','?'+q.toString());
+}
+function queue(t){clearTimeout(tmr);tmr=setTimeout(function(){$('live').textContent=t},500)}
+document.querySelectorAll('#f input,#f select').forEach(function(e){e.addEventListener('input',function(){if(e.id==='co2r'){$('co2n').value=e.value}else if(e.id==='co2n'){var n=num(e.value);if(n>=0&&n<=300)$('co2r').value=n}run()});e.addEventListener('change',run)});
+$('cp').addEventListener('click',function(){run();var u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){$('cpm').textContent='Enlace copiado.'},function(){$('cpm').textContent='Copia la dirección del navegador.'})});
+(function(){var q=new URLSearchParams(location.search);if(!q.has('ccaa')&&!q.has('v'))return;
+ if(q.get('m')==='usado')document.querySelector('input[name=modo][value=usado]').checked=true;
+ var v=q.get('v')||'';$(q.get('m')==='usado'?'pm':'v').value=v;$('iva').value=q.get('iva')||'';$('tr').value=q.get('tr')||'';$('u70').checked=q.get('u70')==='1';
+ $('co2n').value=q.get('co2')||'';var n=num($('co2n').value);if(n>=0&&n<=300)$('co2r').value=n;
+ $('el').checked=q.get('el')==='1';$('fn').checked=q.get('fn')==='1';$('dis').checked=q.get('dis')==='1';
+ var c=q.get('ccaa');if(CC.some(function(x){return x.k===c}))$('cc').value=c})();
+run();
+})();
+</script>
+</body>
+</html>
