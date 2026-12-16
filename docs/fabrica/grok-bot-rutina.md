@@ -13,7 +13,7 @@ En cada ejecución (diaria, 10:00):
    - Google Keyword Planner (si tienes acceso): volumen mensual medio.
    - Search Console de costetaller.com (cuando tenga datos): consultas con impresiones para las que no tenemos página específica.
 3. Para cada oportunidad válida crea un issue con la plantilla **Nueva calculadora** y rellena todos los campos. En "Evidencia de demanda" pon datos concretos con su fuente; nunca inventes volúmenes.
-4. Máximo 3 issues por ejecución. Si hay 6 o más issues abiertos con `nueva-calculadora` sin construir, no crees más: la cola ya está llena. Calidad antes que cantidad.
+4. Máximo 6 issues por ejecución (Claude construye hasta 6 páginas al día en 3 tandas). Si hay 12 o más issues abiertos con `nueva-calculadora` sin construir, no crees más: la cola ya está llena. Calidad antes que cantidad.
 
 Tipos de propuesta:
 - **Calculadora**: algo que se calcula con datos (impuestos, costes, consumo, financiación).
