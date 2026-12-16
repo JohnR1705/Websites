@@ -236,7 +236,7 @@ function pintarResultado(resultado, enfocar) {
     ]),
     el("div", {}, [
       el("dt", { text: "Moneda" }),
-      el("dd", { text: `${moneda.nombre} · tipo de cambio de ejemplo ${formatearFactor(resultado.tipoCambio)} respecto al euro` }),
+      el("dd", { text: `${moneda.nombre} · referencia de precios de España` }),
     ]),
   ]);
 

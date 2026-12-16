@@ -190,7 +190,7 @@ function datosEstructurados(precios) {
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
         "description": DESCRIPCION,
         "browserRequirements": "Requiere JavaScript para calcular. La guía, los precios base y las preguntas frecuentes se leen sin JavaScript.",
-        "featureList": "Rango mínimo, medio y máximo; desglose de piezas y mano de obra; ajuste por segmento y antigüedad; monedas de ejemplo.",
+        "featureList": "Rango mínimo, medio y máximo; desglose de piezas y mano de obra; ajuste por segmento y antigüedad; importes en euros con referencia España.",
         "image": imagen,
       },
       {

@@ -719,7 +719,7 @@ a { color: var(--copper); }
       },
       "description": "Estima el coste de mantenimiento de tu coche: rango mínimo, medio y máximo con piezas y mano de obra, según marca, modelo, año y servicio. Cifras orientativas.",
       "browserRequirements": "Requiere JavaScript para calcular. La guía, los precios base y las preguntas frecuentes se leen sin JavaScript.",
-      "featureList": "Rango mínimo, medio y máximo; desglose de piezas y mano de obra; ajuste por segmento y antigüedad; monedas de ejemplo.",
+      "featureList": "Rango mínimo, medio y máximo; desglose de piezas y mano de obra; ajuste por segmento y antigüedad; importes en euros con referencia España.",
       "image": "https://costetaller.com/og-imagen.png"
     },
     {
@@ -764,13 +764,6 @@ a { color: var(--copper); }
         {
           "@type": "HowToStep",
           "position": 3,
-          "name": "Elige la moneda",
-          "text": "Elige la moneda. El euro es la base del catálogo. Dólar y pesos usan un tipo de cambio de ejemplo, no una cotización en tiempo real.",
-          "url": "https://costetaller.com/#como-funciona"
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
           "name": "Lee el rango y el desglose",
           "text": "Pulsa Calcular estimación. Verás el mínimo, la media y el máximo, con piezas y mano de obra por separado. La cifra es orientativa: no es un presupuesto de taller.",
           "url": "https://costetaller.com/#como-funciona"
@@ -794,7 +787,7 @@ a { color: var(--copper); }
           "name": "¿Los importes incluyen IVA?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Los precios base están en euros e incluyen un IVA ilustrativo del 21 %, habitual en España. Si cambias de moneda, solo se aplica el tipo de cambio de ejemplo: no se recalcula el impuesto de otro país. En México, Colombia, Chile u otros lugares la tasa y la tarifa de taller son distintas."
+            "text": "Los precios base están en euros e incluyen un IVA ilustrativo del 21 %, el tipo general en España. La calculadora solo trabaja en euros y con referencia española: en México, Colombia, Chile u otros países cambian el impuesto, la tarifa de taller y el precio del recambio."
           }
         },
         {
@@ -818,7 +811,7 @@ a { color: var(--copper); }
           "name": "¿Puedo ver el resultado en otra moneda?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. La moneda por defecto es el euro. En el formulario puedes pasar a dólar estadounidense, peso mexicano, peso colombiano o peso chileno. Los tipos de cambio son de ejemplo, editables en el catálogo, y no son una cotización en tiempo real."
+            "text": "No. Antes la calculadora convertía a dólares y pesos con un tipo de cambio fijo, pero eso no da el precio real de otro país: el taller, el recambio y los impuestos son distintos. Por eso solo muestra euros. Las versiones para otros países se harán con sus propios datos, no con una conversión."
           }
         },
         {
@@ -850,7 +843,7 @@ a { color: var(--copper); }
           "name": "¿Para qué sirven los parámetros del enlace?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La página lee los parámetros marca, modelo, anio, servicio y moneda, rellena el formulario y, si son válidos, calcula la estimación. Así puedes compartir el enlace de un caso concreto. La dirección canónica que conviene indexar sigue siendo la portada, sin parámetros, para no publicar miles de variantes casi iguales."
+            "text": "La página lee los parámetros marca, modelo, anio y servicio, rellena el formulario y, si son válidos, calcula la estimación. Así puedes compartir el enlace de un caso concreto. La dirección canónica que conviene indexar sigue siendo la portada, sin parámetros, para no publicar miles de variantes casi iguales."
           }
         }
       ]
@@ -898,7 +891,7 @@ a { color: var(--copper); }
       <div class="wrap">
         <p class="kicker">Taller · estimación orientativa</p>
         <h1><!-- h1:inicio -->Calculadora de coste de mantenimiento del coche<!-- h1:fin --></h1>
-        <p class="lead">Obtén un rango de coste —mínimo, medio y máximo— para el mantenimiento de tu vehículo, con el desglose de piezas y mano de obra. El cálculo se ajusta al segmento del modelo y a la antigüedad, y puedes verlo en euros o en otras monedas de ejemplo.</p>
+        <p class="lead">Obtén un rango de coste —mínimo, medio y máximo— para el mantenimiento de tu vehículo, con el desglose de piezas y mano de obra. El cálculo se ajusta al segmento del modelo y a la antigüedad, en euros y con referencia de precios de España.</p>
         <p class="aviso"><!-- aviso-hero:inicio -->Aviso: estas cifras son estimaciones orientativas calculadas con un catálogo de precios de ejemplo. No son un presupuesto de taller, ni una oferta, ni una tarifa oficial. El coste real depende del estado del vehículo, del recambio, de la zona y de los impuestos.<!-- aviso-hero:fin --></p>
         <ul class="fichas">
           <li><strong><!-- num-servicios:inicio -->12<!-- num-servicios:fin --></strong> <span>servicios de mantenimiento</span></li>
@@ -1164,18 +1157,12 @@ a { color: var(--copper); }
                   <p class="ayuda" id="ayuda-servicio">El rango de cada servicio ya separa piezas y mano de obra.</p>
                   <p class="error-campo" id="error-servicio" hidden></p>
                 </div>
-                <div class="campo">
+                <div class="campo" hidden>
                   <label for="moneda">Moneda</label>
                   <select id="moneda" name="moneda" data-ayuda="ayuda-moneda" aria-describedby="ayuda-moneda">
-                    <!-- opciones-moneda:inicio -->
-<option value="EUR" selected>Euro (EUR)</option>
-            <option value="USD">Dólar estadounidense (USD)</option>
-            <option value="MXN">Peso mexicano (MXN)</option>
-            <option value="COP">Peso colombiano (COP)</option>
-            <option value="CLP">Peso chileno (CLP)</option>
-<!-- opciones-moneda:fin -->
+                    <!-- opciones-moneda:inicio --><option value="EUR" selected>Euro (EUR)</option><!-- opciones-moneda:fin -->
                   </select>
-                  <p class="ayuda" id="ayuda-moneda">El euro es la base. El resto usa un tipo de cambio de ejemplo, no una cotización del día.</p>
+                  <p class="ayuda" id="ayuda-moneda">Solo euros: una conversión no daría el precio real de otro país.</p>
                   <p class="error-campo" id="error-moneda" hidden></p>
                 </div>
               </div>
@@ -1204,7 +1191,7 @@ a { color: var(--copper); }
           <li><a href="?marca=toyota&amp;modelo=corolla&amp;anio=2018&amp;servicio=aceite">Toyota Corolla 2018, cambio de aceite</a></li>
           <li><a href="?marca=volkswagen&amp;modelo=golf&amp;anio=2016&amp;servicio=frenos">Volkswagen Golf 2016, frenos y pastillas</a></li>
           <li><a href="?marca=seat&amp;modelo=leon&amp;anio=2014&amp;servicio=distribucion">SEAT León 2014, correa de distribución</a></li>
-          <li><a href="?marca=nissan&amp;modelo=qashqai&amp;anio=2020&amp;servicio=neumaticos&amp;moneda=MXN">Nissan Qashqai 2020, neumáticos en pesos mexicanos</a></li>
+          <li><a href="?marca=nissan&amp;modelo=qashqai&amp;anio=2020&amp;servicio=neumaticos">Nissan Qashqai 2020, neumáticos</a></li>
         </ul>
       </div>
     </section>
@@ -1212,8 +1199,8 @@ a { color: var(--copper); }
     <section id="como-funciona" class="seccion" aria-labelledby="titulo-como">
       <div class="wrap prosa">
         <h2 id="titulo-como"><!-- titulo-como:inicio -->Cómo estimar el coste de mantenimiento de un coche<!-- titulo-como:fin --></h2>
-        <p>CifraTaller no consulta un taller ni el historial de tu coche. Parte de un precio base de ejemplo para un vehículo de segmento medio y lo multiplica por dos factores que sí dependen de lo que eliges: el segmento del modelo y la antigüedad. Después convierte el resultado a la moneda elegida y redondea cada importe al entero.</p>
-        <p class="formula">Importe estimado = redondeo(precio base × factor de segmento × factor de antigüedad × tipo de cambio). El total de cada columna suma las piezas y la mano de obra ya redondeadas.</p>
+        <p>CifraTaller no consulta un taller ni el historial de tu coche. Parte de un precio base de ejemplo para un vehículo de segmento medio y lo multiplica por dos factores que sí dependen de lo que eliges: el segmento del modelo y la antigüedad. Después redondea cada importe al euro entero.</p>
+        <p class="formula">Importe estimado = redondeo(precio base × factor de segmento × factor de antigüedad). El total de cada columna suma las piezas y la mano de obra ya redondeadas.</p>
         <ol class="pasos">
           <!-- pasos:inicio -->
 <li class="paso">
@@ -1232,13 +1219,6 @@ a { color: var(--copper); }
         </li>
         <li class="paso">
           <span class="paso-num" aria-hidden="true">3</span>
-          <div>
-            <h3>Elige la moneda</h3>
-            <p>Elige la moneda. El euro es la base del catálogo. Dólar y pesos usan un tipo de cambio de ejemplo, no una cotización en tiempo real.</p>
-          </div>
-        </li>
-        <li class="paso">
-          <span class="paso-num" aria-hidden="true">4</span>
           <div>
             <h3>Lee el rango y el desglose</h3>
             <p>Pulsa Calcular estimación. Verás el mínimo, la media y el máximo, con piezas y mano de obra por separado. La cifra es orientativa: no es un presupuesto de taller.</p>
@@ -1345,8 +1325,8 @@ a { color: var(--copper); }
           </table>
         </div>
         <div class="prosa">
-          <h3>Moneda y tipo de cambio</h3>
-          <p>Los precios base están pensados como referencia en euros, con un IVA ilustrativo del 21 %. Dólar estadounidense, peso mexicano, peso colombiano y peso chileno se obtienen multiplicando por un tipo de cambio fijo de ejemplo. No es el cambio del día y no adapta el impuesto local. Si quieres otra moneda, añádela en <code>data/precios.json</code>.</p>
+          <h3>Por qué solo en euros</h3>
+          <p>Los precios base son una referencia en euros, con un IVA ilustrativo del 21 % (el tipo general en España). La calculadora no convierte a otras monedas: multiplicar por un tipo de cambio no da el precio de un taller en México, Colombia o Chile, donde cambian la mano de obra, el recambio y el impuesto. Cada país tendrá su propia versión cuando haya datos de ese país.</p>
           <h3>Lo que esta guía no tiene en cuenta</h3>
           <p>No distingue gasolina, diésel, híbrido o eléctrico. No sabe si el motor lleva correa o cadena, ni si el embrague arrastra un volante bimasa. No suma la tasa de la ITV ni el desplazamiento del taller. Tampoco baja el precio porque vivas en una ciudad más barata o lo sube por una isla. Por eso el resultado es un rango y no una cifra única: el mínimo y el máximo dejan sitio a esa incertidumbre.</p>
           <p>La batería del formulario es la de arranque de 12 V. La batería de alta tensión de un híbrido o un eléctrico queda fuera. En un diésel, las bujías no aplican: el equivalente habitual son los calentadores.</p>
@@ -1357,7 +1337,7 @@ a { color: var(--copper); }
     <section id="precios-base" class="seccion" aria-labelledby="titulo-precios">
       <div class="wrap">
         <h2 id="titulo-precios">Precios base de ejemplo</h2>
-        <p class="prosa">Estos importes son el punto de partida, en euros, para un coche de segmento medio y antes de aplicar antigüedad y tipo de cambio. El orden dentro de cada celda es mínimo / media / máximo. El catálogo completo, fácil de editar, está en <code>data/precios.json</code>.</p>
+        <p class="prosa">Estos importes son el punto de partida, en euros, para un coche de segmento medio y antes de aplicar la antigüedad. El orden dentro de cada celda es mínimo / media / máximo. El catálogo completo, fácil de editar, está en <code>data/precios.json</code>.</p>
         <p class="aviso"><!-- aviso-tabla:inicio -->Aviso: estas cifras son estimaciones orientativas calculadas con un catálogo de precios de ejemplo. No son un presupuesto de taller, ni una oferta, ni una tarifa oficial. El coste real depende del estado del vehículo, del recambio, de la zona y de los impuestos.<!-- aviso-tabla:fin --></p>
         <div class="tabla-scroll">
           <table class="tabla-datos">
@@ -1756,7 +1736,7 @@ a { color: var(--copper); }
       </article>
       <article class="faq-item">
         <h3>¿Los importes incluyen IVA?</h3>
-        <p>Los precios base están en euros e incluyen un IVA ilustrativo del 21 %, habitual en España. Si cambias de moneda, solo se aplica el tipo de cambio de ejemplo: no se recalcula el impuesto de otro país. En México, Colombia, Chile u otros lugares la tasa y la tarifa de taller son distintas.</p>
+        <p>Los precios base están en euros e incluyen un IVA ilustrativo del 21 %, el tipo general en España. La calculadora solo trabaja en euros y con referencia española: en México, Colombia, Chile u otros países cambian el impuesto, la tarifa de taller y el precio del recambio.</p>
       </article>
       <article class="faq-item">
         <h3>¿Por qué cambia el precio según el año del coche?</h3>
@@ -1768,7 +1748,7 @@ a { color: var(--copper); }
       </article>
       <article class="faq-item">
         <h3>¿Puedo ver el resultado en otra moneda?</h3>
-        <p>Sí. La moneda por defecto es el euro. En el formulario puedes pasar a dólar estadounidense, peso mexicano, peso colombiano o peso chileno. Los tipos de cambio son de ejemplo, editables en el catálogo, y no son una cotización en tiempo real.</p>
+        <p>No. Antes la calculadora convertía a dólares y pesos con un tipo de cambio fijo, pero eso no da el precio real de otro país: el taller, el recambio y los impuestos son distintos. Por eso solo muestra euros. Las versiones para otros países se harán con sus propios datos, no con una conversión.</p>
       </article>
       <article class="faq-item">
         <h3>¿La preparación para la ITV incluye la tasa de la inspección?</h3>
@@ -1784,7 +1764,7 @@ a { color: var(--copper); }
       </article>
       <article class="faq-item">
         <h3>¿Para qué sirven los parámetros del enlace?</h3>
-        <p>La página lee los parámetros marca, modelo, anio, servicio y moneda, rellena el formulario y, si son válidos, calcula la estimación. Así puedes compartir el enlace de un caso concreto. La dirección canónica que conviene indexar sigue siendo la portada, sin parámetros, para no publicar miles de variantes casi iguales.</p>
+        <p>La página lee los parámetros marca, modelo, anio y servicio, rellena el formulario y, si son válidos, calcula la estimación. Así puedes compartir el enlace de un caso concreto. La dirección canónica que conviene indexar sigue siendo la portada, sin parámetros, para no publicar miles de variantes casi iguales.</p>
       </article>
 <!-- faq:fin -->
       </div>
@@ -1804,6 +1784,9 @@ a { color: var(--copper); }
           <li><a href="#precios-base">Precios base</a></li>
           <li><a href="#preguntas">Preguntas frecuentes</a></li>
           <li><a href="/es/calculadora-itp-coche-segunda-mano/">Calculadora del ITP</a></li>
+          <li><a href="/es/calculadora-impuesto-matriculacion/">Impuesto de matriculación</a></li>
+          <li><a href="/es/calcular-gasto-gasolina-viaje/">Gasto de gasolina de un viaje</a></li>
+          <li><a href="/sobre-nosotros/">Sobre CifraTaller y metodología</a></li>
           <li><a href="/aviso-legal/">Aviso legal</a></li>
           <li><a href="/privacidad/">Privacidad y cookies</a></li>
           <li><a href="/contacto/">Contacto</a></li>
@@ -1812,5 +1795,6 @@ a { color: var(--copper); }
     </div>
   </footer>
   <script type="module" src="js/app.js"></script>
+<script>(function(){var h=0;function f(e){if(h||!e.target.matches||!e.target.matches("input,select,textarea"))return;h=1;if(typeof gtag==="function")gtag("event","calculadora_uso",{pagina:location.pathname});}document.addEventListener("change",f,true);document.addEventListener("input",f,true);})();</script>
 </body>
 </html>

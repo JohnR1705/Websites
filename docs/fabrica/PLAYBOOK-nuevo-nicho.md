@@ -16,6 +16,8 @@ Este documento guarda **todo el sistema que montamos con costetaller.com (nicho 
 | Ritmo | 6 páginas/día; se revisa cada semana y solo sube (10, luego 20) si el revisor aprueba casi todas a la primera | Decisión de la persona del 16-12-2026 |
 | Subagentes | investigador-datos, disenador, constructor, seo, revisor, indexador | `.claude/agents/*.md` (modelo Sonnet) |
 | Reglas | 7 reglas + estructura obligatoria de 15 puntos + URLs | `CLAUDE.md` |
+| Estándar SEO y técnico | 17 secciones: SEO técnico, contenido, calculadoras, países, E-E-A-T, schema, rendimiento, móvil, enlazado, indexación, analítica, código. Lo comprobable lo verifica un script | `SEO_STANDARDS.md` + `scripts/auditoria-seo.mjs` |
+| Confianza | Página sobre nosotros y metodología, fecha de revisión visible en cada página, aviso honesto de que se usa IA | `/sobre-nosotros/` |
 | Tipos de página | calculadora, guía (cómo hacer algo), artículo (dudas con mucha demanda) | Plantilla de issue `.github/ISSUE_TEMPLATE/nueva-calculadora.yml` |
 | Países | Versión por país solo con demanda propia en ese país y datos oficiales propios, investigada desde cero en su idioma, con hreflang | `CLAUDE.md` regla 3 |
 | Search Console | Propiedad de prefijo de URL verificada con archivo HTML; sitemap enviado; "Solicitar indexación" de las primeras URL | Cuenta Google "Finanzas" (authuser 0) |
@@ -34,7 +36,7 @@ Marcados con **(tú)** los que la persona tiene que hacer o aprobar; el resto lo
 
 1. **Investigación del nicho** (automática al pedirlo en el panel): demanda en Google Trends y búsquedas por país, 20 temas iniciales con prueba de demanda y fuente oficial posible, 3-5 nombres de dominio propuestos (Claude no puede comprobar si están libres ni comprarlos).
 2. **Dominio (tú)**: comprar el dominio en Hostinger y crear el sitio PHP/HTML.
-3. **Repositorio**: uno nuevo por nicho (privado si no hace falta que sea público). Claude copia la base: `CLAUDE.md`, `.claude/agents/`, `.github/` (plantilla de issues y workflow IndexNow), `scripts/sitemap.mjs`, `scripts/verificar.mjs`, `scripts/visitas-ga4.mjs`, `.htaccess`, `docs/fabrica/`. Cambia dominio, nicho, tipos de página y marca; genera una clave IndexNow nueva. Comprueba el dominio canónico desde el principio.
+3. **Repositorio**: uno nuevo por nicho (privado si no hace falta que sea público). Claude copia la base: `CLAUDE.md`, `SEO_STANDARDS.md` (adaptando dominio, IDs y la sección 14 al nicho), `scripts/auditoria-seo.mjs`, la página `/sobre-nosotros/` reescrita para el nicho, `.claude/agents/`, `.github/` (plantilla de issues y workflow IndexNow), `scripts/sitemap.mjs`, `scripts/verificar.mjs`, `scripts/visitas-ga4.mjs`, `.htaccess`, `docs/fabrica/`. Cambia dominio, nicho, tipos de página y marca; genera una clave IndexNow nueva. Comprueba el dominio canónico desde el principio.
 4. **Despliegue**: conectar Hostinger → GIT con implementación automática (Claude en Chrome; la persona confirma).
 5. **Páginas legales**: aviso legal, privacidad y contacto con los datos del titular (sección 1).
 6. **Primera página de muestra** con todo el equipo de agentes y revisión, como el ITP. **(tú)** la apruebas antes de automatizar.
@@ -56,6 +58,9 @@ No compra dominios, no acepta condiciones ni crea cuentas: esos pasos quedan en 
 
 ## 4. Lecciones aprendidas (no repetir errores)
 
+- No ofrecer importes convertidos de moneda como si fueran el precio de otro país: la portada de costetaller.com lo hacía y se quitó el 16-12-2026.
+- Las guías viven en `/<pais>/guias/<slug>/`: el sitemap tiene que recorrer las carpetas en profundidad (corregido el 16-12-2026).
+
 - **Verificar cada cifra en fuente oficial.** En el ITP, gestorías y prensa daban datos falsos (Cantabria 8 % en vez de 6 %, Valencia 8 % hasta 12 años en vez de 5, una bonificación del 50 % en Ceuta inexistente). Usar el texto consolidado del boletín oficial.
 - Muchas webs oficiales (boe.es, haciendas) dan 403 desde la nube: la API de legislación consolidada del BOE y el Chrome de la persona sí funcionan. costetaller.com tampoco es accesible desde la nube; se comprueba desde Chrome.
 - **No usar la Indexing API de Google** para páginas normales. Vía correcta: sitemap + "Solicitar indexación" + IndexNow.
@@ -74,7 +79,7 @@ No compra dominios, no acepta condiciones ni crea cuentas: esos pasos quedan en 
 
 ```
 Eres el agente maestro de la fábrica de calculadoras y guías de <DOMINIO> (propietario: JohnR1705). Respondes en español.
-1. Adjunta el repositorio con add_repo (owner JohnR1705, repo <REPO>, access push) y clónalo. Lee CLAUDE.md, docs/fabrica/rutina-claude.md y docs/fabrica/panel.md y síguelos al pie de la letra.
+1. Adjunta el repositorio con add_repo (owner JohnR1705, repo <REPO>, access push) y clónalo. Lee CLAUDE.md, SEO_STANDARDS.md, docs/fabrica/rutina-claude.md y docs/fabrica/panel.md y síguelos al pie de la letra.
 2. Escribe en el panel en vivo "Granja de webs" (artefacto slug b037c374-0dd2-4a2d-a506-0eeba29af415) con db_get/db_list/db_write según docs/fabrica/panel.md, en la ruta del nicho <ID>.
 3. En cada tanda toma como mucho 2 issues abiertos con la etiqueta `nueva-calculadora` (sin `en-curso`, `faltan-datos` ni `descartada`), por prioridad. Delega en los subagentes de .claude/agents/ con model "sonnet". Tú solo coordinas.
 4. Nunca: cifras sin fuente oficial leída, fusionar sin cumplir la regla 5 de CLAUDE.md, tocar Hostinger/DNS/Search Console, inventar datos en el panel. Máximo 2 rondas de revisor.

@@ -4,7 +4,7 @@ Instrucciones de la tarea programada. El agente maestro coordina; los subagentes
 
 ---
 
-Trabajas en el repositorio JohnR1705/Websites (sitio costetaller.com). Lee CLAUDE.md y respétalo.
+Trabajas en el repositorio JohnR1705/Websites (sitio costetaller.com). Lee CLAUDE.md y SEO_STANDARDS.md y respétalos.
 
 0. Lee docs/fabrica/panel.md: durante toda la ejecución vas escribiendo en el panel en vivo lo que haces, paso a paso.
 0b. Nichos nuevos: con db_list lee la colección `nichos` del panel. Si alguno tiene `estado: "solicitado"`, sigue la sección 3 de docs/fabrica/PLAYBOOK-nuevo-nicho.md para ese nicho (investigación con fuentes reales, issue `nuevo-nicho`, resultado en `nichos/<id>`) antes de construir páginas. Uno por tanda como mucho. Nunca compres dominios, aceptes condiciones ni crees cuentas.

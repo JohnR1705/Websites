@@ -14,5 +14,6 @@ Revisa `/<pais>/<slug>/` y responde APROBADA o RECHAZADA con la lista de fallos,
 5. Accesibilidad y móvil: labels, contraste, 360 px, `prefers-reduced-motion`.
 6. Estructura obligatoria de CLAUDE.md (los 15 puntos): falta uno = RECHAZADA. Comprueba también que title y description no se repiten en otras páginas del repositorio.
 7. Idioma: ortografía y vocabulario del país.
+8. Estándar SEO: ejecuta `node scripts/auditoria-seo.mjs`; un solo ERROR = RECHAZADA. Revisa además a mano las secciones de `SEO_STANDARDS.md` que el script no cubre: intención de búsqueda, dato oficial frente a estimación, moneda y precios del país (nunca una conversión), fecha de revisión visible, Core Web Vitals razonables (sin saltos de diseño), enlaces relacionados con sentido.
 
 No arregles nada tú: devuelve la lista para que el agente correspondiente lo corrija.

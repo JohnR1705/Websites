@@ -25,10 +25,6 @@ export const PASOS = [
     texto: "Elige el servicio. El listado cubre cambio de aceite, frenos y pastillas, neumáticos, batería, filtros, alineación y balanceo, correa de distribución, revisión general previa a la ITV, líquido refrigerante, bujías, amortiguadores y embrague.",
   },
   {
-    nombre: "Elige la moneda",
-    texto: "Elige la moneda. El euro es la base del catálogo. Dólar y pesos usan un tipo de cambio de ejemplo, no una cotización en tiempo real.",
-  },
-  {
     nombre: "Lee el rango y el desglose",
     texto: "Pulsa Calcular estimación. Verás el mínimo, la media y el máximo, con piezas y mano de obra por separado. La cifra es orientativa: no es un presupuesto de taller.",
   },
@@ -41,7 +37,7 @@ export const FAQ = [
   },
   {
     pregunta: "¿Los importes incluyen IVA?",
-    respuesta: "Los precios base están en euros e incluyen un IVA ilustrativo del 21 %, habitual en España. Si cambias de moneda, solo se aplica el tipo de cambio de ejemplo: no se recalcula el impuesto de otro país. En México, Colombia, Chile u otros lugares la tasa y la tarifa de taller son distintas.",
+    respuesta: "Los precios base están en euros e incluyen un IVA ilustrativo del 21 %, el tipo general en España. La calculadora solo trabaja en euros y con referencia española: en México, Colombia, Chile u otros países cambian el impuesto, la tarifa de taller y el precio del recambio.",
   },
   {
     pregunta: "¿Por qué cambia el precio según el año del coche?",
@@ -53,7 +49,7 @@ export const FAQ = [
   },
   {
     pregunta: "¿Puedo ver el resultado en otra moneda?",
-    respuesta: "Sí. La moneda por defecto es el euro. En el formulario puedes pasar a dólar estadounidense, peso mexicano, peso colombiano o peso chileno. Los tipos de cambio son de ejemplo, editables en el catálogo, y no son una cotización en tiempo real.",
+    respuesta: "No. Antes la calculadora convertía a dólares y pesos con un tipo de cambio fijo, pero eso no da el precio real de otro país: el taller, el recambio y los impuestos son distintos. Por eso solo muestra euros. Las versiones para otros países se harán con sus propios datos, no con una conversión.",
   },
   {
     pregunta: "¿La preparación para la ITV incluye la tasa de la inspección?",
@@ -69,6 +65,6 @@ export const FAQ = [
   },
   {
     pregunta: "¿Para qué sirven los parámetros del enlace?",
-    respuesta: "La página lee los parámetros marca, modelo, anio, servicio y moneda, rellena el formulario y, si son válidos, calcula la estimación. Así puedes compartir el enlace de un caso concreto. La dirección canónica que conviene indexar sigue siendo la portada, sin parámetros, para no publicar miles de variantes casi iguales.",
+    respuesta: "La página lee los parámetros marca, modelo, anio y servicio, rellena el formulario y, si son válidos, calcula la estimación. Así puedes compartir el enlace de un caso concreto. La dirección canónica que conviene indexar sigue siendo la portada, sin parámetros, para no publicar miles de variantes casi iguales.",
   },
 ];

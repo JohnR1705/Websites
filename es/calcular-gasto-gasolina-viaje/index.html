@@ -13,9 +13,11 @@
 <meta property="og:title" content="Calcular gasolina de un viaje: litros y coste por persona">
 <meta property="og:description" content="Litros, coste del trayecto y reparto por persona con el precio medio de gasolina 95 y gasóleo A en España.">
 <meta property="og:url" content="https://costetaller.com/es/calcular-gasto-gasolina-viaje/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://costetaller.com/og-imagen.png">
+<meta property="og:image:alt" content="CifraTaller, calculadoras del coche">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e4e1d8">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora del gasto de gasolina de un viaje","url":"https://costetaller.com/es/calcular-gasto-gasolina-viaje/","description":"Calcula los litros, el coste del combustible y lo que paga cada persona en un viaje en coche, con el precio medio de gasolina 95 y gasóleo A de España.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"es-ES","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora del gasto de gasolina de un viaje","url":"https://costetaller.com/es/calcular-gasto-gasolina-viaje/","description":"Calcula los litros, el coste del combustible y lo que paga cada persona en un viaje en coche, con el precio medio de gasolina 95 y gasóleo A de España.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"es-ES","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"CifraTaller","url":"https://costetaller.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se calcula el gasto de gasolina de un viaje?","acceptedAnswer":{"@type":"Answer","text":"Se multiplican los kilómetros por el consumo en litros cada 100 km y se divide entre 100 para obtener los litros; después se multiplican los litros por el precio de un litro. Si el trayecto es de ida y vuelta, los kilómetros se duplican antes de empezar."}},{"@type":"Question","name":"¿Qué precio de gasolina usa la calculadora?","acceptedAnswer":{"@type":"Answer","text":"Para la gasolina 95 y el gasóleo A precarga la media nacional con impuestos del Boletín Petrolero Semanal de la Comisión Europea: 1,445 euros por litro y 1,660 euros por litro, con datos del 14 de diciembre de 2026. Es una media: puedes sustituirla por el precio que veas en tu gasolinera, que es el que realmente pagarás."}},{"@type":"Question","name":"¿Por qué la gasolina 98 no trae un precio?","acceptedAnswer":{"@type":"Answer","text":"Porque no hemos encontrado una cifra oficial verificada: el Boletín Petrolero Semanal solo publica gasolina 95 y gasóleo de automoción, y la API del Ministerio, que sí incluye la 98, no respondió cuando intentamos consultarla. Antes que inventar una cifra, la calculadora te pide que introduzcas el precio de tu gasolinera."}},{"@type":"Question","name":"¿De dónde saco el consumo de mi coche en l/100 km?","acceptedAnswer":{"@type":"Answer","text":"De tu cuadro de instrumentos (consumo medio) o, con más fiabilidad, de tu propio repostaje: llena el depósito, anota los kilómetros, y en el siguiente repostaje divide los litros que entran entre los kilómetros recorridos y multiplica por 100. También puedes consultar el consumo homologado de tu modelo en el buscador de coches del IDAE. No ponemos un consumo por defecto porque depende de cada vehículo."}},{"@type":"Question","name":"¿Por qué sale más caro en la realidad que en la calculadora?","acceptedAnswer":{"@type":"Answer","text":"La calculadora usa un consumo constante, pero el real sube con la carga, el viento, la velocidad, la pendiente, el tráfico denso o el aire acondicionado. Si dudas, introduce un consumo algo mayor que el medio de tu coche para tener un margen. No incluye peajes, aparcamiento ni desgaste del vehículo."}},{"@type":"Question","name":"¿Cómo se reparte el coste entre los pasajeros?","acceptedAnswer":{"@type":"Answer","text":"La calculadora divide el coste del combustible a partes iguales entre las personas que van en el coche, conductor incluido. Es el reparto más sencillo; si acordáis otro criterio (por ejemplo, que el conductor no pague), basta con ajustar el número de personas."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://costetaller.com/","name":"Calculadora de mantenimiento"}},{"@type":"ListItem","position":2,"item":{"@id":"https://costetaller.com/es/calcular-gasto-gasolina-viaje/","name":"Gasto de gasolina de un viaje"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -105,6 +107,7 @@ footer p{margin:4px 0}
 <header class="hero">
   <p class="kicker">Precios medios de España · datos del 14-12-2026</p>
   <h1>Calcular el gasto de gasolina de un viaje</h1>
+  <p class="actualizado" style="font-size:.9rem;margin:6px 0 0">Datos revisados el <time datetime="2026-12-16">16 de diciembre de 2026</time> · <a href="/sobre-nosotros/">Cómo hacemos estas calculadoras</a></p>
 </header>
 <main>
 <section id="calc" class="tool" aria-labelledby="t-calc">
@@ -278,7 +281,7 @@ footer p{margin:4px 0}
 <footer>
   <p><a href="/">Portada: calculadora de mantenimiento del coche</a> · <a href="/es/calculadora-itp-coche-segunda-mano/">Calculadora del ITP de coche de segunda mano</a></p>
   <p>Fuentes: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" rel="noopener">Weekly Oil Bulletin (Comisión Europea)</a>, <a href="https://coches.idae.es/" rel="noopener">Coches IDAE</a>.</p>
-  <p><a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad y cookies</a> · <a href="/contacto/">Contacto</a></p>
+  <p><a href="/sobre-nosotros/">Sobre CifraTaller</a> · <a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad y cookies</a> · <a href="/contacto/">Contacto</a></p>
   <p>© costetaller.com</p>
 </footer>
 </div>
@@ -374,5 +377,6 @@ $('share').addEventListener('click',()=>{
 })();
 })();
 </script>
+<script>(function(){var h=0;function f(e){if(h||!e.target.matches||!e.target.matches("input,select,textarea"))return;h=1;if(typeof gtag==="function")gtag("event","calculadora_uso",{pagina:location.pathname});}document.addEventListener("change",f,true);document.addEventListener("input",f,true);})();</script>
 </body>
 </html>

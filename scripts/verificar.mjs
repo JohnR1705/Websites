@@ -44,15 +44,16 @@ if (bmw.ok) {
   afirmar(bmw.resultado.edad === 15, "Edad del BMW 2011");
 }
 
+// Solo euros: una conversión de moneda no es un precio local (SEO_STANDARDS.md, sección 5).
+afirmar(precios.monedas.length === 1 && precios.monedas[0].codigo === "EUR", "El catálogo solo debe ofrecer euros");
 const mxn = catalogo({ marca: "toyota", modelo: "corolla", anio: 2018, servicio: "aceite", moneda: "MXN" });
-afirmar(mxn.ok && mxn.resultado.total.media === 2064, `Media en MXN esperada 2064, obtenida ${mxn.resultado?.total.media}`);
-afirmar(mxn.ok && mxn.resultado.piezas.media + mxn.resultado.manoObra.media === mxn.resultado.total.media, "El total MXN no cuadra con el desglose");
+afirmar(!mxn.ok && mxn.errores.some((error) => error.campo === "moneda"), "MXN ya no debe calcularse");
 
 const hilux = catalogo({ marca: "toyota", modelo: "hilux", anio: 2026, servicio: "alineacion", moneda: "EUR" });
 afirmar(hilux.ok && hilux.resultado.piezas.min === 0, "La alineación puede tener piezas a cero en el mínimo");
 afirmar(hilux.ok && hilux.resultado.segmento.id === "suv", "Hilux debe ser SUV/pickup");
 
-const premiumSuv = catalogo({ marca: "toyota", modelo: "land-cruiser", anio: 2020, servicio: "frenos", moneda: "USD" });
+const premiumSuv = catalogo({ marca: "toyota", modelo: "land-cruiser", anio: 2020, servicio: "frenos", moneda: "EUR" });
 afirmar(premiumSuv.ok && premiumSuv.resultado.segmento.id === "premium", "Land Cruiser está en premium");
 
 const invalidos = [
