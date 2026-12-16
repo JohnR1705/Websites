@@ -1,0 +1,23 @@
+// Pruebas de la lógica de /es/calcular-gasto-gasolina-viaje/ (node scripts/test-gasolina-es.mjs)
+import fs from 'node:fs';
+const html=fs.readFileSync(new URL('../es/calcular-gasto-gasolina-viaje/index.html',import.meta.url),'utf8');
+const src=html.slice(html.indexOf('const DATA='),html.indexOf('/*ENDLOGIC*/'));
+const {calcular,num,DATA}=new Function(src+';return{calcular,num,DATA}')();
+const T=[];const cl=(a,b)=>Math.abs(a-b)<0.005;
+const t=(n,inp,chk)=>{const r=calcular(inp);let ok=false,m='';try{ok=!!chk(r)}catch(e){m=e.message}T.push(ok);console.log((ok?'OK  ':'FAIL')+' '+n+' -> '+(r.estado)+' l='+(r.litros??'-')+' coste='+(r.coste??'-')+(m?' '+m:''))};
+const P=DATA.combustibles.g95.precio;
+t('1 ejemplo 400 km, 6,5 l/100, 95, 3 personas',{km:'400',consumo:'6,5',precio:P,personas:3},r=>r.ok&&cl(r.litros,26)&&cl(r.coste,37.57)&&cl(r.porPersona,12.52)&&cl(r.por100,9.39));
+t('2 ida y vuelta duplica km',{km:'400',consumo:'6,5',precio:P,personas:1,ida:true},r=>r.ok&&r.km===800&&cl(r.litros,52)&&cl(r.coste,75.14));
+t('3 coma decimal en consumo y precio (gasóleo)',{km:'100',consumo:'7,0',precio:'1,66',personas:1},r=>r.ok&&cl(r.coste,11.62));
+t('4 miles con punto: "1.000" km',{km:'1.000',consumo:'7',precio:P,personas:1},r=>r.ok&&cl(r.litros,70)&&cl(r.coste,101.15));
+t('5 km = 0 -> faltan km',{km:'0',consumo:'6',precio:P},r=>r.estado==='faltan'&&r.faltan==='km');
+t('6 consumo vacío -> faltan consumo (sin valor por defecto)',{km:'100',consumo:'',precio:P},r=>r.estado==='faltan'&&r.faltan==='consumo');
+t('7 gasolina 98 sin precio -> faltan precio',{km:'100',consumo:'6',precio:''},r=>r.estado==='faltan'&&r.faltan==='precio');
+t('8 gasolina 98 con precio manual 1,7',{km:'100',consumo:'6',precio:'1,7',personas:2},r=>r.ok&&cl(r.coste,10.2)&&cl(r.porPersona,5.1));
+t('9 personas fuera de rango se acota a 7 / mínimo 1',{km:'100',consumo:'10',precio:'1',personas:99},r=>r.ok&&r.personas===7&&cl(r.porPersona,10/7));
+t('10 personas 0 o texto -> 1',{km:'100',consumo:'10',precio:'1',personas:'abc'},r=>r.ok&&r.personas===1);
+t('11 valor negativo -> faltan',{km:'-5',consumo:'6',precio:P},r=>r.estado==='faltan');
+t('12 máximo 3000 km, 20 l/100, ida y vuelta',{km:'3000',consumo:'20',precio:P,personas:1,ida:true},r=>r.ok&&cl(r.litros,1200)&&cl(r.coste,1734));
+t('13 precios de data = los de data.json',{km:'1',consumo:'1',precio:1},()=>DATA.combustibles.g95.precio===1.445&&DATA.combustibles.die.precio===1.66&&DATA.combustibles.g98.precio===null);
+t('14 precio "1.445" con punto es decimal, no miles',{km:'100',consumo:'10',precio:'1.445',personas:1},r=>r.ok&&cl(r.coste,14.45));
+const f=T.filter(x=>!x).length;console.log(f?`${f} FALLOS`:`Todas OK (${T.length})`);process.exit(f?1:0);

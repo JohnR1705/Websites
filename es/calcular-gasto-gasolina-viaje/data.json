@@ -1,0 +1,59 @@
+{
+  "pais": "es",
+  "slug": "calcular-gasto-gasolina-viaje",
+  "fecha_consulta": "2026-12-16",
+  "formula": {
+    "litros": "km * consumo_l_100km / 100",
+    "coste": "litros * precio_litro",
+    "nota": "Formula aritmetica; no requiere fuente."
+  },
+  "precios_medios_espana_eur_litro": {
+    "gasolina_95": {
+      "valor": 1.445,
+      "valor_exacto": 1.445259349,
+      "unidad": "EUR/litro, con impuestos",
+      "fecha_dato": "2026-12-14",
+      "fuente": "https://energy.ec.europa.eu/document/download/906e60ca-8b6a-44e7-8589-652854d2fd3f_en?filename=Weekly_Oil_Bulletin_Prices_History_maticni_4web.xlsx",
+      "pagina_fuente": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+      "detalle": "Hoja 'Prices with taxes', columna ES_price_with_tax_euro95 (1445.26 EUR por 1000 l), fila 2026-12-14. Boletin Petrolero Semanal de la Comision Europea (Euro-super 95).",
+      "fecha_consulta": "2026-12-16",
+      "verificado": true
+    },
+    "gasoleo_a": {
+      "valor": 1.660,
+      "valor_exacto": 1.659969331,
+      "unidad": "EUR/litro, con impuestos",
+      "fecha_dato": "2026-12-14",
+      "fuente": "https://energy.ec.europa.eu/document/download/906e60ca-8b6a-44e7-8589-652854d2fd3f_en?filename=Weekly_Oil_Bulletin_Prices_History_maticni_4web.xlsx",
+      "pagina_fuente": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+      "detalle": "Hoja 'Prices with taxes', columna ES_price_with_tax_diesel (1659.97 EUR por 1000 l), fila 2026-12-14. Gasoleo de automocion.",
+      "fecha_consulta": "2026-12-16",
+      "verificado": true
+    },
+    "gasolina_98": {
+      "valor": null,
+      "motivo": "El Oil Bulletin solo publica Euro-super 95 y gasoleo de automocion. La API del MITECO (unica fuente oficial con 98) devolvio 503 en 4 intentos el 2026-12-16 (con y sin User-Agent, con pausas). No se estima.",
+      "fuente": "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/",
+      "fecha_consulta": "2026-12-16",
+      "verificado": false
+    }
+  },
+  "metodo": "Precio medio nacional con impuestos notificado por Espana a la Comision Europea y publicado en el Boletin Petrolero Semanal (datos de lunes 2026-12-14). No es una media calculada por nosotros; no se calcula media desde la API del MITECO (no disponible).",
+  "consumos_referencia_idae": {
+    "valor": null,
+    "motivo": "No se ha leido ninguna cifra concreta de coches.idae.es (consulta por modelo, sin tabla de medias oficiales). No se incluyen consumos por defecto.",
+    "fuente": "https://coches.idae.es/",
+    "fecha_consulta": "2026-12-16",
+    "verificado": false
+  },
+  "dudas": [
+    "La API del MITECO (503) no se ha podido leer; precios tomados del Oil Bulletin de la UE, que es fuente oficial pero distinta de la indicada en el issue. Su serie ES se basa en datos que Espana notifica; el metodo exacto no se ha leido.",
+    "Gasolina 98 sin dato oficial: la calculadora debe pedir el precio al usuario para 98 o no ofrecer ese combustible.",
+    "El fichero 'with Taxes - 2026-09-21.xlsx' enlazado en la pagina esta desactualizado; se uso el historico, que llega a 2026-12-14. Los precios cambian cada semana: el valor por defecto debe mostrarse con su fecha."
+  ],
+  "resumen": {
+    "valores_totales_en_formula": 3,
+    "verificados": 2,
+    "publicable": "PUBLICABLE solo con 95 y gasoleo A; 98 debe ser entrada manual"
+  }
+}

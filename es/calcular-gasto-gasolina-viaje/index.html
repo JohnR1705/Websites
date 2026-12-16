@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular gasolina de un viaje: litros y coste por persona</title>
+<meta name="description" content="Calcula cuántos litros y cuántos euros gastarás de gasolina o gasóleo en un viaje, y cuánto paga cada persona, con precios medios de España de dic. 2026.">
+<link rel="canonical" href="https://costetaller.com/es/calcular-gasto-gasolina-viaje/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="costetaller.com">
+<meta property="og:title" content="Calcular gasolina de un viaje: litros y coste por persona">
+<meta property="og:description" content="Litros, coste del trayecto y reparto por persona con el precio medio de gasolina 95 y gasóleo A en España.">
+<meta property="og:url" content="https://costetaller.com/es/calcular-gasto-gasolina-viaje/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#e4e1d8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora del gasto de gasolina de un viaje","url":"https://costetaller.com/es/calcular-gasto-gasolina-viaje/","description":"Calcula los litros, el coste del combustible y lo que paga cada persona en un viaje en coche, con el precio medio de gasolina 95 y gasóleo A de España.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"es-ES","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se calcula el gasto de gasolina de un viaje?","acceptedAnswer":{"@type":"Answer","text":"Se multiplican los kilómetros por el consumo en litros cada 100 km y se divide entre 100 para obtener los litros; después se multiplican los litros por el precio de un litro. Si el trayecto es de ida y vuelta, los kilómetros se duplican antes de empezar."}},{"@type":"Question","name":"¿Qué precio de gasolina usa la calculadora?","acceptedAnswer":{"@type":"Answer","text":"Para la gasolina 95 y el gasóleo A precarga la media nacional con impuestos del Boletín Petrolero Semanal de la Comisión Europea: 1,445 euros por litro y 1,660 euros por litro, con datos del 14 de diciembre de 2026. Es una media: puedes sustituirla por el precio que veas en tu gasolinera, que es el que realmente pagarás."}},{"@type":"Question","name":"¿Por qué la gasolina 98 no trae un precio?","acceptedAnswer":{"@type":"Answer","text":"Porque no hemos encontrado una cifra oficial verificada: el Boletín Petrolero Semanal solo publica gasolina 95 y gasóleo de automoción, y la API del Ministerio, que sí incluye la 98, no respondió cuando intentamos consultarla. Antes que inventar una cifra, la calculadora te pide que introduzcas el precio de tu gasolinera."}},{"@type":"Question","name":"¿De dónde saco el consumo de mi coche en l/100 km?","acceptedAnswer":{"@type":"Answer","text":"De tu cuadro de instrumentos (consumo medio) o, con más fiabilidad, de tu propio repostaje: llena el depósito, anota los kilómetros, y en el siguiente repostaje divide los litros que entran entre los kilómetros recorridos y multiplica por 100. También puedes consultar el consumo homologado de tu modelo en el buscador de coches del IDAE. No ponemos un consumo por defecto porque depende de cada vehículo."}},{"@type":"Question","name":"¿Por qué sale más caro en la realidad que en la calculadora?","acceptedAnswer":{"@type":"Answer","text":"La calculadora usa un consumo constante, pero el real sube con la carga, el viento, la velocidad, la pendiente, el tráfico denso o el aire acondicionado. Si dudas, introduce un consumo algo mayor que el medio de tu coche para tener un margen. No incluye peajes, aparcamiento ni desgaste del vehículo."}},{"@type":"Question","name":"¿Cómo se reparte el coste entre los pasajeros?","acceptedAnswer":{"@type":"Answer","text":"La calculadora divide el coste del combustible a partes iguales entre las personas que van en el coche, conductor incluido. Es el reparto más sencillo; si acordáis otro criterio (por ejemplo, que el conductor no pague), basta con ajustar el número de personas."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://costetaller.com/","name":"Calculadora de mantenimiento"}},{"@type":"ListItem","position":2,"item":{"@id":"https://costetaller.com/es/calcular-gasto-gasolina-viaje/","name":"Gasto de gasolina de un viaje"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Share+Tech+Mono&display=swap">
+<style>
+:root{--bg:#e4e1d8;--paper:#fbfaf5;--tx:#1d1f22;--mut:#555a60;--grn:#0b6b3a;--red:#b3261e;--line:#c9c5b8;--r:12px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background-color:var(--bg);
+background-image:linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px);background-size:48px 48px}
+.wrap{max-width:960px;margin:0 auto;padding:0 14px 40px}
+.hero{padding:18px 0 0}
+.hero::after{content:"";display:block;height:6px;margin-top:12px;background:repeating-linear-gradient(135deg,#f2c200 0 12px,#1d1f22 12px 24px)}
+.kicker{font:14px "Share Tech Mono",ui-monospace,monospace;color:var(--mut);margin:0}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(1.6rem,6.2vw,2.5rem);margin:4px 0 0}
+h2{font-size:1.65rem;margin:0 0 10px}
+h3{font-size:1.1rem;margin:16px 0 4px}
+a{color:var(--grn)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,.fuel input:focus-visible+span{outline:3px solid var(--grn);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:16px}
+.tool{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){.tool{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.tool>*{min-width:0}
+fieldset{border:0;margin:0 0 12px;padding:0;min-width:0}
+legend,label.l{display:block;font-weight:600;color:var(--tx);margin:0 0 4px;padding:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 7.5rem;gap:10px;align-items:center}
+input[type=number],input[type=text]{width:100%;min-height:44px;font:18px "Share Tech Mono",ui-monospace,monospace;padding:6px 10px;border:2px solid #8b8f94;border-radius:8px;background:#fff;color:var(--tx)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--grn)}
+.hint{font-size:.85rem;color:var(--mut);margin:2px 0 0}
+.fuels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fuel{position:relative}
+.fuel input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.fuel span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px;border:2px solid #8b8f94;border-radius:8px;background:#fff;font-weight:600;font-size:.92rem;line-height:1.15}
+.fuel input:checked+span{background:var(--grn);border-color:var(--grn);color:#fff}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px}
+.sw input{width:24px;height:24px;accent-color:var(--grn)}
+.pump{background:#0f1a14;border:4px solid #2c3a31;border-radius:10px;padding:10px 12px;color:#7dff9f;font-family:"Share Tech Mono",ui-monospace,monospace}
+.pump div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:3px 0}
+.pump small{font-size:.8rem;color:#9bc7a8;white-space:nowrap}
+.pump b{font-weight:400;font-size:1.65rem;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pump .imp b{font-size:2.1rem;color:#ffd9d4}
+@keyframes roll{from{transform:translateY(.45em);opacity:.2}to{transform:none;opacity:1}}
+.roll{animation:roll .22s ease-out}
+.ticket{position:relative;background:var(--paper);margin-top:14px;padding:14px 14px 22px;font-family:"Share Tech Mono",ui-monospace,monospace;border:1px solid var(--line);border-bottom:0}
+.ticket::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-9px;height:10px;background:linear-gradient(-45deg,transparent 7px,var(--paper) 0) 0 0/14px 10px,linear-gradient(45deg,transparent 7px,var(--paper) 0) 0 0/14px 10px;background-repeat:repeat-x}
+.ticket h2{font-size:1.2rem;text-align:center;letter-spacing:.06em}
+.ticket dl{margin:8px 0 0}
+.ticket .ln{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #9a968a;padding:5px 0}
+.ticket dt{color:var(--mut);margin:0}
+.ticket dd{margin:0;font-weight:700;text-align:right}
+.ticket .tot dd{color:var(--red);font-size:1.25rem}
+.ticket details{margin-top:8px;font-size:.9rem}
+.ticket summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.msg{color:var(--red);font-weight:600;font-family:system-ui,sans-serif;margin:8px 0 0;min-height:1.2em}
+.btn{min-height:44px;padding:8px 16px;border:0;border-radius:8px;background:var(--grn);color:#fff;font:600 1rem system-ui,sans-serif;cursor:pointer;margin-top:10px}
+.bars{margin-top:14px}
+.bar{display:grid;grid-template-columns:7.2rem minmax(0,1fr) 5.6rem;gap:8px;align-items:center;margin:6px 0;font-size:.9rem}
+.track{height:18px;background:#e9e6dc;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.fill{height:100%;background:var(--grn);width:0;transition:width .25s}
+.fill.d{background:#6b5a00}
+.fill.over{background:var(--red)}
+.bar output{font-family:"Share Tech Mono",ui-monospace,monospace;text-align:right}
+@media(max-width:420px){.bar{grid-template-columns:5.6rem minmax(0,1fr) 4.8rem;font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){.roll{animation:none}.fill{transition:none}html{scroll-behavior:auto}}
+section p,section li{max-width:72ch}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin:8px 0}
+.tw{overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#efece1}
+td.n{text-align:right;font-family:"Share Tech Mono",ui-monospace,monospace;white-space:nowrap}
+.formula{font-family:"Share Tech Mono",ui-monospace,monospace;background:#fff;border:1px solid var(--line);border-left:6px solid var(--grn);padding:10px 12px;overflow-x:auto;margin:10px 0}
+details.q{border-top:1px solid var(--line)}
+section.faq details{border-top:1px solid var(--line);padding:2px 0}
+section.faq summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.disc{border-left:6px solid var(--red)}
+footer{text-align:center;font-size:.9rem;color:var(--mut);padding:10px 14px 30px}
+footer p{margin:4px 0}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8890553883160723" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-230DP62TQ4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-230DP62TQ4");</script>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <p class="kicker">Precios medios de España · datos del 14-12-2026</p>
+  <h1>Calcular el gasto de gasolina de un viaje</h1>
+</header>
+<main>
+<section id="calc" class="tool" aria-labelledby="t-calc">
+  <div class="card" style="margin-top:16px">
+    <h2 id="t-calc">Tu viaje</h2>
+    <form id="f" novalidate onsubmit="return false">
+      <fieldset>
+        <label class="l" for="km">Distancia del trayecto (km)</label>
+        <div class="row"><input type="range" id="kmr" min="10" max="3000" step="10" value="400" aria-label="Distancia, deslizador" tabindex="-1"><input type="text" id="km" inputmode="decimal" autocomplete="off" placeholder="p. ej. 400" value="400"></div>
+      </fieldset>
+      <fieldset>
+        <label class="l" for="c">Consumo de tu coche (l/100 km)</label>
+        <div class="row"><input type="range" id="cr" min="3" max="20" step="0.1" value="6.5" aria-label="Consumo, deslizador" tabindex="-1"><input type="text" id="c" inputmode="decimal" autocomplete="off" placeholder="p. ej. 6,5"></div>
+        <p class="hint">Sin consumo no hay resultado: míralo en tu cuadro de instrumentos o mide tu repostaje (te lo explicamos abajo).</p>
+      </fieldset>
+      <fieldset>
+        <legend>Combustible</legend>
+        <div class="fuels">
+          <label class="fuel"><input type="radio" name="t" value="g95" checked><span>Gasolina 95</span></label>
+          <label class="fuel"><input type="radio" name="t" value="die"><span>Gasóleo A</span></label>
+          <label class="fuel"><input type="radio" name="t" value="g98"><span>Gasolina 98 (precio manual)</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <label class="l" for="p">Precio por litro (EUR/l)</label>
+        <input type="text" id="p" inputmode="decimal" autocomplete="off">
+        <p class="hint" id="phint"></p>
+      </fieldset>
+      <div class="row" style="grid-template-columns:minmax(0,1fr) 7.5rem;margin-bottom:6px">
+        <label class="l" for="n" style="margin:0">Personas en el coche (1-7)</label>
+        <input type="number" id="n" min="1" max="7" step="1" value="1">
+      </div>
+      <div class="sw"><input type="checkbox" id="ida"><label for="ida">Ida y vuelta (duplica los kilómetros)</label></div>
+    </form>
+  </div>
+  <div>
+    <div class="card" style="margin-top:16px">
+      <div class="pump" aria-hidden="true">
+        <div><small>LITROS</small><b id="pl">-</b></div>
+        <div><small>EUR/l</small><b id="pp">-</b></div>
+        <div class="imp"><small>IMPORTE EUR</small><b id="pi">-</b></div>
+      </div>
+      <div class="ticket" aria-live="polite" aria-atomic="true">
+        <h2>TICKET DEL VIAJE</h2>
+        <p class="msg" id="msg"></p>
+        <dl>
+          <div class="ln"><dt>Kilómetros</dt><dd id="rk">-</dd></div>
+          <div class="ln"><dt>Litros</dt><dd id="rl">-</dd></div>
+          <div class="ln tot"><dt>Coste del trayecto</dt><dd id="rc">-</dd></div>
+          <div class="ln"><dt>Por persona</dt><dd id="rp">-</dd></div>
+          <div class="ln"><dt>Por cada 100 km</dt><dd id="r100">-</dd></div>
+        </dl>
+        <details><summary>Ver cálculo</summary><p id="calcdet" style="margin:4px 0">Rellena los datos para ver las operaciones.</p></details>
+      </div>
+      <button class="btn" type="button" id="share">Copiar enlace con mis datos</button>
+      <span class="hint" id="shmsg" role="status"></span>
+    </div>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="t-comp">
+  <h2 id="t-comp">Comparativa visual</h2>
+  <div class="bars">
+    <div class="bar"><label for="dep">Depósito (l)</label><div class="track"><div class="fill" id="bdep"></div></div><input type="number" id="dep" min="10" max="120" step="1" value="50" style="min-height:36px;font-size:15px"></div>
+    <div class="bar"><span>Gasolina 95</span><div class="track"><div class="fill" id="b95"></div></div><output id="o95">-</output></div>
+    <div class="bar"><span>Gasóleo A</span><div class="track"><div class="fill d" id="bdi"></div></div><output id="odi">-</output></div>
+  </div>
+  <p class="hint">La primera barra compara los litros del viaje con el depósito que indiques (50 l es solo un valor de ejemplo editable). Las dos siguientes comparan el coste del mismo trayecto con el precio medio de cada combustible, usando el mismo consumo que has escrito: un coche diésel y uno de gasolina no consumen igual, así que es una comparación de precios del litro, no de modelos.</p>
+</section>
+
+<section class="card" aria-labelledby="t-que">
+  <h2 id="t-que">Qué resuelve esta calculadora</h2>
+  <p>Antes de un viaje en coche suele surgir la misma pregunta: cuánto me va a costar el combustible y cómo lo repartimos. La respuesta depende de tres datos que ya conoces o puedes medir: la distancia, el consumo de tu coche y el precio del litro.</p>
+  <p>La herramienta de arriba combina esos tres datos en tiempo real y te devuelve los litros, el coste del trayecto, lo que corresponde a cada ocupante y el coste por cada 100 km. No guardamos nada de lo que escribes: el cálculo se hace en tu navegador.</p>
+</section>
+
+<section class="card" aria-labelledby="t-uso">
+  <h2 id="t-uso">Cómo usarla paso a paso</h2>
+  <ol>
+    <li><strong>Distancia.</strong> Escribe los kilómetros del trayecto en un sentido (puedes verlos en cualquier aplicación de mapas) o mueve el deslizador. Si vas y vuelves por el mismo camino, activa la casilla «ida y vuelta» y la calculadora duplica la distancia.</li>
+    <li><strong>Consumo.</strong> Escribe los litros que gasta tu coche cada 100 km. Acepta coma o punto decimal. Si no lo conoces, lee el apartado de cómo medirlo más abajo; no te damos un consumo «típico» porque cualquier cifra genérica sería una suposición.</li>
+    <li><strong>Combustible.</strong> Elige gasolina 95 o gasóleo A y se carga el precio medio nacional con su fecha. Con la gasolina 98 el campo de precio queda vacío porque no tenemos una fuente oficial verificada: tienes que escribir el precio que ves en el cartel de tu gasolinera.</li>
+    <li><strong>Precio.</strong> Aunque el precio medio viene precargado, puedes cambiarlo por el de la estación donde vayas a repostar. Es lo que más afinará el resultado.</li>
+    <li><strong>Personas.</strong> Indica cuántas viajáis, conductor incluido, para ver cuánto toca a cada uno.</li>
+  </ol>
+  <h3>Cómo interpretar el resultado</h3>
+  <p>El «coste del trayecto» es el combustible de todo el viaje. «Por persona» lo reparte a partes iguales. «Por cada 100 km» es útil para comparar trayectos distintos o coches distintos, porque elimina el efecto de la distancia. La barra del depósito te avisa de si necesitarás repostar durante el viaje: si los litros superan el depósito que has indicado, la barra se pone en rojo.</p>
+  <p>El botón «Copiar enlace» guarda tus datos en la dirección de la página para que puedas enviar el cálculo a quienes viajan contigo.</p>
+</section>
+
+<section class="card" aria-labelledby="t-form">
+  <h2 id="t-form">Cómo se calcula: la fórmula</h2>
+  <p>El cálculo es aritmética elemental, en dos pasos. Primero se obtienen los litros y después se multiplican por el precio:</p>
+  <div class="formula">litros = km × consumo ÷ 100<br>coste = litros × precio por litro<br>por persona = coste ÷ personas<br>por 100 km = consumo × precio</div>
+  <p>El consumo se expresa en litros por cada 100 km, así que dividir entre 100 convierte «litros por 100 km» en «litros por km». Si el viaje es de ida y vuelta, los kilómetros se multiplican por dos antes de aplicar la fórmula. El coste se redondea a céntimos solo al mostrarlo, no durante las operaciones.</p>
+  <h3>Ejemplo resuelto</h3>
+  <p>Un viaje de 400 km en un sentido con un coche que consume 6,5 l/100 km, con gasolina 95 a 1,445 EUR/l (precio medio del 14-12-2026) y tres personas en el coche:</p>
+  <ol>
+    <li>Litros: 400 × 6,5 ÷ 100 = 26 litros.</li>
+    <li>Coste: 26 × 1,445 = 37,57 EUR.</li>
+    <li>Por persona: 37,57 ÷ 3 = 12,52 EUR.</li>
+    <li>Por 100 km: 6,5 × 1,445 = 9,39 EUR.</li>
+  </ol>
+  <p>Si el mismo trayecto fuera de ida y vuelta, serían 800 km: 52 litros y 75,14 EUR en total. El consumo de 6,5 l/100 km es solo un número de ejemplo para el ejercicio, no un dato de ningún modelo concreto.</p>
+  <h3>Qué no incluye</h3>
+  <p>La fórmula supone un consumo constante. En la realidad influyen la velocidad, la carga, el viento, el relieve, el tráfico y el uso del aire acondicionado, por lo que el resultado es una estimación. Tampoco suma peajes, aparcamiento, mantenimiento ni depreciación del coche.</p>
+</section>
+
+<section class="card" aria-labelledby="t-cons">
+  <h2 id="t-cons">Cómo conocer el consumo real de tu coche</h2>
+  <p>El método más fiable no necesita aparatos: llena el depósito hasta el tope y pon a cero el cuentakilómetros parcial. Conduce con normalidad y, en el siguiente repostaje, llena otra vez hasta el tope. Los litros que han entrado son los que has gastado; divídelos entre los kilómetros del parcial y multiplica por 100. Repite la medición un par de veces y haz la media, porque un solo depósito puede variar por la ruta o el tráfico.</p>
+  <p>El ordenador de a bordo suele dar el consumo medio, pero puede desviarse algo del real. También puedes consultar el consumo homologado de tu modelo en <a href="https://coches.idae.es/" rel="noopener">el buscador de coches del IDAE</a>; ten presente que es un valor de laboratorio y que en carretera abierta con equipaje suele ser mayor.</p>
+  <p>Para trayectos largos conviene usar el consumo que tu coche tenga en autovía, no el medio de ciudad, y añadir un pequeño margen si vais cargados.</p>
+</section>
+
+<section class="card" aria-labelledby="t-tabla">
+  <h2 id="t-tabla">Precios de referencia y fuentes</h2>
+  <p>Estos son los precios que la calculadora precarga. Proceden del Boletín Petrolero Semanal de la Comisión Europea, que publica el precio medio nacional con impuestos que notifica España.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Combustible</th><th>Precio medio (con impuestos)</th><th>Fecha del dato</th><th>Fuente</th></tr></thead>
+    <tbody>
+      <tr><td>Gasolina 95 (Euro-super 95)</td><td class="n">1,445 EUR/l</td><td>14-12-2026</td><td><a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" rel="noopener">Weekly Oil Bulletin (UE)</a></td></tr>
+      <tr><td>Gasóleo A (gasóleo de automoción)</td><td class="n">1,660 EUR/l</td><td>14-12-2026</td><td><a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" rel="noopener">Weekly Oil Bulletin (UE)</a></td></tr>
+      <tr><td>Gasolina 98</td><td>Sin dato oficial verificado: introduce el de tu gasolinera</td><td>Consulta del 16-12-2026 sin respuesta</td><td><a href="https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/" rel="noopener">API de precios del Ministerio</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">Fecha de consulta: 16-12-2026. El Boletín se actualiza cada semana, así que el precio real el día que viajes puede ser distinto.</p>
+  <h3>Escenarios de ejemplo (con gasolina 95 y gasóleo A)</h3>
+  <p>Estos consumos son valores inventados solo para ilustrar la fórmula; sustitúyelos por el de tu coche. Los precios del litro son los de la tabla anterior.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Trayecto</th><th>Consumo de ejemplo</th><th>Litros</th><th>Coste con gasolina 95</th><th>Coste con gasóleo A</th></tr></thead>
+    <tbody>
+      <tr><td>100 km</td><td class="n">5 l/100 km</td><td class="n">5 l</td><td class="n">7,23 EUR</td><td class="n">8,30 EUR</td></tr>
+      <tr><td>100 km</td><td class="n">6 l/100 km</td><td class="n">6 l</td><td class="n">8,67 EUR</td><td class="n">9,96 EUR</td></tr>
+      <tr><td>100 km</td><td class="n">7 l/100 km</td><td class="n">7 l</td><td class="n">10,12 EUR</td><td class="n">11,62 EUR</td></tr>
+      <tr><td>400 km</td><td class="n">6,5 l/100 km</td><td class="n">26 l</td><td class="n">37,57 EUR</td><td class="n">43,16 EUR</td></tr>
+      <tr><td>800 km (ida y vuelta de 400)</td><td class="n">6,5 l/100 km</td><td class="n">52 l</td><td class="n">75,14 EUR</td><td class="n">86,32 EUR</td></tr>
+      <tr><td>1.000 km</td><td class="n">7 l/100 km</td><td class="n">70 l</td><td class="n">101,15 EUR</td><td class="n">116,20 EUR</td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">Misma tabla para ambos combustibles solo con fines de comparar el precio del litro; un coche diésel real consumirá distinto que uno de gasolina.</p>
+</section>
+
+<section class="card" aria-labelledby="t-tips">
+  <h2 id="t-tips">Qué influye en lo que gastas y cómo afinar la estimación</h2>
+  <p>Una calculadora solo es tan buena como los datos que le das. Estos factores explican por qué el gasto real se desvía de la estimación, y qué puedes hacer para acercarte.</p>
+  <ul>
+    <li><strong>Precio del litro.</strong> La media nacional es una referencia; entre estaciones, zonas y horas el precio varía. Si ya sabes dónde vas a repostar, usa ese precio. En autopista el combustible suele ser más caro que en una estación de ciudad, aunque esa diferencia no está en nuestros datos y debes comprobarla en el cartel.</li>
+    <li><strong>Velocidad.</strong> A más velocidad, más resistencia del aire y más consumo. Un tramo largo de autovía a ritmo alto gasta más que el mismo kilometraje a velocidad moderada.</li>
+    <li><strong>Carga y baca.</strong> Más peso y una caja o baca en el techo aumentan el consumo. Si vais cargados, suma un margen al consumo habitual.</li>
+    <li><strong>Relieve y clima.</strong> Las subidas largas, el viento de cara y el frío penalizan; el aire acondicionado también suma.</li>
+    <li><strong>Presión de los neumáticos.</strong> Unos neumáticos con poca presión aumentan la resistencia a la rodadura. Revísala antes de salir.</li>
+    <li><strong>Tráfico.</strong> Las retenciones con arranques y paradas empeoran el consumo respecto a una marcha constante.</li>
+  </ul>
+  <p>Si quieres presupuestar con holgura, calcula dos veces: una con tu consumo medio y otra con un consumo algo mayor. La diferencia te da un rango razonable.</p>
+  <p>Y si estás pensando en el coste total de tener un coche, no solo el combustible, mira también nuestra <a href="/es/calculadora-itp-coche-segunda-mano/">calculadora del ITP de coche de segunda mano</a>, la <a href="/es/calculadora-impuesto-matriculacion/">calculadora del impuesto de matriculación</a> o la <a href="/">calculadora de mantenimiento del coche de la portada</a>.</p>
+</section>
+
+<section class="card faq" aria-labelledby="t-faq">
+  <h2 id="t-faq">Preguntas frecuentes</h2>
+  <details><summary>¿Cómo se calcula el gasto de gasolina de un viaje?</summary><p>Se multiplican los kilómetros por el consumo en litros cada 100 km y se divide entre 100 para obtener los litros; después se multiplican los litros por el precio de un litro. Si el trayecto es de ida y vuelta, los kilómetros se duplican antes de empezar.</p></details>
+  <details><summary>¿Qué precio de gasolina usa la calculadora?</summary><p>Para la gasolina 95 y el gasóleo A precarga la media nacional con impuestos del Boletín Petrolero Semanal de la Comisión Europea: 1,445 euros por litro y 1,660 euros por litro, con datos del 14 de diciembre de 2026. Es una media: puedes sustituirla por el precio que veas en tu gasolinera, que es el que realmente pagarás.</p></details>
+  <details><summary>¿Por qué la gasolina 98 no trae un precio?</summary><p>Porque no hemos encontrado una cifra oficial verificada: el Boletín Petrolero Semanal solo publica gasolina 95 y gasóleo de automoción, y la API del Ministerio, que sí incluye la 98, no respondió cuando intentamos consultarla. Antes que inventar una cifra, la calculadora te pide que introduzcas el precio de tu gasolinera.</p></details>
+  <details><summary>¿De dónde saco el consumo de mi coche en l/100 km?</summary><p>De tu cuadro de instrumentos (consumo medio) o, con más fiabilidad, de tu propio repostaje: llena el depósito, anota los kilómetros, y en el siguiente repostaje divide los litros que entran entre los kilómetros recorridos y multiplica por 100. También puedes consultar el consumo homologado de tu modelo en el buscador de coches del IDAE. No ponemos un consumo por defecto porque depende de cada vehículo.</p></details>
+  <details><summary>¿Por qué sale más caro en la realidad que en la calculadora?</summary><p>La calculadora usa un consumo constante, pero el real sube con la carga, el viento, la velocidad, la pendiente, el tráfico denso o el aire acondicionado. Si dudas, introduce un consumo algo mayor que el medio de tu coche para tener un margen. No incluye peajes, aparcamiento ni desgaste del vehículo.</p></details>
+  <details><summary>¿Cómo se reparte el coste entre los pasajeros?</summary><p>La calculadora divide el coste del combustible a partes iguales entre las personas que van en el coche, conductor incluido. Es el reparto más sencillo; si acordáis otro criterio (por ejemplo, que el conductor no pague), basta con ajustar el número de personas.</p></details>
+</section>
+
+<section class="card disc" aria-labelledby="t-av"><strong id="t-av">Aviso:</strong> esta calculadora es orientativa. Usa un consumo constante que introduces tú y precios medios nacionales que pueden diferir del de la gasolinera donde repostes; no incluye peajes ni otros gastos del viaje. Datos de precios del 14-12-2026, consultados el 16-12-2026.</section>
+</main>
+<footer>
+  <p><a href="/">Portada: calculadora de mantenimiento del coche</a> · <a href="/es/calculadora-itp-coche-segunda-mano/">Calculadora del ITP de coche de segunda mano</a></p>
+  <p>Fuentes: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" rel="noopener">Weekly Oil Bulletin (Comisión Europea)</a>, <a href="https://coches.idae.es/" rel="noopener">Coches IDAE</a>.</p>
+  <p><a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad y cookies</a> · <a href="/contacto/">Contacto</a></p>
+  <p>© costetaller.com</p>
+</footer>
+</div>
+<script>
+const DATA={"fecha_dato":"2026-12-14","fecha_consulta":"2026-12-16","combustibles":{"g95":{"nombre":"Gasolina 95","precio":1.445,"fuente":"https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"},"die":{"nombre":"Gasóleo A","precio":1.66,"fuente":"https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"},"g98":{"nombre":"Gasolina 98","precio":null,"fuente":"https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/"}}};
+/*LOGIC*/
+function num(s,miles){if(typeof s==='number')return isFinite(s)?s:NaN;if(s===null||s===undefined)return NaN;s=String(s).trim();if(!s)return NaN;s=s.replace(/\s|€/g,'');if(/,/.test(s))s=s.replace(/\./g,'').replace(',','.');else if(miles!==false&&/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const v=parseFloat(s);return isFinite(v)?v:NaN}
+function calcular(i){
+  const km=num(i.km),c=num(i.consumo,false),p=num(i.precio,false);
+  let n=Math.round(num(i.personas));if(!(n>=1))n=1;if(n>7)n=7;
+  if(!(km>0))return{estado:'faltan',faltan:'km'};
+  if(!(c>0))return{estado:'faltan',faltan:'consumo'};
+  if(!(p>0))return{estado:'faltan',faltan:'precio'};
+  const kmt=i.ida?km*2:km,litros=kmt*c/100,coste=litros*p;
+  return{ok:true,estado:'ok',km:kmt,litros,coste,porPersona:coste/n,por100:c*p,personas:n,precio:p,consumo:c};
+}
+/*ENDLOGIC*/
+(function(){
+const $=id=>document.getElementById(id);
+const nf=(d)=>new Intl.NumberFormat('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const f2=nf(2),f1=nf(1),f3=nf(3);
+const eur=v=>f2.format(v)+' EUR';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tipo='g95',timer=null;
+const els={km:$('km'),kmr:$('kmr'),c:$('c'),cr:$('cr'),p:$('p'),n:$('n'),ida:$('ida'),dep:$('dep')};
+function setFuel(t,keep){
+  tipo=t;const d=DATA.combustibles[t];
+  if(!keep)els.p.value=d.precio===null?'':String(d.precio).replace('.',',');
+  const h=$('phint');
+  h.textContent=d.precio===null?'Obligatorio: no hay precio oficial verificado para la gasolina 98. Introduce el precio de tu gasolinera.':'Precio medio de España del 14-12-2026 (Boletín Petrolero Semanal de la UE). Puedes cambiarlo.';
+  els.p.placeholder=d.precio===null?'precio de tu gasolinera':'';
+}
+function roll(el,txt){if(el.textContent===txt)return;el.textContent=txt;if(!reduce){el.classList.remove('roll');void el.offsetWidth;el.classList.add('roll')}}
+function bar(id,pct,over){const e=$(id);e.style.width=Math.max(0,Math.min(100,pct))+'%';e.classList.toggle('over',!!over)}
+function render(){
+  const r=calcular({km:els.km.value,consumo:els.c.value,precio:els.p.value,personas:els.n.value,ida:els.ida.checked});
+  const msg=$('msg');
+  if(!r.ok){
+    const t={km:'Indica la distancia en km.',consumo:'Indica el consumo de tu coche en l/100 km (no se usa ningún valor por defecto).',precio:tipo==='g98'?'Introduce el precio por litro de tu gasolinera.':'Indica un precio por litro mayor que 0.'}[r.faltan];
+    ['pl','pi','rl','rc','rp','r100','rk'].forEach(k=>roll($(k),'-'));
+    const pv=num(els.p.value,false);roll($('pp'),pv>0?f3.format(pv):'-');
+    $('rk').textContent=num(els.km.value)>0?f1.format(els.ida.checked?num(els.km.value)*2:num(els.km.value)):'-';
+    $('calcdet').textContent='Rellena los datos para ver las operaciones.';
+    ['bdep','b95','bdi'].forEach(k=>bar(k,0));$('o95').textContent='-';$('odi').textContent='-';
+    clearTimeout(timer);timer=setTimeout(()=>{msg.textContent=t},500);
+    return;
+  }
+  roll($('pl'),f2.format(r.litros));roll($('pp'),f3.format(r.precio));roll($('pi'),f2.format(r.coste));
+  $('rk').textContent=f1.format(r.km)+' km';
+  clearTimeout(timer);
+  timer=setTimeout(()=>{
+    msg.textContent='';
+    $('rl').textContent=f2.format(r.litros)+' l';
+    $('rc').textContent=eur(r.coste);
+    $('rp').textContent=eur(r.porPersona)+(r.personas>1?' ('+r.personas+' pers.)':'');
+    $('r100').textContent=eur(r.por100);
+  },400);
+  $('calcdet').textContent=f1.format(r.km)+' km × '+f1.format(r.consumo)+' l/100 km ÷ 100 = '+f2.format(r.litros)+' l; '+f2.format(r.litros)+' l × '+f3.format(r.precio)+' EUR/l = '+eur(r.coste)+'; '+eur(r.coste)+' ÷ '+r.personas+' = '+eur(r.porPersona)+'.';
+  const dep=num(els.dep.value)>0?num(els.dep.value):50;
+  bar('bdep',r.litros/dep*100,r.litros>dep);
+  const c95=r.litros*DATA.combustibles.g95.precio,cdi=r.litros*DATA.combustibles.die.precio,mx=Math.max(c95,cdi);
+  bar('b95',c95/mx*100);bar('bdi',cdi/mx*100);$('o95').textContent=eur(c95);$('odi').textContent=eur(cdi);
+}
+function syncUrl(){
+  const q=new URLSearchParams();
+  q.set('km',els.km.value);if(els.c.value)q.set('c',els.c.value);q.set('p',els.p.value);q.set('t',tipo);q.set('n',els.n.value);if(els.ida.checked)q.set('ida','1');
+  history.replaceState(null,'','?'+q.toString());
+}
+function pairRange(txt,rng){
+  txt.addEventListener('input',()=>{const v=num(txt.value,txt!==els.c);if(v>0)rng.value=v;render()});
+  rng.addEventListener('input',()=>{txt.value=String(rng.value).replace('.',',');render()});
+}
+pairRange(els.km,els.kmr);pairRange(els.c,els.cr);
+['p','n','dep'].forEach(k=>els[k].addEventListener('input',render));
+els.ida.addEventListener('change',render);
+document.querySelectorAll('input[name=t]').forEach(r=>r.addEventListener('change',()=>{setFuel(r.value,false);render()}));
+$('share').addEventListener('click',()=>{
+  syncUrl();const m=$('shmsg');
+  (navigator.clipboard?navigator.clipboard.writeText(location.href):Promise.reject()).then(()=>{m.textContent='Enlace copiado.'},()=>{m.textContent='Copia la dirección del navegador: ya incluye tus datos.'});
+});
+(function init(){
+  const q=new URLSearchParams(location.search);
+  const t=q.get('t');if(t&&DATA.combustibles[t]){tipo=t;document.querySelector('input[name=t][value='+t+']').checked=true}
+  setFuel(tipo,false);
+  if(q.get('km'))els.km.value=q.get('km');
+  if(q.get('c'))els.c.value=q.get('c');
+  if(q.get('p')&&(q.get('t')==='g98'||q.get('p'))){els.p.value=q.get('p')}
+  if(q.get('n'))els.n.value=q.get('n');
+  if(q.get('ida')==='1')els.ida.checked=true;
+  if(num(els.km.value)>0)els.kmr.value=num(els.km.value);
+  if(num(els.c.value,false)>0)els.cr.value=num(els.c.value,false);
+  render();
+})();
+})();
+</script>
+</body>
+</html>
