@@ -1,0 +1,132 @@
+{
+  "pais": "es",
+  "slug": "calculadora-coste-cargar-coche-electrico",
+  "fecha_consulta": "2026-12-16",
+  "formula": {
+    "kwh_bateria": "capacidad * (pct_final - pct_inicial) / 100",
+    "kwh_red": "kwh_bateria / (1 - perdidas/100)",
+    "coste_carga": "kwh_red * precio_kwh * (1 + impuestos/100)",
+    "coste_100km": "consumo_kwh_100km / (1 - perdidas/100) * precio_kwh * (1 + impuestos/100)",
+    "coste_100km_termico": "consumo_l_100km * precio_litro",
+    "autonomia_km": "kwh_bateria / consumo_kwh_100km * 100",
+    "nota": "Formula aritmetica; no requiere fuente."
+  },
+  "pvpc_eur_kwh": {
+    "media_24h": {
+      "valor": 0.2364,
+      "valor_exacto": 0.23643904761904772,
+      "unidad": "EUR/kWh, termino de energia PVPC 2.0TD, sin impuestos ni termino de potencia",
+      "periodo_dato": "2026-12-09 a 2026-12-15 (7 dias, media de valores horarios, Peninsula)",
+      "fuente": "https://apidatos.ree.es/es/datos/mercados/precios-mercados-tiempo-real",
+      "pagina_fuente": "https://www.esios.ree.es/es/pvpc",
+      "detalle": "Media de los 168 valores horarios del indicador 1001 (Termino de facturacion de energia activa del PVPC 2.0TD, EUR/MWh) de REE para la Peninsula, entre el 9 y el 15-12-2026, dividida entre 1000. Obtenidos por la API publica de REE (apidatos.ree.es, widget precios-mercados-tiempo-real, serie PVPC id 1001), un dia por consulta.",
+      "fecha_consulta": "2026-12-16",
+      "verificado": true
+    },
+    "noche_00_08": {
+      "valor": 0.1985,
+      "valor_exacto": 0.19853249999999997,
+      "unidad": "EUR/kWh, termino de energia PVPC 2.0TD, sin impuestos ni termino de potencia",
+      "periodo_dato": "2026-12-09 a 2026-12-15 (7 dias, media de valores horarios, Peninsula)",
+      "fuente": "https://apidatos.ree.es/es/datos/mercados/precios-mercados-tiempo-real",
+      "pagina_fuente": "https://www.esios.ree.es/es/pvpc",
+      "detalle": "Media de las horas 00:00 a 07:59 (hora peninsular) del mismo periodo.",
+      "fecha_consulta": "2026-12-16",
+      "verificado": true
+    },
+    "tarde_18_22": {
+      "valor": 0.3275,
+      "valor_exacto": 0.3274560714285714,
+      "unidad": "EUR/kWh, termino de energia PVPC 2.0TD, sin impuestos ni termino de potencia",
+      "periodo_dato": "2026-12-09 a 2026-12-15 (7 dias, media de valores horarios, Peninsula)",
+      "fuente": "https://apidatos.ree.es/es/datos/mercados/precios-mercados-tiempo-real",
+      "pagina_fuente": "https://www.esios.ree.es/es/pvpc",
+      "detalle": "Media de las horas 18:00 a 21:59 (hora peninsular) del mismo periodo.",
+      "fecha_consulta": "2026-12-16",
+      "verificado": true
+    }
+  },
+  "verificacion_indicador": {
+    "fuente": "https://api.esios.ree.es/indicators/1001",
+    "detalle": "Metadatos leidos de la API de ESIOS: id 1001, nombre \"Termino de facturacion de energia activa del PVPC 2.0TD\", magnitud Precio EUR/MWh, tiempo Hora, geos Peninsula/Canarias/Baleares/Ceuta/Melilla. La consulta con rango de fechas exige token (403); sin token solo devuelve el dia en curso (16-12-2026), por eso la serie semanal se tomo de apidatos.ree.es.",
+    "fecha_consulta": "2026-12-16"
+  },
+  "combustibles_eur_litro": {
+    "gasolina_95": {
+      "valor": 1.445,
+      "valor_exacto": 1.445259349,
+      "unidad": "EUR/litro, con impuestos",
+      "fecha_dato": "2026-12-14",
+      "fuente": "https://energy.ec.europa.eu/document/download/906e60ca-8b6a-44e7-8589-652854d2fd3f_en?filename=Weekly_Oil_Bulletin_Prices_History_maticni_4web.xlsx",
+      "pagina_fuente": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+      "detalle": "Hoja \"Prices with taxes\", columna ES_price_with_tax_euro95 (1445.259349 EUR por 1000 l), fila 2026-12-14. Releido el 2026-12-16.",
+      "fecha_consulta": "2026-12-16",
+      "verificado": true
+    },
+    "gasoleo_a": {
+      "valor": 1.66,
+      "valor_exacto": 1.659969331,
+      "unidad": "EUR/litro, con impuestos",
+      "fecha_dato": "2026-12-14",
+      "fuente": "https://energy.ec.europa.eu/document/download/906e60ca-8b6a-44e7-8589-652854d2fd3f_en?filename=Weekly_Oil_Bulletin_Prices_History_maticni_4web.xlsx",
+      "pagina_fuente": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+      "detalle": "Hoja \"Prices with taxes\", columna ES_price_with_tax_diesel (1659.969331 EUR por 1000 l), fila 2026-12-14. Releido el 2026-12-16.",
+      "fecha_consulta": "2026-12-16",
+      "verificado": true
+    }
+  },
+  "dudas": [
+    "El PVPC es un precio de energia sin peajes de potencia ni impuestos: el coste en factura sera mayor. La calculadora lo avisa y ofrece un campo de impuestos propio.",
+    "El PVPC cambia cada hora y cada dia; la media de 7 dias es una referencia, no una prediccion.",
+    "El listado de consumos del IDAE se sirve por una consulta interna de la web; no se ha consultado. Consumo y bateria quedan como campos del usuario."
+  ],
+  "resumen": {
+    "valores_que_usa_la_pagina_con_dato_oficial": 5,
+    "verificados": 5,
+    "campos_del_usuario_sin_cifra_por_defecto": 7,
+    "publicable": "PUBLICABLE: toda cifra que muestra la pagina (PVPC en 3 tramos, gasolina 95 y gasoleo A) tiene fuente oficial leida; el resto son campos del usuario sin valor por defecto."
+  },
+  "campos_del_usuario": {
+    "tarifa_fija_eur_kwh": {
+      "valor": null,
+      "motivo": "Depende del contrato de cada usuario con su comercializadora. No hay fuente oficial de un precio unico. Campo obligatorio de la calculadora, sin valor por defecto.",
+      "tipo": "dato_del_usuario"
+    },
+    "punto_publico_eur_kwh": {
+      "valor": null,
+      "motivo": "Lo fija cada operador de recarga y cada punto. No hay fuente oficial de un precio unico. Campo obligatorio, sin valor por defecto.",
+      "tipo": "dato_del_usuario"
+    },
+    "consumo_electrico_kwh_100km": {
+      "valor": null,
+      "motivo": "El IDAE (coches.idae.es) publica el consumo por modelo, pero su listado se carga por una consulta interna de la web que no se ha usado; no se ha leido ninguna cifra concreta. El usuario introduce el de su modelo, sin valor por defecto.",
+      "fuente": "https://coches.idae.es/",
+      "fecha_consulta": "2026-12-16",
+      "tipo": "dato_del_usuario"
+    },
+    "capacidad_bateria_kwh": {
+      "valor": null,
+      "motivo": "Dato del modelo (ficha del fabricante o IDAE). El usuario lo introduce; sin valor por defecto.",
+      "fuente": "https://coches.idae.es/",
+      "tipo": "dato_del_usuario"
+    },
+    "consumo_coche_termico_l_100km": {
+      "valor": null,
+      "motivo": "Dato del modelo. El usuario lo introduce; sin valor por defecto.",
+      "tipo": "dato_del_usuario"
+    },
+    "perdidas_de_carga_pct": {
+      "valor": null,
+      "motivo": "Sin fuente oficial leida. Campo opcional del usuario; vacio equivale a 0 %.",
+      "tipo": "dato_del_usuario"
+    },
+    "impuestos_pct": {
+      "valor": null,
+      "motivo": "IVA e impuesto sobre la electricidad no se han leido en fuente oficial en esta ejecucion. Campo opcional del usuario; vacio equivale a 0 % (el PVPC mostrado es sin impuestos).",
+      "tipo": "dato_del_usuario"
+    }
+  },
+  "valores_de_ejemplo_no_son_datos": {
+    "nota": "Valores precargados o de ejemplo editables por el usuario: 20 % y 80 % de carga (inicio/fin) y los ejemplos 60 kWh, 16 kWh/100 km, 6 l/100 km, 12.000 km, 20 % de impuestos y 10 % de pérdidas. No son datos oficiales."
+  }
+}

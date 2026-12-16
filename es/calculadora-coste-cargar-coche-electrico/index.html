@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuánto cuesta cargar un coche eléctrico: calculadora</title>
+<meta name="description" content="Calcula cuánto cuesta cargar un coche eléctrico por carga y por 100 km con PVPC, tarifa fija o punto público, y compáralo con gasolina o diésel.">
+<link rel="canonical" href="https://costetaller.com/es/calculadora-coste-cargar-coche-electrico/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="costetaller.com">
+<meta property="og:title" content="Cuánto cuesta cargar un coche eléctrico: calculadora">
+<meta property="og:description" content="Coste por carga y por 100 km según batería, consumo y precio del kWh, comparado con gasolina o diésel.">
+<meta property="og:url" content="https://costetaller.com/es/calculadora-coste-cargar-coche-electrico/">
+<meta property="og:image" content="https://costetaller.com/og-imagen.png">
+<meta property="og:image:alt" content="CifraTaller, calculadoras del coche">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d2236">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora del coste de cargar un coche eléctrico","url":"https://costetaller.com/es/calculadora-coste-cargar-coche-electrico/","description":"Calcula el coste de una carga y de cada 100 km de un coche eléctrico en España con PVPC, tarifa fija o punto público, y compáralo con un coche de gasolina o diésel.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"es-ES","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"CifraTaller","url":"https://costetaller.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuánto cuesta cargar un coche eléctrico?","acceptedAnswer":{"@type":"Answer","text":"Depende de la batería, del porcentaje que cargues y del precio del kWh. Se calculan los kWh que entran en la batería (capacidad por el porcentaje recargado), se corrigen con las pérdidas y se multiplican por el precio del kWh. Con el PVPC medio de 24 horas del 9 al 15 de diciembre de 2026 (0,2364 EUR/kWh sin impuestos), cada kWh cuesta eso antes de impuestos; con tarifa fija o en un punto público el precio lo marca tu contrato o el operador."}},{"@type":"Question","name":"¿Cuánto cuesta cargar un coche eléctrico en casa con PVPC?","acceptedAnswer":{"@type":"Answer","text":"Se multiplica el consumo por el precio del PVPC de las horas en que cargues. En la semana consultada, la media de madrugada fue de 0,1985 EUR/kWh, la de 24 horas de 0,2364 y la de 18:00 a 22:00 de 0,3275, todas sin impuestos ni término de potencia. Por eso conviene programar la carga en las horas baratas. Son medias de una semana, no una previsión."}},{"@type":"Question","name":"¿Por qué no hay precio por defecto para la tarifa fija ni para los puntos públicos?","acceptedAnswer":{"@type":"Answer","text":"Porque no existe una fuente oficial de un precio único: la tarifa fija depende de tu contrato y cada operador de recarga fija el suyo, a veces con precios distintos por punto o por hora. Antes que inventar una cifra, la calculadora te pide que escribas el precio del kWh que ves en tu contrato o en la aplicación del operador."}},{"@type":"Question","name":"¿Cuánto cuesta cada 100 km frente a un coche de gasolina o diésel?","acceptedAnswer":{"@type":"Answer","text":"El coste por 100 km eléctrico es el consumo en kWh por el precio del kWh, corregido por pérdidas e impuestos. El del térmico es su consumo en litros por el precio del litro. Para el térmico, la calculadora precarga la media nacional con impuestos del Boletín Petrolero Semanal de la UE (gasolina 95 a 1,445 EUR/l y gasóleo A a 1,660 EUR/l, datos del 14 de diciembre de 2026) y te deja cambiarla por el precio de tu gasolinera."}},{"@type":"Question","name":"¿Cómo sé la batería y el consumo de mi coche eléctrico?","acceptedAnswer":{"@type":"Answer","text":"La capacidad de la batería y el consumo homologado en kWh/100 km de cada modelo nuevo están en el buscador de coches del IDAE y en la ficha del fabricante. Para tu consumo real, divide los kWh cargados entre los kilómetros recorridos y multiplica por 100. No usamos valores por defecto porque cambian con cada versión del modelo."}},{"@type":"Question","name":"¿Incluye impuestos el precio del PVPC que muestra la calculadora?","acceptedAnswer":{"@type":"Answer","text":"No. Es el término de facturación de energía activa del PVPC 2.0TD que publica Red Eléctrica, sin término de potencia, sin impuestos y sin cuotas de la factura. En el apartado de ajustes opcionales puedes añadir el porcentaje de impuestos que figura en tu factura. Si lo dejas vacío se toma 0 y el resultado queda por debajo de lo que pagarás."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://costetaller.com/","name":"Calculadora de mantenimiento"}},{"@type":"ListItem","position":2,"item":{"@id":"https://costetaller.com/es/calculadora-coste-cargar-coche-electrico/","name":"Coste de cargar un coche eléctrico"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&display=swap">
+<style>
+:root{--bg:#e8eff5;--card:#fff;--tx:#14212e;--mut:#4b5a69;--blue:#0b57d0;--grn:#0a7a3e;--red:#b4351a;--pan:#0d2236;--lcd:#e8f4ff;--seg:#3ddc84;--segold:#5b7a99;--line:#c7d3de;--r:12px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:var(--bg) repeating-linear-gradient(135deg,#dbe6ef 0 1px,transparent 1px 16px)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 14px 40px}
+h1,h2,h3,.num{font-family:Rajdhani,system-ui,sans-serif}
+h1{font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.1;margin:6px 0 0}
+h2{font-size:1.5rem;margin:0 0 8px;line-height:1.2}
+h3{font-size:1.15rem;margin:18px 0 4px}
+a{color:var(--blue)}
+.hero{padding:18px 0 0}
+.kicker{margin:0;font-weight:600;color:var(--mut);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:16px;min-width:0}
+.tool{display:grid;grid-template-columns:minmax(0,1fr);gap:0 16px}
+@media(min-width:860px){.tool{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}}
+fieldset{border:0;margin:0 0 14px;padding:0;min-width:0}
+legend,.l{display:block;font-weight:600;margin:0 0 4px;padding:0}
+.hint{font-size:.88rem;color:var(--mut);margin:4px 0 0}
+.err{font-size:.88rem;color:var(--red);margin:4px 0 0;min-height:0}
+input[type=text],input[type=number]{width:100%;min-height:44px;font:inherit;padding:8px 10px;border:1px solid #8a9bab;border-radius:8px;background:#fff;color:var(--tx)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 6.5rem;gap:10px;align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.chip{position:relative;display:block}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:flex;align-items:center;min-height:44px;padding:6px 10px;border:1px solid #8a9bab;border-radius:8px;background:#fff;font-size:.93rem;line-height:1.25}
+.chip input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.chip input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.btn{min-height:44px;padding:8px 14px;border:0;border-radius:8px;background:var(--blue);color:#fff;font:inherit;font-weight:600;cursor:pointer;margin-top:10px}
+details.opt{border:1px dashed #8a9bab;border-radius:8px;padding:6px 10px;margin:0 0 14px}
+details.opt summary{min-height:36px;cursor:pointer;font-weight:600;display:flex;align-items:center}
+.panel{background:var(--pan);color:var(--lcd);border-radius:var(--r);padding:16px;margin-top:16px;min-width:0}
+.panel h2{color:var(--lcd);font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+.batt{display:flex;gap:3px;padding:6px;border:2px solid var(--lcd);border-radius:8px;position:relative;margin-right:8px}
+.batt:after{content:"";position:absolute;right:-9px;top:30%;height:40%;width:5px;background:var(--lcd);border-radius:0 3px 3px 0}
+.batt i{flex:1;height:34px;border-radius:2px;background:#1b3a57;transition:background .25s}
+.batt i.old{background:var(--segold)}
+.batt i.add{background:var(--seg)}
+.bl{display:flex;justify-content:space-between;font-size:.82rem;margin:4px 8px 12px 0;opacity:.9}
+.lcd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lcd div{background:#08182a;border-radius:8px;padding:8px;min-width:0}
+.lcd small{display:block;font-size:.72rem;letter-spacing:.05em;opacity:.8}
+.lcd b{display:block;font-family:Rajdhani,system-ui,sans-serif;font-size:clamp(1.3rem,5.5vw,1.9rem);line-height:1.1;font-variant-numeric:tabular-nums;color:var(--seg);overflow-wrap:anywhere}
+.lcd .imp b{color:#fff}
+.panel dl{margin:14px 0 0}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #2a4663}
+.ln dt{margin:0}.ln dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.msg{min-height:1.4em;margin:12px 0 0;color:#ffd9a8}
+.panel details{margin-top:10px}
+.panel summary{cursor:pointer;min-height:36px;display:flex;align-items:center}
+.panel :focus-visible{outline-color:#9cc4ff}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sel td{background:#e4eeff;font-weight:700}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:7.5rem minmax(0,1fr) 6.5rem;gap:8px;align-items:center}
+.bar output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.track{height:22px;background:#e3eaf1;border-radius:6px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--grn);transition:width .3s}
+.fill.t{background:var(--red)}
+.save{font-weight:700;margin:12px 0 0}
+.save.pos{color:var(--grn)}.save.neg{color:var(--red)}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f1f5f9;border-radius:8px;padding:10px;font-size:.9rem;overflow-x:auto;line-height:1.7}
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.disc{font-size:.92rem;background:#fff8e6;border-color:#e6cf8f}
+footer{margin-top:24px;font-size:.9rem;color:var(--mut)}
+@media(max-width:520px){.bar{grid-template-columns:5.5rem minmax(0,1fr) 5.2rem}.lcd{gap:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8890553883160723" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-230DP62TQ4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-230DP62TQ4");</script>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <p class="kicker">PVPC de la Península · media del 9 al 15-12-2026</p>
+  <h1>Cuánto cuesta cargar un coche eléctrico</h1>
+  <p style="font-size:.9rem;margin:6px 0 0">Datos revisados el <time datetime="2026-12-16">16 de diciembre de 2026</time> · <a href="/sobre-nosotros/">Cómo hacemos estas calculadoras</a></p>
+</header>
+<main>
+<section id="calc" class="tool" aria-labelledby="t-calc">
+  <div class="card">
+    <h2 id="t-calc">Tu coche y tu carga</h2>
+    <form id="f" novalidate onsubmit="return false">
+      <fieldset>
+        <label class="l" for="cap">Batería útil (kWh)</label>
+        <input type="text" id="cap" inputmode="decimal" autocomplete="off" placeholder="p. ej. 60">
+        <p class="err" id="e-cap"></p>
+        <p class="hint">Está en la ficha de tu modelo; sin ella no hay coste por carga.</p>
+      </fieldset>
+      <fieldset>
+        <div class="two">
+          <div><label class="l" for="d">Batería ahora (%)</label><input type="number" id="d" min="0" max="100" step="1" value="20"></div>
+          <div><label class="l" for="h">Cargar hasta (%)</label><input type="number" id="h" min="0" max="100" step="1" value="80"></div>
+        </div>
+        <input type="range" id="dr" min="0" max="100" step="1" value="20" aria-label="Batería actual, deslizador" tabindex="-1">
+        <input type="range" id="hr" min="0" max="100" step="1" value="80" aria-label="Objetivo de carga, deslizador" tabindex="-1">
+        <p class="err" id="e-pct"></p>
+        <p class="hint">20 % y 80 % son solo un punto de partida editable.</p>
+      </fieldset>
+      <fieldset>
+        <label class="l" for="c">Consumo de tu coche (kWh/100 km)</label>
+        <input type="text" id="c" inputmode="decimal" autocomplete="off" placeholder="p. ej. 16">
+        <p class="err" id="e-c"></p>
+        <p class="hint">Sin consumo no hay coste por 100 km ni autonomía. No ponemos uno por defecto: depende de cada modelo.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Dónde cargas</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="t" value="m" checked><span>PVPC media 24 h</span></label>
+          <label class="chip"><input type="radio" name="t" value="n"><span>PVPC de 00:00 a 08:00</span></label>
+          <label class="chip"><input type="radio" name="t" value="v"><span>PVPC de 18:00 a 22:00</span></label>
+          <label class="chip"><input type="radio" name="t" value="f"><span>Tarifa fija (tu precio)</span></label>
+          <label class="chip"><input type="radio" name="t" value="p"><span>Punto público (su precio)</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <label class="l" for="p">Precio del kWh (EUR/kWh)</label>
+        <input type="text" id="p" inputmode="decimal" autocomplete="off">
+        <p class="err" id="e-p"></p>
+        <p class="hint" id="phint"></p>
+      </fieldset>
+      <details class="opt">
+        <summary>Ajustes opcionales: pérdidas e impuestos</summary>
+        <label class="l" for="pe" style="margin-top:8px">Pérdidas de carga (%)</label>
+        <input type="text" id="pe" inputmode="decimal" autocomplete="off" placeholder="vacío = 0">
+        <p class="err" id="e-pe"></p>
+        <p class="hint">Parte de la energía que sale de la red se pierde en el cargador y en la batería. Si lo sabes (por el contador de tu cargador o la app del coche), escríbelo.</p>
+        <label class="l" for="im" style="margin-top:8px">Impuestos sobre el precio (%)</label>
+        <input type="text" id="im" inputmode="decimal" autocomplete="off" placeholder="vacío = 0">
+        <p class="err" id="e-im"></p>
+        <p class="hint">El PVPC mostrado va sin IVA ni impuesto eléctrico. Mira el porcentaje en tu factura; con tarifa fija o punto público, normalmente el precio ya los incluye y se deja en 0.</p>
+      </details>
+      <details class="opt">
+        <summary>Comparar con un coche de gasolina o diésel</summary>
+        <div class="chips" style="margin-top:8px">
+          <label class="chip"><input type="radio" name="tt" value="g95" checked><span>Gasolina 95</span></label>
+          <label class="chip"><input type="radio" name="tt" value="die"><span>Gasóleo A</span></label>
+        </div>
+        <label class="l" for="tc" style="margin-top:8px">Consumo del térmico (l/100 km)</label>
+        <input type="text" id="tc" inputmode="decimal" autocomplete="off" placeholder="p. ej. 6">
+        <p class="err" id="e-tc"></p>
+        <label class="l" for="tp" style="margin-top:8px">Precio del litro (EUR/l)</label>
+        <input type="text" id="tp" inputmode="decimal" autocomplete="off">
+        <p class="err" id="e-tp"></p>
+        <p class="hint" id="tphint"></p>
+        <label class="l" for="km" style="margin-top:8px">Kilómetros al año (opcional)</label>
+        <input type="text" id="km" inputmode="decimal" autocomplete="off" placeholder="p. ej. 12.000">
+        <p class="err" id="e-km"></p>
+      </details>
+    </form>
+  </div>
+  <div>
+    <div class="panel" aria-labelledby="t-pan">
+      <h2 id="t-pan">Cargador</h2>
+      <div class="batt" id="batt" aria-hidden="true"></div>
+      <div class="bl" aria-hidden="true"><span id="bl0">0 %</span><span id="bl1">100 %</span></div>
+      <div class="lcd" aria-hidden="true">
+        <div><small>kWh A BATERÍA</small><b id="lk">-</b></div>
+        <div><small>kWh DE RED</small><b id="lr">-</b></div>
+        <div class="imp"><small>COSTE EUR</small><b id="lc">-</b></div>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <p class="msg" id="msg"></p>
+        <dl>
+          <div class="ln"><dt>Energía a la batería</dt><dd id="rk">-</dd></div>
+          <div class="ln"><dt>Energía de la red</dt><dd id="rr">-</dd></div>
+          <div class="ln"><dt>Coste de esta carga</dt><dd id="rc">-</dd></div>
+          <div class="ln"><dt>Autonomía añadida</dt><dd id="ra">-</dd></div>
+          <div class="ln"><dt>Coste por 100 km</dt><dd id="r100">-</dd></div>
+          <div class="ln"><dt>Coste por km</dt><dd id="rkm">-</dd></div>
+        </dl>
+      </div>
+      <details><summary>Ver cálculo</summary><p id="calcdet" style="margin:4px 0">Rellena los datos para ver las operaciones.</p></details>
+      <button class="btn" type="button" id="share">Copiar enlace con mis datos</button>
+      <span class="hint" id="shmsg" role="status" style="color:#cfe3f7"></span>
+    </div>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="t-tar">
+  <h2 id="t-tar">La misma carga, a cada precio</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Precio</th><th class="n">EUR/kWh</th><th class="n">Coste de la carga</th><th class="n">Por 100 km</th></tr></thead>
+    <tbody id="tt"></tbody>
+  </table></div>
+  <p class="hint">PVPC: media de los valores horarios del 9 al 15-12-2026 en cada tramo. La tarifa fija y el punto público aparecen cuando escribes su precio; la ficha elegida arriba se resalta. Todos usan tus pérdidas e impuestos.</p>
+</section>
+
+<section class="card" aria-labelledby="t-comp">
+  <h2 id="t-comp">Eléctrico frente a gasolina o diésel</h2>
+  <div class="bars">
+    <div class="bar"><span>Eléctrico</span><div class="track"><div class="fill" id="bev"></div></div><output id="oev">-</output></div>
+    <div class="bar"><span id="tl">Térmico</span><div class="track"><div class="fill t" id="bth"></div></div><output id="oth">-</output></div>
+  </div>
+  <p class="save" id="sv" aria-live="polite">Abre «Comparar con un coche de gasolina o diésel» en el formulario y escribe su consumo.</p>
+  <p class="hint">Coste por cada 100 km. El precio del litro es la media nacional con impuestos del Boletín Petrolero Semanal de la UE (14-12-2026); cámbialo por el de tu gasolinera.</p>
+</section>
+
+<section class="card" aria-labelledby="t-que">
+  <h2 id="t-que">Qué resuelve esta calculadora</h2>
+  <p>Cuando alguien se plantea un coche eléctrico pregunta casi siempre lo mismo: cuánto cuesta llenarlo y cuánto sale cada 100 km frente a un gasolina o un diésel. No existe una respuesta única, porque el kWh no vale lo mismo en tu casa con la tarifa regulada, con un contrato de precio fijo o en un cargador público.</p>
+  <p>La herramienta separa lo que sabemos de lo que solo sabes tú. El precio del PVPC (la tarifa regulada) sale de Red Eléctrica y se precarga con su fecha. El de una tarifa fija o el de un punto de recarga lo fija tu contrato o el operador y no hay una cifra oficial: lo escribes tú. Lo mismo ocurre con la batería y el consumo de tu modelo. El cálculo ocurre en tu navegador y no guardamos nada.</p>
+</section>
+
+<section class="card" aria-labelledby="t-uso">
+  <h2 id="t-uso">Cómo usarla paso a paso</h2>
+  <ol>
+    <li><strong>Batería.</strong> Escribe la capacidad útil de tu modelo en kWh. Es la energía que realmente puedes usar, que a veces es menor que la bruta que anuncian algunos fabricantes.</li>
+    <li><strong>Porcentajes.</strong> Indica con cuánta batería llegas y hasta dónde cargas. Cargar del 20 al 80 % es solo una costumbre habitual, no una regla; ajústalo a tu caso. La batería de 20 segmentos del panel muestra la parte que vas a rellenar.</li>
+    <li><strong>Consumo.</strong> Los kWh que gasta tu coche cada 100 km, que ves en el ordenador de a bordo o calculas con tus cargas. Acepta coma o punto decimal.</li>
+    <li><strong>Dónde cargas.</strong> Con PVPC elige el tramo del día: el precio se rellena solo y puedes cambiarlo. Con tarifa fija o punto público escribe el precio del kWh que ves en tu contrato o en la aplicación del operador.</li>
+    <li><strong>Opcionales.</strong> Pérdidas de carga e impuestos, si los conoces. Y la comparación con un térmico: su consumo, el precio del litro y los kilómetros al año.</li>
+  </ol>
+  <h3>Cómo interpretar el resultado</h3>
+  <p>«Coste de esta carga» es lo que pagas por rellenar el tramo de batería elegido. «Coste por 100 km» es la cifra para comparar coches, tarifas o con un térmico, porque no depende del tamaño de la batería. «Autonomía añadida» es la distancia que da esa energía con tu consumo; es una estimación, no una promesa. En la comparación con combustible, el precio de equilibrio indica a cuánto tendría que subir el kWh para que el eléctrico costase lo mismo por kilómetro.</p>
+</section>
+
+<section class="card" aria-labelledby="t-form">
+  <h2 id="t-form">Cómo se calcula: la fórmula</h2>
+  <p>Todo es aritmética con la energía. Primero, los kWh que entran en la batería; después, los que salen de la red una vez contadas las pérdidas; por último, el precio:</p>
+  <div class="formula">kWh a la batería = batería × (% final − % actual) ÷ 100<br>kWh de la red = kWh a la batería ÷ (1 − pérdidas ÷ 100)<br>coste de la carga = kWh de la red × precio × (1 + impuestos ÷ 100)<br>coste por 100 km = consumo ÷ (1 − pérdidas ÷ 100) × precio × (1 + impuestos ÷ 100)<br>coste térmico por 100 km = l/100 km × precio del litro<br>precio de equilibrio = coste térmico ÷ (consumo ÷ (1 − pérdidas ÷ 100) × (1 + impuestos ÷ 100))</div>
+  <p>Las pérdidas son un porcentaje de la energía de la red que no llega a la batería, por eso se divide entre (1 − pérdidas). Si las dejas vacías valen 0 y los kWh de la red igualan a los de la batería. El redondeo a céntimos se hace solo al mostrar.</p>
+  <h3>Ejemplo resuelto</h3>
+  <p>Valores de ejemplo, no de un modelo concreto: batería de 60 kWh, carga del 20 al 80 %, consumo de 16 kWh/100 km, pérdidas del 10 %, impuestos del 20 %, PVPC media de 24 horas (0,2364 EUR/kWh) y un térmico de 6 l/100 km con gasolina 95 a 1,445 EUR/l.</p>
+  <ol>
+    <li>kWh a la batería: 60 × (80 − 20) ÷ 100 = 36 kWh.</li>
+    <li>kWh de la red: 36 ÷ (1 − 0,10) = 40 kWh.</li>
+    <li>Coste de la carga: 40 × 0,2364 × 1,20 = 11,35 EUR.</li>
+    <li>Coste por 100 km: 16 ÷ 0,9 × 0,2364 × 1,20 = 5,04 EUR.</li>
+    <li>Autonomía añadida: 36 ÷ 16 × 100 = 225 km.</li>
+    <li>Térmico por 100 km: 6 × 1,445 = 8,67 EUR; el eléctrico ahorra 3,63 EUR por 100 km.</li>
+  </ol>
+  <h3>Qué no incluye</h3>
+  <p>El PVPC de la tabla es solo el término de energía, sin el de potencia contratada, sin impuestos y sin cuotas fijas de la factura. Tampoco cuenta la inversión en un cargador doméstico, ni descuentos o suscripciones de operadores, ni los cambios de consumo con el frío, la velocidad o la carga. Es una estimación para comparar, no un presupuesto.</p>
+</section>
+
+<section class="card" aria-labelledby="t-cons">
+  <h2 id="t-cons">Cómo conocer la batería y el consumo de tu modelo</h2>
+  <p>La capacidad útil y el consumo homologado de cada modelo están en el <a href="https://coches.idae.es/" rel="noopener">buscador de coches del IDAE</a>, que recoge el consumo eléctrico en kWh/100 km y la capacidad de la batería de los vehículos nuevos. No usamos esas cifras como valores por defecto porque cambian con cada versión y equipamiento: búscala para tu coche y escríbela.</p>
+  <p>Para tu consumo real, el método más fiable es apuntar los kWh que has cargado en un periodo y los kilómetros recorridos, y dividir: kWh ÷ km × 100. Si cargas a diario en casa, un contador o la aplicación del cargador te los da. El valor homologado es de laboratorio; en carretera, con frío o con carga, suele ser mayor.</p>
+</section>
+
+<section class="card" aria-labelledby="t-tabla">
+  <h2 id="t-tabla">Precios de referencia y fuentes</h2>
+  <p>Estos son los únicos precios que la calculadora precarga. Los demás los escribes tú.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Concepto</th><th class="n">Precio</th><th>Periodo del dato</th><th>Fuente</th></tr></thead>
+    <tbody>
+      <tr><td>PVPC, media 24 horas (sin impuestos)</td><td class="n">0,2364 EUR/kWh</td><td>9 a 15-12-2026</td><td><a href="https://apidatos.ree.es/es/datos/mercados/precios-mercados-tiempo-real" rel="noopener">REE · serie PVPC (id 1001) de la API de datos abiertos</a></td></tr>
+      <tr><td>PVPC, de 00:00 a 08:00</td><td class="n">0,1985 EUR/kWh</td><td>9 a 15-12-2026</td><td><a href="https://apidatos.ree.es/es/datos/mercados/precios-mercados-tiempo-real" rel="noopener">REE · serie PVPC (id 1001) de la API de datos abiertos</a></td></tr>
+      <tr><td>PVPC, de 18:00 a 22:00</td><td class="n">0,3275 EUR/kWh</td><td>9 a 15-12-2026</td><td><a href="https://apidatos.ree.es/es/datos/mercados/precios-mercados-tiempo-real" rel="noopener">REE · serie PVPC (id 1001) de la API de datos abiertos</a></td></tr>
+      <tr><td>Gasolina 95</td><td class="n">1,445 EUR/l</td><td>14-12-2026</td><td><a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" rel="noopener">Weekly Oil Bulletin (UE)</a></td></tr>
+      <tr><td>Gasóleo A</td><td class="n">1,660 EUR/l</td><td>14-12-2026</td><td><a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" rel="noopener">Weekly Oil Bulletin (UE)</a></td></tr>
+      <tr><td>Tarifa fija y punto público de recarga</td><td>Sin dato oficial: lo escribes tú</td><td>-</td><td>Tu contrato o el operador del punto</td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">Fecha de consulta: 16-12-2026. El PVPC es el indicador 1001 de REE («Término de facturación de energía activa del PVPC 2.0TD», EUR/MWh), valores horarios de la Península obtenidos por la API pública de REE; cada cifra es la media de los 168 valores horarios de siete días, dividida entre 1.000. Es un dato oficial medio de una semana, no una previsión: el precio cambia cada hora y cada día. Las horas son horas peninsulares.</p>
+  <h3>Escenarios con precios oficiales (consumo de ejemplo de 16 kWh/100 km, sin pérdidas ni impuestos)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Precio</th><th class="n">Por 100 km</th><th class="n">Carga de 36 kWh</th></tr></thead>
+    <tbody>
+      <tr><td>PVPC media 24 h</td><td class="n">3,78 EUR</td><td class="n">8,51 EUR</td></tr>
+      <tr><td>PVPC de 00:00 a 08:00</td><td class="n">3,18 EUR</td><td class="n">7,15 EUR</td></tr>
+      <tr><td>PVPC de 18:00 a 22:00</td><td class="n">5,24 EUR</td><td class="n">11,79 EUR</td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">El consumo de 16 kWh/100 km y los 36 kWh son números de ejemplo, no datos de un modelo. Con impuestos o pérdidas, los importes suben.</p>
+</section>
+
+<section class="card" aria-labelledby="t-tips">
+  <h2 id="t-tips">Qué hace subir o bajar el coste</h2>
+  <ul>
+    <li><strong>La hora a la que cargas.</strong> El PVPC se fija por horas. En la semana consultada, el tramo de madrugada fue el más barato y el de 18:00 a 22:00 el más caro, como muestran las filas de arriba. Programar la carga en las horas baratas es la palanca más sencilla.</li>
+    <li><strong>El tipo de contrato.</strong> Con tarifa fija el precio no cambia por horas; algunas comercializadoras tienen tarifas específicas para vehículo eléctrico. Compara su precio efectivo por kWh, no el reclamo.</li>
+    <li><strong>El punto público.</strong> Cada operador fija su precio, que puede incluir tarifa por kWh, por tiempo o cuotas. Divide lo que pagarías entre los kWh recibidos y escribe esa cifra.</li>
+    <li><strong>El consumo.</strong> Velocidad alta, frío, carga y pendientes aumentan los kWh por 100 km, y con ellos el coste.</li>
+    <li><strong>Las pérdidas.</strong> Cuanto más pierdas entre la red y la batería, más kWh pagas de los que llegan.</li>
+    <li><strong>El % de carga.</strong> Este campo mueve los kWh de cada carga, pero no el coste por 100 km.</li>
+  </ul>
+  <p>Si ya manejas otros gastos del coche, mira también la <a href="/es/calcular-gasto-gasolina-viaje/">calculadora del gasto de gasolina de un viaje</a>, la del <a href="/es/calculadora-impuesto-matriculacion/">impuesto de matriculación</a>, la del <a href="/es/calculadora-itp-coche-segunda-mano/">ITP de un coche de segunda mano</a> o la <a href="/">calculadora de mantenimiento de la portada</a>.</p>
+</section>
+
+<section class="card faq" aria-labelledby="t-faq">
+  <h2 id="t-faq">Preguntas frecuentes</h2>
+  <details><summary>¿Cuánto cuesta cargar un coche eléctrico?</summary><p>Depende de la batería, del porcentaje que cargues y del precio del kWh. Se calculan los kWh que entran en la batería (capacidad por el porcentaje recargado), se corrigen con las pérdidas y se multiplican por el precio del kWh. Con el PVPC medio de 24 horas del 9 al 15 de diciembre de 2026 (0,2364 EUR/kWh sin impuestos), cada kWh cuesta eso antes de impuestos; con tarifa fija o en un punto público el precio lo marca tu contrato o el operador.</p></details>
+  <details><summary>¿Cuánto cuesta cargar un coche eléctrico en casa con PVPC?</summary><p>Se multiplica el consumo por el precio del PVPC de las horas en que cargues. En la semana consultada, la media de madrugada fue de 0,1985 EUR/kWh, la de 24 horas de 0,2364 y la de 18:00 a 22:00 de 0,3275, todas sin impuestos ni término de potencia. Por eso conviene programar la carga en las horas baratas. Son medias de una semana, no una previsión.</p></details>
+  <details><summary>¿Por qué no hay precio por defecto para la tarifa fija ni para los puntos públicos?</summary><p>Porque no existe una fuente oficial de un precio único: la tarifa fija depende de tu contrato y cada operador de recarga fija el suyo, a veces con precios distintos por punto o por hora. Antes que inventar una cifra, la calculadora te pide que escribas el precio del kWh que ves en tu contrato o en la aplicación del operador.</p></details>
+  <details><summary>¿Cuánto cuesta cada 100 km frente a un coche de gasolina o diésel?</summary><p>El coste por 100 km eléctrico es el consumo en kWh por el precio del kWh, corregido por pérdidas e impuestos. El del térmico es su consumo en litros por el precio del litro. Para el térmico, la calculadora precarga la media nacional con impuestos del Boletín Petrolero Semanal de la UE (gasolina 95 a 1,445 EUR/l y gasóleo A a 1,660 EUR/l, datos del 14 de diciembre de 2026) y te deja cambiarla por el precio de tu gasolinera.</p></details>
+  <details><summary>¿Cómo sé la batería y el consumo de mi coche eléctrico?</summary><p>La capacidad de la batería y el consumo homologado en kWh/100 km de cada modelo nuevo están en el buscador de coches del IDAE y en la ficha del fabricante. Para tu consumo real, divide los kWh cargados entre los kilómetros recorridos y multiplica por 100. No usamos valores por defecto porque cambian con cada versión del modelo.</p></details>
+  <details><summary>¿Incluye impuestos el precio del PVPC que muestra la calculadora?</summary><p>No. Es el término de facturación de energía activa del PVPC 2.0TD que publica Red Eléctrica, sin término de potencia, sin impuestos y sin cuotas de la factura. En el apartado de ajustes opcionales puedes añadir el porcentaje de impuestos que figura en tu factura. Si lo dejas vacío se toma 0 y el resultado queda por debajo de lo que pagarás.</p></details>
+</section>
+
+<section class="card disc" aria-labelledby="t-av"><strong id="t-av">Aviso:</strong> esta calculadora es orientativa. Usa datos que introduces tú y precios medios que cambian cada hora o cada semana; no incluye potencia contratada, cuotas fijas, cargador, descuentos ni cambios de consumo. PVPC del 9 al 15-12-2026 y combustibles del 14-12-2026, consultados el 16-12-2026.</section>
+</main>
+<footer>
+  <p><a href="/">Portada: calculadora de mantenimiento del coche</a> · <a href="/es/calcular-gasto-gasolina-viaje/">Gasto de gasolina de un viaje</a> · <a href="/es/calculadora-impuesto-matriculacion/">Impuesto de matriculación</a></p>
+  <p>Fuentes: <a href="https://apidatos.ree.es/es/datos/mercados/precios-mercados-tiempo-real" rel="noopener">REE · REData (serie PVPC, id 1001)</a>, <a href="https://www.esios.ree.es/es/pvpc" rel="noopener">ESIOS</a>, <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" rel="noopener">Weekly Oil Bulletin (Comisión Europea)</a>, <a href="https://coches.idae.es/" rel="noopener">Coches IDAE</a>.</p>
+  <p><a href="/sobre-nosotros/">Sobre CifraTaller</a> · <a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad y cookies</a> · <a href="/contacto/">Contacto</a></p>
+  <p>© costetaller.com</p>
+</footer>
+</div>
+<script>
+const DATA={"periodo":"9 a 15-12-2026","fecha_comb":"14-12-2026","pvpc":{"m":{"nombre":"PVPC media 24 h","precio":0.2364},"n":{"nombre":"PVPC de 00:00 a 08:00","precio":0.1985},"v":{"nombre":"PVPC de 18:00 a 22:00","precio":0.3275}},"comb":{"g95":{"nombre":"Gasolina 95","precio":1.445},"die":{"nombre":"Gasóleo A","precio":1.66}}};
+/*LOGIC*/
+function num(s,miles){if(typeof s==='number')return isFinite(s)?s:NaN;if(s===null||s===undefined)return NaN;s=String(s).trim();if(!s)return NaN;s=s.replace(/\s|€/g,'');if(/,/.test(s))s=s.replace(/\./g,'').replace(',','.');else if(miles&&/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const v=parseFloat(s);return isFinite(v)&&/^-?[\d.]+$/.test(s)?v:NaN}
+function campo(txt,min,max,miles,opt){const t=String(txt===undefined||txt===null?'':txt).trim();if(!t)return{v:null};const v=num(t,miles);if(!(v>=min&&v<=max))return{v:null,e:'Valor no válido (entre '+min+' y '+max+').'};if(opt&&opt.excl&&v<=min)return{v:null,e:'Debe ser mayor que '+min+'.'};return{v}}
+function calcular(i){
+  const E={},c=(k,x)=>{if(x.e)E[k]=x.e;return x.v};
+  const cap=c('cap',campo(i.cap,0,300,false,{excl:1}));
+  const des=c('d',campo(i.desde,0,100)),has=c('h',campo(i.hasta,0,100));
+  let pct=null;if(des!==null&&has!==null){if(has>des)pct=has-des;else E.pct='El objetivo debe ser mayor que la batería actual.'}
+  else E.pct=E.pct||'Indica los dos porcentajes (0 a 100).';
+  const cons=c('c',campo(i.consumo,0,100,false,{excl:1}));
+  const pr=c('p',campo(i.precio,0,5,false,{excl:1}));
+  const pe=c('pe',campo(i.perdidas,0,60))||0,im=c('im',campo(i.impuestos,0,100))||0;
+  const tc=c('tc',campo(i.tconsumo,0,60,false,{excl:1})),tp=c('tp',campo(i.tprecio,0,10,false,{excl:1})),km=c('km',campo(i.km,0,200000,true,{excl:1}));
+  const f=1/(1-pe/100),m=1+im/100,r={errores:E,faltan:[]};
+  if(cap===null)r.faltan.push('cap');if(cons===null)r.faltan.push('consumo');if(pr===null)r.faltan.push('precio');
+  r.kwhBat=cap!==null&&pct!==null?cap*pct/100:null;
+  r.kwhRed=r.kwhBat!==null?r.kwhBat*f:null;
+  r.coste=r.kwhRed!==null&&pr!==null?r.kwhRed*pr*m:null;
+  r.por100=cons!==null&&pr!==null?cons*f*pr*m:null;
+  r.porKm=r.por100!==null?r.por100/100:null;
+  r.autonomia=r.kwhBat!==null&&cons!==null?r.kwhBat/cons*100:null;
+  r.termico100=tc!==null&&tp!==null?tc*tp:null;
+  r.ahorro100=r.termico100!==null&&r.por100!==null?r.termico100-r.por100:null;
+  r.ahorroAnual=r.ahorro100!==null&&km!==null?r.ahorro100*km/100:null;
+  r.equilibrio=r.termico100!==null&&cons!==null?r.termico100/(cons*f*m):null;
+  r.f=f;r.m=m;r.consumo=cons;r.precio=pr;r.cap=cap;r.pct=pct;r.perdidas=pe;r.impuestos=im;
+  return r;
+}
+/*ENDLOGIC*/
+(function(){
+const $=id=>document.getElementById(id);
+const nf=d=>new Intl.NumberFormat('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const f0=nf(0),f1=nf(1),f2=nf(2),f3=nf(3),f4=nf(4);
+const eur=v=>f2.format(v)+' EUR';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ids=['cap','d','h','dr','hr','c','p','pe','im','tc','tp','km'];const el={};ids.forEach(k=>el[k]=$(k));
+let tar='m',comb='g95',timer=null;
+const batt=$('batt');for(let k=0;k<20;k++)batt.appendChild(document.createElement('i'));
+function setTar(t,keep){
+  tar=t;const d=DATA.pvpc[t];
+  if(!keep)el.p.value=d?String(d.precio).replace('.',','):'';
+  $('phint').textContent=d?'PVPC sin impuestos, media del '+DATA.periodo+' (REE). Puedes cambiarlo.':(t==='f'?'Obligatorio: es el precio del kWh de tu contrato; no hay cifra oficial.':'Obligatorio: es el precio del kWh que cobra el operador del punto; no hay cifra oficial.');
+  el.p.placeholder=d?'':'precio del kWh';
+}
+function setComb(t,keep){
+  comb=t;if(!keep)el.tp.value=String(DATA.comb[t].precio).replace('.',',');
+  $('tphint').textContent='Media nacional con impuestos del '+DATA.fecha_comb+' (Boletín Petrolero Semanal de la UE). Puedes cambiarlo.';
+  $('tl').textContent=DATA.comb[t].nombre;
+}
+function vals(){return{cap:el.cap.value,desde:el.d.value,hasta:el.h.value,consumo:el.c.value,precio:el.p.value,perdidas:el.pe.value,impuestos:el.im.value,tconsumo:el.tc.value,tprecio:el.tp.value,km:el.km.value}}
+function pfmt(x){return String(x).replace('.',',')}
+function setT(id,t){$(id).textContent=t}
+function bar(id,p){$(id).style.width=Math.max(0,Math.min(100,p))+'%'}
+function render(){
+  const v=vals(),r=calcular(v),E=r.errores;
+  ['cap','pct','c','p','pe','im','tc','tp','km'].forEach(k=>{const e=$('e-'+k);if(e)e.textContent=E[k]||''});
+  const a=Math.round((num(v.desde)||0)/5),b=Math.round((num(v.hasta)||0)/5);
+  [...batt.children].forEach((s,i)=>{s.className=i<Math.min(a,b)?'old':(i<b&&r.pct!==null?'add':'')});
+  setT('bl0',(isFinite(num(v.desde))?f0.format(num(v.desde)):'-')+' %');setT('bl1',(isFinite(num(v.hasta))?f0.format(num(v.hasta)):'-')+' %');
+  const S=(k,x,fm)=>setT(k,x===null?'-':fm(x));
+  S('lk',r.kwhBat,f1.format);S('lr',r.kwhRed,f1.format);S('lc',r.coste,f2.format);
+  S('rk',r.kwhBat,x=>f2.format(x)+' kWh');S('rr',r.kwhRed,x=>f2.format(x)+' kWh');S('rc',r.coste,eur);
+  S('ra',r.autonomia,x=>'≈ '+f0.format(x)+' km');S('r100',r.por100,eur);S('rkm',r.porKm,x=>f3.format(x)+' EUR');
+  const msgs={cap:'Indica la batería útil en kWh.',consumo:'Indica el consumo de tu coche en kWh/100 km (no se usa ningún valor por defecto).',precio:tar==='f'||tar==='p'?'Escribe el precio del kWh de tu '+(tar==='f'?'tarifa fija':'punto de recarga')+'.':'Indica un precio del kWh mayor que 0.'};
+  const first=Object.keys(E).length?'Revisa los campos marcados.':(r.faltan.length?msgs[r.faltan[0]]:'');
+  clearTimeout(timer);timer=setTimeout(()=>{setT('msg',first)},400);
+  if(r.coste!==null){const g=r.kwhRed;setT('calcdet',f2.format(r.kwhBat)+' kWh a la batería'+(r.perdidas?' ÷ (1 − '+pfmt(r.perdidas)+' %) = '+f2.format(g)+' kWh de la red':'')+'; '+f2.format(g)+' kWh × '+f4.format(r.precio)+' EUR/kWh'+(r.impuestos?' × '+f2.format(r.m):'')+' = '+eur(r.coste)+'.')}
+  else setT('calcdet','Rellena los datos para ver las operaciones.');
+  // tabla de tarifas
+  const tb=$('tt');tb.textContent='';
+  const filas=[['m',DATA.pvpc.m.nombre,DATA.pvpc.m.precio],['n',DATA.pvpc.n.nombre,DATA.pvpc.n.precio],['v',DATA.pvpc.v.nombre,DATA.pvpc.v.precio]];
+  const pf=r.precio;
+  if(tar==='f'&&pf)filas.push(['f','Tu tarifa fija',pf]);if(tar==='p'&&pf)filas.push(['p','Tu punto público',pf]);
+  filas.forEach(([k,n,p])=>{
+    const x=calcular(Object.assign({},v,{precio:String(p)}));
+    const tr=document.createElement('tr');if(k===tar)tr.className='sel';
+    [[n,''],[f4.format(p),'n'],[x.coste===null?'-':eur(x.coste),'n'],[x.por100===null?'-':eur(x.por100),'n']].forEach(([t,c])=>{const td=document.createElement('td');td.textContent=t;if(c)td.className=c;tr.appendChild(td)});
+    tb.appendChild(tr)});
+  // comparativa térmico
+  if(r.por100!==null&&r.termico100!==null){
+    const mx=Math.max(r.por100,r.termico100);bar('bev',r.por100/mx*100);bar('bth',r.termico100/mx*100);
+    setT('oev',eur(r.por100));setT('oth',eur(r.termico100));
+    const s=$('sv');const d=r.ahorro100;s.className='save '+(d>=0?'pos':'neg');
+    let t=d>=0?'El eléctrico ahorra '+eur(d)+' por cada 100 km.':'El eléctrico cuesta '+eur(-d)+' más por cada 100 km.';
+    if(r.ahorroAnual!==null)t+=' Al año, con tus kilómetros: '+(d>=0?'ahorro de ':'sobrecoste de ')+eur(Math.abs(r.ahorroAnual))+'.';
+    if(r.equilibrio!==null)t+=' Precio de equilibrio del kWh: '+f3.format(r.equilibrio)+' EUR (con ese precio ambos cuestan igual).';
+    setT('sv',t);
+  }else{bar('bev',0);bar('bth',0);setT('oev',r.por100!==null?eur(r.por100):'-');setT('oth','-');$('sv').className='save';setT('sv','Para comparar, completa el consumo del eléctrico y, en «Comparar con un coche de gasolina o diésel», el consumo y el precio del térmico.')}
+}
+function pair(txt,rng){
+  txt.addEventListener('input',()=>{const x=num(txt.value);if(x>=0&&x<=100)rng.value=x;render()});
+  rng.addEventListener('input',()=>{txt.value=rng.value;render()});
+}
+pair(el.d,el.dr);pair(el.h,el.hr);
+['cap','c','p','pe','im','tc','tp','km'].forEach(k=>el[k].addEventListener('input',render));
+document.querySelectorAll('input[name=t]').forEach(r=>r.addEventListener('change',()=>{setTar(r.value,false);render()}));
+document.querySelectorAll('input[name=tt]').forEach(r=>r.addEventListener('change',()=>{setComb(r.value,false);render()}));
+$('share').addEventListener('click',()=>{
+  const q=new URLSearchParams();const m={cap:'cap',d:'d',h:'h',c:'c',p:'p',pe:'pe',im:'im',tc:'tc',tp:'tp',km:'km'};
+  Object.keys(m).forEach(k=>{if(el[k].value)q.set(m[k],el[k].value)});q.set('t',tar);q.set('tt',comb);
+  history.replaceState(null,'','?'+q.toString());const s=$('shmsg');
+  (navigator.clipboard?navigator.clipboard.writeText(location.href):Promise.reject()).then(()=>{s.textContent='Enlace copiado.'},()=>{s.textContent='Copia la dirección del navegador: ya incluye tus datos.'});
+});
+(function init(){
+  const q=new URLSearchParams(location.search);
+  const t=q.get('t');if(t&&(DATA.pvpc[t]||t==='f'||t==='p')){tar=t;document.querySelector('input[name=t][value='+t+']').checked=true}
+  const tt=q.get('tt');if(tt&&DATA.comb[tt]){comb=tt;document.querySelector('input[name=tt][value='+tt+']').checked=true}
+  setTar(tar,false);setComb(comb,false);
+  ['cap','d','h','c','pe','im','tc','tp','km'].forEach(k=>{if(q.get(k)!==null)el[k].value=q.get(k).slice(0,12)});
+  if(q.get('p')!==null)el.p.value=q.get('p').slice(0,12);
+  if(num(el.d.value)>=0)el.dr.value=num(el.d.value);if(num(el.h.value)>=0)el.hr.value=num(el.h.value);
+  render();
+})();
+})();
+</script>
+<script>(function(){var h=0;function f(e){if(h||!e.target.matches||!e.target.matches("input,select,textarea"))return;h=1;if(typeof gtag==="function")gtag("event","calculadora_uso",{pagina:location.pathname});}document.addEventListener("change",f,true);document.addEventListener("input",f,true);})();</script>
+</body>
+</html>
