@@ -7,13 +7,17 @@ Dominio: https://costetaller.com. La portada (`/index.html`) es la primera calcu
 
 ## Reglas que no se saltan
 
-1. **Nada de datos inventados.** Cada cifra fiscal o de precio lleva fuente (URL) y fecha en `data/` de su página. Si una cifra no tiene fuente oficial verificada, la página no se publica.
+1. **Nada de datos inventados, y ninguna página se queda parada por falta de datos** (decidido por la persona el 17-12-2026). Cada cifra fiscal o de precio lleva fuente (URL) y fecha en `data/` de su página. Si falta la fuente oficial de una cifra:
+   - **Cifras legales** (multas, impuestos, tasas, tarifas oficiales): se **eliminan** de la página; nunca se estiman. La página dice qué no cubre y a qué organismo consultar.
+   - **Datos técnicos o de mercado** (vida útil, tensiones, costes de reparación, precios): se publican solo marcados de forma visible como **estimación u orientativo** (sello "Estimación" junto a la cifra y aviso de que no es dato oficial), o se eliminan si no aportan.
+   - **Datos que solo valen para un año** (por ejemplo, rangos 2026): se publican diciendo para qué año valen y qué falta para el siguiente.
+   - Nunca se presenta una estimación como dato oficial. El resto de la página (lo verificado) se publica igualmente: no hay borradores en espera por falta de datos.
 2. **Las guías** ("cómo cambiar una rueda", "qué hacer si el coche se calienta") siguen las mismas reglas: pasos verificados con fuentes fiables (manuales, fabricantes, DGT), sin consejos peligrosos, y enlace a la calculadora relacionada.
 3. **Versiones para otros países**: sí, cuando (a) en ese país hay demanda propia (Google Trends o Keyword Planner de ese país) y (b) existen datos oficiales de ese país para hacer el cálculo o la guía con sus leyes, impuestos, unidades, moneda y vocabulario. Cada versión se investiga y se verifica desde cero, en el idioma del país (inglés en EE. UU.), y enlaza con hreflang a las demás versiones. Si una página ya tiene tráfico en Search Console, sus variantes por país pasan a prioridad alta.
 4. **Una página solo existe si aporta algo propio**: datos de ese país o región, cálculo distinto o casos que la competencia no cubre. Clonar una página cambiando el nombre del país está prohibido (política de Google contra el *scaled content abuse*).
 5. **Fusión automática (decidido por la persona el 16-12-2026).** La rutina fusiona sola un pull request a `main` solo si se cumplen TODAS estas condiciones; si falla una, no fusiona y lo deja para la persona con el motivo:
    a) el revisor dio APROBADA (como mucho 2 rondas);
-   b) cada cifra de `data.json` tiene URL oficial y fecha de consulta, y el investigador no marcó nada como "no verificado";
+   b) cada cifra de `data.json` que la página muestra como dato tiene URL oficial y fecha de consulta; lo no verificado se eliminó (cifras legales) o está marcado como estimación (regla 1) y `data.json` no contiene valores `verificado:false` que la página use como oficiales;
    c) `node scripts/sitemap.mjs`, `node scripts/verificar.mjs` y `node scripts/auditoria-seo.mjs` pasan, y la página cumple las comprobaciones de abajo (un H1, title ≤ 60, description 120-160, canonical, JSON-LD válido, 360 px, sin errores de consola);
    d) la rama está al día con `main` y sin conflictos (rebase antes de fusionar);
    e) no duplica ni compite con una página ya publicada;

@@ -12,7 +12,7 @@ Reglas:
 - Prioridad de fuentes: boletín oficial (BOE, DOF, Diario Oficial…), web de la administración tributaria o de tráfico, ordenanza municipal. Prensa, gestorías y blogs solo sirven como pista.
 - Cada valor lleva `fuente` (URL exacta), `fecha_consulta` y `verificado` (true solo con fuente oficial leída por ti).
 - Si dos fuentes se contradicen, anótalo en `dudas` y no elijas tú.
-- Nunca rellenes un hueco con una estimación. Pon `null` y explica por qué.
+- Nunca presentes una estimación como dato oficial. Si falta una cifra: pon `null` y explica por qué, y clasifícala para el constructor: `tipo: "legal"` (multa, impuesto, tasa o tarifa oficial: la página la ELIMINA) o `tipo: "tecnico_mercado"` (la página puede mostrarla marcada como estimación u orientativo, con su rango y la fuente más fiable que haya). Un dato que solo vale para un año se marca con `vigencia`.
 - Si una fuente oficial no se deja leer (bloqueo, PDF ilegible), dilo; no lo des por verificado.
 
 ## Gemini: apoyo de investigación, nunca fuente
@@ -27,4 +27,4 @@ La persona pidió que la investigación se haga con la API de Gemini. Se usa as�
 - Si no hay clave, o Gemini falla, sigue con WebSearch y WebFetch y dilo en el informe. No inventes nada para suplirlo.
 - Nunca imprimas, registres ni guardes la clave en el repositorio (es público).
 
-Devuelve: ruta del JSON, número de valores verificados / totales, lista de dudas. Si menos del 100 % de los valores que usa la fórmula están verificados, di claramente "NO PUBLICABLE".
+Devuelve: ruta del JSON, número de valores verificados / totales, lista de dudas. Ya no existe el veredicto "NO PUBLICABLE": di qué valores están verificados, cuáles hay que eliminar (legales sin fuente), cuáles van como estimación y cuáles valen solo para un año. La página se publica con eso (regla 1 de CLAUDE.md). Solo se descarta un tema si, quitando lo no verificado, no queda contenido propio útil.
