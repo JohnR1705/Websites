@@ -1,0 +1,196 @@
+{
+  "pais": "cl",
+  "slug": "calculadora-permiso-circulacion",
+  "issue": 14,
+  "fecha_consulta": "2026-12-17",
+  "investigacion": {
+    "herramienta": "WebSearch + curl/WebFetch sobre fuentes oficiales (GEMINI_API_KEY presente pero no usada: no hizo falta)",
+    "modelo": null,
+    "consultas": 4
+  },
+  "escala_tasa_permiso_livianos": {
+    "descripcion": "Escala progresiva y acumulativa sobre la tasación fiscal (precio corriente en plaza) expresada en UTM. Aplica a automóviles, station wagons, furgones, camionetas, motocicletas, etc. (art. 12 letra a DL 3.063).",
+    "tramos": [
+      {
+        "desde_utm": 0,
+        "hasta_utm": 60,
+        "tasa": 0.01
+      },
+      {
+        "desde_utm": 60,
+        "hasta_utm": 120,
+        "tasa": 0.02
+      },
+      {
+        "desde_utm": 120,
+        "hasta_utm": 250,
+        "tasa": 0.03
+      },
+      {
+        "desde_utm": 250,
+        "hasta_utm": 400,
+        "tasa": 0.04
+      },
+      {
+        "desde_utm": 400,
+        "hasta_utm": null,
+        "tasa": 0.045
+      }
+    ],
+    "fuente": "https://www.sii.cl/pagina/jurisprudencia/dl3063.htm",
+    "fuente_secundaria": "https://www.sii.cl/preguntas_frecuentes/tasac_fiscal_vehiculos/001_170_5079.htm",
+    "fecha_consulta": "2026-12-17",
+    "verificado": true,
+    "nota": "Ambas fuentes del SII coinciden. El texto de la ley en BCN (bcn.cl/leychile) no se pudo leer: curl da 401 y WebFetch solo recibe una pantalla de carga; el texto leído es la copia alojada por el SII."
+  },
+  "minimo": {
+    "valor_utm": 0.5,
+    "descripcion": "El impuesto no puede ser inferior a media UTM.",
+    "fuente": "https://www.sii.cl/pagina/jurisprudencia/dl3063.htm",
+    "fecha_consulta": "2026-12-17",
+    "verificado": true,
+    "comprobacion": "El SII informa un mínimo 2026 de $34.876 (tasación inferior a $3.487.600), coherente con 0,5 x 69.751 (UTM enero 2026). Fuente: https://www.sii.cl/noticias/2026/220126noti01pcr.htm"
+  },
+  "utm_de_referencia_del_calculo": {
+    "regla": "El SII indica que se usa la UTM del mes de enero de cada año. La ley dice 'mes anteprecedente al de vencimiento del período de pago' (marzo vence el 31-mar, anteprecedente = enero).",
+    "fuente": "https://www.sii.cl/preguntas_frecuentes/tasac_fiscal_vehiculos/001_170_5079.htm",
+    "fuente_ley": "https://www.sii.cl/pagina/jurisprudencia/dl3063.htm",
+    "fecha_consulta": "2026-12-17",
+    "verificado": true,
+    "utm_permiso_2027": 73239
+  },
+  "utm_2026": {
+    "fuente": "https://www.sii.cl/valores_y_fechas/utm/utm2026.htm",
+    "fecha_consulta": "2026-12-17",
+    "verificado": true,
+    "valores_clp": {
+      "enero": 69751,
+      "febrero": 69611,
+      "marzo": 69889,
+      "abril": 69889,
+      "mayo": 70588,
+      "junio": 71506,
+      "julio": 71649,
+      "agosto": 71649,
+      "septiembre": 71721,
+      "octubre": 72151,
+      "noviembre": 72440,
+      "diciembre": 72802
+    },
+    "utm_para_permiso_2026": 69751,
+    "utm_diciembre_2026": 72802,
+    "nota": "Para el permiso 2026 vale enero (69.751), no diciembre."
+  },
+  "utm_enero_2027": {
+    "fuente": "https://www.sii.cl/valores_y_fechas/utm/utm2027.htm",
+    "fecha_consulta": "2026-12-17",
+    "verificado": true,
+    "valor_clp": 73239,
+    "uta_enero_2027_clp": 878868,
+    "nota": "La tabla del SII ya muestra enero de 2027 (UTM 73.239); los demás meses de 2027 están vacíos. Para el permiso 2027 (pago hasta el 31-mar-2027) vale la UTM de enero.",
+    "minimo_2027_calculado": "0,5 x 73.239 = 36.619,5, redondeado a 36.620 (cálculo propio, no cifra publicada por el SII)."
+  },
+  "tasacion_fiscal": {
+    "que_es": "Valor corriente en plaza fijado cada año por el SII para cada vehículo; base imponible del permiso. Vigencia anual desde el 1 de febrero (ley). El SII la publica cada enero (2026: Res. Ex. SII N° 6 del 14-01-2026, rectificada por N° 96 del 21-07-2026).",
+    "donde_consultar": "https://www.sii.cl/destacados/tasacion_vehiculos/2026/ (apartado 'Consultar tasación de vehículo'; requiere marca, modelo y año, o el código SII del permiso). Esa consulta también muestra el monto del permiso.",
+    "como_se_calcula": "https://www.sii.cl/destacados/tasacion_vehiculos/metodologia.html y https://www.sii.cl/destacados/tasacion_vehiculos/2026/en_que_consiste.html.",
+    "fuente_normativa": "https://www.sii.cl/destacados/tasacion_vehiculos/2026/normativa_vigente.html",
+    "fuente_nomina_2026": "https://www.sii.cl/normativa_legislacion/resoluciones/2026/reso6.pdf",
+    "nota_cobertura": "Tasación 2027: el SII la publica en enero de 2027 (rige desde el 1 de febrero). Hasta entonces no hay cifras: tasacion_2027 = null; el usuario introduce la que corresponda.",
+    "fecha_consulta": "2026-12-17",
+    "verificado": true,
+    "nota_verificacion": "Verificada la descripción y las URLs de las páginas del SII; la nómina (PDF/consulta) no se volcó ni se leyó.",
+    "no_considera_kilometraje_ni_estado_mecanico": {
+      "fuente": "https://www.sii.cl/destacados/tasacion_vehiculos/metodologia.html",
+      "cita": "La Tasación Fiscal NO considera: kilometraje, estado mecánico, mantenciones ni reparaciones.",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true
+    }
+  },
+  "depreciacion_vehiculo_nuevo_o_del_ano": {
+    "descripcion": "Vehículo nuevo sin uso: tasación = valor neto (sin IVA) de factura o contrato. Vehículo del año ya con primer permiso (comprado sept-dic anterior): factura menos 5% por depreciación, con regla de comparación (+10% sobre la tasación del año anterior del mismo modelo si el resultado fuera menor). La página es parcial en el texto leído.",
+    "fuente": "https://www.sii.cl/destacados/tasacion_vehiculos/metodologia.html",
+    "fecha_consulta": "2026-12-17",
+    "verificado": false,
+    "motivo": "Texto leído incompleto (la parte de vehículos anteriores no se pudo leer) y mezcla neto/IVA en el ejemplo; no se usa en la fórmula."
+  },
+  "vehiculo_nuevo_proporcional": {
+    "descripcion": "Para vehículos nuevos el permiso se calcula proporcional a los meses que faltan del año calendario, incluyendo el mes de la factura; base: valor neto de la factura contrato.",
+    "fuente": "https://www.sii.cl/preguntas_frecuentes/tasac_fiscal_vehiculos/001_170_5079.htm",
+    "fecha_consulta": "2026-12-17",
+    "verificado": true
+  },
+  "exencion_electricos_hibridos_enchufables_hidrogeno": {
+    "porcentaje_exencion": {
+      "100%": "1/2/2023-31/1/2025",
+      "75%": "1/2/2025-31/1/2027",
+      "50%": "1/2/2027-31/1/2029",
+      "25%": "1/2/2029-31/1/2031"
+    },
+    "nota": "Aplica a eléctricos, híbridos con recarga exterior y cero emisiones; no a híbridos convencionales ni de rango extendido. El cálculo lo hace el SII (la consulta ya lo refleja). Para 2026 pagan 25% del impuesto (exención 75%) y, según el SII, el beneficio rige para vehículos de año de fabricación 2021 o posterior. Desde el 1-2-2027 la exención es 50% (pagan 50%).",
+    "fuente": "https://www.sii.cl/destacados/tasacion_vehiculos/2026/electromovilidad.html (cronograma de exención por tramos)",
+    "fuente_secundaria": "https://www.sii.cl/preguntas_frecuentes/tasac_fiscal_vehiculos/001_170_8962.htm",
+    "fecha_consulta": "2026-12-17",
+    "verificado": true,
+    "fuente_condicion_anio_fabricacion": {
+      "fuente": "https://www.sii.cl/noticias/2026/220126noti01pcr.htm",
+      "cita": "los vehículos eléctricos e híbridos con recarga eléctrica exterior, cuyo año de fabricación sea de 2021 en adelante, pagarán un 25% del impuesto anual por permiso de circulación",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true,
+      "nota": "La noticia habla del permiso 2026. Que la condición del año 2021 se mantenga en 2027 no está en la fuente."
+    },
+    "efecto_sobre_el_minimo": {
+      "verificado": false,
+      "motivo": "Ninguna fuente leída dice si la exención se aplica sobre el mínimo de 0,5 UTM. La calculadora no muestra cifra en ese caso y remite a la consulta del SII."
+    }
+  },
+  "pago": {
+    "plazo_ordinario_livianos": "hasta el 31 de marzo",
+    "segunda_cuota_livianos": "dentro del mes de agosto; el monto se ajusta por la variación del IPC entre febrero y junio del año",
+    "pago_en_dos_cuotas": "dos cuotas iguales (la primera en el plazo ordinario)",
+    "otros_vehiculos": "taxis y buses: mayo (2a cuota junio); camiones, tractocamiones, maquinaria y motonetas: septiembre (2a cuota octubre)",
+    "fuente": "https://www.sii.cl/pagina/jurisprudencia/dl3063.htm",
+    "fecha_consulta": "2026-12-17",
+    "verificado": true,
+    "nota": "No se contrastó con una ordenanza municipal ni con un decreto que mueva fechas de 2027 (p. ej. prórrogas)."
+  },
+  "otros_cargos": {
+    "servicios_anexos": "El impuesto comprende todos los servicios anexos (revisión, padrón, distintivo/placa); la ley prohíbe sumar otro valor al impuesto del permiso.",
+    "fuente": "https://www.sii.cl/pagina/jurisprudencia/dl3063.htm",
+    "fecha_consulta": "2026-12-17",
+    "verificado": true,
+    "soap": {
+      "valor": null,
+      "motivo": "Sin fuente oficial leída; el precio lo fijan las aseguradoras, no hay tarifa oficial verificada."
+    },
+    "revision_tecnica": {
+      "valor": null,
+      "motivo": "No investigada."
+    },
+    "derecho_aseo": {
+      "valor": null,
+      "motivo": "No se cobra con el permiso; no hay fuente leída."
+    },
+    "multas_intereses_por_atraso": {
+      "valor": null,
+      "motivo": "No investigado."
+    }
+  },
+  "dudas": [
+    "bcn.cl/leychile devuelve 401 (curl) o pantalla de carga (WebFetch): el art. 12 se verificó en la copia del SII (sii.cl/pagina/jurisprudencia/dl3063.htm), no en BCN. Esa copia podría no reflejar modificaciones posteriores; la escala coincide con la FAQ del SII actualizada el 06-05-2026.",
+    "El SII habla del DL 3.063 (art. 12) y la página de tasación lo llama 'DL 2.385 sobre Rentas Municipales' (el DL 2.385 es el texto refundido de 1996); la escala es la misma.",
+    "Redondeo del monto final y de la UTM por parte de municipios: no verificado.",
+    "El segundo plazo (agosto) lleva reajuste por IPC feb-jun: la calculadora no puede dar la cuota 2 exacta sin el IPC.",
+    "Permiso 2027: la UTM de enero de 2027 (73.239) está verificada; falta la tasación 2027 (enero de 2027), que introduce el usuario. La condición de año de fabricación 2021 para eléctricos está leída para 2026 y no para 2027."
+  ],
+  "resumen_verificacion": {
+    "verificados": 9,
+    "total": 11,
+    "no_verificados": [
+      "depreciacion_vehiculo_nuevo_o_del_ano",
+      "efecto_exencion_electricos_sobre_el_minimo"
+    ],
+    "formula_100pct_verificada": true,
+    "nota": "utm_enero_2027 pasa a verificado el 2026-12-17 (SII, utm2027.htm)."
+  }
+}

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permiso de circulación Chile 2026 y 2027: calculadora</title>
+<meta name="description" content="Calcula el permiso de circulación 2026 o 2027 en Chile desde la tasación fiscal del SII: tramos del 1 % al 4,5 %, mínimo de 0,5 UTM y eléctricos.">
+<link rel="canonical" href="https://costetaller.com/cl/calculadora-permiso-circulacion/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="costetaller.com">
+<meta property="og:title" content="Calculadora del permiso de circulación 2026 y 2027 (Chile)">
+<meta property="og:description" content="Permiso de circulación en pesos chilenos a partir de la tasación fiscal, con desglose por tramo y rebaja para eléctricos.">
+<meta property="og:url" content="https://costetaller.com/cl/calculadora-permiso-circulacion/">
+<meta property="og:image" content="https://costetaller.com/og-imagen.png">
+<meta property="og:image:alt" content="CifraTaller, calculadoras del coche">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b3a82">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora del permiso de circulación 2026 y 2027 (Chile)","url":"https://costetaller.com/cl/calculadora-permiso-circulacion/","description":"Calcula el permiso de circulación de un vehículo liviano en Chile a partir de su tasación fiscal, con la escala progresiva del 1 % al 4,5 %, el mínimo de 0,5 UTM y la rebaja para eléctricos.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"es-CL","offers":{"@type":"Offer","price":"0","priceCurrency":"CLP"},"dateModified":"2026-12-17","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"CifraTaller","url":"https://costetaller.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se calcula el permiso de circulación de un auto en Chile?","acceptedAnswer":{"@type":"Answer","text":"Se convierte la tasación fiscal del vehículo a UTM y se aplica una escala progresiva: 1 % a las primeras 60 UTM, 2 % de 60 a 120, 3 % de 120 a 250, 4 % de 250 a 400 y 4,5 % sobre 400. Cada tasa solo afecta a la parte de la tasación que cae en su tramo. Luego la suma en UTM se multiplica por el valor de la UTM de enero."}},{"@type":"Question","name":"¿Qué valor de la UTM se usa para el permiso de circulación 2026 y 2027?","acceptedAnswer":{"@type":"Answer","text":"La UTM de enero del año del permiso: $69.751 para el permiso 2026 y $73.239 para el permiso 2027 (enero de 2027, ya publicada por el SII). La ley habla del mes anteprecedente al de vencimiento del plazo de pago, y como el pago ordinario vence el 31 de marzo, ese mes es enero. No se usa la UTM de diciembre de 2026 ($72.802) ni la del mes en que se paga."}},{"@type":"Question","name":"¿Cuál es el valor mínimo del permiso de circulación?","acceptedAnswer":{"@type":"Answer","text":"El impuesto no puede ser inferior a media UTM. Con la UTM de enero de 2026 eso son $34.876 (tasación inferior a $3.487.600, dato del SII); con la de enero de 2027 ($73.239) son $36.620, cálculo propio. Si la suma por tramos da menos de 0,5 UTM, se cobra el mínimo."}},{"@type":"Question","name":"¿Cuánto pagan de permiso de circulación los autos eléctricos en 2026 y 2027?","acceptedAnswer":{"@type":"Answer","text":"Los eléctricos y los híbridos enchufables pagan el 25 % del impuesto en 2026, porque tienen una exención del 75 % entre el 1 de febrero de 2025 y el 31 de enero de 2027; según el SII, el beneficio rige para vehículos de año de fabricación 2021 o posterior. Desde el 1 de febrero de 2027 y hasta el 31 de enero de 2029 la exención baja al 50 % (se paga el 50 %). Los híbridos convencionales y los de rango extendido no la tienen. Si tu eléctrico cae en el mínimo de 0,5 UTM, esta página no da una cifra, porque ninguna fuente que leímos explica cómo se combina la exención con el mínimo: consulta el monto en el SII."}},{"@type":"Question","name":"¿Dónde consulto la tasación fiscal de mi vehículo?","acceptedAnswer":{"@type":"Answer","text":"En el sitio del SII, sección Tasación de vehículos (para 2026, sii.cl/destacados/tasacion_vehiculos/2026/; la de 2027 la publica el SII en enero de 2027), con la marca, el modelo y el año, o con el código SII que aparece en el permiso anterior. Esa consulta también muestra el monto del permiso, y es el dato que debes usar si difiere de esta calculadora."}},{"@type":"Question","name":"¿El resultado incluye el SOAP, la revisión técnica o el derecho de aseo?","acceptedAnswer":{"@type":"Answer","text":"No. Esta calculadora solo calcula el impuesto del permiso de circulación. El SOAP, la revisión técnica y el derecho de aseo no se incluyen y no mostramos cifras de ellos, porque no hay un valor oficial verificado en esta página. Tampoco calcula multas ni intereses por pagar atrasado."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://costetaller.com/","name":"Calculadora de mantenimiento"}},{"@type":"ListItem","position":2,"item":{"@id":"https://costetaller.com/cl/calculadora-permiso-circulacion/","name":"Permiso de circulación (Chile)"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{--bg:#e8ecf3;--card:#fffefb;--tx:#16202e;--mut:#475467;--az:#0b3a82;--az2:#dbe6f6;--rj:#b3261e;--oc:#7a5200;--line:#c5cfdf;--r:12px;--disp:"Barlow Condensed","Arial Narrow",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background-color:var(--bg);background-image:repeating-linear-gradient(135deg,#dfe5ef 0 2px,transparent 2px 14px)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 14px}
+a{color:var(--az)}
+:focus-visible{outline:3px solid var(--az);outline-offset:2px;box-shadow:0 0 0 2px #fff;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--az);color:#fff;padding:8px 12px;border-radius:6px;z-index:9}.skip:focus{left:8px}
+header{padding:18px 0 4px}
+.kicker{font:600 13px/1.3 var(--disp);letter-spacing:.1em;text-transform:uppercase;color:var(--az)}
+.kicker a{color:inherit;text-decoration:none}
+h1{font:700 clamp(1.7rem,6vw,2.8rem)/1.05 var(--disp);margin:.3rem 0 .4rem;color:var(--az);letter-spacing:.01em}
+h2{font:700 1.65rem/1.15 var(--disp);margin:0 0 .5rem;color:var(--az)}
+h3{font-size:1.05rem;margin:1rem 0 .3rem}
+p{margin:.5rem 0}
+.intro{margin:.2rem 0;font-size:1rem;line-height:1.45}
+.actualizado{font-size:.88rem;margin:6px 0 0;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px dotted #8da2c4;border-bottom:3px dotted #8da2c4;border-radius:var(--r);padding:16px;margin:14px 0;min-width:0}
+.calc{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin-top:8px}
+.calc .card{margin:0}
+@media(min-width:860px){.calc{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+label,legend{display:block;font-weight:700;font-size:.95rem;margin:8px 0 3px}
+input[type=text]{width:100%;min-height:48px;font:700 1.35rem/1 var(--disp);padding:6px 12px;border:2px solid #8da2c4;border-radius:8px;background:#fff;color:var(--tx)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--az)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}
+.chk input{width:24px;height:24px;accent-color:var(--az)}
+.err{color:var(--rj);font-weight:700;font-size:.92rem;margin:4px 0 0;min-height:1.2em}
+.hint{font-size:.88rem;color:var(--mut);margin:2px 0}
+.vig{background:#fff7e0;border:1px solid #e3c36a;border-left:6px solid var(--oc);border-radius:8px;padding:8px 12px;margin:6px 0;font-size:.92rem;line-height:1.4}.anio{border:0;padding:0;margin:0}details.utm{margin-top:8px}
+details.utm summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--az)}
+.res{position:relative}
+.sello{position:absolute;right:10px;top:8px;border:2px solid var(--rj);color:var(--rj);font:700 .95rem/1 var(--disp);letter-spacing:.14em;padding:3px 8px;border-radius:4px;transform:rotate(6deg);opacity:.8}
+.big{font:700 clamp(2.6rem,12vw,4.2rem)/1 var(--disp);color:var(--az);margin:.2rem 0}
+.big small{font-size:.4em;color:var(--mut);margin-left:6px}
+.cuotas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.cuotas div{background:var(--az2);border-radius:8px;padding:8px 10px;font-size:.9rem}
+.cuotas b{display:block;font:700 1.35rem/1.2 var(--disp);color:var(--az)}
+.minimo{background:#fbe9e7;border-left:5px solid var(--rj);padding:8px 10px;margin:8px 0;font-size:.92rem;border-radius:0 8px 8px 0}
+.esc{margin:12px 0 4px;padding:0;list-style:none}
+.esc li{display:grid;grid-template-columns:3.4rem minmax(0,1fr);gap:8px;align-items:center;margin:6px 0;font-size:.88rem}
+.esc .tasa{font:700 1.2rem/1 var(--disp);color:var(--az)}
+.barra{background:var(--az2);border-radius:6px;height:26px;position:relative;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--az);transition:width .35s}
+.barra span{position:absolute;left:8px;top:0;line-height:26px;font-size:.8rem;color:#fff;mix-blend-mode:normal;text-shadow:0 0 3px #0b3a82}
+.barra.vacia span{color:var(--tx);text-shadow:none}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{min-height:44px;padding:8px 16px;border:2px solid var(--az);background:var(--az);color:#fff;font:700 1rem/1 system-ui,sans-serif;border-radius:8px;cursor:pointer}
+button.sec{background:#fff;color:var(--az)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:420px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--az2);color:#0a2a5c}
+tfoot td{font-weight:700;background:#f1f5fb}
+.aviso{background:#fff7e0;border:1px solid #e3c36a;border-left:6px solid var(--oc);border-radius:8px;padding:10px 12px;margin:12px 0;font-size:.95rem}
+.formula{background:#f1f5fb;border:1px dashed #8da2c4;border-radius:8px;padding:10px 12px;font:700 1.1rem/1.5 var(--disp);overflow-x:auto}
+details.faq{border-top:1px solid var(--line)}
+details.faq summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;padding:6px 0}
+details.faq p{margin:0 0 10px}
+nav.rel ul{margin:.3rem 0;padding-left:1.2rem}
+nav.rel li{margin:.3rem 0}
+footer{padding:20px 0 40px;font-size:.95rem}
+.sr{position:absolute;left:-9999px}
+@media(max-width:859px){.actualizado{display:none}.vig{font-size:.85rem;line-height:1.3;padding:6px 10px}label[for=sl]{position:absolute;left:-9999px}input[type=range]{min-height:36px}.chk{font-size:.9rem;line-height:1.25}.card h2{font-size:1.35rem}h1{font-size:1.6rem}.intro{font-size:.92rem;line-height:1.35}.card{padding:12px}.sello{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8890553883160723" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-230DP62TQ4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-230DP62TQ4");</script>
+</head>
+<body>
+<a class="skip" href="#calc">Ir a la calculadora</a>
+<div class="wrap">
+<header>
+  <div class="kicker"><a href="/">costetaller.com</a> · Chile · Permisos 2026 y 2027</div>
+  <h1>Calculadora del permiso de circulación 2026 y 2027 (Chile)</h1>
+  <p class="vig" id="vig"><strong>Vigencia (17-12-2026):</strong> el permiso que se paga hasta el 31 de marzo de 2027 es el <strong>2027</strong>. Su UTM (enero de 2027, $73.239) ya está publicada, pero la <strong>tasación 2027</strong> la publica el SII en enero de 2027: hasta entonces, el valor precargado es solo un ejemplo y debes escribir la tasación que te corresponda. Los plazos (31 de marzo y agosto) son los del año del permiso. El 2026 ya tuvo su plazo ordinario el 31 de marzo de 2026.</p>
+  <p class="intro">El permiso de circulación de un auto liviano se calcula sobre su tasación fiscal, con una escala que sube del 1 % al 4,5 % por tramos. Elige el año del permiso, escribe la tasación y mira cuánto pagas, tramo por tramo.</p>
+  <p class="actualizado">Datos revisados el <time datetime="2026-12-17">17 de diciembre de 2026</time> · <a href="/sobre-nosotros/">Cómo hacemos estas calculadoras</a></p>
+</header>
+<main id="main">
+
+<form id="f" class="calc" autocomplete="off" onsubmit="return false" aria-labelledby="h-calc">
+  <div class="card" id="calc">
+    <h2 id="h-calc">Tu vehículo</h2>
+    <fieldset class="anio"><legend>Año del permiso</legend>
+      <label class="chk" for="a27"><input type="radio" name="anio" id="a27" value="2027" checked> Permiso 2027 (UTM $73.239; eléctricos pagan 50 % desde el 1-2-2027)</label>
+      <label class="chk" for="a26"><input type="radio" name="anio" id="a26" value="2026"> Permiso 2026 (UTM $69.751; eléctricos pagan 25 %)</label>
+    </fieldset>
+    <label for="tas">Tasación fiscal del SII (pesos chilenos, CLP)</label>
+    <input type="text" id="tas" inputmode="numeric" value="12.000.000" aria-describedby="e-tas h-tas">
+    <p class="err" id="e-tas" role="alert"></p>
+    <p class="hint" id="h-tas">Cópiala de la consulta del SII (más abajo, enlace). No es el precio de compra. Para 2027, la tasación se publica en enero de 2027; $12.000.000 es solo un ejemplo.</p>
+    <label for="sl">Prueba otros valores (0 a 40 millones)</label>
+    <input type="range" id="sl" min="0" max="40000000" step="100000" value="12000000" aria-label="Deslizador de tasación fiscal en pesos">
+    <label class="chk" for="ev"><input type="checkbox" id="ev"> <span id="evt">Eléctrico o híbrido enchufable, año de fabricación 2021 o posterior (paga el 50 % en 2027)</span></label>
+    <details class="utm">
+      <summary>Valor de la UTM usado</summary>
+      <label for="utm">UTM en pesos (por defecto, la de enero del año elegido)</label>
+      <input type="text" id="utm" inputmode="numeric" value="73.239" aria-describedby="e-utm">
+      <p class="err" id="e-utm" role="alert"></p>
+      <p class="hint">Permiso 2026: UTM de enero de 2026 ($69.751). Permiso 2027: UTM de enero de 2027 ($73.239, publicada por el SII).</p>
+    </details>
+  </div>
+  <div class="card res" aria-labelledby="h-res">
+    <span class="sello" aria-hidden="true">PAGO</span>
+    <h2 id="h-res">Tu permiso de circulación</h2>
+    <div id="out" aria-live="polite">
+      <p class="big" id="monto">$0</p>
+      <p id="txt" class="hint"></p>
+      <div class="cuotas"><div>Primera cuota (hasta el 31 de marzo del año del permiso)<b id="c1">$0</b></div><div>Segunda cuota (agosto), antes del reajuste<b id="c2">$0</b></div></div>
+      <div class="minimo" id="min" hidden></div>
+      <div class="aviso" id="evmin" hidden></div>
+    </div>
+    <h3>Escalera de tramos</h3>
+    <ul class="esc" id="esc"></ul>
+    <details id="des"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--az)">Ver desglose tramo a tramo</summary>
+      <div class="tw"><table><caption class="sr">Desglose del impuesto por tramo de tasación</caption>
+        <thead><tr><th scope="col">Tramo (UTM)</th><th scope="col">UTM en el tramo</th><th scope="col">Tasa</th><th scope="col">Impuesto (UTM)</th><th scope="col">Impuesto (CLP)</th></tr></thead>
+        <tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div>
+    </details>
+    <div class="acciones"><button type="button" id="cp">Copiar enlace de este cálculo</button><span id="cpm" class="hint" role="status"></span></div>
+  </div>
+</form>
+
+<section class="aviso" aria-labelledby="t-av"><strong id="t-av">Aviso:</strong> este cálculo es orientativo. La base es la <strong>tasación fiscal</strong> de tu vehículo, que fija el SII cada año y que esta página no conoce: se consulta en el <a href="https://www.sii.cl/destacados/tasacion_vehiculos/2026/" rel="noopener">sitio del SII (Tasación de vehículos 2026; la de 2027 se publica en enero de 2027)</a>, donde también aparece el monto del permiso. El valor que cobra tu municipalidad es el que vale. <strong>No incluye</strong> SOAP, derecho de aseo ni revisión técnica: no tenemos una cifra oficial verificada de ellos y no se muestran.</section>
+
+<section class="card" aria-labelledby="h-uso">
+  <h2 id="h-uso">Cómo usar la calculadora e interpretar el resultado</h2>
+  <ol>
+    <li>Elige el año del permiso (2027 es el que se paga hasta el 31 de marzo de 2027). Entra a la consulta de tasación del SII con la marca, el modelo y el año de tu vehículo (o con el código SII que aparece en tu permiso anterior) y copia la tasación en pesos.</li>
+    <li>Pégala en el primer campo. Acepta puntos de miles ("12.500.000") o solo dígitos. También puedes mover el deslizador para ver cómo cambia el permiso con otra tasación.</li>
+    <li>Si el vehículo es eléctrico o híbrido enchufable de año de fabricación 2021 o posterior, marca la casilla: se paga el 25 % del impuesto en 2026 y el 50 % en 2027. Si además la tasación cae en el mínimo, la página no da cifra y te remite a la consulta del SII.</li>
+    <li>Lee la cifra grande: es el permiso completo del año. Debajo ves las dos cuotas posibles y la escalera con el aporte de cada tramo.</li>
+    <li>Si aparece el recuadro rojo, la tasación es tan baja que el impuesto calculado quedó por debajo de media UTM y se cobra el mínimo.</li>
+  </ol>
+  <p>Fíjate en que la escala es <strong>progresiva y acumulativa</strong>: cada tasa se aplica solo a la parte de la tasación que cae dentro de su tramo, no a todo el valor. Por eso pasar de 119 a 121 UTM de tasación no multiplica el permiso: solo la UTM que excede las 120 paga el 3 % en vez del 2 %.</p>
+  <p>El botón "Copiar enlace" guarda el año del permiso, tu tasación, la UTM y la opción de eléctrico en la dirección, para que puedas enviar el cálculo a otra persona.</p>
+</section>
+
+<section class="card" aria-labelledby="h-form">
+  <h2 id="h-form">Cómo se calcula</h2>
+  <p>El permiso de circulación de los vehículos livianos (automóviles, station wagons, furgones, camionetas y motocicletas, entre otros) se rige por el artículo 12 letra a) del DL 3.063 sobre Rentas Municipales. El impuesto es un porcentaje de la tasación expresada en UTM, con tasas que aumentan por tramos, y no puede ser menor a media UTM.</p>
+  <p class="formula">UTM de tasación = tasación (CLP) ÷ UTM de enero<br>Impuesto (UTM) = Σ (UTM dentro del tramo × tasa del tramo)<br>Si el impuesto &lt; 0,5 UTM, se cobra 0,5 UTM<br>Permiso (CLP) = Impuesto (UTM) × UTM de enero × 25 % (2026) o 50 % (2027) si es eléctrico, salvo en el mínimo</p>
+  <h3>Por qué se usa la UTM de enero</h3>
+  <p>La ley manda usar la UTM del mes anteprecedente al de vencimiento del plazo de pago. Como el pago ordinario vence el 31 de marzo, ese mes es enero, y por eso el SII usa la UTM de enero de cada año. Para el permiso 2026, $69.751; para el 2027, $73.239 (enero de 2027). No la de diciembre de 2026 ($72.802), que daría un permiso más alto y erróneo.</p>
+  <h3>Ejemplo resuelto: tasación de $12.000.000 (permiso 2026)</h3>
+  <ol>
+    <li>$12.000.000 ÷ $69.751 = 172,04 UTM.</li>
+    <li>Primeras 60 UTM al 1 %: 0,60 UTM.</li>
+    <li>De 60 a 120 UTM (60 UTM) al 2 %: 1,20 UTM.</li>
+    <li>De 120 a 172,04 UTM (52,04 UTM) al 3 %: 1,56 UTM.</li>
+    <li>Total: 3,36 UTM × $69.751 = aproximadamente $234.448 en un año (el resultado exacto de la calculadora, redondeado al peso, aparece arriba al ingresar ese valor).</li>
+    <li>Si el vehículo fuese eléctrico de año 2021 o posterior, se pagaría el 25 % (permiso 2026): unos $58.612. Con la UTM de 2027 ($73.239), la misma tasación daría 163,85 UTM y unos $228.170 (si fuese eléctrico, $114.085 al pagar el 50 %).</li>
+  </ol>
+  <p>Los redondeos que aplica cada municipalidad (de la UTM, de la cuota o del total) no están documentados en las fuentes que revisamos; por eso es posible una diferencia de pocos pesos con tu permiso.</p>
+</section>
+
+<section class="card" aria-labelledby="h-tab">
+  <h2 id="h-tab">Tablas de referencia (consultadas el 17/12/2026)</h2>
+  <h3>Escala del impuesto de los vehículos livianos</h3>
+  <div class="tw"><table><caption class="sr">Escala de tasas por tramo de tasación</caption>
+    <thead><tr><th scope="col">Tramo de tasación (UTM)</th><th scope="col">Tasa sobre ese tramo</th><th scope="col">Hasta ese tope, impuesto acumulado (UTM)</th></tr></thead>
+    <tbody>
+      <tr><td>0 a 60</td><td>1 %</td><td>0,60</td></tr>
+      <tr><td>Más de 60 hasta 120</td><td>2 %</td><td>1,80</td></tr>
+      <tr><td>Más de 120 hasta 250</td><td>3 %</td><td>5,70</td></tr>
+      <tr><td>Más de 250 hasta 400</td><td>4 %</td><td>11,70</td></tr>
+      <tr><td>Más de 400</td><td>4,5 %</td><td>sin tope</td></tr>
+    </tbody></table></div>
+  <p class="hint">Mínimo: 0,5 UTM, es decir $34.876 con la UTM de enero de 2026 (el SII informa ese mínimo para 2026, que corresponde a tasaciones inferiores a $3.487.600). Fuente: <a href="https://www.sii.cl/pagina/jurisprudencia/dl3063.htm" rel="noopener">DL 3.063, copia en el SII</a> y <a href="https://www.sii.cl/preguntas_frecuentes/tasac_fiscal_vehiculos/001_170_5079.htm" rel="noopener">preguntas frecuentes del SII</a>. Dato oficial.</p>
+  <h3>UTM de enero de 2027 y UTM de 2026 (dato oficial)</h3>
+  <p>UTM de enero de 2027: <strong>$73.239</strong> (el SII ya publicó ese mes; los demás de 2027 aún no). Fuente: <a href="https://www.sii.cl/valores_y_fechas/utm/utm2027.htm" rel="noopener">SII, UTM 2027</a>, consultada el 17/12/2026. Con ella, el mínimo de 0,5 UTM del permiso 2027 es $36.620 (cálculo propio).</p>
+  <div class="tw"><table><caption class="sr">Valor de la UTM por mes en 2026</caption>
+    <thead><tr><th scope="col">Mes</th><th scope="col">UTM (CLP)</th><th scope="col">Mes</th><th scope="col">UTM (CLP)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Enero (la del permiso 2026)</strong></td><td><strong>69.751</strong></td><td>Julio</td><td>71.649</td></tr>
+      <tr><td>Febrero</td><td>69.611</td><td>Agosto</td><td>71.649</td></tr>
+      <tr><td>Marzo</td><td>69.889</td><td>Septiembre</td><td>71.721</td></tr>
+      <tr><td>Abril</td><td>69.889</td><td>Octubre</td><td>72.151</td></tr>
+      <tr><td>Mayo</td><td>70.588</td><td>Noviembre</td><td>72.440</td></tr>
+      <tr><td>Junio</td><td>71.506</td><td>Diciembre</td><td>72.802</td></tr>
+    </tbody></table></div>
+  <p class="hint">Fuente: <a href="https://www.sii.cl/valores_y_fechas/utm/utm2026.htm" rel="noopener">SII, UTM 2026</a>. Si cambia algún valor, puedes escribirlo en "Valor de la UTM usado".</p>
+  <h3>Rebaja para eléctricos, híbridos enchufables y de hidrógeno</h3>
+  <div class="tw"><table><caption class="sr">Exención del permiso por período</caption>
+    <thead><tr><th scope="col">Período</th><th scope="col">Exención del impuesto</th><th scope="col">Se paga</th></tr></thead>
+    <tbody>
+      <tr><td>1/2/2023 al 31/1/2025</td><td>100 %</td><td>0 %</td></tr>
+      <tr><td><strong>1/2/2025 al 31/1/2027 (permiso 2026)</strong></td><td><strong>75 %</strong></td><td><strong>25 %</strong></td></tr>
+      <tr><td><strong>1/2/2027 al 31/1/2029 (permiso 2027)</strong></td><td><strong>50 %</strong></td><td><strong>50 %</strong></td></tr>
+      <tr><td>1/2/2029 al 31/1/2031</td><td>25 %</td><td>75 %</td></tr>
+    </tbody></table></div>
+  <p class="hint">Aplica a eléctricos, híbridos con recarga exterior y de cero emisiones; no a híbridos convencionales ni de rango extendido. Para 2026, el SII indica además que el beneficio rige para vehículos de <strong>año de fabricación 2021 o posterior</strong> (<a href="https://www.sii.cl/noticias/2026/220126noti01pcr.htm" rel="noopener">noticia del SII, 22-01-2026</a>); no leímos si esa condición cambia en 2027. Fuente del cronograma: <a href="https://www.sii.cl/destacados/tasacion_vehiculos/2026/electromovilidad.html" rel="noopener">SII, electromovilidad</a>. Esta calculadora aplica el porcentaje sobre el impuesto calculado por tramos; cuando el eléctrico cae en el mínimo de 0,5 UTM no muestra cifra, porque cómo se combinan la exención y el mínimo no está en ninguna fuente que leímos: manda la consulta del SII.</p>
+  <h3>Plazos de pago de los vehículos livianos</h3>
+  <ul>
+    <li>Plazo ordinario: hasta el 31 de marzo.</li>
+    <li>Pago en dos cuotas iguales: la primera en el plazo ordinario y la segunda dentro de agosto, con el monto ajustado por la variación del IPC entre febrero y junio. Por eso la segunda cuota que se muestra arriba es la base, sin reajuste.</li>
+  </ul>
+  <p class="hint">Fuente: <a href="https://www.sii.cl/pagina/jurisprudencia/dl3063.htm" rel="noopener">DL 3.063, copia en el SII</a>. Las fechas valen para el año del permiso. No contrastamos si algún decreto o municipalidad mueve las de 2027.</p>
+</section>
+
+<section class="card" aria-labelledby="h-tasa">
+  <h2 id="h-tasa">La tasación fiscal: de dónde sale y cómo consultarla</h2>
+  <p>La tasación fiscal es el valor corriente en plaza que el SII fija cada año para cada vehículo, y es la base del permiso. Rige desde el 1 de febrero y el SII publica la nómina en enero: la de 2027 la publica el SII en enero de 2027 (tú la introduces en la calculadora); la de 2026 se oficializó con la Resolución Ex. SII N° 6 del 14 de enero de 2026, rectificada después por la N° 96 del 21 de julio de 2026. No considera el kilometraje ni el estado mecánico del vehículo (<a href="https://www.sii.cl/destacados/tasacion_vehiculos/metodologia.html" rel="noopener">metodología del SII</a>).</p>
+  <p>Se consulta en <a href="https://www.sii.cl/destacados/tasacion_vehiculos/2026/" rel="noopener">sii.cl, Tasación de vehículos 2026</a>, con marca, modelo y año o con el código SII de tu permiso. Para entender cómo se determina, el SII explica la <a href="https://www.sii.cl/destacados/tasacion_vehiculos/metodologia.html" rel="noopener">metodología</a>.</p>
+  <h3>Vehículo nuevo</h3>
+  <p>Si compraste el vehículo nuevo, el permiso se calcula proporcional a los meses que faltan del año calendario, contando el mes de la factura, y la base es el valor neto de la factura. Esta calculadora no hace ese prorrateo: calcula un año completo desde una tasación.</p>
+  <h3>Qué no incluye este cálculo</h3>
+  <p>Solo calcula el impuesto del permiso de circulación. No incluye el SOAP, el derecho de aseo, la revisión técnica ni multas o intereses por atraso: sobre ellos no hay una cifra oficial verificada en esta página, así que no los mostramos. Según la ley, el impuesto del permiso comprende los servicios anexos (revisión, padrón, distintivo o placa) y no se puede sumar otro valor por ellos.</p>
+</section>
+
+<section class="card" aria-labelledby="h-faq">
+  <h2 id="h-faq">Preguntas frecuentes</h2>
+  <details class="faq"><summary>¿Cómo se calcula el permiso de circulación de un auto en Chile?</summary><p>Se convierte la tasación fiscal del vehículo a UTM y se aplica una escala progresiva: 1 % a las primeras 60 UTM, 2 % de 60 a 120, 3 % de 120 a 250, 4 % de 250 a 400 y 4,5 % sobre 400. Cada tasa solo afecta a la parte de la tasación que cae en su tramo. Luego la suma en UTM se multiplica por el valor de la UTM de enero.</p></details>
+  <details class="faq"><summary>¿Qué valor de la UTM se usa para el permiso de circulación 2026 y 2027?</summary><p>La UTM de enero del año del permiso: $69.751 para el permiso 2026 y $73.239 para el permiso 2027 (enero de 2027, ya publicada por el SII). La ley habla del mes anteprecedente al de vencimiento del plazo de pago, y como el pago ordinario vence el 31 de marzo, ese mes es enero. No se usa la UTM de diciembre de 2026 ($72.802) ni la del mes en que se paga.</p></details>
+  <details class="faq"><summary>¿Cuál es el valor mínimo del permiso de circulación?</summary><p>El impuesto no puede ser inferior a media UTM. Con la UTM de enero de 2026 eso son $34.876 (tasación inferior a $3.487.600, dato del SII); con la de enero de 2027 ($73.239) son $36.620, cálculo propio. Si la suma por tramos da menos de 0,5 UTM, se cobra el mínimo.</p></details>
+  <details class="faq"><summary>¿Cuánto pagan de permiso de circulación los autos eléctricos en 2026 y 2027?</summary><p>Los eléctricos y los híbridos enchufables pagan el 25 % del impuesto en 2026, porque tienen una exención del 75 % entre el 1 de febrero de 2025 y el 31 de enero de 2027; según el SII, el beneficio rige para vehículos de año de fabricación 2021 o posterior. Desde el 1 de febrero de 2027 y hasta el 31 de enero de 2029 la exención baja al 50 % (se paga el 50 %). Los híbridos convencionales y los de rango extendido no la tienen. Si tu eléctrico cae en el mínimo de 0,5 UTM, esta página no da una cifra, porque ninguna fuente que leímos explica cómo se combina la exención con el mínimo: consulta el monto en el SII.</p></details>
+  <details class="faq"><summary>¿Dónde consulto la tasación fiscal de mi vehículo?</summary><p>En el sitio del SII, sección Tasación de vehículos (para 2026, sii.cl/destacados/tasacion_vehiculos/2026/; la de 2027 la publica el SII en enero de 2027), con la marca, el modelo y el año, o con el código SII que aparece en el permiso anterior. Esa consulta también muestra el monto del permiso, y es el dato que debes usar si difiere de esta calculadora.</p></details>
+  <details class="faq"><summary>¿El resultado incluye el SOAP, la revisión técnica o el derecho de aseo?</summary><p>No. Esta calculadora solo calcula el impuesto del permiso de circulación. El SOAP, la revisión técnica y el derecho de aseo no se incluyen y no mostramos cifras de ellos, porque no hay un valor oficial verificado en esta página. Tampoco calcula multas ni intereses por pagar atrasado.</p></details>
+</section>
+
+<nav class="card rel" aria-labelledby="h-rel">
+  <h2 id="h-rel">Otras páginas del sitio (todas de España; no aplican a Chile)</h2>
+  <p class="hint">Estas calculadoras usan impuestos y normas españolas, en euros. Para Chile solo existe esta página.</p>
+  <ul>
+    <li><a href="/">Portada: calculadora de mantenimiento del coche (España)</a></li>
+    <li><a href="/es/calculadora-impuesto-matriculacion/">Impuesto de matriculación en España</a></li>
+    <li><a href="/es/calculadora-itp-coche-segunda-mano/">ITP de un coche de segunda mano en España</a></li>
+    <li><a href="/es/guias/tipos-seguro-coche/">Guía: tipos de seguro de coche (España)</a></li>
+  </ul>
+</nav>
+</main>
+<footer>
+  <p><a href="/">Portada: calculadora de mantenimiento del coche (España)</a></p>
+  <p>Otras calculadoras (de España): <a href="/es/calculadora-impuesto-matriculacion/">Impuesto de matriculación (España)</a> · <a href="/es/calculadora-itp-coche-segunda-mano/">ITP de segunda mano (España)</a> · <a href="/es/calcular-gasto-gasolina-viaje/">Gasto de gasolina de un viaje (España)</a></p>
+  <p><a href="/sobre-nosotros/">Sobre CifraTaller</a> · <a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad y cookies</a> · <a href="/contacto/">Contacto</a></p>
+  <p>© costetaller.com</p>
+</footer>
+</div>
+<script>
+/*LOGIC*/
+var DATA={utm:69751,utmPorAnio:{2026:69751,2027:73239},factorElectrico:{2026:0.25,2027:0.5},minimoUtm:0.5,tramos:[{d:0,h:60,t:0.01},{d:60,h:120,t:0.02},{d:120,h:250,t:0.03},{d:250,h:400,t:0.04},{d:400,h:null,t:0.045}]};
+function num(s){if(typeof s==='number')return isFinite(s)?s:NaN;s=String(s==null?'':s).trim().replace(/[\s$]/g,'');if(s==='')return NaN;if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return /^-?\d+(\.\d+)?$/.test(s)?parseFloat(s):NaN}
+function r0(x){return Math.round(x+1e-9)}
+function calcular(i){
+ var anio=i.anio==null?2026:+i.anio;if(!DATA.utmPorAnio[anio])return{estado:'error',campo:'anio',msg:'Año no disponible.'};var tas=num(i.tasacion),utm=i.utm==null||i.utm===''?DATA.utmPorAnio[anio]:num(i.utm);
+ if(isNaN(tas))return{estado:'faltan',campo:'tasacion'};
+ if(tas<=0)return{estado:'error',campo:'tasacion',msg:'La tasación debe ser mayor que 0.'};
+ if(tas>1e11)return{estado:'error',campo:'tasacion',msg:'La tasación es demasiado alta; revisa los ceros.'};
+ if(isNaN(utm))return{estado:'error',campo:'utm',msg:'Escribe la UTM en pesos.'};
+ if(utm<1000||utm>1e6)return{estado:'error',campo:'utm',msg:'La UTM debe estar entre 1.000 y 1.000.000 de pesos.'};
+ var tu=tas/utm,filas=[],sum=0;
+ DATA.tramos.forEach(function(t){var tope=t.h===null?Infinity:t.h,en=Math.max(0,Math.min(tu,tope)-t.d),imp=en*t.t;sum+=imp;filas.push({d:t.d,h:t.h,tasa:t.t,utmEn:en,impUtm:imp,impClp:imp*utm})});
+ var min=sum<DATA.minimoUtm,impUtm=min?DATA.minimoUtm:sum,bruto=r0(impUtm*utm),f=i.electrico?DATA.factorElectrico[anio]:1,sinCifra=!!i.electrico&&min,pagar=sinCifra?null:r0(impUtm*utm*f),c1=sinCifra?null:r0(pagar/2);
+ return{estado:'ok',anio:anio,factor:f,sinCifra:sinCifra,utm:utm,tasUtm:tu,filas:filas,sumaUtm:sum,minimo:min,impUtm:impUtm,brutoClp:bruto,electrico:!!i.electrico,pagar:pagar,cuota1:c1,cuota2:sinCifra?null:pagar-c1}
+}
+/*FIN*/
+(function(){
+var $=function(i){return document.getElementById(i)};
+var cl=new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0});
+var n2=new Intl.NumberFormat('es-CL',{minimumFractionDigits:2,maximumFractionDigits:2});
+var n0=new Intl.NumberFormat('es-CL',{maximumFractionDigits:0});
+function rango(t){return t.h===null?'más de '+t.d:t.d+' a '+t.h}
+function anio(){return $('a26').checked?2026:2027}
+function pintar(){var ev=$('evt');ev.textContent='Eléctrico o híbrido enchufable, año de fabricación 2021 o posterior (paga el '+(anio()===2026?'25':'50')+' % en '+anio()+')';
+ var r=calcular({tasacion:$('tas').value,utm:$('utm').value,electrico:$('ev').checked,anio:anio()});
+ $('e-tas').textContent=r.estado==='error'&&r.campo==='tasacion'?r.msg:'';
+ $('e-utm').textContent=r.estado==='error'&&r.campo==='utm'?r.msg:'';
+ if(r.estado!=='ok'){$('monto').textContent='$0';$('txt').textContent=r.estado==='faltan'?'Escribe la tasación fiscal para ver el permiso.':'Corrige el dato marcado en rojo.';$('c1').textContent='$0';$('c2').textContent='$0';$('min').hidden=true;$('evmin').hidden=true;$('esc').innerHTML='';$('tb').innerHTML='';$('tf').innerHTML='';return}
+ var pc=String(r.factor*100);
+ $('evmin').hidden=!r.sinCifra;
+ if(r.sinCifra){$('evmin').innerHTML='<strong>Sin cifra para este eléctrico:</strong> la tasación cae en el mínimo de 0,5 UTM ('+cl.format(r.brutoClp)+' antes de la exención) y ninguna fuente oficial que leímos dice cómo se aplica la exención sobre el mínimo. Consulta el monto en la <a href="https://www.sii.cl/destacados/tasacion_vehiculos/2026/" rel="noopener">consulta de tasación del SII</a>.';$('monto').innerHTML='Consulta al SII';$('txt').textContent='Tasación de '+n2.format(r.tasUtm)+' UTM; suma por tramos de '+n2.format(r.sumaUtm)+' UTM, menor que el mínimo.';$('c1').textContent='—';$('c2').textContent='—';}
+ else{$('monto').innerHTML=cl.format(r.pagar)+'<small>CLP al año</small>';
+ $('txt').textContent='Tasación de '+n2.format(r.tasUtm)+' UTM; impuesto de '+n2.format(r.impUtm)+' UTM'+(r.electrico?', pagando el '+pc+' % por ser eléctrico o enchufable':'')+', UTM de $'+n0.format(r.utm)+'.';
+ $('c1').textContent=cl.format(r.cuota1);$('c2').textContent=cl.format(r.cuota2);}
+ var m=$('min');if(r.minimo){m.hidden=false;m.textContent='La suma por tramos ('+n2.format(r.sumaUtm)+' UTM) es menor que 0,5 UTM, así que se aplica el mínimo: '+cl.format(r.brutoClp)+'.'}else m.hidden=true;
+ var e=$('esc'),tb=$('tb'),h1='',h2='';
+ r.filas.forEach(function(f,k){
+  var ancho=f.h===null?(f.utmEn>0?100:0):Math.min(100,f.utmEn/(f.h-f.d)*100);
+  var txt=f.utmEn>0?n2.format(f.utmEn)+' UTM → '+n2.format(f.impUtm)+' UTM':'sin UTM en este tramo';
+  h1+='<li><span class="tasa">'+String(f.tasa*100).replace('.',',')+' %</span><div class="barra'+(ancho<35?' vacia':'')+'"><i style="width:'+ancho.toFixed(1)+'%"></i><span>'+txt+'</span></div></li>';
+  h2+='<tr><td>'+rango(f)+'</td><td>'+n2.format(f.utmEn)+'</td><td>'+String(f.tasa*100).replace('.',',')+' %</td><td>'+n2.format(f.impUtm)+'</td><td>'+cl.format(f.impClp)+'</td></tr>'});
+ e.innerHTML=h1;tb.innerHTML=h2;
+ $('tf').innerHTML='<tr><td colspan="3">Suma por tramos'+(r.minimo?' (mínimo 0,5 UTM aplicado)':'')+'</td><td>'+n2.format(r.impUtm)+'</td><td>'+cl.format(r.brutoClp)+'</td></tr>'+(r.electrico?'<tr><td colspan="4">'+(r.sinCifra?'A pagar: consulta al SII (mínimo y exención)':'A pagar ('+pc+' % por ser eléctrico o enchufable)')+'</td><td>'+(r.sinCifra?'—':cl.format(r.pagar))+'</td></tr>':'');
+}
+function fmt(v){var n=num(v);return isNaN(n)?v:n0.format(n)}
+function sync(desde){var n=num($('tas').value);if(desde==='sl')$('tas').value=n0.format(+$('sl').value);else if(!isNaN(n))$('sl').value=Math.min(40000000,Math.max(0,n));pintar()}
+$('tas').addEventListener('input',function(){sync('tas')});
+$('tas').addEventListener('blur',function(){$('tas').value=fmt($('tas').value)});
+$('sl').addEventListener('input',function(){sync('sl')});
+$('ev').addEventListener('change',pintar);
+var UT={2026:'69.751',2027:'73.239'};
+['a26','a27'].forEach(function(id){$(id).addEventListener('change',function(){$('utm').value=UT[anio()];pintar()})});
+$('utm').addEventListener('input',pintar);
+$('cp').addEventListener('click',function(){
+ var n=num($('tas').value),u=num($('utm').value),q=[];
+ if(!isNaN(n))q.push('t='+Math.round(n));q.push('y='+anio());if(!isNaN(u)&&u!==DATA.utmPorAnio[anio()])q.push('u='+Math.round(u));if($('ev').checked)q.push('e=1');
+ var url=location.origin+location.pathname+(q.length?'?'+q.join('&'):'');
+ try{history.replaceState(null,'',url)}catch(x){}
+ var ok=function(){$('cpm').textContent='Enlace copiado.'},ko=function(){$('cpm').textContent='Copia la dirección del navegador.'};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,ko);else ko();
+});
+var p=new URLSearchParams(location.search);
+if(p.get('y')==='2026'){$('a26').checked=true;$('utm').value=UT[2026]}
+if(p.get('t')){var tv=num(p.get('t'));if(!isNaN(tv)){$('tas').value=n0.format(tv);$('sl').value=Math.min(40000000,Math.max(0,tv))}}
+if(p.get('u')){var uv=num(p.get('u'));if(!isNaN(uv))$('utm').value=n0.format(uv)}
+if(p.get('e')==='1')$('ev').checked=true;
+pintar();
+})();
+</script>
+<script>(function(){var h=0;function f(e){if(h||!e.target.matches||!e.target.matches("input,select,textarea"))return;h=1;if(typeof gtag==="function")gtag("event","calculadora_uso",{pagina:location.pathname});}document.addEventListener("change",f,true);document.addEventListener("input",f,true);})();</script>
+</body>
+</html>
