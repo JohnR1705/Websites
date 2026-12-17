@@ -24,10 +24,10 @@
     }
   },
   "investigacion": {
-    "herramienta": "WebSearch + WebFetch/curl directo a la API de datos abiertos del BOE y a consorseguros.es (GEMINI_API_KEY no existe en el entorno; no se usó Gemini)",
-    "modelo": null,
+    "herramienta": "BOE (API datos abiertos) + Gemini con búsqueda (solo para localizar fuentes; no es fuente)",
+    "modelo": "gemini-3.5-flash-lite",
     "consultas": 1,
-    "nota": "boe.es no dio 403; se leyó la API de legislación consolidada (texto XML) y se extrajo la versión vigente de cada artículo."
+    "nota": "Gemini devolvió 601-3.005 EUR (coincide con el BOE) y, además, tramos de 800/1.500 EUR atribuidos a la DGT con una URL que da 404: descartado, no figura en la página. Cada cifra publicada sale del BOE leído directamente."
   },
   "datos": [
     {
@@ -250,7 +250,8 @@
       "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto (art. 3.1.c)",
       "cita_literal": "Una sanción pecuniaria de 601 a 3.005 euros de multa, graduada según que el vehículo circulase o no, su categoría, el servicio que preste, la gravedad del perjuicio causado, en su caso, la duración de la falta de aseguramiento y la reiteración de la misma infracción.",
       "fecha_consulta": "2026-12-17",
-      "verificado": true
+      "verificado": true,
+      "nota": "Cifra legal del art. 3.1.c leída en el BOE. No se usan tramos de la DGT: no se encontró fuente oficial para ellos."
     },
     {
       "id": "sancion_deposito",
@@ -284,11 +285,11 @@
         "resumen": "Resolución de 3 de febrero de 2026 de la DGSFP (BOE-A-2026-3803): cuantías indemnizatorias vigentes en 2026, actualizadas un 2,9 %."
       },
       "unidad": "%",
-      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-3803 (referida en la nota inicial del texto consolidado de BOE-A-2004-18911, API)",
-      "cita_literal": "cuantías indemnizatorias vigentes durante el año 2026, una vez actualizadas en el 2,9 por ciento.",
+      "fuente": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-3803 (Resolución de 3-2-2026 de la DGSFP, BOE 18-02-2026)",
+      "cita_literal": "el índice general de precios al consumo correspondiente al año 2025 ... asciende al 2,9 por ciento",
       "fecha_consulta": "2026-12-17",
       "verificado": true,
-      "nota": "Leído solo vía la nota del texto consolidado; no se abrió la resolución completa ni sus tablas. No usar cuantías concretas del baremo."
+      "nota": "Resolución leída completa en el BOE; confirma la actualización del 2,9 %. La página no usa cuantías concretas del baremo."
     }
   ],
   "datos_descriptivos_no_verificados": [
@@ -334,10 +335,9 @@
     }
   ],
   "dudas": [
-    "Las sanciones están en el art. 3 del RDLeg 8/2004 (601-3.005 EUR). No se contrastó con el texto refundido de la Ley de Tráfico (RDLeg 6/2015) ni con la ley de Seguridad Vial; la DGT puede aplicar su propio cuadro, confirmar antes de citar tramos concretos.",
-    "El importe del baremo 2026 solo se leyó como nota en el texto consolidado; no se abrió la Resolución BOE-A-2026-3803.",
     "La web del Consorcio (FIVA) se leyó, pero la sección 'Seguros de Automóviles' de consorseguros.es no tiene una fecha de actualización visible.",
     "Las descripciones de terceros ampliado y todo riesgo son descriptivas (sin norma): no marcarlas como oficiales en la página.",
-    "Los importes de 70 M EUR y 15 M EUR son los límites de cobertura vigentes en la redacción dada por la Ley 5/2025; el mínimo europeo (Directiva 2009/103/CE, acto delegado) no se verificó aparte."
+    "Los importes de 70 M EUR y 15 M EUR son los límites de cobertura vigentes en la redacción dada por la Ley 5/2025; el mínimo europeo (Directiva 2009/103/CE, acto delegado) no se verificó aparte.",
+    "La multa se cita solo con el rango legal del BOE (601-3.005 EUR); la graduación exacta la fija la autoridad sancionadora."
   ]
 }
