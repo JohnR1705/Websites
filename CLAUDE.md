@@ -68,7 +68,7 @@ Los subagentes están en `.claude/agents/` y usan el modelo Sonnet. El agente pr
 
 ## Comprobaciones antes del pull request
 
-- `node scripts/sitemap.mjs` regenera `sitemap.xml` con todas las páginas.
+- `node scripts/sitemap.mjs` regenera `sitemap.xml` con todas las páginas y la lista "Otras calculadoras y guías" de la portada (`scripts/enlaces-portada.mjs`): cada página nueva queda enlazada desde la portada, que Google ya rastrea, para que la descubra antes.
 - `node scripts/verificar.mjs` sigue pasando (portada).
 - `node scripts/auditoria-seo.mjs` termina sin errores (todas las páginas del sitio).
 - Cada página nueva: un H1, title ≤ 60, description 120-160, canonical absoluta a su propia URL, JSON-LD válido, funciona a 360 px y sin errores de consola.

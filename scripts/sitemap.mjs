@@ -3,6 +3,7 @@ import { readdirSync, statSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { DOMINIO } from "./seo.mjs";
+import "./enlaces-portada.mjs"; // enlaza cada página nueva desde la portada
 
 const raiz = new URL("..", import.meta.url).pathname;
 const hoy = new Date().toISOString().slice(0, 10);

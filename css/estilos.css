@@ -639,3 +639,12 @@ a { color: var(--copper); }
   .panel-form, .panel-resultado, .tabla-scroll { box-shadow: none; }
   a { color: inherit; text-decoration: none; }
 }
+
+/* Otras calculadoras y guías (lista generada por scripts/enlaces-portada.mjs) */
+.otras-lista { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.otras-lista a { display: flex; flex-direction: column; gap: 0.35rem; height: 100%; padding: 1rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radio); color: var(--ink); text-decoration: none; box-shadow: var(--shadow); transition: border-color .15s, transform .15s; }
+.otras-lista a:hover { border-color: var(--copper-bright); transform: translateY(-2px); }
+.otras-lista strong { font-family: var(--serif); font-size: 1.12rem; line-height: 1.25; }
+.otras-tipo { font-size: 0.75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--copper); }
+.otras-desc { font-size: 0.93rem; color: var(--muted); line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { .otras-lista a { transition: none; } .otras-lista a:hover { transform: none; } }

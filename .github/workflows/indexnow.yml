@@ -20,3 +20,15 @@ jobs:
           [ "$URLS" = "[]" ] && exit 0
           jq -n --arg k "$KEY" --argjson u "$URLS" '{host:"costetaller.com",key:$k,keyLocation:("https://costetaller.com/"+$k+".txt"),urlList:$u}' > cuerpo.json
           curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -H "Content-Type: application/json; charset=utf-8" -d @cuerpo.json https://api.indexnow.org/indexnow
+      - name: Enviar URL cambiadas a Bing (URL Submission API)
+        # La clave se guarda como secreto del repositorio BING_API_KEY (Bing Webmaster Tools > Configuración > Acceso a la API).
+        # Nunca en el código. Si el secreto no existe, este paso no hace nada.
+        env:
+          BING_API_KEY: ${{ secrets.BING_API_KEY }}
+        run: |
+          [ -z "$BING_API_KEY" ] && { echo "Sin BING_API_KEY: se omite"; exit 0; }
+          URLS=$(jq -c .urlList cuerpo.json 2>/dev/null || echo "[]")
+          [ "$URLS" = "[]" ] && exit 0
+          jq -n --argjson u "$URLS" '{siteUrl:"https://costetaller.com",urlList:$u}' > bing.json
+          curl -sS -o bing-respuesta.txt -w "Bing HTTP %{http_code}\n" -H "Content-Type: application/json; charset=utf-8" -d @bing.json "https://ssl.bing.com/webmaster/api.svc/json/SubmitUrlbatch?apikey=$BING_API_KEY"
+          cat bing-respuesta.txt; echo
