@@ -137,11 +137,19 @@
     "campos": "consumo eléctrico homologado (kWh/100 km), capacidad de la batería (kWh) y autonomía eléctrica (km) por versión",
     "versiones": 2697,
     "marcas": 66,
-    "metodo": "Petición al listado de la base de datos (https://coches.idae.es/ajax, campo=listado, ciclo=elec) con motorización 'Eléctricos puros'; se conservan las filas de categoría M1 y se agrupan por marca.",
-    "depuracion": "Se excluyen las filas sin consumo, batería o autonomía, y las 13 cuyos tres valores no cuadran entre sí (capacidad ÷ consumo × 100 fuera del 55-160 % de la autonomía declarada), señal de un error de la fila, por ejemplo una batería en Ah en lugar de kWh.",
+    "metodo": "node scripts/modelos-idae-ev.mjs: lee el token y la lista de marcas de la página fuente y pide el listado completo a https://coches.idae.es/ajax (campo=listado, ciclo=elec, filtros con motorizacion=6, Eléctricos puros). Columnas: 0 nombre, 3 categoría, 5 consumo kWh/100 km, 7 autonomía km, 8 batería kWh. Se conservan las filas M1 y se agrupan por marca.",
+    "depuracion": "De 2754 filas M1 del IDAE se publican 2697. Se quitan 21 sin consumo, batería o autonomía, o con valores fuera de rango (consumo de 5 a 60 kWh/100 km, batería de 5 a 250 kWh); 12 ambulancias carrozadas; 11 repetidas con los mismos valores; y 13 cuyos tres valores no cuadran entre sí (capacidad ÷ consumo × 100 fuera del 55-160 % de la autonomía declarada), señal de un error de la fila, por ejemplo una batería en Ah en lugar de kWh.",
     "nota_bateria": "El IDAE publica la «capacidad de la batería» sin indicar si es bruta o útil; en muchos modelos es la bruta, algo mayor que la útil.",
     "fecha_consulta": "2026-12-17",
-    "verificado": true
+    "verificado": true,
+    "recuento": {
+      "filas_m1_idae": 2754,
+      "sin_consumo_bateria_o_autonomia": 21,
+      "ambulancias_excluidas": 12,
+      "duplicadas_identicas": 11,
+      "incoherentes": 13,
+      "publicadas": 2697
+    }
   },
   "fecha_consulta_modelos": "2026-12-17"
 }
