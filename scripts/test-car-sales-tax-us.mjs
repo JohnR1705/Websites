@@ -1,0 +1,17 @@
+import fs from 'fs';
+const s=fs.readFileSync(new URL('../us/car-sales-tax-calculator/index.html',import.meta.url),'utf8');
+const js=s.match(/var ST=[\s\S]*?\nfunction pintar/)[0].replace('function pintar','');
+const calc=new Function(js+';return calc;')();
+let ok=0,n=0;const t=(d,c)=>{n++;if(c){ok++;console.log('OK',n,d)}else console.log('FAIL',n,d)};
+t('TX 30k, 8k trade-in -> 1375',calc('tx',30000,8000,0).tax===1375);
+t('TX 30k no trade -> 1875',calc('tx',30000,0,0).tax===1875);
+t('VA 30k -> 1245',calc('va',30000,0,0).tax===1245);
+t('VA minimum $75',calc('va',1000,0,0).tax===75);
+t('GA 30k -> 2100',calc('ga',30000,0,0).tax===2100);
+t('CA 30k + 1% -> 2475',calc('ca',30000,0,1).tax===2475);
+t('NY 4%+4.5% -> 2550',calc('ny',30000,0,4.5).tax===2550);
+t('PA +2% -> 2400',calc('pa',30000,0,2).tax===2400);
+t('other 5.5% -> 1650',calc('other',30000,0,0,5.5).tax===1650);
+t('trade-in ignored outside TX',calc('ga',30000,8000,0).tax===2100);
+t('invalid price -> null',calc('tx',0,0,0)===null);
+console.log(ok+'/'+n);process.exit(ok===n?0:1);
