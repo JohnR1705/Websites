@@ -128,5 +128,20 @@
   },
   "valores_de_ejemplo_no_son_datos": {
     "nota": "Valores precargados o de ejemplo editables por el usuario: 20 % y 80 % de carga (inicio/fin) y los ejemplos 60 kWh, 16 kWh/100 km, 6 l/100 km, 12.000 km, 20 % de impuestos y 10 % de pérdidas. No son datos oficiales."
-  }
+  },
+  "modelos_idae": {
+    "archivo": "modelos-idae.json",
+    "fuente": "https://coches.idae.es/base-datos/marca-y-modelo",
+    "organismo": "IDAE (Instituto para la Diversificación y Ahorro de la Energía), base de datos de consumo de carburantes y emisiones de CO2 de turismos",
+    "filtro": "Motorización: Eléctricos puros; categoría M1 (turismos)",
+    "campos": "consumo eléctrico homologado (kWh/100 km), capacidad de la batería (kWh) y autonomía eléctrica (km) por versión",
+    "versiones": 2697,
+    "marcas": 66,
+    "metodo": "Petición al listado de la base de datos (https://coches.idae.es/ajax, campo=listado, ciclo=elec) con motorización 'Eléctricos puros'; se conservan las filas de categoría M1 y se agrupan por marca.",
+    "depuracion": "Se excluyen las filas sin consumo, batería o autonomía, y las 13 cuyos tres valores no cuadran entre sí (capacidad ÷ consumo × 100 fuera del 55-160 % de la autonomía declarada), señal de un error de la fila, por ejemplo una batería en Ah en lugar de kWh.",
+    "nota_bateria": "El IDAE publica la «capacidad de la batería» sin indicar si es bruta o útil; en muchos modelos es la bruta, algo mayor que la útil.",
+    "fecha_consulta": "2026-12-17",
+    "verificado": true
+  },
+  "fecha_consulta_modelos": "2026-12-17"
 }
