@@ -1,0 +1,343 @@
+{
+  "slug": "tipos-seguro-coche",
+  "pais": "es",
+  "tema": "Tipos de seguro de coche: terceros, terceros ampliado y todo riesgo (issue #10)",
+  "fecha_consulta": "2026-12-17",
+  "normas": {
+    "texto_refundido": {
+      "titulo": "Real Decreto Legislativo 8/2004, de 29 de octubre, texto refundido de la Ley sobre responsabilidad civil y seguro en la circulación de vehículos a motor",
+      "id_boe": "BOE-A-2004-18911",
+      "url_consolidada": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-18911",
+      "url_api": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto",
+      "estatus": "vigente, no derogado (metadatos API, actualización 18-02-2026)"
+    },
+    "modificacion": {
+      "titulo": "Ley 5/2025, de 24 de julio (BOE 25-07-2025)",
+      "id_boe": "BOE-A-2025-15424",
+      "url": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2025-15424",
+      "efecto": "Redacción vigente desde 26-07-2025 de arts. 1, 1 bis, 2, 4, 6, 7, 10, 11, 25, 27 y 30."
+    },
+    "reglamento": {
+      "titulo": "Real Decreto 1507/2008, Reglamento del seguro obligatorio de RC en la circulación de vehículos a motor",
+      "id_boe": "BOE-A-2008-14915",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-14915"
+    }
+  },
+  "investigacion": {
+    "herramienta": "BOE (API datos abiertos) + Gemini con búsqueda (solo para localizar fuentes; no es fuente)",
+    "modelo": "gemini-3.5-flash-lite",
+    "consultas": 1,
+    "nota": "Gemini devolvió 601-3.005 EUR (coincide con el BOE) y, además, tramos de 800/1.500 EUR atribuidos a la DGT con una URL que da 404: descartado, no figura en la página. Cada cifra publicada sale del BOE leído directamente."
+  },
+  "datos": [
+    {
+      "id": "limite_personas",
+      "descripcion": "Límite de cobertura del seguro obligatorio por siniestro en daños a las personas",
+      "valor": 70000000,
+      "unidad": "EUR por siniestro",
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto (art. 4.2.a)",
+      "cita_literal": "en los daños a las personas, 70 millones de euros por siniestro, cualquiera que sea el número de víctimas",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true,
+      "nota": "Versión vigente desde 26-07-2025 (Ley 5/2025). Tras 'importes mínimos' de la Directiva 2009/103/CE; la ley fija el importe de cobertura, no solo el mínimo."
+    },
+    {
+      "id": "limite_bienes",
+      "descripcion": "Límite de cobertura del seguro obligatorio por siniestro en daños en los bienes",
+      "valor": 15000000,
+      "unidad": "EUR por siniestro",
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto (art. 4.2.b)",
+      "cita_literal": "en los daños en los bienes, 15 millones de euros por siniestro",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true
+    },
+    {
+      "id": "limite_personas_mercancia",
+      "descripcion": "Límite mínimo para vehículos durante fabricación y transporte como mercancía (daños personales)",
+      "valor": 6450000,
+      "unidad": "EUR por siniestro",
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto (art. 2.8.c.i)",
+      "cita_literal": "en los daños a las personas, 6.450.000 euros por siniestro, cualquiera que sea el número de víctimas",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true,
+      "nota": "Caso marginal; no usar en el cuerpo principal."
+    },
+    {
+      "id": "limite_bienes_mercancia",
+      "descripcion": "Límite mínimo para vehículos durante fabricación y transporte como mercancía (daños en bienes)",
+      "valor": 1300000,
+      "unidad": "EUR por siniestro",
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto (art. 2.8.c.ii)",
+      "cita_literal": "en los daños a los bienes, 1.300.000 euros por siniestro",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true,
+      "nota": "Caso marginal."
+    },
+    {
+      "id": "exceso_sobre_limite",
+      "descripcion": "Qué pasa si la indemnización supera el límite",
+      "valor": {
+        "resumen": "El seguro obligatorio paga hasta el límite; el resto queda a cargo del seguro voluntario o del responsable del siniestro."
+      },
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto (art. 4.3)",
+      "cita_literal": "Si la cuantía de las indemnizaciones resultase superior al importe de la cobertura del seguro obligatorio, se satisfará, con cargo a éste, dicho importe máximo, y el resto hasta el montante total de la indemnización quedará a cargo del seguro voluntario o del responsable del siniestro, según proceda.",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true
+    },
+    {
+      "id": "obligacion_asegurar",
+      "descripcion": "Obligación de asegurar",
+      "valor": {
+        "resumen": "Todo propietario de vehículos a motor con estacionamiento habitual en España debe suscribir y mantener en vigor un seguro por cada vehículo, que cubra la responsabilidad civil (art. 1) hasta los límites del aseguramiento obligatorio."
+      },
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto (art. 2.1)",
+      "cita_literal": "Todo propietario de vehículos a motor que tenga su estacionamiento habitual en España estará obligado a suscribir y mantener en vigor un contrato de seguro por cada vehículo de que sea titular, que cubra hasta la cuantía de los límites del aseguramiento obligatorio, la responsabilidad civil a que se refiere el artículo 1.",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true
+    },
+    {
+      "id": "excepcion_baja",
+      "descripcion": "Vehículos exceptuados de asegurar",
+      "valor": {
+        "resumen": "Vehículos que requieren autorización para circular pero no se usan como transporte y están dados de baja temporal o definitiva en el registro de la DGT; remolques hasta 750 kg de masa máxima autorizada; vehículos durante fabricación y transporte como mercancía."
+      },
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto (art. 2.8)",
+      "cita_literal": "Se exceptúan de la obligación de aseguramiento: a) Los vehículos que requieran autorización administrativa para circular pero que no se usen como medio de transporte, y que hayan sido dados de baja de forma temporal o definitiva del registro de vehículos de la Dirección General de Tráfico. b) Los remolques y semirremolques que no excedan de 750 kilogramos de masa máxima autorizada.",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true
+    },
+    {
+      "id": "cobertura_obligatoria",
+      "descripcion": "Qué cubre el seguro obligatorio",
+      "valor": {
+        "resumen": "La responsabilidad civil del conductor por los daños causados a las personas y en los bienes de terceros en hechos de la circulación; el asegurador paga al perjudicado, que tiene acción directa contra él (prescribe al año)."
+      },
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto (arts. 1, 2.1 y 7.1)",
+      "cita_literal": "El asegurador, dentro del ámbito del aseguramiento obligatorio y con cargo al seguro de suscripción obligatoria, habrá de satisfacer al perjudicado el importe de los daños sufridos en su persona y en sus bienes... El perjudicado o sus herederos tendrán acción directa para exigir al asegurador la satisfacción de los referidos daños, que prescribirá por el transcurso de un año.",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true
+    },
+    {
+      "id": "exclusion_conductor",
+      "descripcion": "Exclusión: lesiones o fallecimiento del conductor causante",
+      "valor": {
+        "resumen": "El seguro obligatorio no cubre los daños por lesiones o muerte del conductor del vehículo causante del accidente."
+      },
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto (art. 5.1)",
+      "cita_literal": "La cobertura del seguro de suscripción obligatoria no alcanzará a los daños y perjuicios ocasionados por las lesiones o fallecimiento del conductor del vehículo causante del accidente.",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true
+    },
+    {
+      "id": "exclusion_bienes_propios",
+      "descripcion": "Exclusión: daños en bienes propios",
+      "valor": {
+        "resumen": "No cubre los daños materiales del propio vehículo asegurado, de las cosas transportadas ni de los bienes del tomador, asegurado, propietario o conductor, ni de su cónyuge o parientes hasta tercer grado."
+      },
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto (art. 5.2)",
+      "cita_literal": "La cobertura del seguro de suscripción obligatoria tampoco alcanzará a los daños en los bienes sufridos por el vehículo asegurado, por las cosas en él transportadas ni por los bienes de los que resulten titulares el tomador, el asegurado, el propietario o el conductor, así como los del cónyuge o los parientes hasta el tercer grado de consanguinidad o afinidad de los anteriores.",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true
+    },
+    {
+      "id": "exclusion_robo",
+      "descripcion": "Exclusión: daños con vehículo robado",
+      "valor": {
+        "resumen": "Quedan excluidos de la cobertura quienes sufran daños por la circulación de un vehículo robado; en ese caso interviene el Consorcio (art. 11.1.c)."
+      },
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto (art. 5.3)",
+      "cita_literal": "Quedan también excluidos de la cobertura de los daños personales y materiales por el seguro de suscripción obligatoria quienes sufrieran daños con motivo de la circulación del vehículo causante, si hubiera sido robado.",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true
+    },
+    {
+      "id": "inoponibilidad",
+      "descripcion": "Exclusiones que el asegurador no puede oponer al perjudicado",
+      "valor": {
+        "resumen": "El asegurador no puede oponer al perjudicado otras exclusiones distintas de las del art. 5 (p. ej., conductor sin permiso, falta de ITV, uso ilegítimo del vehículo) ni franquicias. Puede repetir después contra el tomador o asegurado."
+      },
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto (arts. 6 y 10)",
+      "cita_literal": "El asegurador no podrá oponer frente al perjudicado ninguna otra exclusión de la cobertura, pactada o no, distinta de las recogidas en el artículo anterior... El asegurador no podrá oponer frente al perjudicado la existencia de franquicias.",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true
+    },
+    {
+      "id": "repeticion",
+      "descripcion": "Repetición del asegurador contra el conductor o asegurado",
+      "valor": {
+        "resumen": "Tras pagar, el asegurador (o el Consorcio) puede repetir contra el conductor, propietario o asegurado si el daño fue doloso o con conducción bajo alcohol, drogas, estupefacientes o sustancias psicotrópicas; también contra el tomador por las causas de la Ley 50/1980 y, según contrato, si conducía quien carecía de permiso. Prescribe al año."
+      },
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto (art. 10)",
+      "cita_literal": "podrá repetir: a) Contra el conductor, el propietario del vehículo causante y el asegurado, si el daño causado fuera debido a la conducta dolosa de cualquiera de ellos o a la conducción bajo la influencia de bebidas alcohólicas o de drogas tóxicas, estupefacientes o sustancias psicotrópicas.",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true
+    },
+    {
+      "id": "ambito_territorial",
+      "descripcion": "Ámbito territorial del seguro obligatorio",
+      "valor": {
+        "resumen": "Todo el territorio del Espacio Económico Europeo y de los Estados adheridos al Acuerdo entre oficinas nacionales de seguros, con una sola prima."
+      },
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto (art. 4.1)",
+      "cita_literal": "mediante el pago de una sola prima, en todo el territorio del Espacio Económico Europeo y de los Estados adheridos al Acuerdo entre las oficinas nacionales de seguros de los Estados miembros del Espacio Económico Europeo y de otros Estados asociados.",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true
+    },
+    {
+      "id": "coberturas_voluntarias",
+      "descripcion": "Coberturas voluntarias en la póliza",
+      "valor": {
+        "resumen": "La póliza del seguro obligatorio puede incluir, con carácter potestativo, las coberturas que libremente pacten tomador y aseguradora. La ley no define terceros ampliado ni todo riesgo."
+      },
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto (art. 2.5)",
+      "cita_literal": "la póliza en que se formalice el contrato de seguro de responsabilidad civil de suscripción obligatoria podrá incluir, con carácter potestativo, las coberturas que libremente se pacten entre el tomador y la entidad aseguradora con arreglo a la legislación vigente.",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true
+    },
+    {
+      "id": "consorcio_funciones",
+      "descripcion": "Funciones del Consorcio de Compensación de Seguros en el seguro de automóviles",
+      "valor": {
+        "resumen": "Indemniza, hasta el límite del seguro obligatorio, a perjudicados cuando el vehículo causante es desconocido (daños personales; bienes si hay daños personales significativos, con franquicia reglamentaria no superior a 500 EUR), no está asegurado, es robado, o la aseguradora es insolvente, entre otros supuestos. Fomenta el aseguramiento obligatorio. Tiene derecho de repetición contra el propietario y responsable de un vehículo no asegurado."
+      },
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto (art. 11)",
+      "cita_literal": "Corresponde al Consorcio de Compensación de Seguros, dentro del ámbito territorial y hasta el límite cuantitativo del aseguramiento obligatorio: a) Indemnizar a quienes hubieran sufrido daños en sus personas, por siniestros ocurridos en España, en aquellos casos en que el vehículo a motor causante sea desconocido... Corresponde al Consorcio de Compensación de Seguros el fomento del aseguramiento de suscripción obligatoria de los vehículos a motor.",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true
+    },
+    {
+      "id": "danos_personales_significativos",
+      "descripcion": "Definición de daños personales significativos (vehículo desconocido)",
+      "valor": {
+        "resumen": "Muerte, incapacidad permanente o incapacidad temporal que requiera al menos una estancia hospitalaria superior a tres días."
+      },
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto (art. 11.1.a)",
+      "cita_literal": "Se considerarán daños personales significativos la muerte, la incapacidad permanente o la incapacidad temporal que requiera, al menos, una estancia hospitalaria superior a tres días.",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true
+    },
+    {
+      "id": "fiva",
+      "descripcion": "Qué es el FIVA",
+      "valor": {
+        "resumen": "Fichero Informativo de Vehículos Asegurados, de carácter público, gestionado por el Consorcio de Compensación de Seguros; las aseguradoras comunican a diario los vehículos asegurados. Sirve para informar a implicados en accidentes y controlar la obligación de asegurar; los agentes de la autoridad constatan la vigencia del seguro consultándolo. Presunción de veracidad salvo prueba en contrario."
+      },
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2008-14915/texto (RD 1507/2008, arts. 23 y anexo) y https://www.consorseguros.es/ambitos-de-actividad/seguros-de-automoviles/fiva",
+      "cita_literal": "El Consorcio tiene encomendada ... la gestión del Fichero Informativo de Vehículos Asegurados (FIVA), con una doble finalidad: suministrar la información necesaria para que las personas implicadas en un accidente ... puedan averiguar ... la entidad aseguradora ... Facilitar el control de la obligación que tiene todo propietario de vehículo a motor con estacionamiento habitual en España de suscribir y mantener en vigor un contrato de seguro.",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true
+    },
+    {
+      "id": "acreditacion_seguro",
+      "descripcion": "Acreditación de la vigencia del seguro",
+      "valor": {
+        "resumen": "Todo vehículo debe llevar documentación acreditativa del seguro; los agentes lo constatan consultando el FIVA y, en su defecto, con el justificante de pago de la prima en curso."
+      },
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2008-14915/texto (RD 1507/2008, art. 14)",
+      "cita_literal": "La vigencia del seguro obligatorio se constatará por los agentes de la autoridad mediante la consulta al Fichero Informativo de Vehículos Asegurados. En su defecto, quedará acreditada la vigencia del seguro mediante el justificante de pago de la prima del periodo de seguro en curso.",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true
+    },
+    {
+      "id": "sancion_multa",
+      "descripcion": "Multa por incumplir la obligación de asegurarse",
+      "valor": {
+        "minimo": 601,
+        "maximo": 3005,
+        "resumen": "Multa de 601 a 3.005 euros, graduada según si el vehículo circulaba o no, su categoría, servicio, gravedad del perjuicio, duración de la falta de seguro y reiteración."
+      },
+      "unidad": "EUR",
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto (art. 3.1.c)",
+      "cita_literal": "Una sanción pecuniaria de 601 a 3.005 euros de multa, graduada según que el vehículo circulase o no, su categoría, el servicio que preste, la gravedad del perjuicio causado, en su caso, la duración de la falta de aseguramiento y la reiteración de la misma infracción.",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true,
+      "nota": "Cifra legal del art. 3.1.c leída en el BOE. No se usan tramos de la DGT: no se encontró fuente oficial para ellos."
+    },
+    {
+      "id": "sancion_deposito",
+      "descripcion": "Depósito o precinto del vehículo sin seguro",
+      "valor": {
+        "primera_vez_meses": 1,
+        "reincidencia_meses": 3,
+        "quebrantamiento_anios": 1,
+        "resumen": "Prohibición de circular y depósito o precinto cautelar de 1 mes (3 meses en reincidencia; 1 año si se quebranta el depósito), con gastos a cargo del propietario; para levantarlo hay que demostrar que se dispone de seguro."
+      },
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto (art. 3.1.a-b)",
+      "cita_literal": "Se acordará cautelarmente el depósito o precinto público o domiciliario del vehículo por el tiempo de un mes, que en caso de reincidencia será de tres meses y en el supuesto de quebrantamiento del depósito o precinto será de un año, y deberá demostrarse, para levantar dicho depósito o precinto, que se dispone del seguro correspondiente.",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true
+    },
+    {
+      "id": "responsabilidad_propietario_sin_seguro",
+      "descripcion": "Responsabilidad del propietario de vehículo sin seguro",
+      "valor": {
+        "resumen": "El propietario no conductor de un vehículo sin seguro obligatorio responde civilmente con el conductor de los daños causados, salvo que pruebe que el vehículo le fue sustraído."
+      },
+      "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2004-18911/texto (art. 1.3)",
+      "cita_literal": "El propietario no conductor de un vehículo sin el seguro de suscripción obligatoria responderá civilmente con el conductor del mismo de los daños a las personas y en los bienes ocasionados por éste, salvo que pruebe que el vehículo le hubiera sido sustraído.",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true
+    },
+    {
+      "id": "baremo_actualizacion_2026",
+      "descripcion": "Actualización 2026 de las cuantías del baremo de daños personales",
+      "valor": {
+        "resumen": "Resolución de 3 de febrero de 2026 de la DGSFP (BOE-A-2026-3803): cuantías indemnizatorias vigentes en 2026, actualizadas un 2,9 %."
+      },
+      "unidad": "%",
+      "fuente": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-3803 (Resolución de 3-2-2026 de la DGSFP, BOE 18-02-2026)",
+      "cita_literal": "el índice general de precios al consumo correspondiente al año 2025 ... asciende al 2,9 por ciento",
+      "fecha_consulta": "2026-12-17",
+      "verificado": true,
+      "nota": "Resolución leída completa en el BOE; confirma la actualización del 2,9 %. La página no usa cuantías concretas del baremo."
+    }
+  ],
+  "datos_descriptivos_no_verificados": [
+    {
+      "id": "terceros_basico",
+      "descripcion": "Seguro a terceros básico: solo el seguro obligatorio (responsabilidad civil)",
+      "valor": "Coincide con el contenido del seguro obligatorio descrito arriba (arts. 1-7 RDLeg 8/2004).",
+      "tipo": "descriptivo",
+      "fuente": null,
+      "fecha_consulta": "2026-12-17",
+      "verificado": false,
+      "nota": "La parte obligatoria sí está regulada y verificada; el nombre comercial 'terceros básico' no es un término legal."
+    },
+    {
+      "id": "terceros_ampliado",
+      "descripcion": "Terceros ampliado: típicamente añade lunas, robo, incendio, asistencia en viaje, defensa jurídica, etc.",
+      "valor": "Contenido libremente pactado por aseguradora y tomador.",
+      "tipo": "descriptivo",
+      "fuente": null,
+      "fecha_consulta": "2026-12-17",
+      "verificado": false,
+      "nota": "No regulado por ley (solo consta que la póliza puede incluir coberturas potestativas, art. 2.5). El detalle varía por aseguradora y no debe presentarse como definición oficial."
+    },
+    {
+      "id": "todo_riesgo_con_franquicia",
+      "descripcion": "Todo riesgo (con o sin franquicia): típicamente añade daños propios del vehículo asegurado aunque el culpable sea el conductor",
+      "valor": "Contenido libremente pactado.",
+      "tipo": "descriptivo",
+      "fuente": null,
+      "fecha_consulta": "2026-12-17",
+      "verificado": false,
+      "nota": "No regulado por ley. Denominaciones comerciales; 'todo riesgo' no cubre literalmente todo. Redactar con cautela y remitir a revisar las condiciones de la póliza."
+    },
+    {
+      "id": "primas",
+      "descripcion": "Primas medias de cada tipo de seguro",
+      "valor": null,
+      "tipo": "excluido",
+      "fuente": null,
+      "fecha_consulta": "2026-12-17",
+      "verificado": false,
+      "nota": "No se incluye ninguna prima como cifra oficial: no hay tarifa oficial; dependen de aseguradora, perfil y vehículo."
+    }
+  ],
+  "dudas": [
+    "La web del Consorcio (FIVA) se leyó, pero la sección 'Seguros de Automóviles' de consorseguros.es no tiene una fecha de actualización visible.",
+    "Las descripciones de terceros ampliado y todo riesgo son descriptivas (sin norma): no marcarlas como oficiales en la página.",
+    "Los importes de 70 M EUR y 15 M EUR son los límites de cobertura vigentes en la redacción dada por la Ley 5/2025; el mínimo europeo (Directiva 2009/103/CE, acto delegado) no se verificó aparte.",
+    "La multa se cita solo con el rango legal del BOE (601-3.005 EUR); la graduación exacta la fija la autoridad sancionadora."
+  ]
+}
