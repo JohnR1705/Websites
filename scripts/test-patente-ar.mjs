@@ -1,0 +1,16 @@
+import fs from 'fs';
+const s=fs.readFileSync(new URL('../ar/calculadora-patente-buenos-aires/index.html',import.meta.url),'utf8');
+const js=s.match(/var ESC=[\s\S]*?\nfunction pintar/)[0].replace('function pintar','');
+const calc=new Function(js+';return calc;')();
+let ok=0,n=0;const t=(d,c)=>{n++;if(c){ok++;console.log('OK',n,d)}else console.log('FALLA',n,d)};
+t('20M -> 272.000',calc(20e6,0,10).imp===272000);
+t('20M bonif 10% -> 244.800',calc(20e6,10,10).neto===244800);
+t('10M -> 100.000 (1%)',calc(10e6,0,1).imp===100000);
+t('límite 14,1M -> 141.000',calc(14100000,0,1).imp===141000);
+t('18,7M -> 233.000',calc(18700000,0,1).imp===233000);
+t('26,1M -> 455.000',calc(26100000,0,1).imp===455000);
+t('53,9M -> 1.567.000',calc(53900000,0,1).imp===1567000);
+t('60M -> 1.567.000+4,5%*6,1M = 1.841.500',calc(60e6,0,1).imp===1841500);
+t('valuación 0 -> null',calc(0,0,1)===null);
+t('bonificación 120 -> null',calc(1e6,120,1)===null);
+console.log(ok+'/'+n+' casos correctos');process.exit(ok===n?0:1);
