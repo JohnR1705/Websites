@@ -1,0 +1,16 @@
+{
+  "pais": "co", "slug": "calculadora-impuesto-vehicular", "issue": 13, "fecha_consulta": "2026-12-17", "vigencia": "2026",
+  "investigacion": {"herramienta": "Gemini con búsqueda de Google (pistas) + lectura directa de fuentes", "nota": "Gemini no es fuente: cada dato se confirmó en la URL indicada, salvo el decreto (ver rangos)."},
+  "rangos_2026": {"hasta_57349000": 0.015, "hasta_129032000": 0.025, "mas_de_129032000": 0.035,
+    "fuente": "https://incp.org.co/publicaciones/infoincp-publicaciones/impuestos/2026/01/rangos-de-avaluo-comercial-del-impuesto-de-vehiculos-2026/",
+    "verificado": false, "tipo": "legal",
+    "nota": "Decreto 1457 de 2025 (MinHacienda) no pudo leerse en sitio oficial desde el sistema; valor tomado del INCP, que lo cita. La página lo muestra como 'fuente secundaria' y pide confirmarlo. Vale solo para 2026."},
+  "base_gravable_2026": {"fuente": "https://mintransporte.gov.co/publicaciones/12234/base-gravable-2026/", "resolucion": "20253040048935", "verificado": true},
+  "tope_electricos": {"valor": 0.01, "fuente": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1964_2019.html", "norma": "Ley 1964 de 2019, art. 3", "verificado": true},
+  "recargo_region_metropolitana": {"valor_puntos": 0.2, "fuente": "http://www.secretariasenado.gov.co/senado/basedoc/ley_2199_2022.html", "norma": "Ley 2199 de 2022, art. 33 lit. i", "verificado": true, "usado_en_calculo": false, "motivo": "No hay fuente oficial sobre si ya se cobra; se informa pero no se suma."},
+  "descuentos_2026": {
+    "bogota": {"porcentaje": 0.10, "hasta": "2026-05-15", "fuente": "https://bogota.gov.co/mi-ciudad/hacienda/impuesto-de-vehiculos-en-bogota-con-descuento-hasta-15-de-mayo-2026", "verificado": true},
+    "antioquia": {"combustion_y_motos_mas_125cc": 0.10, "hibridos": 0.15, "electricos": 0.20, "hasta": "2026-04-30", "fuente": "https://www.antioquia.gov.co/index.php/noticias-secretaria-de-hacienda/impuesto-vehicular-en-antioquia-tendra-descuentos-por-pronto-pago-para-la-vigencia-2026", "verificado": true}
+  },
+  "eliminado": ["descuentos de Cundinamarca y Valle del Cauca (sin fuente oficial leída)", "base y rangos 2027 (no publicados en fuente leída)"]
+}
