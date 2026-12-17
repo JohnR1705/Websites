@@ -1,0 +1,17 @@
+import fs from 'fs';
+const s=fs.readFileSync(new URL('../es/calculadora-precio-itv/index.html',import.meta.url),'utf8');
+const js=s.match(/function r2[\s\S]*?\nfunction pintar/)[0].replace('function pintar','');
+const calc=new Function('Intl',js+';return calc;')(Intl);
+let ok=0,n=0;const t=(d,c)=>{n++;if(c){ok++;console.log('OK',n,d)}else console.log('FALLA',n,d)};
+t('CyL gasolina base 38,84',calc('cyl','gasolina').base===38.84);
+t('CyL gasolina IVA 8,16',calc('cyl','gasolina').iva===8.16);
+t('CyL gasolina total 51,18',calc('cyl','gasolina').total===51.18);
+t('CyL diésel base 46,55',calc('cyl','diesel').base===46.55);
+t('CyL diésel total 60,51',calc('cyl','diesel').total===60.51);
+t('CyL eléctrico sin cifra',calc('cyl','electrico').sinCifra===true);
+t('Melilla total 34,40',calc('mel','gasolina').total===34.4);
+t('Melilla sin tasa 30,22',calc('mel','diesel').sinTasa===30.22);
+t('PV gasolina 58,00',calc('pv','gasolina').sinTasa===58);
+t('PV diésel 60,57',calc('pv','diesel').sinTasa===60.57);
+t('PV eléctrico 55,68',calc('pv','electrico').sinTasa===55.68);
+console.log(ok+'/'+n+' casos correctos');process.exit(ok===n?0:1);
