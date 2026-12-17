@@ -1,0 +1,18 @@
+import fs from 'fs';
+const s=fs.readFileSync(new URL('../co/calculadora-impuesto-vehicular/index.html',import.meta.url),'utf8');
+const js=s.match(/<script>\n\(function\(\)\{[\s\S]*?<\/script>/)[0];
+const fn=js.match(/var R1=[\s\S]*?\nfunction pintar/)[0].replace('function pintar','');
+const calc=new Function(fn+';return calc;')();
+let ok=0,n=0;const t=(d,c)=>{n++;if(c){ok++;console.log('OK',n,d)}else console.log('FALLA',n,d)};
+t('45M comb 1,5% = 675.000',calc(45e6,'comb','').imp===675000);
+t('límite 57.349.000 sigue en 1,5%',calc(57349000,'comb','').tarifa===0.015);
+t('57.349.001 pasa a 2,5%',calc(57349001,'comb','').tarifa===0.025);
+t('80M = 2.000.000',calc(80e6,'comb','').imp===2e6);
+t('129.032.000 en 2,5%',calc(129032000,'comb','').tarifa===0.025);
+t('150M 3,5% = 5.250.000',calc(150e6,'comb','').imp===5250000);
+t('Bogotá 10%: 607.500',calc(45e6,'comb','bog').neto===607500);
+t('Antioquia eléctrico 20%',calc(100e6,'ev','ant').dto===Math.round(1e6*0.2));
+t('eléctrico tope 1%',calc(150e6,'ev','').tarifa===0.01);
+t('Antioquia híbrido 15%',calc(45e6,'hib','ant').dto===Math.round(675000*0.15));
+t('avalúo inválido -> null',calc(0,'comb','')===null&&calc(NaN,'comb','')===null);
+console.log(ok+'/'+n+' casos correctos');process.exit(ok===n?0:1);
