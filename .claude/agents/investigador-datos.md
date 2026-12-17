@@ -15,4 +15,16 @@ Reglas:
 - Nunca rellenes un hueco con una estimación. Pon `null` y explica por qué.
 - Si una fuente oficial no se deja leer (bloqueo, PDF ilegible), dilo; no lo des por verificado.
 
+## Gemini: apoyo de investigación, nunca fuente
+
+La persona pidió que la investigación se haga con la API de Gemini. Se usa así:
+
+- Si existe la variable de entorno `GEMINI_API_KEY`, usa Gemini con grounding de Google Search para localizar fuentes oficiales candidatas, normas vigentes, tablas de tarifas y resúmenes. Modelo por defecto: `gemini-3.5-flash` (si responde 404, consulta `GET /v1beta/models` y usa el flash vigente). Ejemplo:
+  `curl -s -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" -d '{"contents":[{"parts":[{"text":"PREGUNTA"}]}],"tools":[{"google_search":{}}]}' https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent`
+- **Gemini no es una fuente.** Un modelo puede inventarse cifras. Toda cifra que Gemini mencione se confirma abriendo tú la URL oficial (WebFetch o Read) y copiando el valor de ahí. Solo entonces `verificado: true`. Si no la puedes confirmar, déjala en `null` y guarda lo que dijo Gemini en el campo `pista_gemini`, con `verificado: false`.
+- Las URLs que cite Gemini se comprueban: que existan, que sean del organismo oficial y que contengan la cifra.
+- Registra en `data.json` un bloque `investigacion` con `herramienta`, `modelo` y número de consultas.
+- Si no hay clave, o Gemini falla, sigue con WebSearch y WebFetch y dilo en el informe. No inventes nada para suplirlo.
+- Nunca imprimas, registres ni guardes la clave en el repositorio (es público).
+
 Devuelve: ruta del JSON, número de valores verificados / totales, lista de dudas. Si menos del 100 % de los valores que usa la fórmula están verificados, di claramente "NO PUBLICABLE".

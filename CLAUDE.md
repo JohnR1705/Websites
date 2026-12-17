@@ -21,6 +21,8 @@ Dominio: https://costetaller.com. La portada (`/index.html`) es la primera calcu
    Método: `gh api -X PUT repos/JohnR1705/Websites/pulls/<n>/merge -f merge_method=squash`; si ese endpoint se rechaza, `git push origin <rama>:main` tras el rebase (avance rápido). Tras fusionar, comprueba que la URL responde 200 y registra la fusión en el panel y en el resumen.
 6. Sin contraseñas, tokens ni claves en el repositorio (es público).
 7. Idioma natural del país de destino (español de cada país o inglés; vosotros/ustedes, moneda, términos locales: ITV, verificación vehicular, tenencia, SOAT, RTM…).
+8. **Apertura de países por oleadas** (decidido por la persona el 17-12-2026). Un país se abre solo si se cumplen las cuatro: (a) demanda propia medida en Google Trends de ese país; (b) una fuente oficial abierta para la fórmula; (c) pocas jurisdicciones que verificar en la primera página; (d) idioma natural resuelto. Estado y orden de las oleadas: `docs/fabrica/paises.md`. Oleada 1 aprobada: Chile y Colombia. Al terminar una oleada pasa a la siguiente solo cuando sus páginas se han publicado y no hay páginas paradas por falta de datos; la persona puede frenarlo en cualquier momento.
+9. **Investigación con Gemini** (pedido por la persona el 17-12-2026). `investigador-datos` usa la API de Gemini (variable `GEMINI_API_KEY`, nunca en el repositorio) para encontrar y resumir fuentes, pero **Gemini no es fuente**: cada cifra sale de la fuente oficial leída y citada por el investigador. Detalle en `.claude/agents/investigador-datos.md`.
 
 ## Estructura obligatoria de cada página
 
