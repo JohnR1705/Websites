@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Loan Calculator: Payment, Interest, Extra Payments</title>
+<meta name="description" content="Free car loan calculator: monthly payment, total interest and amortization with sales tax, trade-in, 36 to 84 month terms and extra monthly payments.">
+<link rel="canonical" href="https://costetaller.com/us/car-loan-calculator/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="costetaller.com">
+<meta property="og:title" content="Car Loan Calculator: Payment, Interest, Extra Payments">
+<meta property="og:description" content="Car payment calculator with total interest, amortization table, term comparison and the effect of paying extra each month.">
+<meta property="og:url" content="https://costetaller.com/us/car-loan-calculator/">
+<meta property="og:image" content="https://costetaller.com/og-imagen.png">
+<meta property="og:image:alt" content="CifraTaller, calculadoras del coche">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1318">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Car loan calculator","url":"https://costetaller.com/us/car-loan-calculator/","description":"Free car loan calculator: monthly payment, total interest and amortization with sales tax, trade-in, 36 to 84 month terms and extra monthly payments.","inLanguage":"en-US","applicationCategory":"FinanceApplication","operatingSystem":"Web","dateModified":"2026-12-18","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"CifraTaller","url":"https://costetaller.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate a car loan payment?","acceptedAnswer":{"@type":"Answer","text":"Divide the APR by 12 to get the monthly rate r, then use M = P x r / (1 - (1 + r)^-n), where P is the amount financed and n the number of months. This calculator does it for you and also adds sales tax, fees, down payment and trade-in to find P."}},{"@type":"Question","name":"What APR should I enter in a car loan calculator?","acceptedAnswer":{"@type":"Answer","text":"Use the APR on your lender's written offer. If you have none yet, the Federal Reserve G.19 release shows an average of 7.54% for new-car loans at commercial banks over 60 months in Q3 2026. That is an orientative average, not the rate you will get."}},{"@type":"Question","name":"Is a longer car loan cheaper?","acceptedAnswer":{"@type":"Answer","text":"It lowers the monthly payment but raises the total cost. The FTC says the longer the loan, the more expensive the deal will be overall. On a $30,000 loan at 7.54%, interest is about $3,615 over 36 months and about $8,702 over 84 months."}},{"@type":"Question","name":"How do extra payments change a car loan?","acceptedAnswer":{"@type":"Answer","text":"Extra money goes to principal after the month's interest, so later interest is charged on a smaller balance. The loan ends sooner and total interest falls. Ask your lender to apply extra payments to principal and confirm there is no prepayment penalty."}},{"@type":"Question","name":"What is negative equity on a car loan?","acceptedAnswer":{"@type":"Answer","text":"It means you owe more than the car is worth. The FTC warns that this can happen with long loan terms and that, if you trade the car in, negative equity may increase the amount you borrow on the new deal. A larger down payment and a shorter term reduce the risk."}},{"@type":"Question","name":"What is the difference between APR and interest rate?","acceptedAnswer":{"@type":"Answer","text":"Under Regulation Z the APR is the cost of credit expressed as a yearly rate, computed as the periodic rate times the number of periods in a year. A disclosed APR is accepted if it is within 1/8 of a percentage point of the true figure, so your contract payment can differ slightly from any calculator."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://costetaller.com/","name":"Maintenance cost calculator"}},{"@type":"ListItem","position":2,"item":{"@id":null,"name":"United States"}},{"@type":"ListItem","position":3,"item":{"@id":"https://costetaller.com/us/car-loan-calculator/","name":"Car loan calculator"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&display=swap">
+<style>
+:root{--bg:#0e1318;--pan:#171e26;--pan2:#1e2731;--line:#2e3a48;--tx:#eaf0f6;--mut:#aab6c3;--led:#4fd8ff;--amb:#ffb020;--red:#ff7a6b;--ok:#6fe0a0;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background-color:var(--bg);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 3px,transparent 3px 6px),repeating-linear-gradient(-45deg,rgba(255,255,255,.025) 0 3px,transparent 3px 6px)}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 40px}
+.hero{padding:16px 0 2px}
+.crumb{font-size:.86rem;color:var(--mut);margin:0}
+.kicker{font:600 12.5px "Chakra Petch",system-ui,sans-serif;color:var(--amb);margin:10px 0 0;letter-spacing:.09em;text-transform:uppercase}
+h1,h2{font-family:"Chakra Petch",system-ui,sans-serif;font-weight:700;line-height:1.15;color:var(--tx);margin:0}
+h1{font-size:clamp(1.7rem,7vw,2.6rem);margin:6px 0 8px}
+h2{font-size:1.4rem;margin:0 0 10px}
+h3{font-size:1.05rem;margin:18px 0 4px;color:var(--led)}
+p{margin:0 0 10px}
+.lead{max-width:68ch}
+.fecha{font-size:.86rem;color:var(--mut)}
+a{color:#7fd6ff}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--led);outline-offset:2px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:16px}
+.card.calc{border-top:3px solid var(--led)}
+.tag{display:inline-block;font:600 11.5px "Chakra Petch",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border:2px solid var(--amb);color:var(--amb);border-radius:4px;vertical-align:middle}
+.tag.of{border-color:var(--ok);color:var(--ok)}
+.tag.no{border-color:var(--mut);color:var(--mut)}
+.apr-note{background:rgba(255,176,32,.1);border:1px dashed var(--amb);border-radius:8px;padding:8px 10px;font-size:.9rem;margin:0 0 12px}
+.form{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.form .full{grid-column:1/-1}
+@media(min-width:700px){.form{grid-template-columns:repeat(3,minmax(0,1fr))}}
+label,.lg{display:block;font-weight:600;font-size:.95rem;margin-bottom:3px}
+input[type=text],select{width:100%;min-height:44px;padding:8px 10px;font:inherit;color:var(--tx);background:#0b1015;border:2px solid var(--line);border-radius:8px}
+input[type=text]:focus,select:focus{border-color:var(--led)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--led)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}
+.chk input{width:22px;height:22px;accent-color:var(--led)}
+.terms{display:flex;flex-wrap:wrap;gap:8px}
+.terms label{position:relative;margin:0}
+.terms input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.terms span{display:flex;align-items:center;justify-content:center;min-width:56px;min-height:44px;padding:6px 12px;border:2px solid var(--line);border-radius:8px;background:#0b1015;font:700 1rem "Chakra Petch",system-ui,sans-serif}
+.terms input:checked+span{border-color:var(--led);color:#06222c;background:var(--led)}
+.terms input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.err{color:var(--red);font-size:.9rem;min-height:1.2em;margin:6px 0 0}
+.dock{position:sticky;bottom:0;z-index:2;margin:14px -4px 0;padding:10px 12px;background:#0b1015;border:2px solid var(--led);border-radius:10px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;box-shadow:0 -6px 14px rgba(0,0,0,.45)}
+.lcd{font:700 clamp(1.9rem,9vw,2.7rem) "Chakra Petch",system-ui,sans-serif;color:var(--led);text-shadow:0 0 12px rgba(79,216,255,.45);line-height:1.1}
+.dock small{color:var(--mut);display:block;font-size:.8rem}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.st{background:var(--pan2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.st b{display:block;font:700 1.25rem "Chakra Petch",system-ui,sans-serif;word-break:break-word}
+.st span{font-size:.82rem;color:var(--mut)}
+.st.int b{color:var(--red)}
+.split{height:20px;border-radius:6px;overflow:hidden;display:flex;margin:12px 0 4px;border:1px solid var(--line)}
+.split i{display:block;height:100%}
+.split .p{background:var(--led)}.split .i{background:var(--red)}.split .t{background:var(--amb)}
+.legend{font-size:.85rem;color:var(--mut)}
+.legend b{color:var(--tx)}
+.msg{margin-top:12px;padding:10px 12px;border-left:4px solid var(--amb);background:rgba(255,176,32,.09);border-radius:6px;font-size:.93rem}
+.msg.red{border-color:var(--red);background:rgba(255,122,107,.09)}
+svg.chart{width:100%;height:auto;display:block;background:#0b1015;border:1px solid var(--line);border-radius:8px}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+caption{text-align:left;padding:8px 10px;font-weight:700;color:var(--led)}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+thead th{background:var(--pan2);color:var(--tx);font-size:.86rem;position:sticky;top:0}
+tbody th{font-weight:600}
+tr.sel td,tr.sel th{background:rgba(79,216,255,.12)}
+.mini{display:inline-block;height:8px;background:var(--red);border-radius:4px;vertical-align:middle}
+.scroll{max-height:380px;overflow:auto}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details p{margin:4px 0 10px}
+.grid2{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}.wrap{padding:0 20px 48px}}
+.formula{font:600 1rem "Chakra Petch",system-ui,sans-serif;background:#0b1015;border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto}
+blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--led);color:var(--mut);font-style:italic}
+.aviso{font-size:.88rem;color:var(--mut)}
+.btn{min-height:44px;padding:8px 14px;font:inherit;font-weight:700;color:#06222c;background:var(--led);border:0;border-radius:8px;cursor:pointer}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.share input{flex:1 1 200px}
+ul.pasos,ol.pasos{padding-left:22px;margin:0 0 10px}
+ul.pasos li,ol.pasos li{margin-bottom:6px}
+.fuentes li{margin-bottom:6px;overflow-wrap:anywhere}
+footer{margin-top:24px;font-size:.92rem;text-align:center;color:var(--mut)}
+@media(prefers-reduced-motion:no-preference){.split i,.mini{transition:width .35s}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8890553883160723" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-230DP62TQ4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-230DP62TQ4");</script>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <nav aria-label="Breadcrumb" class="crumb"><a href="/">Home</a> › United States › Car loan calculator</nav>
+  <p class="kicker">United States · Auto financing · USD</p>
+  <h1>Car loan calculator</h1>
+  <p class="lead">Find out what a car really costs once you borrow for it. Enter the price, your down payment and trade-in, the APR and a term from 36 to 84 months, and see the monthly payment, total interest, total cost and a full amortization schedule. Add an extra monthly payment to see how many months and dollars it saves.</p>
+  <p class="fecha">Reviewed <time datetime="2026-12-18">December 18, 2026</time>. Estimate for planning, not a lender quote.</p>
+</header>
+
+<section class="card calc" aria-labelledby="h-calc">
+  <h2 id="h-calc">Auto loan calculator</h2>
+  <p class="apr-note"><span class="tag">Orientative</span> The APR below starts at <strong>7.54%</strong>, the Federal Reserve G.19 average for new-car loans at commercial banks, 60 months, <strong>Q3 2026</strong>. It is <strong>not the rate you will get</strong>: your credit, lender and term decide that. Replace it with the APR on your offer.</p>
+  <div class="form">
+    <div><label for="pr">Vehicle price ($)</label><input type="text" id="pr" inputmode="decimal" value="30000" autocomplete="off"></div>
+    <div><label for="dn">Down payment ($)</label><input type="text" id="dn" inputmode="decimal" value="3000" autocomplete="off"></div>
+    <div><label for="tr">Trade-in value ($)</label><input type="text" id="tr" inputmode="decimal" value="0" autocomplete="off"></div>
+    <div><label for="ap">APR (%)</label><input type="text" id="ap" inputmode="decimal" value="7.54" autocomplete="off"></div>
+    <div><label for="fe">Other fees financed ($)</label><input type="text" id="fe" inputmode="decimal" value="0" autocomplete="off"></div>
+    <div><label for="st">State for sales tax</label><select id="st"><option value="tx">Texas</option><option value="va">Virginia</option><option value="ga">Georgia</option><option value="ca">California</option><option value="ny">New York</option><option value="fl">Florida</option><option value="pa">Pennsylvania</option><option value="other">Another state (enter rate)</option></select></div>
+    <div id="flo" hidden><label for="lo">Local or district rate (%)</label><input type="text" id="lo" inputmode="decimal" value="0" autocomplete="off"></div>
+    <div id="fcu" hidden><label for="cu">Your state sales tax rate (%)</label><input type="text" id="cu" inputmode="decimal" value="6" autocomplete="off"></div>
+    <div id="fct" class="full" hidden><label class="chk"><input type="checkbox" id="ct"> My state subtracts the trade-in before taxing the car</label></div>
+    <fieldset class="full" style="border:0;padding:0;margin:0"><legend class="lg" style="padding:0">Loan term (months)</legend>
+      <div class="terms" role="radiogroup">
+        <label><input type="radio" name="tm" value="36"><span>36</span></label>
+        <label><input type="radio" name="tm" value="48"><span>48</span></label>
+        <label><input type="radio" name="tm" value="60" checked><span>60</span></label>
+        <label><input type="radio" name="tm" value="72"><span>72</span></label>
+        <label><input type="radio" name="tm" value="84"><span>84</span></label>
+      </div></fieldset>
+    <div class="full"><label for="exr">Extra payment each month: <output id="exo">$0</output></label><input type="range" id="exr" min="0" max="1000" step="10" value="0"></div>
+    <div><label for="ex">Or type the extra amount ($)</label><input type="text" id="ex" inputmode="decimal" value="0" autocomplete="off"></div>
+  </div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="dock" id="dock" aria-live="polite"><div><small>Monthly payment</small><span class="lcd" id="rpay">$0.00</span></div><div><small>Amount financed</small><b id="rloan">$0</b></div><div><small>Paid off in</small><b id="rmes">-</b></div></div>
+  <div id="out">
+    <div class="stats">
+      <div class="st int"><b id="rint">-</b><span>Total interest</span></div>
+      <div class="st"><b id="rtot">-</b><span>Total cost: price + tax + fees + interest</span></div>
+      <div class="st"><b id="rtax">-</b><span>Sales tax estimate</span></div>
+      <div class="st"><b id="rsav">-</b><span>Interest saved by extra payments</span></div>
+    </div>
+    <div class="split" id="split" role="img" aria-label="Share of the total cost"><i class="p" id="sp"></i><i class="t" id="stx"></i><i class="i" id="si"></i></div>
+    <p class="legend"><b style="color:var(--led)">Blue</b> vehicle price, less down payment and trade-in, as a share of total cost · <b style="color:var(--amb)">amber</b> sales tax and fees · <b style="color:var(--red)">red</b> interest. <span id="rsplit"></span></p>
+    <div id="rmsg"></div>
+    <h3>Loan balance over time</h3>
+    <svg class="chart" id="chart" viewBox="0 0 320 150" role="img" aria-label="Chart of the remaining loan balance month by month"></svg>
+    <p class="legend" id="chartleg"></p>
+    <div class="share"><input type="text" id="lnk" readonly aria-label="Link to this calculation"><button class="btn" id="cp" type="button">Copy link</button></div>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="h-terms">
+  <h2 id="h-terms">Compare terms from 36 to 84 months</h2>
+  <p>Same loan amount and APR as your inputs above, five terms. A longer term lowers the payment and raises the interest. The row for the term you picked is highlighted. No extra payment is applied here.</p>
+  <div class="tw"><table><caption>Your loan at each term (updates live)</caption><thead><tr><th>Term</th><th class="n">Monthly payment</th><th class="n">Total interest</th><th class="n">Total cost</th><th>Interest</th></tr></thead><tbody id="tbt"></tbody></table></div>
+</section>
+
+<section class="card" aria-labelledby="h-amort">
+  <h2 id="h-amort">Amortization schedule</h2>
+  <p>Every payment is split between interest on the balance you still owe and principal that reduces it. Early payments are mostly interest; later ones are mostly principal. The table follows your inputs, including any extra payment.</p>
+  <details><summary>Yearly summary</summary><div class="tw"><table><thead><tr><th>Year</th><th class="n">Payments</th><th class="n">Principal</th><th class="n">Interest</th><th class="n">Balance at year end</th></tr></thead><tbody id="tby"></tbody></table></div></details>
+  <details><summary>Month by month</summary><div class="tw scroll"><table><thead><tr><th>Month</th><th class="n">Payment</th><th class="n">Principal</th><th class="n">Interest</th><th class="n">Balance</th></tr></thead><tbody id="tbm"></tbody></table></div></details>
+</section>
+
+<section class="card" aria-labelledby="h-use">
+  <h2 id="h-use">How to use the results</h2>
+  <ol class="pasos">
+    <li><strong>Start with the offer, not the average.</strong> Type the price, down payment and trade-in from your deal. Put the APR from the lender's written offer in the APR box.</li>
+    <li><strong>Pick your sales tax.</strong> Choose a state we have verified, add any local rate it asks for, or choose "Another state" and type the rate. If you roll title, registration or dealer fees into the loan, type the total in "Other fees financed". We list no fee tables because we have no verified ones.</li>
+    <li><strong>Read the payment and the total together.</strong> The big number is the payment; the red box is what borrowing costs. A payment that looks comfortable can hide thousands of dollars of interest.</li>
+    <li><strong>Try the levers.</strong> Raise the down payment, shorten the term, or slide the extra payment and watch total interest and the payoff month move.</li>
+    <li><strong>Save the link.</strong> The address of this page updates with your numbers, so you can bookmark or send a scenario.</li>
+  </ol>
+  <p>For the tax line alone, with every state note, see our <a href="/us/car-sales-tax-calculator/">car sales tax calculator by state</a>.</p>
+</section>
+
+<section class="card" aria-labelledby="h-how">
+  <h2 id="h-how">How the monthly payment is calculated</h2>
+  <p>A fixed-rate car loan is paid back in equal monthly installments. With the amount financed <em>P</em>, the monthly rate <em>r</em> (the APR divided by 12) and the number of monthly payments <em>n</em>, the installment is:</p>
+  <p class="formula">M = P × r / (1 − (1 + r)<sup>−n</sup>)</p>
+  <p>Each month the interest is the balance times <em>r</em>; the rest of the payment reduces the balance. With a 0% APR the formula collapses to P ÷ n. We round every payment and every interest charge to the cent, and the final payment settles whatever is left, so the schedule always ends at exactly $0.</p>
+  <h3>Check against an official worked example</h3>
+  <p>The Consumer Financial Protection Bureau auto loan worksheet uses a $15,800 loan at 3.5% for 48 months and gets a payment of $353.22. The formula gives r = 0.035 ÷ 12 = 0.0029167 and M = $353.22; 48 payments add up to about $16,955, so interest is about $1,155. This calculator reproduces that example.</p>
+  <h3>A full example: $30,000 car in Texas</h3>
+  <p>Price $30,000, down payment $3,000, no trade-in, Texas tax of 6.25% ($1,875) and no other fees. Amount financed: 30,000 + 1,875 − 3,000 = <strong>$28,875</strong>. At 7.54% APR for 60 months the payment is <strong>$579.14</strong>, total interest about <strong>$5,874</strong> and the loan costs $37,749 in total including tax. Adding <strong>$100 a month</strong> ends the loan in <strong>50 months</strong> instead of 60 and cuts interest to about $4,825. Those figures are our own example calculation, not an offer.</p>
+  <h3>Extra payments</h3>
+  <p>Extra money goes straight to principal after that month's interest is paid, so the next month's interest is calculated on a smaller balance. That is why a modest extra amount shortens the loan by months. Check with your lender that extra payments are applied to principal and that the loan has no prepayment penalty; this calculator assumes both.</p>
+</section>
+
+<section class="card" aria-labelledby="h-apr">
+  <h2 id="h-apr">APR versus interest rate</h2>
+  <p>Under Regulation Z (12 CFR 1026.22) the annual percentage rate is a measure of the cost of credit expressed as a yearly rate. It is computed with the actuarial method: the rate for each monthly period multiplied by the number of periods in a year. That is exactly how this calculator treats the number you enter: r = APR ÷ 12.</p>
+  <p>The regulation treats a disclosed APR as accurate if it is within 1/8 of a percentage point of the true figure (1/4 point for irregular transactions). So the payment in your contract can differ slightly from a calculator's. Use the loan agreement for the final number, and compare offers by APR, not by the payment alone.</p>
+</section>
+
+<section class="card" aria-labelledby="h-long">
+  <h2 id="h-long">Long terms and negative equity</h2>
+  <p>A longer term is the easiest way to reach a lower payment, and the costliest. The FTC says it plainly:</p>
+  <blockquote>Many creditors offer longer-term loans, like 72 or 84 months. While these loans can lower your monthly payments, they may have high rates. And the longer the length of the loan, the more expensive the deal will be overall.</blockquote>
+  <p>The CFPB worksheet agrees: "A longer loan term will increase the total cost." The table below shows the effect on a fixed example.</p>
+  <div class="tw"><table><caption>Example calculation: $30,000 loan at 7.54% APR (our own computation)</caption><thead><tr><th>Term</th><th class="n">Monthly payment</th><th class="n">Total interest</th><th class="n">Total paid</th></tr></thead><tbody>
+    <tr><th>36 months</th><td class="n">$933.74</td><td class="n">$3,615</td><td class="n">$33,615</td></tr>
+    <tr><th>48 months</th><td class="n">$725.93</td><td class="n">$4,845</td><td class="n">$34,845</td></tr>
+    <tr><th>60 months</th><td class="n">$601.71</td><td class="n">$6,103</td><td class="n">$36,103</td></tr>
+    <tr><th>72 months</th><td class="n">$519.28</td><td class="n">$7,388</td><td class="n">$37,388</td></tr>
+    <tr><th>84 months</th><td class="n">$460.74</td><td class="n">$8,702</td><td class="n">$38,702</td></tr>
+  </tbody></table></div>
+  <p class="aviso">We apply the same 7.54% to every term for comparison only. The G.19 figure is for 60 months; it publishes no 36, 48 or 84 month rate, and real lenders price each term differently.</p>
+  <h3>What negative equity means</h3>
+  <p>Negative equity means you owe more on the loan than the car is worth. The FTC warns that with long terms you can end up owing more than the vehicle is worth, and that if you trade in a car with negative equity, negative equity may increase the amount you borrow on the new deal. The CFPB lists it among common auto loan problems. Putting more money down and choosing a shorter term both reduce the risk. If the amount financed is higher than the vehicle price, because tax, fees or add-ons are rolled in, the calculator flags it. We do not estimate depreciation, so we cannot say what your car will be worth.</p>
+  <p>The FTC also notes that add-ons are not free, that you can say no, and that federal law does not require credit insurance.</p>
+</section>
+
+<section class="card" aria-labelledby="h-ref">
+  <h2 id="h-ref">Reference rates: what the Federal Reserve publishes</h2>
+  <div class="tw"><table><caption>Federal Reserve G.19, new cars, Q3 2026 (revised). Checked December 18, 2026</caption><thead><tr><th>Lender and term</th><th class="n">Average</th><th>Status</th></tr></thead><tbody>
+    <tr><th>Commercial banks, 60 months, APR</th><td class="n">7.54%</td><td><span class="tag">Orientative</span></td></tr>
+    <tr><th>Commercial banks, 72 months, APR</th><td class="n">7.17%</td><td><span class="tag">Orientative</span></td></tr>
+    <tr><th>Auto finance companies, average rate</th><td class="n">6.4%</td><td><span class="tag">Orientative</span></td></tr>
+    <tr><th>Auto finance companies, average term</th><td class="n">67 months</td><td><span class="tag">Orientative</span></td></tr>
+    <tr><th>Auto finance companies, average amount financed</th><td class="n">$42,734</td><td><span class="tag">Orientative</span></td></tr>
+  </tbody></table></div>
+  <p>These are official Federal Reserve survey averages, but for a single quarter and not a rate anyone is guaranteed. The bank figure is the simple average of the most common rate each bank reports for the first week of the middle month of the quarter. The release does not include a 36, 48 or 84 month rate, so we use one default APR and let you change it. For Q2 2026 the 60 month bank figure was 7.14%, so the average moves from quarter to quarter.</p>
+
+  <h3>How the calculator taxes the car</h3>
+  <div class="tw"><table><caption>Sales tax treatment used when you pick a state</caption><thead><tr><th>State</th><th class="n">Rate used</th><th>Trade-in</th></tr></thead><tbody>
+    <tr><th>Texas</th><td class="n">6.25%</td><td>Subtracted from the taxable price</td></tr>
+    <tr><th>Virginia</th><td class="n">4.15% (minimum $75)</td><td>Not subtracted</td></tr>
+    <tr><th>Georgia</th><td class="n">7.0% title tax</td><td>No deduction applied (not verified)</td></tr>
+    <tr><th>California</th><td class="n">7.25% + your district rate</td><td>No deduction applied (not verified)</td></tr>
+    <tr><th>New York</th><td class="n">4% + your local rate</td><td>No deduction applied (not verified)</td></tr>
+    <tr><th>Florida</th><td class="n">6% + your county surtax</td><td>No deduction applied (not verified)</td></tr>
+    <tr><th>Pennsylvania</th><td class="n">6% + local rate</td><td>No deduction applied (not verified)</td></tr>
+    <tr><th>Another state</th><td class="n">The rate you type</td><td>Only if you tick the box</td></tr>
+  </tbody></table></div>
+  <p class="aviso">Where we could not verify a deduction we apply none, which can overstate the tax. Title, registration and documentation fees are not calculated: add them yourself in "Other fees financed". Confirm every figure with your state revenue office or DMV.</p>
+</section>
+
+<section class="card" aria-labelledby="h-faq">
+  <h2 id="h-faq">Frequently asked questions</h2>
+  <details><summary>How do I calculate a car loan payment?</summary><p>Divide the APR by 12 to get the monthly rate r, then use M = P x r / (1 - (1 + r)^-n), where P is the amount financed and n the number of months. This calculator does it for you and also adds sales tax, fees, down payment and trade-in to find P.</p></details>
+  <details><summary>What APR should I enter in a car loan calculator?</summary><p>Use the APR on your lender's written offer. If you have none yet, the Federal Reserve G.19 release shows an average of 7.54% for new-car loans at commercial banks over 60 months in Q3 2026. That is an orientative average, not the rate you will get.</p></details>
+  <details><summary>Is a longer car loan cheaper?</summary><p>It lowers the monthly payment but raises the total cost. The FTC says the longer the loan, the more expensive the deal will be overall. On a $30,000 loan at 7.54%, interest is about $3,615 over 36 months and about $8,702 over 84 months.</p></details>
+  <details><summary>How do extra payments change a car loan?</summary><p>Extra money goes to principal after the month's interest, so later interest is charged on a smaller balance. The loan ends sooner and total interest falls. Ask your lender to apply extra payments to principal and confirm there is no prepayment penalty.</p></details>
+  <details><summary>What is negative equity on a car loan?</summary><p>It means you owe more than the car is worth. The FTC warns that this can happen with long loan terms and that, if you trade the car in, negative equity may increase the amount you borrow on the new deal. A larger down payment and a shorter term reduce the risk.</p></details>
+  <details><summary>What is the difference between APR and interest rate?</summary><p>Under Regulation Z the APR is the cost of credit expressed as a yearly rate, computed as the periodic rate times the number of periods in a year. A disclosed APR is accepted if it is within 1/8 of a percentage point of the true figure, so your contract payment can differ slightly from any calculator.</p></details>
+</section>
+
+<section class="card" aria-labelledby="h-fuentes">
+  <h2 id="h-fuentes">Sources and limits</h2>
+  <p>Types of data: the payment formula and the Regulation Z definitions are <strong>official</strong>; the G.19 rates are <strong>official averages, orientative</strong> for one quarter; state tax rates are <strong>official</strong> for the date checked; every result, example and the term table are <strong>our own calculations</strong>. All checked December 18, 2026 unless noted.</p>
+  <ul class="fuentes">
+    <li><a href="https://s3.us-east-1.amazonaws.com/files.consumerfinance.gov-mirror/f/documents/cfpb_auto_loan_worksheet.pdf" rel="noopener">CFPB auto loan worksheet</a> (payment example and formula check).</li>
+    <li><a href="https://www.consumerfinance.gov/rules-policy/regulations/1026/22/" rel="noopener">CFPB, Regulation Z 1026.22: determination of the annual percentage rate</a>.</li>
+    <li><a href="https://www.ecfr.gov/current/title-12/chapter-X/part-1026/appendix-Appendix%20J%20to%20Part%201026" rel="noopener">eCFR, Regulation Z Appendix J: annual percentage rate computations</a>.</li>
+    <li><a href="https://www.federalreserve.gov/releases/g19/current/" rel="noopener">Federal Reserve, G.19 Consumer Credit</a>, published December 7, 2026.</li>
+    <li><a href="https://consumer.ftc.gov/articles/financing-or-leasing-car" rel="noopener">FTC, Financing or leasing a car</a>.</li>
+    <li><a href="https://www.consumerfinance.gov/consumer-tools/auto-loans/" rel="noopener">CFPB, auto loans consumer tool</a>.</li>
+    <li>Sales tax: <a href="https://comptroller.texas.gov/taxes/motor-vehicle/sales-use.php" rel="noopener">Texas Comptroller</a>, <a href="https://www.dmv.virginia.gov/vehicles/taxes-fees/sut" rel="noopener">Virginia DMV</a>, <a href="https://dor.georgia.gov/motor-vehicles/vehicle-registration-license-plates/vehicle-taxes-title-ad-valorem-tax-tavt-and" rel="noopener">Georgia DOR</a>, <a href="https://cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm" rel="noopener">California CDTFA</a>, <a href="https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/sales_tax_rates_additional_sales_taxes_and_fees.htm" rel="noopener">New York Tax Department</a>, <a href="https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx" rel="noopener">Florida DOR</a>, <a href="https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax/use-tax/use-tax-for-individuals" rel="noopener">Pennsylvania DOR</a> (checked December 17, 2026).</li>
+  </ul>
+  <p class="aviso">This calculator is for information only; it is not financial or tax advice and not a loan offer. It assumes a fixed rate, monthly payments, no prepayment penalty and no insurance or add-ons. Your lender's disclosure controls. CifraTaller pages are prepared with AI assistance and checked against official sources; see <a href="/sobre-nosotros/">how we work</a>.</p>
+</section>
+
+<footer>
+  <p><a href="/">Home: car maintenance calculator</a> · <a href="/us/car-sales-tax-calculator/">Car sales tax calculator by state</a> · <a href="/co/calculadora-impuesto-vehicular/">Impuesto vehicular (Colombia)</a></p>
+  <p><a href="/sobre-nosotros/">Sobre CifraTaller</a> · <a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad y cookies</a> · <a href="/contacto/">Contacto</a></p>
+  <p>© costetaller.com</p>
+</footer>
+</div>
+<script>
+(function(){
+"use strict";
+/* Sales tax rates read from official state pages (see Sources) */
+var ST={
+ tx:{r:6.25,trade:true,local:false},
+ va:{r:4.15,min:75,trade:false,local:false},
+ ga:{r:7.0,trade:false,local:false},
+ ca:{r:7.25,trade:false,local:true},
+ ny:{r:4.0,trade:false,local:true},
+ fl:{r:6.0,trade:false,local:true},
+ pa:{r:6.0,trade:false,local:true},
+ other:{r:null,trade:false,local:false}
+};
+function r2(x){return Math.round(x*100)/100}
+function salesTax(st,price,trade,local,custom,customTrade){
+  var s=ST[st];if(!s)return NaN;
+  var rate=st==="other"?custom:s.r;
+  var l=s.local?local:0;
+  var ded=(s.trade||(st==="other"&&customTrade))?Math.min(trade,price):0;
+  var t=r2((price-ded)*(rate+l)/100);
+  if(s.min&&t<s.min)t=s.min;
+  return t;
+}
+/* Pure amortization: payments rounded to cents, last payment clears the balance */
+function amortize(loan,apr,n,extra){
+  var r=apr/1200,pay=loan<=0?0:(r>0?r2(loan*r/(1-Math.pow(1+r,-n))):r2(loan/n));
+  var bal=loan,rows=[],ti=0,tp=0,m=0;
+  while(bal>0&&m<n){
+    m++;
+    var i=r2(bal*r),p=pay+(extra||0);
+    if(p>=bal+i||m===n)p=r2(bal+i);
+    var pr=r2(p-i);bal=r2(bal-pr);
+    ti=r2(ti+i);tp=r2(tp+p);
+    rows.push({m:m,pay:p,prin:pr,int:i,bal:bal});
+  }
+  return {payment:pay,months:m,interest:ti,paid:tp,rows:rows};
+}
+function calc(o){
+  var e=function(s){return {err:s}};
+  if(!(o.price>0&&o.price<=1000000))return e("Enter a vehicle price between $1 and $1,000,000.");
+  if(!(o.down>=0&&o.trade>=0&&o.fees>=0))return e("Down payment, trade-in and fees cannot be negative.");
+  if(!(o.apr>=0&&o.apr<=40))return e("Enter an APR between 0% and 40%.");
+  if([36,48,60,72,84].indexOf(o.term)<0)return e("Choose a term.");
+  if(!(o.extra>=0&&o.extra<=10000))return e("Extra payment must be between $0 and $10,000.");
+  if(o.state==="other"&&!(o.custom>=0&&o.custom<=20))return e("Enter your state rate between 0% and 20%.");
+  if(!(o.local>=0&&o.local<=15))return e("Enter a local rate between 0% and 15%.");
+  var tax=salesTax(o.state,o.price,o.trade,o.local,o.custom,o.customTrade);
+  var gross=r2(o.price+tax+o.fees);
+  var loan=Math.max(0,r2(gross-o.down-o.trade));
+  var a=amortize(loan,o.apr,o.term,o.extra);
+  var b=o.extra>0?amortize(loan,o.apr,o.term,0):a;
+  return {tax:tax,gross:gross,loan:loan,a:a,base:b,payment:a.payment,interest:a.interest,
+    totalCost:r2(gross+a.interest),saved:r2(b.interest-a.interest),monthsSaved:b.months-a.months,
+    over:loan>o.price};
+}
+if(typeof module!=="undefined")module.exports={calc:calc,amortize:amortize,salesTax:salesTax};
+/* ---- UI ---- */
+if(typeof document==="undefined")return;
+var $=function(i){return document.getElementById(i)};
+var usd=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+var usd0=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+function num(s){s=String(s==null?"":s).replace(/[^0-9.]/g,"");return s===""?0:parseFloat(s)}
+function el(t,txt,cls){var n=document.createElement(t);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n}
+function row(cells,th){var tr=el("tr");cells.forEach(function(c,i){var n=el(i===0&&th?"th":"td",c);if(i>0)n.className="n";tr.appendChild(n)});return tr}
+function clear(n){while(n.firstChild)n.removeChild(n.firstChild)}
+function term(){var c=document.querySelector('input[name="tm"]:checked');return c?+c.value:60}
+function read(){
+  var st=$("st").value;
+  return {price:num($("pr").value),down:num($("dn").value),trade:num($("tr").value),fees:num($("fe").value),
+    apr:num($("ap").value),term:term(),extra:num($("ex").value),state:st,local:num($("lo").value),
+    custom:num($("cu").value),customTrade:$("ct").checked};
+}
+var NS="http://www.w3.org/2000/svg";
+function line(pts,color,dash){
+  var p=document.createElementNS(NS,"polyline");p.setAttribute("points",pts.join(" "));p.setAttribute("fill","none");
+  p.setAttribute("stroke",color);p.setAttribute("stroke-width","2.5");if(dash)p.setAttribute("stroke-dasharray",dash);return p;
+}
+function chart(res,o){
+  var s=$("chart");clear(s);
+  var W=320,H=150,L=8,Rr=8,T=10,B=18,n=o.term,max=Math.max(res.loan,1);
+  function pts(rows){var a=[L+","+T];rows.forEach(function(r){a.push((L+(W-L-Rr)*r.m/n).toFixed(1)+","+(T+(H-T-B)*(1-r.bal/max)).toFixed(1))});return a}
+  [0,.5,1].forEach(function(f){var g=document.createElementNS(NS,"line");g.setAttribute("x1",L);g.setAttribute("x2",W-Rr);var y=T+(H-T-B)*f;g.setAttribute("y1",y);g.setAttribute("y2",y);g.setAttribute("stroke","#2e3a48");s.appendChild(g)});
+  if(o.extra>0)s.appendChild(line(pts(res.base.rows),"#ffb020","5 4"));
+  s.appendChild(line(pts(res.a.rows),"#4fd8ff"));
+  var t=document.createElementNS(NS,"text");t.setAttribute("x",L);t.setAttribute("y",H-4);t.setAttribute("fill","#aab6c3");t.setAttribute("font-size","10");t.textContent="0";s.appendChild(t);
+  var t2=document.createElementNS(NS,"text");t2.setAttribute("x",W-Rr);t2.setAttribute("y",H-4);t2.setAttribute("text-anchor","end");t2.setAttribute("fill","#aab6c3");t2.setAttribute("font-size","10");t2.textContent=n+" months";s.appendChild(t2);
+  $("chartleg").textContent=o.extra>0?"Cyan: balance with your extra payment. Dashed amber: balance with the regular payment only.":"Cyan: remaining balance after each payment, from "+usd0.format(res.loan)+" to $0.";
+}
+function months(m){var y=Math.floor(m/12),r=m%12;return m+" months"+(y?" ("+y+" yr"+(r?" "+r+" mo":"")+")":"")}
+function sync(from){
+  if(from==="r"){$("ex").value=$("exr").value}
+  else{var v=num($("ex").value);$("exr").value=Math.min(v,1000)}
+  $("exo").textContent=usd0.format(num($("ex").value));
+}
+function share(o){
+  var q=new URLSearchParams({p:o.price,d:o.down,t:o.trade,f:o.fees,a:o.apr,n:o.term,e:o.extra,s:o.state,l:o.local,c:o.custom,ct:o.customTrade?1:0});
+  var u=location.origin+location.pathname+"?"+q.toString();
+  $("lnk").value=u;
+  try{history.replaceState(null,"","?"+q.toString())}catch(x){}
+}
+function paint(){
+  var o=read(),s=ST[o.state];
+  $("flo").hidden=!s.local;$("fcu").hidden=o.state!=="other";$("fct").hidden=o.state!=="other";
+  var r=calc(o),e=$("err");
+  if(r.err){e.textContent=r.err;$("out").hidden=true;$("dock").hidden=true;return}
+  e.textContent="";$("out").hidden=false;$("dock").hidden=false;
+  $("rpay").textContent=usd.format(r.payment+o.extra);
+  var pm=o.extra>0?" (regular "+usd.format(r.payment)+" + extra)":"";
+  $("rloan").textContent=usd.format(r.loan);
+  $("rmes").textContent=r.loan>0?months(r.a.months):"No loan needed";
+  $("rint").textContent=usd.format(r.interest);
+  $("rtot").textContent=usd.format(r.totalCost);
+  $("rtax").textContent=usd.format(r.tax);
+  $("rsav").textContent=o.extra>0?usd.format(r.saved):"$0.00";
+  var tot=r.totalCost,pp=(r.gross-r.tax-o.fees)/tot*100,tt=(r.tax+o.fees)/tot*100,ii=r.interest/tot*100;
+  $("sp").style.width=pp+"%";$("stx").style.width=tt+"%";$("si").style.width=ii+"%";
+  $("rsplit").textContent="Interest is "+ii.toFixed(1)+"% of the total cost."+pm;
+  var m=$("rmsg");clear(m);
+  if(o.extra>0&&r.monthsSaved>0){m.appendChild(el("p","Your extra "+usd.format(o.extra)+" a month pays the loan off "+r.monthsSaved+" months early and saves "+usd.format(r.saved)+" in interest.","msg"))}
+  if(r.loan===0)m.appendChild(el("p","Your down payment and trade-in cover the price, tax and fees, so there is nothing to finance.","msg"));
+  if(r.over)m.appendChild(el("p","You are financing "+usd.format(r.loan-o.price)+" more than the vehicle price (tax and fees rolled in). Early on you will likely owe more than the car is worth, which is negative equity. The FTC advises considering a larger down payment first.","msg red"));
+  if(o.term>=72)m.appendChild(el("p","The FTC warns that 72 and 84 month loans lower the payment but may carry high rates, cost more overall and can leave you owing more than the car is worth.","msg"));
+  if(o.state==="other"||(!s.trade&&o.trade>0&&o.state!=="va"))m.appendChild(el("p","Sales tax note: for this state we apply no trade-in deduction"+(o.state==="other"?" unless you tick the box":" (not verified)")+", so the tax may be a little high.","msg"));
+  chart(r,o);
+  var tb=$("tbt");clear(tb);var mx=0,tr=[];
+  [36,48,60,72,84].forEach(function(t){var a=amortize(r.loan,o.apr,t,0);tr.push([t,a]);if(a.interest>mx)mx=a.interest});
+  tr.forEach(function(x){
+    var t=x[0],a=x[1],k=row([t+" months",usd.format(a.payment),usd.format(a.interest),usd.format(r2(r.gross+a.interest))],true);
+    var td=el("td");var b=el("span",null,"mini");b.style.width=(mx>0?Math.round(a.interest/mx*100):0)+"%";b.style.maxWidth="100%";b.style.minWidth="2px";td.style.minWidth="90px";td.appendChild(b);k.appendChild(td);
+    if(t===o.term)k.className="sel";tb.appendChild(k)});
+  var by=$("tby"),bm=$("tbm");clear(by);clear(bm);
+  var yr={};
+  r.a.rows.forEach(function(x){
+    bm.appendChild(row([x.m,usd.format(x.pay),usd.format(x.prin),usd.format(x.int),usd.format(x.bal)],true));
+    var y=Math.ceil(x.m/12),q=yr[y]||(yr[y]={p:0,pr:0,i:0,b:0});q.p+=x.pay;q.pr+=x.prin;q.i+=x.int;q.b=x.bal;
+  });
+  Object.keys(yr).forEach(function(y){var q=yr[y];by.appendChild(row([y,usd.format(q.p),usd.format(q.pr),usd.format(q.i),usd.format(q.b)],true))});
+  share(o);
+}
+function load(){
+  var q=new URLSearchParams(location.search),m={p:"pr",d:"dn",t:"tr",f:"fe",a:"ap",e:"ex",l:"lo",c:"cu"};
+  Object.keys(m).forEach(function(k){var v=q.get(k);if(v!==null&&/^[0-9.]{1,12}$/.test(v))$(m[k]).value=v});
+  var s=q.get("s");if(s&&ST[s])$("st").value=s;
+  var n=q.get("n");if(n&&/^(36|48|60|72|84)$/.test(n))document.querySelector('input[name="tm"][value="'+n+'"]').checked=true;
+  if(q.get("ct")==="1")$("ct").checked=true;
+}
+["pr","dn","tr","ap","fe","st","lo","cu","ct"].forEach(function(i){$(i).addEventListener("input",paint);$(i).addEventListener("change",paint)});
+$("ex").addEventListener("input",function(){sync("t");paint()});
+$("exr").addEventListener("input",function(){sync("r");paint()});
+Array.prototype.forEach.call(document.querySelectorAll('input[name="tm"]'),function(i){i.addEventListener("change",paint)});
+$("cp").addEventListener("click",function(){var l=$("lnk");l.select();try{if(navigator.clipboard)navigator.clipboard.writeText(l.value);else document.execCommand("copy")}catch(x){}$("cp").textContent="Copied"; setTimeout(function(){$("cp").textContent="Copy link"},1500)});
+load();sync("t");paint();
+})();
+</script>
+<script>(function(){var h=0;function f(e){if(h||!e.target.matches||!e.target.matches("input,select,textarea"))return;h=1;if(typeof gtag==="function")gtag("event","calculadora_uso",{pagina:location.pathname});}document.addEventListener("change",f,true);document.addEventListener("input",f,true);})();</script>
+</body>
+</html>
