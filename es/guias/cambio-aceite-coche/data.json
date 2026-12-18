@@ -1,0 +1,67 @@
+{
+  "pagina": "es/guias/cambio-aceite-coche",
+  "issue": 42,
+  "fecha_consulta": "2026-12-18",
+  "investigacion": {"herramienta": "WebSearch + WebFetch; Gemini (API) solo como pista", "modelo": "gemini-3.5-flash", "consultas_gemini": 1, "nota": "Ninguna cifra de Gemini se usa sin confirmar en fuente leida."},
+  "intervalos_fabricante": {
+    "kia_europa_gasolina_turbo": {"tipo": "tecnico_mercado", "normal": "15.000 km o 12 meses", "severo": "7.500 km o 6 meses", "fuente": "https://ownersmanual.kia.com/full_webhelp/CD/2024/es_ES/topics/chapter9_4_1.html", "fecha_consulta": "2026-12-18", "verificado": true, "nota": "Modelos G1.0/1.5/1.6 T-GDi. Intervalo normal solo si se usa el aceite recomendado; si no, aplica el severo."},
+    "kia_europa_diesel": {"tipo": "tecnico_mercado", "normal": "20.000 km o 24 meses (primer cambio de la tabla)", "severo": "10.000 km o 12 meses", "fuente": "https://ownersmanual.kia.com/full_webhelp/CD/2024/es_ES/topics/chapter9_4_1.html", "fecha_consulta": "2026-12-18", "verificado": true},
+    "toyota_yaris_europa": {"tipo": "tecnico_mercado", "gasolina_normal": "15.000 km / 12 meses", "gasolina_severo": "7.500 km / 6 meses", "diesel_con_FAP_y_testigo": "al avisar el testigo o maximo 30.000 km / 24 meses", "fuente": "https://www.toyota-tech.eu/MS/PDFS/0987cdaa5d81412da314c963e3b45482.pdf", "fecha_consulta": "2026-12-18", "verificado": true, "nota": "Plan de mantenimiento de 22/08/2017 para el Yaris; es un ejemplo, cada modelo y ano tiene el suyo."},
+    "regla_general": {"tipo": "tecnico_mercado", "texto": "El intervalo lo fija el manual de cada coche: orden de 15.000 km o 1 ano en uso normal de gasolina, mitad en uso severo (ciudad, trayectos cortos, polvo), y hasta 30.000 km / 2 anos en planes LongLife. Se presenta como orientativo con los dos manuales citados.", "verificado": false, "estimacion": true},
+    "por_tipo_aceite_mineral_semisintetico_sintetico": {"tipo": "tecnico_mercado", "valor": null, "verificado": false, "estimacion": true, "motivo": "No se ha leido ninguna fuente oficial con intervalo por tipo de base de aceite. La pagina debe decir que el fabricante impone el intervalo segun la especificacion de aceite homologada y que mineral/semisintetico suelen asociarse a intervalos mas cortos (estimacion visible, sin cifras por tipo)."}
+  },
+  "viscosidad_SAE": {
+    "lectura": {"W": "Winter: el numero antes de la W indica el comportamiento en frio; el numero despues del guion, el de alta temperatura.", "fuente": "https://wiki.anton-paar.com/en/sae-viscosity-grades/", "fecha_consulta": "2026-12-18", "verificado": true, "nota": "Fuente secundaria (fabricante de instrumentos) que describe SAE J300; la pagina de sae.org no se pudo leer (sin contenido), asi que se cita como descripcion de la norma, no como lectura de la norma."},
+    "5W30": {"CCS_max_a_-30C_mPa_s": 6600, "MRV_max_a_-35C_mPa_s": 60000, "viscosidad_cinematica_100C_mm2_s": "9,3 a <12,5", "HTHS_150C_mPa_s": 2.9, "fuente": "https://wiki.anton-paar.com/en/sae-viscosity-grades/", "fecha_consulta": "2026-12-18", "verificado": true, "nota_HTHS": "Valor leido para fila 30; citarlo como minimo orientativo."},
+    "5W40_0W20": {"valor": null, "verificado": false, "motivo": "No leidos los limites de las filas 40 y 20; explicar solo el significado de los numeros, sin cifras."}
+  },
+  "normas_ACEA_2021": {
+    "fuente": "https://www.acea.auto/files/2021_ACEA_oil_sequences_light-duty_engines.pdf",
+    "fecha_consulta": "2026-12-18",
+    "verificado": true,
+    "nota_lectura": "El texto se leyo con el lector web (resumen, no verbatim). Pagina general: https://www.acea.auto/files/2027-ACEA_Oil_Sequences-General_requirements.pdf dice que la aplicacion concreta de cada categoria es responsabilidad del fabricante del motor.",
+    "A3_B4": "Aceite estable (stay-in-grade) para intervalos largos en gasolina y diesel de inyeccion directa de turismos y ligeros.",
+    "A5_B5": "Igual, para motores disenados para baja viscosidad con HTHS 2,9-3,5 mPa.s; puede no ser adecuado para algunos motores (consultar manual).",
+    "C2": "Estable, mid-SAPS, compatible con postratamiento (FAP/GPF/catalizador), motores para baja viscosidad con HTHS minimo 2,9 mPa.s.",
+    "C3": "Estable, mid-SAPS, compatible con postratamiento, HTHS minimo 3,5 mPa.s.",
+    "C4": "Estable, low-SAPS, compatible con postratamiento, HTHS minimo 3,5 mPa.s.",
+    "C5": "Estable, mid-SAPS, ahorro de combustible, solo motores homologados por el fabricante con HTHS minimo 2,6 mPa.s.",
+    "C6": "Como C5, con proteccion adicional frente a pre-ignicion a bajo regimen (LSPI) en gasolina turbo de inyeccion directa.",
+    "aviso": "Usar la categoria que pide el manual; varias categorias llevan la advertencia de consultar el manual en caso de duda."
+  },
+  "nivel_varilla": {
+    "pasos": ["Aparcar en suelo llano con freno de mano", "Motor a temperatura normal, apagarlo", "Sacar la varilla y esperar unos 15 minutos a que el aceite vuelva al carter (segun este manual)", "Limpiarla, reintroducirla del todo, sacarla y mirar el nivel", "El nivel debe quedar entre las marcas minimo y maximo; si esta por debajo del minimo, anadir aceite especificado hasta el maximo"],
+    "fuente": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2025/es_ES/id8300ed3a9fb.html",
+    "fecha_consulta": "2026-12-18",
+    "verificado": true,
+    "nota": "Manual Hyundai SX2 HEV (marcas F/L). El tiempo de espera varia segun fabricante: remitir al manual propio. Consumo de aceite puede subir en rodaje y estabilizarse tras 6.000 km (mismo manual)."
+  },
+  "consecuencias_de_pasarse_de_intervalo": {
+    "tipo": "tecnico_mercado",
+    "valor": "Cualitativo: el aceite pierde propiedades con km y tiempo; el uso severo exige intervalo mas corto segun los manuales Kia y Toyota citados. Efectos concretos (desgaste, lodos, averias) no estan respaldados por fuente leida.",
+    "verificado": false,
+    "estimacion": true,
+    "accion": "Mencionar solo lo respaldado (los manuales reducen el intervalo en uso severo) y marcar el resto como explicacion general, sin cifras de coste de averia."
+  },
+  "sobrellenado": {"valor": null, "verificado": false, "motivo": "El manual leido no menciona consecuencias del exceso de aceite; eliminar esa afirmacion o dejarla como recomendacion de no superar la marca maxima."},
+  "aceite_usado": {
+    "tipo": "legal",
+    "texto": "Los poseedores de aceite usado estan obligados a entregarlo a un gestor autorizado (art. 6.1); prohibido verterlo a aguas, alcantarillado o suelo (art. 5.2).",
+    "fuente": "https://www.boe.es/buscar/pdf/2006/BOE-A-2006-9832-consolidado.pdf",
+    "norma": "Real Decreto 679/2006, de 2 de junio",
+    "fecha_consulta": "2026-12-18",
+    "verificado": true,
+    "nota": "Texto leido por el lector web (consolidado); no se verifico si hay modificaciones posteriores al ultimo texto consolidado."
+  },
+  "precios_taller": {
+    "tipo": "tecnico_mercado",
+    "cambio_aceite_y_filtro": {"minimo": null, "maximo": null, "verificado": false, "estimacion": true, "motivo": "No hay fuente oficial/consumidores leida con precio de cambio de aceite. OCU (2010) no da cifras; la nota de OCU de 28-04-2026 solo da precio de revision anual."},
+    "revision_anual_OCU_2026": {"media_taller_oficial_eur": 249, "media_multimarca_eur": 200, "mercedes_oficial_eur": 490, "hyundai_oficial_eur": 160, "audi_oficial_eur": 377, "lexus_oficial_eur": 338, "renault_vw_oficial_eur": 180, "fuente": "https://www.ocu.org/organizacion/prensa/notas-de-prensa/2026/tallerescoches280426", "fecha_publicacion": "2026-04-28", "fecha_consulta": "2026-12-18", "verificado": true, "nota": "Es la revision anual completa, NO el cambio de aceite; no usar como precio de aceite. Cifras leidas con lector web (resumen)."},
+    "pista_prensa": {"fuente": "https://www.motor16.com/mantenimiento/cambio-aceite-precio-2026-taller/", "texto": "Motor16 (13-07-2026) da 130-150 EUR gama media; aceite 35-60, filtro 8-20, mano de obra 60-80; no cita estudio.", "verificado": false, "uso": "No usar como cifra; si se quiere, solo como 'segun prensa especializada, sin fuente de datos', sello Estimacion."}
+  },
+  "pista_gemini": {"verificado": false, "texto": "Gemini dio rangos 75-220 EUR por tipo de taller y URLs de SEAT/Toyota/OCU/FACUA sin confirmar; ninguna se usa.", "uso": "Ninguno"},
+  "eliminar": ["Cifras de precio de cambio de aceite y filtro (o dejarlas como orientativo sin cifra)", "Intervalos concretos por tipo de aceite mineral/semisintetico/sintetico", "Limites SAE de 5W40 y 0W20", "Afirmaciones de coste de averia o consecuencias del sobrellenado"],
+  "estimacion_visible": ["Regla general de intervalos (km/meses) fuera de los manuales Kia y Toyota", "Consecuencias de pasarse de intervalo (cualitativo)", "Explicacion del tipo de aceite vs intervalo"],
+  "dudas": ["Los intervalos de Kia y Toyota son de modelos concretos; si se generaliza hay que marcarlo como estimacion.", "sae.org J300 no se pudo leer (pagina vacia); la lectura de viscosidad se apoya en Anton Paar (secundaria).", "ACEA, OCU y BOE se leyeron con resumen automatico, no verbatim; revisar si se citan literal.", "Se pidio DGT/Ministerio: solo se leyo el BOE sobre aceite usado."],
+  "recuento": {"verificados": 9, "total": 16}
+}
