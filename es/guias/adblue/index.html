@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdBlue: cuándo avisa, qué pasa si se acaba y qué hacer</title>
+<meta name="description" content="AdBlue: qué es, cuándo avisa el testigo (desde 2.400 km), qué pasa si se acaba, cuánto cuesta reponer y el fallo del depósito en Peugeot y Citroën.">
+<link rel="canonical" href="https://costetaller.com/es/guias/adblue/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="costetaller.com">
+<meta property="og:title" content="AdBlue: cuándo avisa, qué pasa si se acaba y qué hacer">
+<meta property="og:description" content="Qué exige la norma al aviso de AdBlue, qué es el inducement, cómo funciona el SCR y qué hacer si el coche avisa o no arranca.">
+<meta property="og:url" content="https://costetaller.com/es/guias/adblue/">
+<meta property="og:image" content="https://costetaller.com/og-imagen.png">
+<meta property="og:image:alt" content="CifraTaller, calculadoras del coche">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a5cad">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","inLanguage":"es-ES","url":"https://costetaller.com/es/guias/adblue/","mainEntityOfPage":"https://costetaller.com/es/guias/adblue/","author":{"@type":"Organization","name":"CifraTaller","url":"https://costetaller.com/"},"publisher":{"@type":"Organization","name":"CifraTaller","url":"https://costetaller.com/"},"image":"https://costetaller.com/og-imagen.png","headline":"AdBlue: cuándo avisa, qué pasa si se acaba y qué hacer","description":"Guía de AdBlue: aviso legal desde 2.400 km, qué es el inducement, cómo funciona el SCR, cuánto cuesta reponer y qué dicen Consumo y OCU del fallo.","datePublished":"2026-12-18","dateModified":"2026-12-18"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué pasa si me quedo sin AdBlue?","acceptedAnswer":{"@type":"Answer","text":"La norma exige que el sistema impida que el coche funcione con el depósito de reactivo vacío. El fabricante elige cómo: no rearranque tras la cuenta atrás, no arranque tras repostar, bloqueo del repostaje o restricción de velocidad con un máximo de 50 km/h antes de impedir el rearranque. Para volver a circular hay que añadir reactivo equivalente a 2.400 km de autonomía media o corregir el fallo."}},{"@type":"Question","name":"¿Con cuántos km de antelación avisa el coche?","acceptedAnswer":{"@type":"Answer","text":"Con una autonomía equivalente de al menos 2.400 km antes de quedar vacío, según el apéndice 6 del Reglamento CEPE/ONU n.º 83 aplicable en la UE por el Reglamento 2017/1151. Los manuales de Citroën DS3 y Peugeot 308 añaden un segundo escalón a 600 km, pero es de esos modelos y no una regla general."}},{"@type":"Question","name":"¿Cuánto AdBlue gasta un coche y cuánto cuesta reponerlo?","acceptedAnswer":{"@type":"Answer","text":"Como estimación, entre 1 y 2 litros por cada 1.000 km según Repsol y Carwow, y de 1,0 a 1,5 euros el litro en gasolinera o de 0,50 a 0,80 en gran superficie. Son datos divulgativos sin fuente oficial: manda el manual de tu coche."}},{"@type":"Question","name":"¿Cómo se desbloquea el coche después de un aviso de que no se podrá rearrancar?","acceptedAnswer":{"@type":"Answer","text":"Hay que añadir reactivo equivalente a 2.400 km de autonomía media o corregir el fallo que activó el inducement. En DS3 y 308 el manual pide al menos 3,8 litros y recomienda la red oficial o un taller cualificado."}},{"@type":"Question","name":"¿El AdBlue se congela o cristaliza? ¿Sirve un anticristalizante?","acceptedAnswer":{"@type":"Answer","text":"La solución empieza a cristalizar a -11,5 °C. Hay aditivos que afirman reducir los cristales, pero esa eficacia es una afirmación comercial sin fuente independiente y ningún manual leído los autoriza. No los recomendamos ni damos dosis: sigue el manual de tu coche."}},{"@type":"Question","name":"¿Qué ha pasado con el depósito de AdBlue de Peugeot, Citroën, DS y Opel?","acceptedAnswer":{"@type":"Answer","text":"Stellantis ofrece una compensación voluntaria comunicada por Consumo para diésel fabricados entre enero de 2014 y agosto de 2020. Consumo habla de un fallo del software que marca el depósito casi vacío y la OCU, de un depósito defectuoso a sustituir. No elegimos entre ambas versiones."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Calculadora de mantenimiento","item":"https://costetaller.com/"},{"@type":"ListItem","position":2,"name":"AdBlue","item":"https://costetaller.com/es/guias/adblue/"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#dcebf5;--pan:#f7fbfe;--tx:#0a2540;--mut:#41546a;--az:#0a5cad;--lk:#0a4a8c;--rj:#a8231a;--ok:#1b6b45;--am:#8a4b00;--amb:#fff4dc;--line:#b7cfe0;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background-color:var(--bg);background-image:radial-gradient(circle at 20% 30%,rgba(10,92,173,.10) 0 3px,transparent 4px),radial-gradient(circle at 70% 70%,rgba(10,92,173,.08) 0 5px,transparent 6px),radial-gradient(circle at 45% 85%,rgba(10,92,173,.07) 0 2px,transparent 3px);background-size:90px 90px,140px 140px,60px 60px}
+.wrap{max-width:960px;margin:0 auto;padding:0 14px 40px}
+.hero{padding:16px 0 4px}
+.kicker{font:500 12.5px "JetBrains Mono",ui-monospace,monospace;color:var(--az);margin:0;letter-spacing:.06em;text-transform:uppercase}
+h1,h2{font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.12;color:var(--tx);margin:0}
+h1{font-size:clamp(1.7rem,7vw,2.7rem);margin:6px 0 8px}
+h2{font-size:1.5rem;margin:0 0 10px}
+h3{font-size:1.08rem;margin:16px 0 4px;color:var(--az)}
+p{margin:0 0 10px}
+.lead{max-width:68ch;font-size:1.04rem}
+.fecha{font-size:.86rem;color:var(--mut);margin:4px 0 0}
+a{color:var(--lk)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d99a1e;outline-offset:2px}
+.card{background:var(--pan);border:1px solid var(--line);border-left:6px solid var(--az);border-radius:var(--r);padding:16px 16px 12px;margin:16px 0;box-shadow:0 2px 0 rgba(10,37,64,.06)}
+.sello{display:inline-block;font:500 11.5px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border:2px dashed var(--am);background:var(--amb);color:var(--am);border-radius:4px;vertical-align:middle;white-space:nowrap}
+.sello.ley{border-style:solid;border-color:var(--ok);background:#e6f4ec;color:var(--ok)}
+.sello.opi{border-style:dotted;border-color:var(--mut);background:#eef3f8;color:var(--mut)}
+label{display:block;font-weight:600;margin:8px 0 3px}
+input[type=text],select{width:100%;min-height:44px;font:inherit;padding:8px 10px;border:2px solid #7f9db8;border-radius:8px;background:#fff;color:var(--tx)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--az)}
+.tool{display:grid;grid-template-columns:150px 1fr;gap:6px 18px;align-items:start}
+.tool>h2,.tool>.track,.tool>.res,.tool>.aviso{grid-column:1/-1}
+.tank{width:100%;max-width:150px;height:auto}
+.tank .fill{fill:var(--az);transition:none}
+.tank.rj .fill{fill:var(--rj)}
+.tank .shell{fill:#eaf4fb;stroke:var(--tx);stroke-width:3}
+@media(prefers-reduced-motion:no-preference){.tank .fill{transition:y .5s,height .5s}.mark{transition:left .4s}.sv .e{transition:opacity .3s}}
+.track{position:relative;margin:14px 0 30px}
+.track .z{display:flex;height:16px;border-radius:8px;overflow:hidden;border:2px solid var(--tx)}
+.track .z i{display:block;height:100%}
+.z1{width:25%;background:#e9a29a}.z2{width:75%;background:#9cc4e6}
+.mark{position:absolute;top:-6px;width:4px;height:28px;background:var(--tx);border-radius:2px;margin-left:-2px}
+.tk{position:absolute;top:22px;font:500 11px "JetBrains Mono",ui-monospace,monospace;color:var(--mut);transform:translateX(-50%);white-space:nowrap}
+.res{border:2px solid var(--az);border-radius:var(--r);padding:10px 14px;background:#fff}
+.res.rj{border-color:var(--rj)}
+.res h3{margin:0 0 4px;color:var(--tx);font-size:1.15rem}
+.res.rj h3{color:var(--rj)}
+.aviso{font-size:.88rem;color:var(--mut)}
+.alerta{border-left:5px solid var(--rj);background:#fdeceb;padding:8px 12px;border-radius:6px;margin:10px 0}
+.nota{border-left:5px solid var(--am);background:var(--amb);padding:8px 12px;border-radius:6px;margin:10px 0}
+.scr{width:100%;height:auto;display:block;margin:8px 0}
+.scr text{font:600 12px system-ui,Arial,sans-serif;fill:var(--tx)}
+.scr .e{opacity:1}
+.scr.dim .e{opacity:.35}
+.scr.dim .e.on{opacity:1}
+.scr .e.on .hl{stroke:var(--rj);stroke-width:4}
+ol.pasos-scr{list-style:none;margin:6px 0;padding:0;counter-reset:p}
+ol.pasos-scr li{counter-increment:p;border-top:1px solid var(--line);padding:8px 0}
+.paso{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;text-align:left;font:inherit;font-weight:700;color:var(--tx);background:#eaf4fb;border:2px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.paso::before{content:counter(p);flex:none;width:28px;height:28px;border-radius:50%;background:var(--az);color:#fff;display:grid;place-items:center;font:500 14px "JetBrains Mono",monospace}
+.paso[aria-pressed=true]{border-color:var(--rj);background:#fff}
+ol.pasos-scr p{margin:6px 0 0 2px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+.tw{overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#e4f0f8}
+ul.l{padding-left:20px;margin:6px 0 10px}
+ul.l li{margin:4px 0}
+.cols{display:grid;grid-template-columns:1fr;gap:10px}
+.mini{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+.mini strong{color:var(--az)}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details p{margin:4px 0 10px}
+.grid2{display:grid;grid-template-columns:1fr;gap:10px}
+footer{font-size:.9rem;color:var(--mut);padding:10px 0}
+footer p{margin:6px 0}
+@media(min-width:640px){.cols{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr 1fr}.tool{grid-template-columns:190px 1fr}.tank{max-width:190px}}
+@media(max-width:380px){.tool{grid-template-columns:100px 1fr;gap:6px 10px}.card{padding:12px 11px 10px}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8890553883160723" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-230DP62TQ4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-230DP62TQ4");</script>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <nav aria-label="Migas de pan" class="fecha"><a href="/">Portada</a> › AdBlue</nav>
+  <p class="kicker">Guía · Diésel y emisiones</p>
+  <h1>AdBlue: cuándo avisa, qué pasa si se acaba y qué hacer</h1>
+  <p class="lead">El AdBlue es una solución de urea en agua que el sistema SCR de los diésel inyecta en el escape para reducir los óxidos de nitrógeno. El aviso del AdBlue no es una sugerencia: la norma obliga al coche a avisar con tiempo y, si el depósito se vacía, a impedir que siga funcionando con normalidad. Pon los kilómetros que marca tu cuadro y mira en qué tramo estás. Es una guía orientativa: <strong>manda el manual de tu coche</strong>.</p>
+  <p class="fecha">Revisada el <time datetime="2026-12-18">18 de diciembre de 2026</time>. <span class="sello ley">Dato legal con fuente</span> <span class="sello">Estimación</span></p>
+</header>
+
+<section class="card tool" aria-labelledby="h-cuenta">
+  <h2 id="h-cuenta">Cuenta atrás: ¿en qué tramo estás?</h2>
+  <svg class="tank" id="tank" viewBox="0 0 140 200" role="img" aria-label="Depósito de AdBlue que se vacía según los kilómetros indicados">
+    <defs><clipPath id="cp"><rect x="24" y="44" width="92" height="132" rx="12"/></clipPath></defs>
+    <rect x="54" y="20" width="32" height="24" rx="4" fill="#0a2540"/>
+    <rect class="shell" x="20" y="40" width="100" height="140" rx="16"/>
+    <rect class="fill" id="fill" x="24" y="44" width="92" height="132" clip-path="url(#cp)"/>
+    <g stroke="#0a2540" stroke-width="2" opacity=".55"><line x1="20" y1="73" x2="40" y2="73"/><line x1="20" y1="107" x2="40" y2="107"/><line x1="20" y1="141" x2="40" y2="141"/></g>
+    <text id="tkm" x="70" y="116" text-anchor="middle" font-size="17" font-weight="700" font-family="JetBrains Mono,monospace" fill="#0a2540" stroke="#fff" stroke-width="4" paint-order="stroke">2.400</text>
+    <text x="70" y="133" text-anchor="middle" font-size="11" font-family="system-ui,sans-serif" fill="#0a2540" stroke="#fff" stroke-width="3" paint-order="stroke">km</text>
+  </svg>
+  <div>
+    <label for="km">Autonomía de AdBlue que indica tu cuadro (km)</label>
+    <input type="text" id="km" inputmode="decimal" autocomplete="off" value="2400">
+    <label for="kmr">Deslizador de 0 a 2.400 km</label>
+    <input type="range" id="kmr" min="0" max="2400" step="50" value="2400">
+    <p class="aviso" id="err" role="alert"></p>
+  </div>
+  <div class="track" aria-hidden="true"><div class="z"><i class="z1"></i><i class="z2"></i></div><span class="mark" id="mark" style="left:100%"></span>
+    <span class="tk" style="left:0;transform:none">0 km</span><span class="tk" style="left:25%">600</span><span class="tk" style="left:100%;transform:translateX(-100%)">2.400</span></div>
+  <div class="res" id="res" aria-live="polite"><h3 id="rt"></h3><p id="rd"></p><p id="rm"></p></div>
+  <p class="aviso">Los 2.400 km son el mínimo legal con el que debe activarse el aviso; el escalón de 600 km es solo el de manuales de modelos concretos (<span class="sello">Estimación</span>) y no es una regla general. Tu coche puede avisar antes.</p>
+</section>
+
+<section class="card" aria-labelledby="h-uso">
+  <h2 id="h-uso">Cómo usar la herramienta y cómo leer el resultado</h2>
+  <ol class="l">
+    <li>Mira en el cuadro o en el menú del ordenador de a bordo la autonomía de AdBlue (km). Si solo hay un testigo sin cifra, usa el selector de síntoma de más abajo.</li>
+    <li>Escribe la cifra (admite coma decimal, por ejemplo 2.400 o 1,5) o mueve el deslizador. El depósito dibujado se vacía y el marcador se coloca en la pista.</li>
+    <li>El rótulo del resultado dice qué exige la norma en ese tramo. Cuando haya un dato de manual lo verás con el sello <span class="sello">Estimación</span>: es de un modelo concreto, no una regla general.</li>
+    <li>Repón antes de llegar a 0 km. Con el depósito vacío entra el inducement y el coche puede no volver a arrancar.</li>
+  </ol>
+</section>
+
+<section class="card" aria-labelledby="h-sint">
+  <h2 id="h-sint">Testigo de AdBlue: ¿qué te muestra el coche? Selector de síntoma <span class="sello opi">Orientativo</span></h2>
+  <label for="sint">Aviso o síntoma</label>
+  <select id="sint">
+    <option value="aviso_km">Avisa de los km de AdBlue que quedan</option>
+    <option value="no_rearranque">Mensaje de que no podré rearrancar el motor</option>
+    <option value="no_arranca">No arranca y creo que es por el AdBlue</option>
+    <option value="marca_vacio">Marca vacío o casi vacío pero el depósito no lo está</option>
+    <option value="fallo_scr">Mensaje de fallo del sistema antiemisiones o del AdBlue</option>
+    <option value="frio_cristales">Hace mucho frío o veo cristales blancos</option>
+    <option value="aditivo">Quiero echar un aditivo anticristalizante</option>
+  </select>
+  <div class="res" id="res2" aria-live="polite"><h3 id="st"></h3><div id="sd"></div></div>
+  <p class="aviso">No es un diagnóstico: orienta según lo que dicen la norma y los manuales leídos. Con cualquier duda, manual y taller.</p>
+</section>
+
+<section class="card" aria-labelledby="h-scr">
+  <h2 id="h-scr">Cómo funciona el sistema SCR, paso a paso</h2>
+  <p>El AdBlue no es un aditivo del combustible: va en un depósito aparte y se inyecta en el escape para que el catalizador SCR reduzca los óxidos de nitrógeno (NOx) del diésel. La norma Euro 6 fija para turismos diésel un límite de <strong>80 mg/km de NOx</strong> <span class="sello ley">Legal</span> (cuadro 2 del anexo I del Reglamento (CE) 715/2007, versión original de 2007; no se cotejó el texto consolidado), y ese es el motivo de que los diésel lleven SCR. Pulsa un paso para verlo resaltado en el esquema.</p>
+  <svg class="scr" id="scr" viewBox="0 0 640 210" role="img" aria-label="Esquema del sistema SCR: depósito, bomba, inyector en el escape, mezcla y catalizador">
+    <g class="e" id="e1"><rect class="hl" x="10" y="14" width="96" height="104" rx="12" fill="#9cc4e6" stroke="#0a2540" stroke-width="2"/><text x="58" y="62" text-anchor="middle">Depósito</text><text x="58" y="80" text-anchor="middle">AdBlue</text></g>
+    <g class="e" id="e2"><path d="M106 66 H250" stroke="#0a2540" stroke-width="3" fill="none"/><circle class="hl" cx="170" cy="66" r="20" fill="#cfe3f3" stroke="#0a2540" stroke-width="2"/><text x="170" y="70" text-anchor="middle">Bomba</text><path d="M250 66 V138" stroke="#0a2540" stroke-width="3" fill="none"/></g>
+    <rect x="62" y="150" width="560" height="22" fill="#d6dee6" stroke="#0a2540" stroke-width="2"/>
+    <g id="e0" class="e"><rect x="8" y="140" width="56" height="42" rx="6" fill="#4a5360"/><text x="36" y="166" text-anchor="middle" style="fill:#fff">Motor</text><text x="106" y="144" text-anchor="middle">NOx</text></g>
+    <g class="e" id="e3"><polygon class="hl" points="236,130 264,130 250,150" fill="#a8231a" stroke="#0a2540" stroke-width="2"/><text x="250" y="124" text-anchor="middle">Inyector</text></g>
+    <g class="e" id="e4"><rect class="hl" x="282" y="144" width="86" height="34" rx="8" fill="#e3f0fa" stroke="#0a2540" stroke-width="2" stroke-dasharray="6 4"/><text x="325" y="165" text-anchor="middle">Mezcla</text></g>
+    <g class="e" id="e5"><rect class="hl" x="392" y="130" width="150" height="62" rx="10" fill="#9cc4e6" stroke="#0a2540" stroke-width="2"/><text x="467" y="157" text-anchor="middle">Catalizador</text><text x="467" y="175" text-anchor="middle">SCR</text><path d="M542 161 H620" stroke="#0a2540" stroke-width="3" fill="none"/><text x="580" y="146" text-anchor="middle">N₂ + H₂O</text></g>
+  </svg>
+  <ol class="pasos-scr" id="pasos">
+    <li><button type="button" class="paso" data-p="1" aria-pressed="false">Depósito: el reactivo</button><p>Lleva una solución de urea en agua conocida como AdBlue (AUS 32). La norma ISO 22241-1 la define con un 31,8 a 33,2 % de urea (32,5 % nominal) y una densidad de 1.087 a 1.093 kg/m³ a 20 °C <span class="sello">Estimación</span>. En la UE, el reactivo es cualquier producto almacenado a bordo, distinto del combustible, que se suministra al postratamiento a petición del sistema de control de emisiones <span class="sello ley">Legal</span>.</p></li>
+    <li><button type="button" class="paso" data-p="2" aria-pressed="false">Bomba y dosificación</button><p>Una bomba lleva el líquido hasta el inyector y la centralita decide cuánto dosificar según el motor. Si la dosificación falla, la norma da un plazo de 50 km antes de aplicar el inducement <span class="sello ley">Legal</span>.</p></li>
+    <li><button type="button" class="paso" data-p="3" aria-pressed="false">Inyección en el escape</button><p>El inyector pulveriza el reactivo en el tubo de escape, antes del catalizador. Para que funcione, el escape tiene que estar caliente: el SCR necesita aproximadamente de 200 a 260 °C, y por eso los trayectos cortos y urbanos con el escape frío se citan entre las causas de depósitos de urea <span class="sello">Estimación</span>.</p></li>
+    <li><button type="button" class="paso" data-p="4" aria-pressed="false">Mezcla y descomposición</button><p>Con el calor, la urea se descompone y libera amoníaco. Si el agua se evapora y la urea se deposita (tapón mal cerrado, producto contaminado o envejecido), pueden aparecer cristales que estorban.</p></li>
+    <li><button type="button" class="paso" data-p="5" aria-pressed="false">Catalizador SCR</button><p>El amoníaco reacciona en el catalizador con los NOx y los convierte en nitrógeno y vapor de agua, que salen por el escape. Es una explicación general del proceso, sin cifras de eficacia porque no tenemos una fuente leída para ellas.</p></li>
+  </ol>
+</section>
+
+<section class="card" aria-labelledby="h-ley">
+  <h2 id="h-ley">Qué exige la norma: aviso, inducement y plazos <span class="sello ley">Legal</span></h2>
+  <p>El Reglamento (UE) 2017/1151, anexo XVI, hace aplicable en la UE el apéndice 6 del Reglamento CEPE/ONU n.º 83. Hemos leído el texto del apéndice 6 en la revisión E/ECE/324/Rev.1/Add.82/Rev.5 (4 de febrero de 2015), en una copia alojada por transportpolicy.net, y el Reglamento 2017/1151 en el DOUE. <strong>No afirmamos que sea la última revisión de R83 en vigor</strong>, y 2017/1151 puede estar en proceso de sustitución por la normativa Euro 7 (Reglamento 2024/1257), cuyo estado de aplicación no hemos comprobado.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Qué exige</th><th>Cifra o regla</th><th>Fuente</th></tr></thead>
+    <tbody>
+      <tr><td>Aviso visual al conductor</td><td>Activado con una autonomía equivalente de <strong>al menos 2.400 km</strong> antes de que el depósito quede vacío. Las alarmas visuales escalan hasta ser continuas, no se pueden apagar hasta reponer y su mensaje es distinto del de avería OBD (puntos 3.1 a 3.5).</td><td><a href="https://www.transportpolicy.net/wp-content/uploads/2021/08/UNECE-R83.pdf">R83, apéndice 6</a> · <a href="https://www.boe.es/doue/2017/175/L00001-00643.pdf">DOUE 2017/1151</a></td></tr>
+      <tr><td>Inducement con depósito vacío</td><td>El sistema debe impedir que el vehículo funcione con el depósito de reactivo vacío; se activa a más tardar cuando el nivel equivalga a la autonomía media de un depósito completo de combustible (8.1 y 8.2).</td><td>R83, apéndice 6 · DOUE 2017/1151</td></tr>
+      <tr><td>Reactivo no conforme o fallo de dosificación</td><td>Si el aviso no se corrige en <strong>50 km</strong>, se aplica el inducement (4.2, 5.4 y 5.5).</td><td>R83, apéndice 6 · DOUE 2017/1151</td></tr>
+      <tr><td>Con restricción de rendimiento</td><td>Poco antes de impedir el rearranque, la velocidad no debe superar <strong>50 km/h</strong> (8.3.4).</td><td>R83, apéndice 6 · DOUE 2017/1151</td></tr>
+      <tr><td>Volver a poder circular</td><td>El inducement solo se desactiva si se añade reactivo equivalente a <strong>2.400 km</strong> de autonomía media o se corrigen los fallos de los puntos 4, 5 o 6 (8.4).</td><td>R83, apéndice 6 · DOUE 2017/1151</td></tr>
+      <tr><td>Qué debe decir el aviso</td><td>Los rearranques o la distancia restantes y las condiciones para rearrancar (8.5).</td><td>R83, apéndice 6 · DOUE 2017/1151</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Cuatro formas de inducement: la elige el fabricante</h3>
+  <div class="cols">
+    <div class="mini"><strong>1.</strong> No rearranque tras la cuenta atrás.</div>
+    <div class="mini"><strong>2.</strong> No arranque tras repostar.</div>
+    <div class="mini"><strong>3.</strong> Bloqueo del repostaje de combustible.</div>
+    <div class="mini"><strong>4.</strong> Restricción de rendimiento (velocidad, con máximo de 50 km/h antes de impedir el rearranque).</div>
+  </div>
+  <div class="alerta"><strong>Por seguridad:</strong> el aviso de «no se podrá rearrancar» se da para que busques un sitio seguro donde parar y repostar. Si aparece, no apagues el motor en una vía de riesgo: llega a un lugar seguro y repón allí.</div>
+</section>
+
+<section class="card" aria-labelledby="h-manual">
+  <h2 id="h-manual">Qué dicen algunos manuales <span class="sello">Estimación</span></h2>
+  <p>Estos valores son de manuales de modelos concretos leídos en copias de manualslib, no del PDF del fabricante, y <strong>no son una regla general de la marca</strong>. Otros modelos y años pueden diferir.</p>
+  <ul class="l">
+    <li><strong>Citroën DS3 y Peugeot 308 (BlueHDi):</strong> testigo fijo entre 2.400 y 600 km, parpadeante con SERVICE entre 600 y 0 km, y con el depósito vacío el sistema exigido por la legislación impide arrancar. Es «imprescindible añadir al menos 3,8 litros» y el manual recomienda la red oficial o un taller cualificado. La lectura del 308 salió fragmentada: verifica los litros exactos en el manual del fabricante.</li>
+    <li><strong>Citroën C3:</strong> depósito de unos 15 L, autonomía de unos 18.000 km, el AdBlue se congela hacia -11 °C y el SCR incluye calefactor del depósito. Con un fallo SCR confirmado, el arranque se impide tras 1.100 km.</li>
+    <li><strong>Volkswagen (página de testigos de Irlanda, solo diésel):</strong> «El nivel de AdBlue es demasiado bajo. Ya no es posible rearrancar el motor», y pide detenerse en cuanto sea seguro. No da km ni litros.</li>
+    <li><strong>Mercedes-Benz (manual en línea, serie 223):</strong> el cuadro muestra la distancia restante y la cantidad mínima a añadir, y con el depósito vacío no se puede arrancar. Las cifras del manual son marcadores, así que no damos ninguna.</li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="h-calc">
+  <h2 id="h-calc">Precio del AdBlue: ¿cuánto necesitas y cuánto cuesta reponerlo? <span class="sello">Estimación</span></h2>
+  <p>Ejemplo resuelto: para cubrir los 2.400 km del aviso legal con un consumo orientativo de 1 L por cada 1.000 km (Repsol), hacen falta 2.400 × 1 / 1.000 = <strong>2,4 L</strong>. Con el extremo alto de Carwow (2 L por cada 1.000 km) son <strong>4,8 L</strong>. Ojo: el manual de DS3 y 308 exige al menos 3,8 L, así que en esos modelos 2,4 L no bastaría.</p>
+  <div class="grid2">
+    <div><label for="ckm">Kilómetros que quieres cubrir</label><input type="text" id="ckm" inputmode="decimal" autocomplete="off" value="2400"></div>
+    <div><label for="ccons">Consumo orientativo</label><select id="ccons"><option value="1">1 L por 1.000 km (Repsol)</option><option value="1.5">1,5 L por 1.000 km (punto medio Carwow)</option><option value="2">2 L por 1.000 km (máximo Carwow)</option></select></div>
+  </div>
+  <div class="res" id="res3" aria-live="polite"><h3 id="c1"></h3><p id="c2"></p></div>
+  <details><summary>Desglose de precios usados (todos estimaciones)</summary>
+    <p>Gasolinera de carretera: de 1,0 a 1,5 €/L (garrafa de 10 L: 10 a 15 €). Gran superficie o recambios: de 0,50 a 0,80 €/L (5 a 8 € por 10 L). Taller oficial, producto más mano de obra: de 30 a 50 €. Fuente: Carwow España (14-12-2026), sin fuente oficial de precios. Diariomotor (2019) decía que en surtidor era inferior al euro por litro, así que las fuentes no coinciden y el precio real varía.</p>
+  </details>
+  <p class="aviso">Capacidad y autonomía varían mucho: depósitos de 10 a 20 L en turismos (más de 50 L en algunos comerciales) y desde 5.000 a 15.000 km (Carwow) hasta unos 20.000 km con 20 L (Repsol). Las dos fuentes no coinciden, así que cuenta solo con el manual de tu coche <span class="sello">Estimación</span>.</p>
+</section>
+
+<section class="card" aria-labelledby="h-prod">
+  <h2 id="h-prod">El producto: especificación, frío y caducidad <span class="sello">Estimación</span></h2>
+  <div class="tw"><table>
+    <thead><tr><th>Dato</th><th>Valor</th><th>Fuente (consulta 18-12-2026)</th></tr></thead>
+    <tbody>
+      <tr><td>Urea (ISO 22241-1)</td><td>31,8 a 33,2 % m/m (32,5 % nominal)</td><td><a href="https://chemicals.basf.com/dam/jcr:402f0ad1-7313-383f-a70a-cb24b834cf00/basf/chemicals/global/monomers/documents-/TDS_AdBlue_e.pdf">Ficha BASF</a></td></tr>
+      <tr><td>Densidad a 20 °C</td><td>1.087 a 1.093 kg/m³</td><td><a href="https://lubricants.repsol.com/content/dam/repsol-lubricantes/es/productos-y-servicios/lubricantes-documentos/Ficha%20Repsol%20Blue+%2010L_v2.pdf">Ficha Repsol Blue+</a></td></tr>
+      <tr><td>Empieza a cristalizar</td><td>-11,5 °C; el sólido ocupa un 7 % más que el líquido. BASF da un rango de fusión del sólido de -20 a -6 °C.</td><td><a href="https://www.petrom.ro/downloads/2025/11/2e2faaeb-30bf-0d53-e345-e51cdf676303/adblue-cefic-guideline.pdf">Guía Cefic 2011</a> · BASF</td></tr>
+      <tr><td>Almacenamiento</td><td>Mantener por encima de -5 °C y evitar periodos prolongados por encima de 25 °C (a más temperatura se acelera la hidrólisis y baja la vida útil).</td><td>Guía Cefic, cap. 3.3</td></tr>
+      <tr><td>Vida útil mínima desde producción</td><td>36 meses a ≤ 10 °C, 18 a ≤ 25 °C, 12 a ≤ 30 °C y 6 a ≤ 35 °C (BASF 2019: 18 meses entre -11 y 25 °C).</td><td>Guía Cefic, cap. 3.4 · BASF</td></tr>
+    </tbody>
+  </table></div>
+  <p>Un ejemplo con la tabla: el mismo envase tiene 18 meses de vida útil mínima si se mantiene a 25 °C o menos, pero solo 6 si la temperatura media es de hasta 35 °C. Comprueba la fecha del envase. La norma ISO 22241 en sí es de pago y no la hemos leído: usamos las fichas de productores que declaran cumplirla.</p>
+</section>
+
+<section class="card" aria-labelledby="h-crist">
+  <h2 id="h-crist">Cristalización y aditivos anticristalizantes <span class="sello">Estimación</span></h2>
+  <p>Las causas que citan km77, RACE, Liqui Moly y BASF coinciden en lo general, pero no hay un estudio de fabricante leído que las cuantifique:</p>
+  <ul class="l">
+    <li>Trayectos cortos o urbanos con el escape frío (el SCR necesita aproximadamente de 200 a 260 °C).</li>
+    <li>Evaporación del agua y depósito de urea: tapón mal cerrado, almacenamiento o contaminación.</li>
+    <li>AdBlue que no cumple ISO 22241 (exceso de magnesio, calcio o sodio por agua de mala calidad).</li>
+    <li>Frío, inactividad prolongada, producto envejecido o dosificación incorrecta.</li>
+  </ul>
+  <h3>¿Y un aditivo anticristalizante?</h3>
+  <p>Hay productos, como el «DEF Anti Crystal Additive» de Liqui Moly, que afirman reducir los cristales y bajar el punto de congelación. Esa eficacia es una <strong>afirmación comercial sin fuente independiente</strong>: no hemos leído ningún ensayo independiente. Ningún manual de fabricante que hemos leído autoriza aditivos; km77 no lo considera lo más recomendable porque puede alterar las propiedades del líquido y sugiere seguir al fabricante del coche; RACE aconseja no mezclar AdBlue con agua, combustible u otros aditivos. No lo recomendamos ni damos dosis: la referencia es el manual de tu coche <span class="sello">Estimación</span>.</p>
+</section>
+
+<section class="card" aria-labelledby="h-stel">
+  <h2 id="h-stel">Depósito de AdBlue de Peugeot, Citroën, DS y Opel: compensación de Stellantis <span class="sello ley">Fuente oficial: nota de Consumo</span></h2>
+  <p>Stellantis asumió un compromiso voluntario en la red CPC de la UE, comunicado por la Dirección General de Consumo (nota informativa, PDF creado el 8-4-2025). Cubre diésel Peugeot, Citroën, DS y Opel fabricados entre enero de 2014 y agosto de 2020, hasta 210.000 km y hasta 8 años desde la fabricación.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Caso</th><th>Compensación según la nota</th></tr></thead>
+    <tbody>
+      <tr><td>Menos de 5 años y hasta 150.000 km</td><td>100 % del coste de las piezas</td></tr>
+      <tr><td>De 5 a 8 años</td><td>Entre el 30 % y el 90 % de las piezas según kilometraje</td></tr>
+      <tr><td>Mano de obra</td><td>30 € (cifra de la nota; confirma cómo se aplica en la plataforma)</td></tr>
+      <tr><td>Reincidencia</td><td>100 % de piezas y mano de obra</td></tr>
+      <tr><td>Retroactividad</td><td>Reparaciones desde 2021 en concesionarios autorizados</td></tr>
+    </tbody>
+  </table></div>
+  <p>Se tramita en la <a href="https://stellantis-support.com/v2/">plataforma de Stellantis</a>. La nota está vigente según el texto, pero se desconoce la fecha límite de reclamación. Fuente: <a href="https://dsca.gob.es/sites/default/files/consumo_masinfo/Stellantis.pdf">Consumo (dsca.gob.es)</a>, corroborada por <a href="https://www.ocu.org/organizacion/prensa/notas-de-prensa/2024/adblue271224">OCU, 27-12-2024</a>.</p>
+  <div class="nota"><strong>Dos versiones distintas del mismo problema.</strong> El Ministerio de Consumo habla de un fallo del software que marca el depósito casi o totalmente vacío. La OCU habla de un depósito defectuoso que hay que sustituir, con una reparación de hasta 1.200 €, normalmente a cargo del propietario <span class="sello">Estimación</span>. No elegimos entre ambas, y ninguna fuente oficial atribuye este fallo a la cristalización.</div>
+</section>
+
+<section class="card" aria-labelledby="h-fuentes">
+  <h2 id="h-fuentes">Fuentes y fecha de consulta</h2>
+  <p>Todas consultadas el 18 de diciembre de 2026.</p>
+  <ul class="l">
+    <li>Legal: <a href="https://www.transportpolicy.net/wp-content/uploads/2021/08/UNECE-R83.pdf">Reglamento CEPE/ONU n.º 83, apéndice 6 (copia en transportpolicy.net)</a>; <a href="https://www.boe.es/doue/2017/175/L00001-00643.pdf">Reglamento (UE) 2017/1151 (DOUE L 175)</a>; <a href="https://www.boe.es/doue/2007/171/L00001-00016.pdf">Reglamento (CE) 715/2007 (DOUE L 171)</a>; <a href="https://dsca.gob.es/sites/default/files/consumo_masinfo/Stellantis.pdf">Consumo, nota sobre Stellantis</a>.</li>
+    <li>Técnicas y de mercado: fichas <a href="https://chemicals.basf.com/dam/jcr:402f0ad1-7313-383f-a70a-cb24b834cf00/basf/chemicals/global/monomers/documents-/TDS_AdBlue_e.pdf">BASF</a> y <a href="https://lubricants.repsol.com/content/dam/repsol-lubricantes/es/productos-y-servicios/lubricantes-documentos/Ficha%20Repsol%20Blue+%2010L_v2.pdf">Repsol Blue+</a>; <a href="https://www.petrom.ro/downloads/2025/11/2e2faaeb-30bf-0d53-e345-e51cdf676303/adblue-cefic-guideline.pdf">guía Cefic/ECOLE</a>; manuales de <a href="https://www.manualslib.com/manual/888887/Citroen-Ds3.html?page=198">Citroën DS3</a>, <a href="https://www.manualslib.com/manual/1242263/Peugeot-308.html?page=28">Peugeot 308</a> y <a href="https://www.manualslib.com/manual/1264385/Citro-N-C3.html?page=217">Citroën C3</a>; <a href="https://www.volkswagen.ie/en/owners-and-services/customer-information/warning-and-indicator-lamps/warning-and-indicator-lamps-for-combustion-vehicles/adblue-level-too-low.html">Volkswagen</a>; <a href="https://moba.i.mercedes-benz.com/baix/cars/223.0_mbux_2020_a/en_GB/page/ID_616cc276a18c0b8e354ae3656689cc25-1adec3d5a18c0c69354ae365145bea45-en-GB.html">Mercedes-Benz</a>.</li>
+    <li>Divulgación y mercado (estimaciones): <a href="https://www.repsol.es/particulares/asesoramiento-consumo/que-es-adblue/">Repsol</a>; <a href="https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/adblue-que-es-se-acaba-precio-rellenar-2026">Carwow España</a>; <a href="https://www.diariomotor.com/como/mantenimiento/comprar-adblue/">Diariomotor</a>; <a href="https://www.km77.com/revista/engendro-mecanico/problemas-cristalizacion-adblue/?amp=1">km77</a>; <a href="https://www.race.es/como-evitar-cristalizacion-adblue">RACE</a>; <a href="https://www.liqui-moly.com/es/es/productos/consejos-y-temas/prevencion-sencilla-y-eficaz-de-la-formacion-de-cristales-en-el-sistema-scr.html">Liqui Moly</a> (afirmación comercial); <a href="https://www.ocu.org/organizacion/prensa/notas-de-prensa/2024/adblue271224">OCU</a>.</li>
+  </ul>
+  <h3>Lo que no sabemos o no hemos podido comprobar</h3>
+  <ul class="l">
+    <li>La revisión de R83 leída es la de 2015 y no hemos consultado unece.org; Euro 7 podría sustituir a 2017/1151 y no hemos comprobado su estado.</li>
+    <li>El texto de ISO 22241 es de pago y no se leyó; usamos fichas de fabricantes.</li>
+    <li>El segundo escalón de aviso que citan los manuales de Citroën y Peugeot (600 km) no es una regla general; no hemos hallado uno común en la norma.</li>
+    <li>No existen tarifas oficiales de precios de AdBlue ni de talleres: todo importe es una estimación.</li>
+    <li>Tampoco sabemos hasta cuándo se puede reclamar la compensación de Stellantis.</li>
+  </ul>
+  <p class="aviso">Contenido orientativo preparado con ayuda de IA y contrastado con las fuentes enlazadas. No sustituye al manual de tu coche ni al diagnóstico de un taller.</p>
+</section>
+
+<section class="card" aria-labelledby="h-faq">
+  <h2 id="h-faq">Preguntas frecuentes</h2>
+  <details><summary>¿Qué pasa si me quedo sin AdBlue?</summary><p>La norma exige que el sistema impida que el coche funcione con el depósito de reactivo vacío. El fabricante elige cómo: no rearranque tras la cuenta atrás, no arranque tras repostar, bloqueo del repostaje o restricción de velocidad con un máximo de 50 km/h antes de impedir el rearranque. Para volver a circular hay que añadir reactivo equivalente a 2.400 km de autonomía media o corregir el fallo.</p></details>
+  <details><summary>¿Con cuántos km de antelación avisa el coche?</summary><p>Con una autonomía equivalente de al menos 2.400 km antes de quedar vacío, según el apéndice 6 del Reglamento CEPE/ONU n.º 83 aplicable en la UE por el Reglamento 2017/1151. Los manuales de Citroën DS3 y Peugeot 308 añaden un segundo escalón a 600 km, pero es de esos modelos y no una regla general.</p></details>
+  <details><summary>¿Cuánto AdBlue gasta un coche y cuánto cuesta reponerlo?</summary><p>Como estimación, entre 1 y 2 litros por cada 1.000 km según Repsol y Carwow, y de 1,0 a 1,5 euros el litro en gasolinera o de 0,50 a 0,80 en gran superficie. Son datos divulgativos sin fuente oficial: manda el manual de tu coche.</p></details>
+  <details><summary>¿Cómo se desbloquea el coche después de un aviso de que no se podrá rearrancar?</summary><p>Hay que añadir reactivo equivalente a 2.400 km de autonomía media o corregir el fallo que activó el inducement. En DS3 y 308 el manual pide al menos 3,8 litros y recomienda la red oficial o un taller cualificado.</p></details>
+  <details><summary>¿El AdBlue se congela o cristaliza? ¿Sirve un anticristalizante?</summary><p>La solución empieza a cristalizar a -11,5 °C. Hay aditivos que afirman reducir los cristales, pero esa eficacia es una afirmación comercial sin fuente independiente y ningún manual leído los autoriza. No los recomendamos ni damos dosis: sigue el manual de tu coche.</p></details>
+  <details><summary>¿Qué ha pasado con el depósito de AdBlue de Peugeot, Citroën, DS y Opel?</summary><p>Stellantis ofrece una compensación voluntaria comunicada por Consumo para diésel fabricados entre enero de 2014 y agosto de 2020. Consumo habla de un fallo del software que marca el depósito casi vacío y la OCU, de un depósito defectuoso a sustituir. No elegimos entre ambas versiones.</p></details>
+</section>
+
+<section class="card" aria-labelledby="h-rel">
+  <h2 id="h-rel">Guías y herramientas relacionadas</h2>
+  <ul class="l">
+    <li><a href="/es/guias/testigo-motor-encendido/">Testigo del motor encendido</a>: si además del aviso de AdBlue ves el piloto del motor.</li>
+    <li><a href="/es/guias/cambio-aceite-coche/">Cambio de aceite del coche</a>: otro mantenimiento que se rige por el manual.</li>
+    <li><a href="/">Calculadora de mantenimiento</a> en la portada.</li>
+  </ul>
+</section>
+
+<footer>
+  <p><a href="/">Portada: calculadora de mantenimiento</a> · <a href="/es/guias/testigo-motor-encendido/">Testigo del motor encendido</a> · <a href="/es/guias/cambio-aceite-coche/">Cambio de aceite</a></p>
+  <p><a href="/sobre-nosotros/">Sobre CifraTaller</a> · <a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad y cookies</a> · <a href="/contacto/">Contacto</a></p>
+  <p>© costetaller.com</p>
+</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+/*<puras>*/
+var D={aviso:2400,manual600:600,vel:50,plazo:50,reposMin:3.8};
+function num(s){
+  if(typeof s==="number")return isFinite(s)?s:NaN;
+  var t=String(s==null?"":s).replace(/\s|km|l/gi,"");
+  if(t==="")return NaN;
+  if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t))t=t.replace(/\./g,"").replace(",",".");
+  else if(/^\d+,\d+$/.test(t))t=t.replace(",",".");
+  else if(!/^\d+(\.\d+)?$/.test(t))return NaN;
+  return parseFloat(t);
+}
+function estado(km){
+  if(typeof km!=="number"||!isFinite(km)||km<0)return null;
+  if(km>D.aviso)return "sin_aviso";
+  if(km>D.manual600)return "aviso";
+  if(km>0)return "urgente";
+  return "vacio";
+}
+function reposicion(km,consumo,pmin,pmax){
+  if(!(km>=0)||!(consumo>=0)||!(pmin>=0)||!(pmax>=pmin))return null;
+  var l=km*consumo/1000;
+  return {litros:l,min:l*pmin,max:l*pmax,pocoParaManual:l>0&&l<D.reposMin};
+}
+var SINT={
+ aviso_km:{n:"info",t:"Repón AdBlue antes de que llegue a 0 km",p:["El aviso existe para que repongas con margen: la norma obliga a activarlo con una autonomía equivalente de al menos 2.400 km y a que no se pueda apagar hasta reponer.","Usa AdBlue conforme a ISO 22241 y sigue las cantidades de tu manual (en DS3 y 308, al menos 3,8 L). Si no sabes hacerlo, la red oficial o un taller cualificado lo repone."]},
+ no_rearranque:{n:"alto",t:"Para en cuanto sea seguro y repón",p:["Es el inducement: el aviso debe decir los rearranques o la distancia restantes y las condiciones para rearrancar. Detente en cuanto sea seguro y no apagues el motor en un lugar peligroso.","Para volver a circular hay que añadir reactivo equivalente a 2.400 km de autonomía media o corregir el fallo que lo causó. Si no tienes producto a mano, llama a asistencia."]},
+ no_arranca:{n:"alto",t:"Puede ser el inducement: mira el mensaje del cuadro",p:["Una de las formas de inducement que puede elegir el fabricante es impedir el arranque con el depósito vacío o tras repostar. Lee el mensaje del cuadro: debe indicar las condiciones para volver a arrancar.","Antes de buscar otra causa, comprueba si el cuadro muestra el aviso de AdBlue. Si no lo muestra, revisa la guía del testigo del motor o la batería. En ningún caso fuerces el arranque repetidamente."]},
+ marca_vacio:{n:"medio",t:"Puede ser el fallo de depósito o software de Stellantis",p:["Si tu coche es un diésel Peugeot, Citroën, DS u Opel fabricado entre enero de 2014 y agosto de 2020, hay una compensación voluntaria de Stellantis comunicada por Consumo, con hasta 210.000 km y 8 años desde la fabricación.","Consumo habla de un fallo del software que marca el depósito casi o totalmente vacío; la OCU, de un depósito defectuoso que sustituir. No sabemos cuál es el tuyo: pide diagnóstico al concesionario y revisa la plataforma de Stellantis. Se desconoce la fecha límite de reclamación."]},
+ fallo_scr:{n:"alto",t:"No lo ignores: hay un plazo corto antes del inducement",p:["Ante un reactivo no conforme o un fallo de dosificación, la norma da un plazo de 50 km antes de aplicar el inducement. Un manual (Citroën C3) cita 1.100 km con un fallo SCR confirmado; depende del modelo y no conviene apurarlo.","Ve al taller o concesionario ya. El aviso de este sistema es distinto del testigo de avería del motor, aunque puede haber ambos."]},
+ frio_cristales:{n:"medio",t:"El frío y los cristales se previenen con producto en buen estado",p:["El AdBlue empieza a cristalizar a -11,5 °C. Algunos coches (el C3 de un manual) llevan calefactor del depósito. Guarda el producto por encima de -5 °C y sin calor prolongado de más de 25 °C.","No añadas agua ni otros líquidos. Si ves cristales blancos en el tapón o en el sistema, consulta al taller."]},
+ aditivo:{n:"medio",t:"No lo recomendamos: la eficacia no tiene fuente independiente",p:["Los anticristalizantes son una afirmación comercial del fabricante del aditivo; no hemos leído ensayos independientes ni un manual que los autorice.","RACE aconseja no mezclar AdBlue con agua, combustible u otros aditivos, y km77 sugiere seguir al fabricante del coche. Consulta tu manual y no añadas nada sin su visto bueno."]}
+};
+function orienta(c){return Object.prototype.hasOwnProperty.call(SINT,c)?SINT[c]:null}
+/*</puras>*/
+var kmTxt=function(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".")};
+var f1=new Intl.NumberFormat("es-ES",{minimumFractionDigits:1,maximumFractionDigits:2});
+var eur=new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"});
+var TXT={
+ sin_aviso:["Todavía no tiene por qué haber aviso","La norma exige que el aviso se active, como muy tarde, con una autonomía equivalente de 2.400 km antes de quedar vacío. Con más de esa cifra, el coche aún no está obligado a avisar. No esperes a verlo: repón en cuanto tengas ocasión.",""],
+ aviso:["Aviso activo: es hora de reponer","La norma exige alarmas visuales que escalan hasta ser continuas y que no se pueden apagar hasta reponer; su mensaje es distinto del de avería OBD.","Manuales de Citroën DS3 y Peugeot 308: testigo fijo entre 2.400 y 600 km (modelo concreto, no regla general)."],
+ urgente:["Urgente: cerca del depósito vacío","Repón ya. Al llegar a 0 km el sistema debe impedir que el coche funcione con normalidad (inducement), y el aviso debe decirte los rearranques o la distancia restantes.","Manuales DS3 y 308: testigo parpadeante con SERVICE entre 600 y 0 km y reposición mínima de 3,8 L (modelo concreto)."],
+ vacio:["Depósito vacío: inducement","El sistema debe impedir que el vehículo funcione con el depósito vacío. El fabricante elige cómo: no rearranque tras la cuenta atrás, no arranque tras repostar, bloqueo del repostaje o restricción de velocidad (máximo 50 km/h poco antes de impedir el rearranque). Para volver a circular hace falta reactivo equivalente a 2.400 km de autonomía media o corregir el fallo.","Con el depósito vacío los manuales de Citroën, Peugeot, Mercedes y Volkswagen coinciden en que el motor no se puede arrancar o rearrancar."]
+};
+function pinta(){
+  var raw=$("km").value,n=num(raw),e=estado(n),tank=$("tank");
+  if(e===null){$("err").textContent="Escribe un número de km mayor o igual que 0 (admite coma decimal).";return}
+  $("err").textContent="";
+  var fr=Math.min(n,D.aviso)/D.aviso,h=132*fr;
+  $("fill").setAttribute("y",String(44+132-h));$("fill").setAttribute("height",String(h));
+  $("tkm").textContent=kmTxt(n);
+  tank.classList.toggle("rj",e==="vacio"||e==="urgente");
+  $("mark").style.left=(fr*100)+"%";
+  $("kmr").value=String(Math.min(n,D.aviso));
+  var t=TXT[e];
+  $("rt").textContent=t[0];$("rd").textContent=t[1];
+  $("rm").innerHTML=t[2]?'<span class="sello">Estimación</span> '+t[2]:"";
+  $("res").classList.toggle("rj",e==="vacio"||e==="urgente");
+}
+$("km").addEventListener("input",pinta);
+$("kmr").addEventListener("input",function(){$("km").value=$("kmr").value;pinta()});
+function sint(){
+  var o=orienta($("sint").value);if(!o)return;
+  $("st").textContent=o.t;
+  $("sd").innerHTML=o.p.map(function(x){return "<p>"+x+"</p>"}).join("");
+  $("res2").classList.toggle("rj",o.n==="alto");
+}
+$("sint").addEventListener("change",sint);
+function calc(){
+  var km=num($("ckm").value),c=num($("ccons").value);
+  var g=reposicion(km,c,1,1.5),s=reposicion(km,c,0.5,0.8);
+  if(!g){$("c1").textContent="Escribe un número de km válido";$("c2").textContent="";return}
+  $("c1").textContent="Unos "+f1.format(g.litros)+" L de AdBlue";
+  $("c2").textContent="Gasolinera: de "+eur.format(g.min)+" a "+eur.format(g.max)+". Gran superficie o recambios: de "+eur.format(s.min)+" a "+eur.format(s.max)+". Estimación con precios de Carwow (14-12-2026), sin fuente oficial."+(g.pocoParaManual?" Ojo: en DS3 y 308 el manual exige al menos 3,8 L.":"");
+}
+$("ckm").addEventListener("input",calc);$("ccons").addEventListener("change",calc);
+var pasos=document.querySelectorAll(".paso"),scr=$("scr");
+pasos.forEach(function(b){b.addEventListener("click",function(){
+  var p=b.getAttribute("data-p"),on=b.getAttribute("aria-pressed")==="true";
+  pasos.forEach(function(x){x.setAttribute("aria-pressed","false")});
+  document.querySelectorAll(".scr .e").forEach(function(g){g.classList.remove("on")});
+  if(on){scr.classList.remove("dim");return}
+  b.setAttribute("aria-pressed","true");scr.classList.add("dim");
+  $("e"+p).classList.add("on");$("e0").classList.add("on");
+})});
+pinta();sint();calc();
+window.__adblue={num:num,estado:estado,reposicion:reposicion,orienta:orienta};
+})();
+</script>
+<script>(function(){var h=0;function f(e){if(h||!e.target.matches||!e.target.matches("input,select,textarea,button"))return;h=1;if(typeof gtag==="function")gtag("event","calculadora_uso",{pagina:location.pathname});}document.addEventListener("change",f,true);document.addEventListener("input",f,true);document.addEventListener("click",f,true);})();</script>
+</body>
+</html>

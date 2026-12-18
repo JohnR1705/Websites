@@ -1,0 +1,399 @@
+{
+  "pais": "es",
+  "slug": "guias/adblue",
+  "tipo": "articulo",
+  "fecha_consulta": "2026-12-18",
+  "nota": "Articulo/guia sobre AdBlue. Cifras 'legal' = requisitos de homologacion UE/CEPE y compromiso Stellantis comunicado por Consumo. Todo precio y coste de reparacion va solo como estimacion. No hay tarifas oficiales de precios ni de taller.",
+  "cifras": {
+    "aviso_conductor_minimo_km": {
+      "valor": 2400,
+      "unidad": "km",
+      "alcance": "El aviso visual al conductor debe activarse con una autonomia equivalente de al menos 2.400 km antes de que el deposito de reactivo quede vacio.",
+      "fuente": "https://www.transportpolicy.net/wp-content/uploads/2021/08/UNECE-R83.pdf",
+      "detalle": "Texto leido del Reglamento CEPE/ONU n.o 83, revision E/ECE/324/Rev.1/Add.82/Rev.5 (4-02-2015), apendice 6, en copia alojada por transportpolicy.net (no en unece.org). El Reglamento (UE) 2017/1151, anexo XVI, lo hace aplicable en la UE (leido en el DOUE, pagina L 175/262). La pagina debe citar ambos y no afirmar que es la ultima revision vigente de R83. Apendice 6, punto 3.5. Puntos 3.1-3.4: alarmas visuales que escalan hasta ser continuas; no se pueden apagar hasta reponer; mensaje distinto del de OBD.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true,
+      "fuente_oficial_ue": "https://www.boe.es/doue/2017/175/L00001-00643.pdf"
+    },
+    "inducement_no_operar_con_deposito_vacio": {
+      "valor": "el sistema de inducement debe impedir que el vehiculo funcione con el deposito de reactivo vacio",
+      "unidad": "requisito",
+      "alcance": "Apendice 6, punto 8.1 y 8.2: debe activarse a mas tardar cuando el nivel equivalga a la autonomia media de un deposito completo de combustible.",
+      "fuente": "https://www.transportpolicy.net/wp-content/uploads/2021/08/UNECE-R83.pdf",
+      "detalle": "Texto leido del Reglamento CEPE/ONU n.o 83, revision E/ECE/324/Rev.1/Add.82/Rev.5 (4-02-2015), apendice 6, en copia alojada por transportpolicy.net (no en unece.org). El Reglamento (UE) 2017/1151, anexo XVI, lo hace aplicable en la UE (leido en el DOUE, pagina L 175/262). La pagina debe citar ambos y no afirmar que es la ultima revision vigente de R83.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true,
+      "fuente_oficial_ue": "https://www.boe.es/doue/2017/175/L00001-00643.pdf"
+    },
+    "inducement_opciones_fabricante": {
+      "valor": [
+        "no rearranque tras cuenta atras",
+        "no arranque tras repostar",
+        "bloqueo del repostaje de combustible",
+        "restriccion de rendimiento (velocidad)"
+      ],
+      "unidad": "opciones",
+      "alcance": "El fabricante elige el tipo (punto 8.3.1 a 8.3.4). Con restriccion de rendimiento, poco antes de impedir el rearranque la velocidad no debe superar 50 km/h.",
+      "fuente": "https://www.transportpolicy.net/wp-content/uploads/2021/08/UNECE-R83.pdf",
+      "detalle": "Texto leido del Reglamento CEPE/ONU n.o 83, revision E/ECE/324/Rev.1/Add.82/Rev.5 (4-02-2015), apendice 6, en copia alojada por transportpolicy.net (no en unece.org). El Reglamento (UE) 2017/1151, anexo XVI, lo hace aplicable en la UE (leido en el DOUE, pagina L 175/262). La pagina debe citar ambos y no afirmar que es la ultima revision vigente de R83.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true,
+      "fuente_oficial_ue": "https://www.boe.es/doue/2017/175/L00001-00643.pdf"
+    },
+    "inducement_velocidad_max_antes_bloqueo_kmh": {
+      "valor": 50,
+      "unidad": "km/h",
+      "alcance": "Solo en la opcion de restriccion de rendimiento (8.3.4).",
+      "fuente": "https://www.transportpolicy.net/wp-content/uploads/2021/08/UNECE-R83.pdf",
+      "detalle": "Texto leido del Reglamento CEPE/ONU n.o 83, revision E/ECE/324/Rev.1/Add.82/Rev.5 (4-02-2015), apendice 6, en copia alojada por transportpolicy.net (no en unece.org). El Reglamento (UE) 2017/1151, anexo XVI, lo hace aplicable en la UE (leido en el DOUE, pagina L 175/262). La pagina debe citar ambos y no afirmar que es la ultima revision vigente de R83.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true,
+      "fuente_oficial_ue": "https://www.boe.es/doue/2017/175/L00001-00643.pdf"
+    },
+    "reactivo_incorrecto_plazo_km": {
+      "valor": 50,
+      "unidad": "km",
+      "alcance": "Si el aviso por reactivo no conforme no se corrige en 50 km, se aplica el inducement (punto 4.2). Igual plazo de 50 km para fallo de dosificacion (5.4, 5.5).",
+      "fuente": "https://www.transportpolicy.net/wp-content/uploads/2021/08/UNECE-R83.pdf",
+      "detalle": "Texto leido del Reglamento CEPE/ONU n.o 83, revision E/ECE/324/Rev.1/Add.82/Rev.5 (4-02-2015), apendice 6, en copia alojada por transportpolicy.net (no en unece.org). El Reglamento (UE) 2017/1151, anexo XVI, lo hace aplicable en la UE (leido en el DOUE, pagina L 175/262). La pagina debe citar ambos y no afirmar que es la ultima revision vigente de R83.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true,
+      "fuente_oficial_ue": "https://www.boe.es/doue/2017/175/L00001-00643.pdf"
+    },
+    "desactivar_inducement_reposicion_km": {
+      "valor": 2400,
+      "unidad": "km",
+      "alcance": "Una vez inmovilizado el vehiculo, el inducement solo se desactiva si se anade reactivo equivalente a 2.400 km de autonomia media, o se corrigen los fallos de 4, 5 o 6 (punto 8.4).",
+      "fuente": "https://www.transportpolicy.net/wp-content/uploads/2021/08/UNECE-R83.pdf",
+      "detalle": "Texto leido del Reglamento CEPE/ONU n.o 83, revision E/ECE/324/Rev.1/Add.82/Rev.5 (4-02-2015), apendice 6, en copia alojada por transportpolicy.net (no en unece.org). El Reglamento (UE) 2017/1151, anexo XVI, lo hace aplicable en la UE (leido en el DOUE, pagina L 175/262). La pagina debe citar ambos y no afirmar que es la ultima revision vigente de R83.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true,
+      "fuente_oficial_ue": "https://www.boe.es/doue/2017/175/L00001-00643.pdf"
+    },
+    "mensaje_debe_indicar_restantes": {
+      "valor": "el aviso debe indicar los rearranques o distancia restantes y las condiciones para rearrancar",
+      "unidad": "requisito",
+      "alcance": "Punto 8.5.",
+      "fuente": "https://www.transportpolicy.net/wp-content/uploads/2021/08/UNECE-R83.pdf",
+      "detalle": "Texto leido del Reglamento CEPE/ONU n.o 83, revision E/ECE/324/Rev.1/Add.82/Rev.5 (4-02-2015), apendice 6, en copia alojada por transportpolicy.net (no en unece.org). El Reglamento (UE) 2017/1151, anexo XVI, lo hace aplicable en la UE (leido en el DOUE, pagina L 175/262). La pagina debe citar ambos y no afirmar que es la ultima revision vigente de R83.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true,
+      "fuente_oficial_ue": "https://www.boe.es/doue/2017/175/L00001-00643.pdf"
+    },
+    "definicion_reactivo_ue": {
+      "valor": "cualquier producto almacenado a bordo, distinto del combustible, que se suministra al sistema de postratamiento a peticion del sistema de control de emisiones",
+      "unidad": "definicion",
+      "alcance": "Art. 2, punto 27 del Reglamento (UE) 2017/1151. El anexo XVI fija los requisitos para vehiculos con reactivo y remite al apendice 6 del Reglamento CEPE n.o 83.",
+      "fuente": "https://www.boe.es/doue/2017/175/L00001-00643.pdf",
+      "detalle": "PDF del DOUE (L 175, 7-7-2017) descargado en espanol desde boe.es/doue y leido con pdftotext. EUR-Lex no se consulto directamente. Nota: 2017/1151 puede estar en proceso de sustitucion por la normativa Euro 7 (Reglamento 2024/1257); no se ha comprobado su estado de aplicacion hoy.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true
+    },
+    "euro6_limite_nox_diesel_turismos_mg_km": {
+      "valor": 80,
+      "unidad": "mg/km",
+      "alcance": "Turismos (categoria M) de encendido por compresion, Euro 6, cuadro 2 del anexo I del Reglamento (CE) 715/2007 (version original DOUE 29-6-2007). Es el motivo por el que los diesel usan SCR.",
+      "fuente": "https://www.boe.es/doue/2007/171/L00001-00016.pdf",
+      "detalle": "Leido el cuadro 2: NOx diesel (CI) 80 mg/km para categoria M. Version original de 2007; el texto consolidado puede haber cambiado; no se cotejo.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true
+    },
+    "iso22241_contenido_urea_pct": {
+      "valor": {
+        "min": 31.8,
+        "max": 33.2
+      },
+      "unidad": "% m/m",
+      "alcance": "AdBlue/AUS 32 conforme a ISO 22241-1 (urea al 32,5 % nominal).",
+      "fuente": "https://chemicals.basf.com/dam/jcr:402f0ad1-7313-383f-a70a-cb24b834cf00/basf/chemicals/global/monomers/documents-/TDS_AdBlue_e.pdf",
+      "detalle": "Ficha tecnica BASF TDS AdBlue (abril 2019) que declara cumplir ISO 22241-1:2019. Mismos limites en la ficha Repsol Blue+ (https://lubricants.repsol.com/content/dam/repsol-lubricantes/es/productos-y-servicios/lubricantes-documentos/Ficha%20Repsol%20Blue+%2010L_v2.pdf). El texto de la norma ISO esta de pago; el preview de ANSI devolvio 403 y no se leyo.",
+      "tipo": "tecnico_mercado",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true
+    },
+    "iso22241_densidad_20c_kg_m3": {
+      "valor": {
+        "min": 1087,
+        "max": 1093
+      },
+      "unidad": "kg/m3",
+      "alcance": "A 20 C.",
+      "fuente": "https://lubricants.repsol.com/content/dam/repsol-lubricantes/es/productos-y-servicios/lubricantes-documentos/Ficha%20Repsol%20Blue+%2010L_v2.pdf",
+      "detalle": "Tabla de especificaciones de la ficha de seguridad Repsol Blue+ (cita 'ISO/PAS 22241-2' y DIN 70070). La ISO no se leyo (de pago).",
+      "tipo": "tecnico_mercado",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true
+    },
+    "punto_cristalizacion_c": {
+      "valor": -11.5,
+      "unidad": "C",
+      "alcance": "La urea de la solucion AUS 32 empieza a cristalizar a -11,5 C. El volumen sólido es ~7 % mayor que el liquido.",
+      "fuente": "https://www.petrom.ro/downloads/2025/11/2e2faaeb-30bf-0d53-e345-e51cdf676303/adblue-cefic-guideline.pdf",
+      "detalle": "Guia Cefic/ECOLE 'AUS 32 Automotive Grade Urea' v3.0 (20-9-2011), cap. 3.3. Repsol da -11,5 C (punto de fusion/congelacion) en su ficha. BASF indica rango de fusion del solido -20 a -6 C (medido 2 K/min). La guia Cefic es de 2011 y cita ISO 22241-1:2006.",
+      "tipo": "tecnico_mercado",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true
+    },
+    "almacenamiento_temp_recomendada": {
+      "valor": "mantener por encima de -5 C y evitar periodos prolongados por encima de 25 C",
+      "unidad": "recomendacion",
+      "alcance": "Guia Cefic cap. 3.3.",
+      "fuente": "https://www.petrom.ro/downloads/2025/11/2e2faaeb-30bf-0d53-e345-e51cdf676303/adblue-cefic-guideline.pdf",
+      "detalle": "Por encima de 25 C se acelera la hidrolisis (amoniaco, sobrepresion) y baja la vida util.",
+      "tipo": "tecnico_mercado",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true
+    },
+    "vida_util_envase_meses": {
+      "valor": {
+        "<=10 C": 36,
+        "<=25 C": 18,
+        "<=30 C": 12,
+        "<=35 C": 6
+      },
+      "unidad": "meses",
+      "alcance": "Vida util minima desde la produccion segun temperatura media del producto (guia Cefic 2011, cap. 3.4). BASF 2019: 18 meses entre -11 y 25 C (maximo 30 C).",
+      "fuente": "https://www.petrom.ro/downloads/2025/11/2e2faaeb-30bf-0d53-e345-e51cdf676303/adblue-cefic-guideline.pdf",
+      "detalle": "BASF TDS: https://chemicals.basf.com/dam/jcr:402f0ad1-7313-383f-a70a-cb24b834cf00/basf/chemicals/global/monomers/documents-/TDS_AdBlue_e.pdf",
+      "tipo": "tecnico_mercado",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true
+    },
+    "manual_citroen_peugeot_aviso_2400_600_km": {
+      "valor": {
+        "testigo_fijo_km": "entre 2.400 y 600",
+        "testigo_parpadeante_con_SERVICE_km": "entre 600 y 0",
+        "deposito_vacio": "el sistema exigido por la legislacion impide arrancar el motor"
+      },
+      "unidad": "km",
+      "alcance": "Manuales Citroen DS3 y Peugeot 308 (BlueHDi). Ojo: estos manuales dan 600 km, no 800 km, para el segundo escalon. Otros modelos/anos pueden diferir.",
+      "fuente": "https://www.manualslib.com/manual/888887/Citroen-Ds3.html?page=198",
+      "detalle": "Leido en manualslib (copia del manual del fabricante), pag. 198 DS3 (aviso a 2.400 km repetido cada 300 km, a 600 km mensaje cada 30 s). Peugeot 308: https://www.manualslib.com/manual/1242263/Peugeot-308.html?page=28 (lectura fragmentada por la maquetacion; verificar). Manual Citroen C3: https://www.manualslib.com/manual/1264385/Citro-N-C3.html?page=217 (reserva => unos 2.400 km).",
+      "tipo": "tecnico_mercado",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true,
+      "vigencia": "Manuales de modelos concretos; no es una regla general de la marca."
+    },
+    "manual_citroen_peugeot_reposicion_minima_l": {
+      "valor": 3.8,
+      "unidad": "litros",
+      "alcance": "'Es imprescindible anadir al menos 3,8 litros de AdBlue' (DS3 y Peugeot 308).",
+      "fuente": "https://www.manualslib.com/manual/888887/Citroen-Ds3.html?page=198",
+      "detalle": "Mismo manual. Peugeot 308: https://www.manualslib.com/manual/1242263/Peugeot-308.html?page=28. El manual recomienda red oficial o taller cualificado.",
+      "tipo": "tecnico_mercado",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true
+    },
+    "manual_citroen_c3_deposito_y_autonomia": {
+      "valor": {
+        "capacidad_l": 15,
+        "autonomia_km": 18000,
+        "congela_c": -11,
+        "calefactor_deposito": true,
+        "fallo_SCR_confirmado_km_hasta_impedir_arranque": 1100
+      },
+      "unidad": "varios",
+      "alcance": "Citroen C3 (manual en ingles de manualslib): capacidad ~15 L, autonomia ~18.000 km, el AdBlue se congela alrededor de -11 C y el sistema SCR incluye calefactor del deposito; con fallo SCR confirmado, el arranque se impide tras 1.100 km.",
+      "fuente": "https://www.manualslib.com/manual/1264385/Citro-N-C3.html?page=217",
+      "detalle": "Lectura fragmentada; solo valores un modelo. No generalizar.",
+      "tipo": "tecnico_mercado",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true
+    },
+    "manual_vw_aviso_no_rearranque": {
+      "valor": "'El nivel de AdBlue es demasiado bajo. Ya no es posible rearrancar el motor.' Detenerse en cuanto sea seguro.",
+      "unidad": "texto",
+      "alcance": "Pagina de testigos de Volkswagen Irlanda (solo diesel). No da km ni litros; remite al manual del modelo.",
+      "fuente": "https://www.volkswagen.ie/en/owners-and-services/customer-information/warning-and-indicator-lamps/warning-and-indicator-lamps-for-combustion-vehicles/adblue-level-too-low.html",
+      "detalle": "Sin cifras. Util solo como confirmacion cualitativa.",
+      "tipo": "tecnico_mercado",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true
+    },
+    "manual_mercedes_aviso": {
+      "valor": "el cuadro muestra la distancia restante y la cantidad minima a anadir ('Top up with at least the amount of AdBlue displayed'); con deposito vacio no se puede arrancar",
+      "unidad": "texto",
+      "alcance": "Manual en linea Mercedes-Benz (serie 223, MBUX). Valores concretos aparecen como marcadores (XXX km, XX,X l): no hay cifra publicable.",
+      "fuente": "https://moba.i.mercedes-benz.com/baix/cars/223.0_mbux_2020_a/en_GB/page/ID_616cc276a18c0b8e354ae3656689cc25-1adec3d5a18c0c69354ae365145bea45-en-GB.html",
+      "detalle": "Sin cifras reales.",
+      "tipo": "tecnico_mercado",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true
+    },
+    "consumo_litros_por_1000_km": {
+      "valor": {
+        "repsol": 1,
+        "carwow_es": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      "unidad": "l/1000 km",
+      "alcance": "Consumo orientativo; depende de motor, carga, estilo de conduccion y modelo.",
+      "fuente": "https://www.repsol.es/particulares/asesoramiento-consumo/que-es-adblue/",
+      "detalle": "Repsol: 'cada 1.000 km se gasta un litro, aproximadamente'. Carwow Espana (14-12-2026): 1 a 2 L/1.000 km: https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/adblue-que-es-se-acaba-precio-rellenar-2026. Son medios divulgativos, no fabricante ni norma.",
+      "tipo": "tecnico_mercado",
+      "fecha_consulta": "2026-12-18",
+      "verificado": false,
+      "estimacion": true,
+      "motivo_no_verificado": "Fuente divulgativa; el manual del propio modelo manda."
+    },
+    "capacidad_deposito_litros": {
+      "valor": {
+        "turismos": {
+          "min": 10,
+          "max": 20
+        },
+        "comerciales": "puede superar 50"
+      },
+      "unidad": "litros",
+      "alcance": "Rango general divulgativo.",
+      "fuente": "https://www.repsol.es/particulares/asesoramiento-consumo/que-es-adblue/",
+      "detalle": "Repsol; Carwow indica tambien 10-20 L. Manual Citroen C3: 15 L (verificado, ver arriba).",
+      "tipo": "tecnico_mercado",
+      "fecha_consulta": "2026-12-18",
+      "verificado": false,
+      "estimacion": true,
+      "motivo_no_verificado": "Fuente divulgativa."
+    },
+    "autonomia_por_deposito_km": {
+      "valor": {
+        "repsol_20l": 20000,
+        "carwow": {
+          "min": 5000,
+          "max": 15000
+        },
+        "manual_citroen_c3": 18000
+      },
+      "unidad": "km",
+      "alcance": "Muy variable; usar el manual del coche.",
+      "fuente": "https://www.repsol.es/particulares/asesoramiento-consumo/que-es-adblue/",
+      "detalle": "Repsol y Carwow se contradicen en rango; solo el manual del C3 es de fabricante.",
+      "tipo": "tecnico_mercado",
+      "fecha_consulta": "2026-12-18",
+      "verificado": false,
+      "estimacion": true,
+      "motivo_no_verificado": "Fuentes divulgativas con rangos que no coinciden."
+    },
+    "precio_litro_gasolinera_eur": {
+      "valor": {
+        "min": 1.0,
+        "max": 1.5
+      },
+      "unidad": "EUR/l",
+      "alcance": "Estimacion Carwow (14-12-2026), gasolinera de carretera; garrafa 10 L: 10-15 EUR. Gran superficie/recambios: 0,50-0,80 EUR/l (5-8 EUR por 10 L). Taller oficial (producto + mano de obra): 30-50 EUR.",
+      "fuente": "https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/adblue-que-es-se-acaba-precio-rellenar-2026",
+      "detalle": "No hay fuente oficial de precios de AdBlue. Diariomotor (3-11-2019) solo dice surtidor 'siempre inferior al euro' y garrafa 'superior al euro/litro': https://www.diariomotor.com/como/mantenimiento/comprar-adblue/ (contradice parcialmente a Carwow en surtidor; precios de 2019 vs 2026).",
+      "tipo": "tecnico_mercado",
+      "fecha_consulta": "2026-12-18",
+      "verificado": false,
+      "estimacion": true,
+      "motivo_no_verificado": "Precio de mercado sin fuente oficial.",
+      "vigencia": "Diciembre 2026"
+    },
+    "coste_reparacion_deposito_adblue_defectuoso_hasta_eur": {
+      "valor": 1200,
+      "unidad": "EUR",
+      "alcance": "'Reparacion con un coste de hasta 1.200 euros, normalmente a cargo del propietario' (OCU, 27-12-2024, deposito AdBlue defectuoso en Peugeot, Citroen, DS, Opel).",
+      "fuente": "https://www.ocu.org/organizacion/prensa/notas-de-prensa/2024/adblue271224",
+      "detalle": "OCU es organizacion de consumidores, no administracion. Es la cifra mas fiable localizada. Motor16 (17-10-2026) da 'supera 1.200 EUR' para reparacion SCR, inyector desde 400 EUR y deposito completo >1.500 EUR, sin fuente concreta: https://www.motor16.com/las-ultimas-noticias/cristalizacion-adblue-averia-sistema-scr/ . RACE y km77 no dan cifras.",
+      "tipo": "tecnico_mercado",
+      "fecha_consulta": "2026-12-18",
+      "verificado": false,
+      "estimacion": true,
+      "motivo_no_verificado": "Sin tarifa oficial; presentar como orientativo con rango y fuente.",
+      "vigencia": "2024-2026"
+    },
+    "stellantis_compensacion_adblue": {
+      "valor": {
+        "vehiculos": "diesel Peugeot, Citroen, DS y Opel fabricados entre enero de 2014 y agosto de 2020, hasta 210.000 km y hasta 8 anos desde la fabricacion",
+        "menos_5_anos_hasta_150000_km": "100 % del coste de las piezas",
+        "de_5_a_8_anos": "entre 30 % y 90 % de las piezas segun kilometraje",
+        "mano_de_obra_eur": 30,
+        "reincidencia": "100 % de piezas y mano de obra",
+        "retroactivo": "reparaciones desde 2021 en concesionarios autorizados",
+        "plataforma": "https://stellantis-support.com/v2/"
+      },
+      "unidad": "varios",
+      "alcance": "Compromiso voluntario de Stellantis en la Red CPC de la UE, comunicado por la Direccion General de Consumo (Ministerio de Derechos Sociales, Consumo y Agenda 2030).",
+      "fuente": "https://dsca.gob.es/sites/default/files/consumo_masinfo/Stellantis.pdf",
+      "detalle": "Nota informativa leida completa (PDF creado 8-4-2025; la pagina web equivalente https://www.dsca.gob.es/es/consumo/notas-informativas/stellantis-amplia-compensaciones-problemas-tecnicos-sus-depositos-adblue no muestra fecha). Corroborado por OCU 27-12-2024 https://www.ocu.org/organizacion/prensa/notas-de-prensa/2024/adblue271224 . DUDA: el ministerio habla de 'fallo del software' que marca el deposito casi o totalmente vacio; OCU habla de deposito defectuoso a sustituir. No elegir: citar a cada uno.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true,
+      "vigencia": "Vigente segun la nota; se desconoce fecha limite de reclamacion."
+    },
+    "cristalizacion_causas": {
+      "valor": [
+        "trayectos cortos o urbanos con escape frio (SCR necesita aprox. 200-260 C)",
+        "evaporacion del agua y deposito de urea (tapon mal cerrado, almacenamiento, contaminacion)",
+        "AdBlue que no cumple ISO 22241 (exceso de Mg, Ca, Na por agua de mala calidad)",
+        "frio, inactividad prolongada, producto envejecido, dosificacion incorrecta"
+      ],
+      "unidad": "causas",
+      "alcance": "Explicacion tecnica divulgativa; no son cifras normativas.",
+      "fuente": "https://www.km77.com/revista/engendro-mecanico/problemas-cristalizacion-adblue/?amp=1",
+      "detalle": "Contrastadas entre km77, RACE (https://www.race.es/como-evitar-cristalizacion-adblue), Liqui Moly (https://www.liqui-moly.com/es/es/productos/consejos-y-temas/prevencion-sencilla-y-eficaz-de-la-formacion-de-cristales-en-el-sistema-scr.html) y BASF (descomposicion de la urea y formacion de biuret por encima de ~70 C). No hay estudio de fabricante leido que atribuya el fallo Stellantis a cristalizacion; ese fallo oficial es del deposito/software.",
+      "tipo": "tecnico_mercado",
+      "fecha_consulta": "2026-12-18",
+      "verificado": false,
+      "estimacion": false,
+      "motivo_no_verificado": "Sin fuente de fabricante/organismo; mecanismos generales ampliamente coincidentes."
+    },
+    "anticristalizante": {
+      "valor": "Liqui Moly 'DEF Anti Crystal Additive' (250 ml y 2,5 l), se vierte por la boca del deposito; afirma reducir cristales y bajar el punto de congelacion",
+      "unidad": "producto",
+      "alcance": "Dosificacion NO publicada en la pagina leida. km77 lo considera no lo mas recomendable porque puede alterar las propiedades del liquido y sugiere seguir al fabricante del coche/SCR. RACE: 'No mezcles AdBlue con agua, combustible u otros aditivos'. ISO 22241 define la solucion y los manuales piden usar solo AdBlue conforme.",
+      "fuente": "https://www.liqui-moly.com/es/es/productos/consejos-y-temas/prevencion-sencilla-y-eficaz-de-la-formacion-de-cristales-en-el-sistema-scr.html",
+      "detalle": "La pagina debe presentarlo como afirmacion comercial, sin recomendarlo ni dar dosis. Ningun manual de fabricante leido autoriza aditivos.",
+      "tipo": "tecnico_mercado",
+      "fecha_consulta": "2026-12-18",
+      "verificado": false,
+      "estimacion": true,
+      "motivo_no_verificado": "Afirmacion de un fabricante de aditivos; sin ensayo independiente leido."
+    }
+  },
+  "eliminar_de_la_pagina": [
+    "Cualquier plazo de 800 km como regla general: el manual Citroen/Peugeot leido da 2.400 y 600 km; el unico 800 km del texto de R83 leido (punto 3.6 de otra seccion) se refiere a un mantenimiento programado, no al AdBlue; no se ha encontrado ese umbral en el apendice 6.",
+    "Tarifas de taller fijas por marca o modelo (no existe fuente oficial).",
+    "Afirmar que el fallo Stellantis es 'por cristalizacion': las fuentes oficiales hablan de deposito defectuoso/software.",
+    "Afirmar que un anticristalizante es seguro o autorizado por el fabricante; dosis de aditivos.",
+    "Cifras de Mercedes (solo marcadores XXX km en el manual)."
+  ],
+  "estimaciones_con_sello": [
+    "consumo_litros_por_1000_km",
+    "capacidad_deposito_litros",
+    "autonomia_por_deposito_km",
+    "precio_litro_gasolinera_eur",
+    "coste_reparacion_deposito_adblue_defectuoso_hasta_eur",
+    "anticristalizante"
+  ],
+  "dudas": [
+    "Stellantis: el Ministerio de Consumo dice fallo de software que marca el deposito vacio; OCU dice deposito defectuoso a sustituir. No se elige; citar ambos.",
+    "El apendice 6 de R83 se leyo en revision 2015 (Rev.5) en copia de transportpolicy.net; unece.org no se consulto. 2017/1151 puede quedar sustituido por Euro 7 (Reglamento 2024/1257); no comprobado.",
+    "Segundo escalon de aviso: 600 km en manuales Citroen/Peugeot leidos, no 800 km. La pagina no debe dar 800 km como dato general.",
+    "Peugeot 308: lectura de manualslib fragmentada; verificar con el manual PDF del fabricante antes de afirmar litros/km exactos.",
+    "Consumo y autonomia: Repsol (1 L/1.000 km; 20.000 km) y Carwow (1-2 L; 5.000-15.000 km) no coinciden.",
+    "Precio surtidor: Diariomotor 2019 dice <1 EUR/l; Carwow 2026 dice 1-1,5 EUR/l."
+  ],
+  "bloqueos": [
+    "ANSI webstore (preview ISO 22241-1:2019): 403; norma ISO no leida.",
+    "BASF brochure assetdownload: 404 (se uso la ficha TDS).",
+    "EUR-Lex directo no probado; se uso DOUE en boe.es (200).",
+    "manualslib: leido via WebFetch, no PDF del fabricante; resultados fragmentados."
+  ],
+  "investigacion": {
+    "herramienta": "WebSearch + WebFetch + curl/pdftotext",
+    "modelo": "Gemini no usado (se uso WebSearch/WebFetch)",
+    "consultas": "unas 14 busquedas y 18 lecturas"
+  }
+}
