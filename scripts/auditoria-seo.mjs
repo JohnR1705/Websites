@@ -40,8 +40,15 @@ for (const p of paginas) {
   const lds = [...s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   const tipos = new Set();
   for (const m of lds) {
-    try { JSON.stringify(JSON.parse(m[1]), (k, v) => { if (k === "@type") [].concat(v).forEach((t) => tipos.add(t)); return v; }); }
-    catch { e("JSON-LD no válido"); }
+    let d;
+    try { d = JSON.parse(m[1]); JSON.stringify(d, (k, v) => { if (k === "@type") [].concat(v).forEach((t) => tipos.add(t)); return v; }); }
+    catch { e("JSON-LD no válido"); continue; }
+    // Google marca como no válida una ruta de exploración con elementos sin URL (p. ej. "@id": null).
+    if (d["@type"] === "BreadcrumbList") (d.itemListElement || []).forEach((it, i, a) => {
+      const id = it.item && typeof it.item === "object" ? it.item["@id"] : it.item;
+      if (!id && i < a.length - 1) e(`BreadcrumbList: el elemento ${it.position} no tiene URL`);
+      if (it.position !== i + 1) e("BreadcrumbList: posiciones no consecutivas");
+    });
   }
   if (!legales.includes(ruta)) {
     if (!tipos.has("BreadcrumbList")) e("falta BreadcrumbList");

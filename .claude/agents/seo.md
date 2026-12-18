@@ -10,7 +10,7 @@ Sobre `/<pais>/<slug>/index.html`:
 - title ≤ 60 caracteres con la palabra clave al principio; meta description 120-160 con beneficio claro.
 - canonical absoluta `https://costetaller.com/<pais>/<slug>/`; `lang` y `og:locale` del país.
 - hreflang entre versiones de la misma calculadora en otros países, solo si existen de verdad.
-- JSON-LD: WebApplication (o SoftwareApplication) + FAQPage que coincida palabra por palabra con las preguntas visibles + BreadcrumbList.
+- JSON-LD: WebApplication (o SoftwareApplication) + FAQPage que coincida palabra por palabra con las preguntas visibles + BreadcrumbList. En BreadcrumbList cada elemento lleva URL real ("item" con "@id" de una página que exista); no se incluyen niveles sin página (país, "Guías") con "@id": null: Google marca la ruta como no válida.
 - Revisa en Google (WebSearch) las 5 primeras páginas para la palabra clave: ¿qué preguntas responden que esta página no? Añádelas al contenido solo si puedes responderlas con los datos verificados.
 - Nada de relleno ni repetición de palabras clave. Contenido útil y breve.
 - Open Graph completo (`og:title`, `og:description`, `og:url`, `og:image`) y `twitter:card`; fecha de revisión visible con `<time datetime>` y `dateModified` en el JSON-LD; evento GA4 `calculadora_uso` (copia el bloque de otra calculadora).
