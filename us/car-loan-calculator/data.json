@@ -1,0 +1,223 @@
+{
+  "tema": "Car loan calculator: monthly payment, total interest, total cost, amortization, down payment, trade-in, state sales tax, APR, terms 36/48/60/72/84",
+  "pais": "us",
+  "slug": "car-loan-calculator",
+  "tipo_pagina": "calculadora",
+  "issue": 41,
+  "fecha_consulta": "2026-12-18",
+  "investigacion": {
+    "herramienta": "WebFetch + curl (HTML oficial de la Fed leído en bruto) + cálculo propio",
+    "modelo": "ninguno; GEMINI_API_KEY existe pero no se usó (no hizo falta, las fuentes oficiales se localizaron directamente)",
+    "consultas_gemini": 0,
+    "nota": "No se ha usado Gemini. us/car-sales-tax-calculator NO tiene data.json: sus tasas están en el index.html con URL y fecha 2026-12-17 (7 estados). Aquí se reutilizan esas URLs y se re-leyeron TX, VA, GA, CA, NY, FL para el tratamiento del trade-in."
+  },
+  "valores": [
+    {
+      "id": "formula_cuota_amortizacion",
+      "descripcion": "Cuota mensual de préstamo a plazo fijo con interés compuesto mensual: M = P*r / (1-(1+r)^-n), r = APR/12, n = meses. Interés total = M*n - P. Reg Z define APR como tasa periódica x períodos por año (método actuarial).",
+      "valor": "M = P*r/(1-(1+r)^-n)",
+      "tipo": "tecnico_mercado",
+      "verificado": true,
+      "verificacion": "Comprobada contra el ejemplo numérico de la hoja oficial CFPB: P=15,800, 3.5%, 48 meses -> cuota 353.22, total pagos 16,955, interés 1,155. La fórmula da 353.2248 / 16,954.79 / 1,154.79. La ecuación general del Apéndice J de Reg Z está en imágenes y no se pudo leer; solo se leyó en texto la relación APR = tasa por período x períodos al año.",
+      "fuente": "https://s3.us-east-1.amazonaws.com/files.consumerfinance.gov-mirror/f/documents/cfpb_auto_loan_worksheet.pdf",
+      "fuente_secundaria": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/appendix-Appendix%20J%20to%20Part%201026",
+      "fecha_consulta": "2026-12-18",
+      "vigencia": "permanente"
+    },
+    {
+      "id": "apr_definicion_regz",
+      "descripcion": "APR: medida del coste del crédito expresada como tasa anual; se calcula con el método actuarial (Apéndice J) o la regla de EE. UU.; un APR declarado es exacto si difiere como máximo 1/8 de punto porcentual (1/4 en operaciones irregulares).",
+      "valor": {"tolerancia_pp": 0.125, "tolerancia_irregular_pp": 0.25},
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://www.consumerfinance.gov/rules-policy/regulations/1026/22/",
+      "fecha_consulta": "2026-12-18",
+      "vigencia": "permanente (reglamento vigente)"
+    },
+    {
+      "id": "cfpb_hoja_campos",
+      "descripcion": "Hoja CFPB: precio + extras + impuestos/título/tasas no negociables + tasas negociables; entrada y trade-in reducen el importe financiado; luego tipo, plazo, cuota, total de pagos, coste total de compra e interés total. 'A longer loan term will increase the total cost.'",
+      "valor": {"cita": "A longer loan term will increase the total cost."},
+      "tipo": "tecnico_mercado",
+      "verificado": true,
+      "fuente": "https://s3.us-east-1.amazonaws.com/files.consumerfinance.gov-mirror/f/documents/cfpb_auto_loan_worksheet.pdf",
+      "fecha_consulta": "2026-12-18",
+      "vigencia": "permanente"
+    },
+    {
+      "id": "fed_g19_apr_orientativo_60m_bancos",
+      "descripcion": "Tipo medio (APR, Reg Z) de préstamos de coche nuevo a 60 meses en bancos comerciales; media simple de la tasa más común de cada banco en la primera semana del mes central del trimestre. No es la tasa que obtendrá el usuario.",
+      "valor": 7.54,
+      "unidad": "% APR",
+      "periodo": "Q3 2026 (revisado, 'r')",
+      "tipo": "tecnico_mercado",
+      "orientativo": true,
+      "verificado": true,
+      "fuente": "https://www.federalreserve.gov/releases/g19/current/",
+      "publicacion_g19": "2026-12-07 (Last Update)",
+      "fecha_consulta": "2026-12-18",
+      "vigencia": "solo el periodo Q3 2026; Q2 2026: 7.14; Q1 2026: 7.53; Q4 2025: 7.24; Q3 2025: 7.64. Sep y Oct 2026: n.a."
+    },
+    {
+      "id": "fed_g19_apr_orientativo_72m_bancos",
+      "descripcion": "Igual que arriba, 72 meses, bancos comerciales.",
+      "valor": 7.17,
+      "unidad": "% APR",
+      "periodo": "Q3 2026 (revisado)",
+      "tipo": "tecnico_mercado",
+      "orientativo": true,
+      "verificado": true,
+      "fuente": "https://www.federalreserve.gov/releases/g19/current/",
+      "publicacion_g19": "2026-12-07",
+      "fecha_consulta": "2026-12-18",
+      "vigencia": "solo Q3 2026; Q2 2026: 6.97; Q1 2026: 7.53"
+    },
+    {
+      "id": "fed_g19_financieras_coche_nuevo",
+      "descripcion": "Financieras de las marcas (finance companies), coche nuevo: tipo medio, plazo medio e importe medio financiado.",
+      "valor": {"tipo_pct": 6.4, "plazo_medio_meses": 67, "importe_financiado_usd": 42734},
+      "periodo": "Q3 2026 (revisado) y Sep 2026 (mismos valores); Aug y Oct 2026 n.a.",
+      "tipo": "tecnico_mercado",
+      "orientativo": true,
+      "verificado": true,
+      "fuente": "https://www.federalreserve.gov/releases/g19/current/",
+      "publicacion_g19": "2026-12-07",
+      "fecha_consulta": "2026-12-18",
+      "vigencia": "solo Q3/Sep 2026; Q2 2026: 6.2 / 67 / 41,814; Q1 2026: 6.2 / 67 / 41,727"
+    },
+    {
+      "id": "fed_g19_sin_48m_ni_36m_84m",
+      "descripcion": "G.19 vigente no publica fila de 48 meses (ni 36 ni 84) para coches nuevos; solo 60 y 72 en bancos. Para 36/48/84 la página no puede citar tasa oficial por plazo: usar el APR por defecto único y dejar que el usuario lo cambie.",
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "verificado": false,
+      "fuente": "https://www.federalreserve.gov/releases/g19/current/",
+      "fecha_consulta": "2026-12-18"
+    },
+    {
+      "id": "ftc_plazos_largos",
+      "descripcion": "FTC: muchos prestamistas ofrecen 72 u 84 meses; bajan la cuota mensual pero pueden tener tipos altos; cuanto más largo el plazo, más caro el trato; con plazos largos se puede deber más de lo que vale el coche.",
+      "valor": {"citas": ["Many creditors offer longer-term loans, like 72 or 84 months.", "While these loans can lower your monthly payments, they may have high rates.", "And the longer the length of the loan, the more expensive the deal will be overall."]},
+      "tipo": "tecnico_mercado",
+      "verificado": true,
+      "fuente": "https://consumer.ftc.gov/articles/financing-or-leasing-car",
+      "fecha_consulta": "2026-12-18",
+      "vigencia": "permanente (consejo)"
+    },
+    {
+      "id": "ftc_negative_equity_entrada_addons",
+      "descripcion": "FTC: negative equity = deber más de lo que vale el coche; al entregar un coche con negative equity puede aumentar lo que pides prestado. Entrada reduce lo financiado ('Consider saving for a down payment first'). Add-ons no son gratis; se puede decir que no; el seguro de crédito no es exigido por ley federal.",
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "verificado": true,
+      "fuente": "https://consumer.ftc.gov/articles/financing-or-leasing-car",
+      "fecha_consulta": "2026-12-18",
+      "vigencia": "permanente (consejo)"
+    },
+    {
+      "id": "cfpb_consumer_tool_auto_loans",
+      "descripcion": "CFPB: negociar 'can save you hundreds or even thousands of dollars over the life of your loan' (sin fuente de la cifra: no usar como dato); negative equity listado como problema común. La página no da cifras de plazo, interés ni entrada.",
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "verificado": true,
+      "fuente": "https://www.consumerfinance.gov/consumer-tools/auto-loans/",
+      "fecha_consulta": "2026-12-18"
+    },
+    {
+      "id": "sales_tax_TX",
+      "descripcion": "Texas: 6.25% del precio menos cualquier trade-in allowance.",
+      "valor": {"tasa_pct": 6.25, "trade_in_reduce_base": true},
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://comptroller.texas.gov/taxes/motor-vehicle/sales-use.php",
+      "fecha_consulta": "2026-12-18",
+      "reutiliza": "us/car-sales-tax-calculator (leída 2026-12-17)",
+      "vigencia": "tasa vigente a la fecha de consulta; puede cambiar"
+    },
+    {
+      "id": "sales_tax_VA",
+      "descripcion": "Virginia: 4.15% sobre precio bruto o 75 USD, lo que sea mayor. El trade-in NO reduce la base (ejemplo oficial 40,000 con trade-in 5,000 sigue 40,000).",
+      "valor": {"tasa_pct": 4.15, "minimo_usd": 75, "trade_in_reduce_base": false},
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://www.dmv.virginia.gov/vehicles/taxes-fees/sut",
+      "fecha_consulta": "2026-12-18",
+      "reutiliza": "us/car-sales-tax-calculator (leída 2026-12-17); el tratamiento del trade-in se verificó ahora (la otra página lo daba 'sin deducción en nuestros datos')",
+      "vigencia": "vigente a la fecha de consulta"
+    },
+    {
+      "id": "sales_tax_GA",
+      "descripcion": "Georgia: TAVT 7.0% del valor de mercado, pago único al titular; sustituye al sales tax. La página no menciona trade-in: no se verifica deducción.",
+      "valor": {"tasa_pct": 7.0, "trade_in_reduce_base": null},
+      "tipo": "legal",
+      "verificado": true,
+      "verificado_trade_in": false,
+      "fuente": "https://dor.georgia.gov/motor-vehicles/vehicle-registration-license-plates/vehicle-taxes-title-ad-valorem-tax-tavt-and",
+      "fecha_consulta": "2026-12-18",
+      "reutiliza": "us/car-sales-tax-calculator"
+    },
+    {
+      "id": "sales_tax_CA",
+      "descripcion": "California: tasa estatal 7.25% + impuestos de distrito (la página de tasas ya existente). Trade-in: pub. 52 del CDTFA (solo compras entre particulares/use tax) cuenta el trade-in como parte del precio; para ventas de concesionario NO verificado.",
+      "valor": {"tasa_estatal_pct": 7.25, "trade_in_reduce_base": null},
+      "tipo": "legal",
+      "verificado": true,
+      "verificado_trade_in": false,
+      "fuente": "https://cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm",
+      "fuente_trade_in_parcial": "https://cdtfa.ca.gov/formspubs/pub52.pdf",
+      "fecha_consulta": "2026-12-18",
+      "reutiliza": "us/car-sales-tax-calculator (tasa leída 2026-12-17; no releída aquí)"
+    },
+    {
+      "id": "sales_tax_NY",
+      "descripcion": "New York: 4% estatal + tasa local (+0.375% MCTD); para vehículos se usa la tasa del domicilio del comprador. La página no menciona trade-in.",
+      "valor": {"tasa_estatal_pct": 4.0, "mctd_pct": 0.375, "trade_in_reduce_base": null},
+      "tipo": "legal",
+      "verificado": true,
+      "verificado_trade_in": false,
+      "fuente": "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/sales_tax_rates_additional_sales_taxes_and_fees.htm",
+      "fecha_consulta": "2026-12-18",
+      "reutiliza": "us/car-sales-tax-calculator"
+    },
+    {
+      "id": "sales_tax_FL",
+      "descripcion": "Florida: 6% general (según la página existente) + surtax discrecional del condado según domicilio del comprador. Trade-in no mencionado.",
+      "valor": {"tasa_pct": 6.0, "trade_in_reduce_base": null},
+      "tipo": "legal",
+      "verificado": true,
+      "verificado_trade_in": false,
+      "fuente": "https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx",
+      "fecha_consulta": "2026-12-18",
+      "reutiliza": "us/car-sales-tax-calculator (6% leído 2026-12-17; aquí solo se releyó la frase del surtax)",
+      "dudas": "No se verificó cómo se aplica el surtax a vehículos (tope)."
+    },
+    {
+      "id": "sales_tax_PA",
+      "descripcion": "Pennsylvania: 6% + 1% Allegheny / 2% Filadelfia. Trade-in no verificado.",
+      "valor": {"tasa_pct": 6.0, "trade_in_reduce_base": null},
+      "tipo": "legal",
+      "verificado": true,
+      "verificado_trade_in": false,
+      "fuente": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax/use-tax/use-tax-for-individuals",
+      "fecha_consulta": "2026-12-17",
+      "reutiliza": "us/car-sales-tax-calculator (no releída hoy)"
+    },
+    {
+      "id": "fees_titulo_registro_doc_fees",
+      "descripcion": "Tasas de título/registro y documentation fees por estado: sin tablas verificadas.",
+      "valor": null,
+      "tipo": "legal",
+      "verificado": false,
+      "fuente": null,
+      "fecha_consulta": "2026-12-18",
+      "accion": "ELIMINAR cifras; dejar campo libre 'other fees' que escribe el usuario"
+    }
+  ],
+  "dudas": [
+    "us/car-sales-tax-calculator no tiene data.json; sus datos están en el HTML. Recomendable que el constructor genere uno o enlace a esa página.",
+    "Esa página dice 'trade-in solo en Texas verificado' y 'Virginia sin deducción en nuestros datos'; hoy se confirmó oficialmente VA = sin deducción. GA, CA, NY, FL, PA: trade-in sin verificar.",
+    "La ecuación general del Apéndice J de Reg Z (imágenes en eCFR) no se pudo leer; la fórmula de cuota se validó numéricamente con el ejemplo oficial de la hoja CFPB.",
+    "Páginas Ask CFPB (diferencia tipo/APR, negative equity) devolvieron error de cliente: no se usan como fuente.",
+    "G.19 no ofrece tasa de 36/48/84 meses."
+  ]
+}
