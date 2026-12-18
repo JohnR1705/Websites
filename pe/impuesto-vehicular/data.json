@@ -1,0 +1,113 @@
+{
+  "calculadora": "Impuesto al Patrimonio Vehicular (Perú), SAT Lima",
+  "slug": "pe/impuesto-vehicular",
+  "issue": 40,
+  "fecha_consulta": "2026-12-18",
+  "investigacion": {
+    "herramienta": "WebSearch + WebFetch/curl de fuentes oficiales; PDF leídos con pdftotext",
+    "modelo": "Gemini no usado (no hizo falta: las fuentes oficiales se leyeron directamente)",
+    "consultas_gemini": 0,
+    "nota": "WebFetch dio client_error en gob.pe, pero curl con User-Agent de navegador devolvió 200 y se leyó el contenido completo."
+  },
+  "valores": {
+    "tasa": {
+      "valor": 0.01, "unidad": "fracción de la base imponible (1 %)",
+      "fuente": "https://www.mef.gob.pe/es/por-instrumento/decreto-supremo/1581-d-s-n-156-2004-ef/file",
+      "detalle": "TUO de la Ley de Tributación Municipal (D.S. 156-2004-EF), art. 33. Confirmado por SAT Lima: https://www.gob.pe/115132-informacion-de-impuesto-vehicular",
+      "fecha_consulta": "2026-12-18", "verificado": true, "tipo": "legal", "vigencia": "permanente (hasta que se modifique la ley)"
+    },
+    "minimo_uit": {
+      "valor": 0.015, "unidad": "fracción de la UIT vigente al 1 de enero del año del impuesto (1,5 %)",
+      "fuente": "https://www.mef.gob.pe/es/por-instrumento/decreto-supremo/1581-d-s-n-156-2004-ef/file",
+      "detalle": "Art. 33 TUO: en ningún caso el monto a pagar será inferior al 1,5 % de la UIT vigente al 1 de enero. Confirmado en https://www.gob.pe/115132-informacion-de-impuesto-vehicular",
+      "fecha_consulta": "2026-12-18", "verificado": true, "tipo": "legal", "vigencia": "permanente"
+    },
+    "uit_2026": {
+      "valor": 5500, "unidad": "soles",
+      "fuente": "https://busquedas.elperuano.pe/api/visor_html/2469116-1",
+      "detalle": "Decreto Supremo N.º 301-2025-EF (16-12-2025), art. 1: UIT 2026 = S/ 5 500,00.",
+      "fecha_consulta": "2026-12-18", "verificado": true, "tipo": "legal", "vigencia": "solo 2026; en 2027 hay que usar el D.S. de la UIT 2027"
+    },
+    "minimo_a_pagar_2026": {
+      "valor": 82.5, "unidad": "soles (1,5 % x S/ 5 500)",
+      "fuente": "https://busquedas.elperuano.pe/api/visor_html/2469116-1",
+      "detalle": "Cálculo derivado de los dos valores anteriores; no figura como cifra literal en una norma.",
+      "fecha_consulta": "2026-12-18", "verificado": true, "tipo": "legal", "vigencia": "solo 2026"
+    },
+    "base_imponible": {
+      "regla": "Valor original de adquisición, importación o ingreso al patrimonio, que en ningún caso será menor al valor de la tabla referencial anual del MEF, considerando un valor de ajuste por antigüedad del vehículo.",
+      "fuente": "https://www.mef.gob.pe/es/por-instrumento/decreto-supremo/1581-d-s-n-156-2004-ef/file",
+      "detalle": "Art. 32 TUO (texto D.Leg. 952). SAT Lima lo repite en https://www.gob.pe/115132-informacion-de-impuesto-vehicular",
+      "fecha_consulta": "2026-12-18", "verificado": true, "tipo": "legal", "vigencia": "permanente (la tabla es anual)"
+    },
+    "tabla_valores_referenciales_2026": {
+      "norma": "Resolución Ministerial N.º 008-2026-EF/15 (15-01-2026): Tabla de Valores Referenciales de Vehículos, ejercicio 2026",
+      "fuente": "https://www.gob.pe/institucion/mef/normas-legales/7623157-008-2026-ef-15",
+      "pdf_leido": "https://cdn.www.gob.pe/uploads/document/file/9293913/7623157-rm-n-008-2026-ef-15.pdf?v=1769140626",
+      "contenido": "Tabla por categoría, marca y modelo con valor según año de fabricación 2025, 2024 y 2023 (las 3 columnas que cubren los vehículos aún afectos en 2026). Ejemplos leídos: BAJAJ QUTE A1 = 18 000 / 16 200 / 14 400; CHEVROLET ONIX 1.0T LTZ MT II A1 = 52 170 / 46 950 / 41 740. Incluye tipo de cambio mensual 2023-2025 para vehículos comprados en dólares y reglas para año de fabricación y 'OTROS MODELOS'.",
+      "nota_ajuste_antiguedad": "La ley no fija un porcentaje: el ajuste lo contiene la propia tabla. Observado en los datos: el valor del año de fabricación 2024 es el 90 % y el de 2023 el 80 % del de 2025 (p. ej. 18 000 / 16 200 / 14 400). Es una observación sobre la tabla; la página debe usar la tabla, no un porcentaje fijo.",
+      "tipo_de_cambio_2025_dic": 3.37,
+      "fecha_consulta": "2026-12-18", "verificado": true, "tipo": "legal", "vigencia": "solo ejercicio 2026; falta la tabla 2027 (el MEF la aprueba cada enero)",
+      "limitacion": "La tabla tiene miles de filas (PDF de 173 páginas); no se copia entera al JSON. Hay que enlazarla y, si se quiere selector de modelo, procesar el XLSX oficial: https://cdn.www.gob.pe/uploads/document/file/9293915/7623157-anexo-tvr-ipv-2026.xlsx?v=1768497747 (no se descargó ni procesó)."
+    },
+    "plazo_3_anios": {
+      "valor": 3, "unidad": "años",
+      "regla": "El impuesto grava vehículos con antigüedad no mayor de 3 años, contados desde la primera inscripción en el Registro de Propiedad Vehicular (SUNARP). SAT Lima: se paga 3 años, a partir del año siguiente al de la primera inscripción (inscrito en 2025: se paga 2026, 2027 y 2028). Es propietario obligado quien lo sea al 1 de enero de cada año.",
+      "fuente": "https://www.gob.pe/115132-informacion-de-impuesto-vehicular",
+      "fuente_ley": "https://www.mef.gob.pe/es/por-instrumento/decreto-supremo/1581-d-s-n-156-2004-ef/file (arts. 30 y 31)",
+      "fecha_consulta": "2026-12-18", "verificado": true, "tipo": "legal", "vigencia": "permanente"
+    },
+    "inafectos": {
+      "valor": [
+        "Gobierno Central, Regiones y Municipalidades",
+        "Gobiernos extranjeros y organismos internacionales",
+        "Entidades religiosas",
+        "Cuerpo General de Bomberos Voluntarios del Perú",
+        "Universidades y centros educativos, conforme a la Constitución",
+        "Vehículos de personas jurídicas que no formen parte de su activo fijo",
+        "Vehículos nuevos de pasajeros (antigüedad no mayor a 3 años) de personas jurídicas o naturales autorizadas para transporte público masivo, mientras dure la autorización"
+      ],
+      "fuente": "https://www.mef.gob.pe/es/por-instrumento/decreto-supremo/1581-d-s-n-156-2004-ef/file",
+      "detalle": "Art. 37 TUO. Robo: declaración jurada y tasa 0 % desde el ejercicio siguiente (SAT: https://www.gob.pe/115132-informacion-de-impuesto-vehicular).",
+      "fecha_consulta": "2026-12-18", "verificado": true, "tipo": "legal", "vigencia": "permanente; ver dudas sobre texto consolidado"
+    },
+    "forma_de_pago": {
+      "valor": "Contado hasta el último día hábil de febrero, o fraccionado hasta en 4 cuotas trimestrales: la primera (1/4 del impuesto) hasta el último día hábil de febrero; las otras hasta el último día hábil de mayo, agosto y noviembre, reajustadas por la variación acumulada del IPM (INEI) desde el mes de vencimiento de la primera cuota hasta el mes anterior al pago.",
+      "fuente": "https://www.mef.gob.pe/es/por-instrumento/decreto-supremo/1581-d-s-n-156-2004-ef/file",
+      "detalle": "Art. 35 TUO.",
+      "fecha_consulta": "2026-12-18", "verificado": true, "tipo": "legal", "vigencia": "permanente"
+    },
+    "fechas_sat_lima_2026": {
+      "valor": {"contado_o_cuota_1": "2026-02-27", "cuota_2": "2026-05-29", "cuota_3": "2026-08-31", "cuota_4": "2026-11-30"},
+      "fuente": "https://www.gob.pe/institucion/satlima/noticias/1341851-duenos-de-vehiculos-adquiridos-en-el-2025-deben-registrarlos-en-la-agencia-virtual-del-sat-hasta-el-27-de-febrero",
+      "confirmacion_cuota_2": "https://www.gob.pe/institucion/satlima/noticias/1392956-estas-en-la-lista-cerca-de-190-mil-duenos-de-vehiculos-deben-cancelar-el-impuesto-vehicular-hasta-el-29-de-mayo",
+      "fecha_consulta": "2026-12-18", "verificado": true, "tipo": "legal", "vigencia": "solo 2026; las del 2027 las publicará el SAT"
+    },
+    "declaracion_jurada_y_multa": {
+      "valor": "Vehículo adquirido: declarar hasta el último día hábil de febrero del año siguiente a la adquisición. Sin declarar no se puede pagar; la multa por declarar fuera de plazo es el 50 % de 1 UIT (S/ 2 750 en 2026).",
+      "fuente": "https://www.gob.pe/institucion/satlima/noticias/1341851-duenos-de-vehiculos-adquiridos-en-el-2025-deben-registrarlos-en-la-agencia-virtual-del-sat-hasta-el-27-de-febrero",
+      "fuente_2": "https://www.gob.pe/115132-informacion-de-impuesto-vehicular",
+      "fecha_consulta": "2026-12-18", "verificado": true, "tipo": "legal", "vigencia": "multa: solo 2026 (depende de la UIT)"
+    },
+    "reajuste_ipm_cuotas": {
+      "valor": null,
+      "motivo": "El factor IPM (INEI) depende del mes de pago; no hay cifra publicada para el futuro y no se leyó la serie INEI. El cálculo de cuotas 2 a 4 debe presentarse sin reajuste y con aviso de que el SAT lo aplica.",
+      "fuente": "https://www.mef.gob.pe/es/por-instrumento/decreto-supremo/1581-d-s-n-156-2004-ef/file",
+      "fecha_consulta": "2026-12-18", "verificado": false, "tipo": "legal", "vigencia": "variable"
+    }
+  },
+  "calculo_ejemplo_2026": {
+    "nota": "Ilustrativo; cálculo propio con la fórmula verificada, no cifra oficial.",
+    "caso": "Vehículo A1 de tabla S/ 52 170 (año fabricación 2025), adquirido en S/ 48 000",
+    "base": "max(48 000; 52 170) = 52 170",
+    "impuesto": "1 % = S/ 521,70 (> mínimo S/ 82,50)",
+    "cuotas": "S/ 130,43 por cuota antes del reajuste IPM"
+  },
+  "dudas": [
+    "La fuente de la ley es el TUO publicado por el MEF (D.S. 156-2004-EF, redacción hasta Ley 27616/D.Leg. 952). No se leyó una versión consolidada reciente en SPIJ/El Peruano; podría haber modificaciones posteriores a 2004 no reflejadas. SAT Lima (2026) coincide en tasa, mínimo, base y plazo de 3 años.",
+    "Redacción del plazo: la ley dice 'antigüedad no mayor de 3 años' desde la primera inscripción; SAT dice 3 años a partir del año siguiente a la inscripción. Se usa la lectura de SAT (coinciden en la práctica).",
+    "La tabla 2026 sólo cubre fabricaciones 2023-2025; un vehículo con tabla pero año distinto queda fuera (ya no afecto en 2026).",
+    "Otras municipalidades provinciales administran el impuesto con sus propias fechas; este JSON sólo vale para Lima Metropolitana (SAT).",
+    "La calculadora oficial del SAT (https://www.sat.gob.pe/WebSiteV8/modulos/Contenidos/Calculadorav2.aspx) responde 200 pero su cálculo es dinámico; sólo se leyó el texto estático (1 % del mayor valor entre adquisición y valor referencial)."
+  ]
+}
