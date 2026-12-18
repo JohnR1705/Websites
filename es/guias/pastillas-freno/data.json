@@ -1,0 +1,212 @@
+{
+  "tema": "Pastillas de freno: señales de desgaste, intervalo de cambio delanteras/traseras, comprobación de grosor, cuándo cambiar discos, precio orientativo en taller",
+  "pais": "es",
+  "slug": "pastillas-freno",
+  "tipo_pagina": "guia",
+  "issue": 44,
+  "fecha_consulta": "2026-12-18",
+  "investigacion": {
+    "herramienta": "WebSearch + WebFetch + lectura directa de PDF oficiales (pdftotext); Gemini solo como pista",
+    "modelo": "gemini-3.5-flash (grounding Google Search)",
+    "consultas_gemini": 1,
+    "nota": "Gemini no es fuente. Su única pista útil (calificación DG de desgaste excesivo) se confirmó leyendo el manual oficial. Su pista de '7-8 mm de espesor total' no se pudo confirmar y no se usa."
+  },
+  "valores": [
+    {
+      "id": "itv_pastillas_desgaste_excesivo",
+      "descripcion": "Desgaste excesivo en forros o pastillas: defecto grave (DG) en la ITV. Pastillas inexistentes: muy grave (DMG). Señal de aviso de desgaste activada: DG. Impregnadas de aceite/grasa: DG. Colocación inadecuada: DG.",
+      "valor": {"desgaste_excesivo": "grave", "inexistencia": "muy grave", "senal_aviso_activada": "grave", "impregnadas": "grave", "colocacion_inadecuada": "grave"},
+      "tipo": "legal",
+      "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+      "referencia": "Manual de procedimiento de inspección de estaciones ITV, versión 7.9, en vigor 01/01/2026, Sección I (M, N, O), apartado 6.17 Forros, p. 173. Calificación leída por posición de columna en el PDF (DL/DG/DMG).",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true
+    },
+    {
+      "id": "itv_discos",
+      "descripcion": "Discos: desgaste excesivo en superficie activa o impregnados: DG; agrietados, rotos o inseguros: DMG; montaje inseguro: DG (con riesgo de desprendimiento: DMG); inexistencia: DMG.",
+      "valor": {"desgaste_excesivo": "grave", "agrietados_rotos_inseguros": "muy grave", "impregnados": "grave", "montaje_inseguro": "grave", "riesgo_desprendimiento": "muy grave", "inexistencia": "muy grave"},
+      "tipo": "legal",
+      "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+      "referencia": "Mismo manual v7.9, apartado 6.18 Tambores y discos, p. 174.",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true
+    },
+    {
+      "id": "rd920_anexo1_guarniciones",
+      "descripcion": "Forro desgastado hasta alcanzar la marca mínima: grave; marca mínima no visible: muy grave; forro manchado de aceite/grasa que afecta al frenado: grave/muy grave; ausencia o colocación incorrecta: muy grave. Disco desgastado: grave; excesivamente desgastado, rayado, agrietado o fracturado: muy grave.",
+      "valor": null,
+      "tipo": "legal",
+      "fuente": "https://www.boe.es/boe/dias/2017/11/08/pdfs/BOE-A-2017-12841.pdf",
+      "referencia": "Real Decreto 920/2017, Anexo I, puntos 1.1.13 (guarniciones) y 1.1.14 (tambores y discos). El texto legal no fija milímetros: habla de la 'marca mínima' del forro. Columnas leve/grave/muy grave deducidas de la maquetación del PDF; el texto de las causas de rechazo está leído literalmente.",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true
+    },
+    {
+      "id": "itv_milimetros_minimos_oficiales",
+      "descripcion": "Espesor mínimo legal en mm de la pastilla o del disco",
+      "valor": null,
+      "tipo": "legal",
+      "motivo": "Ni el RD 920/2017 ni el manual ITV v7.9 fijan un número en mm; remiten a la marca mínima del forro y al valor del fabricante. La página NO debe afirmar un mínimo legal en mm.",
+      "fuente": null,
+      "fecha_consulta": "2026-12-18",
+      "verificado": false,
+      "accion": "eliminar"
+    },
+    {
+      "id": "pastillas_nuevas_espesor",
+      "descripcion": "Espesor del material de fricción de pastillas nuevas: aprox. 10-12 mm",
+      "valor": {"min_mm": 10, "max_mm": 12},
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.bremboparts.com/europe/es/asistencia/mantenimiento/c%C3%B3mo-puedo-saber-si-mis-pastillas-de-freno-est%C3%A1n-desgastadas-335458",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true
+    },
+    {
+      "id": "umbral_sustitucion_brembo_3mm",
+      "descripcion": "Sustituir las pastillas cuando midan menos de 3 mm (Brembo). Kia coincide: a 3 mm 'es momento de cambiarlas'.",
+      "valor": {"mm": 3},
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.bremboparts.com/europe/es/asistencia/mantenimiento/c%C3%B3mo-puedo-saber-si-mis-pastillas-de-freno-est%C3%A1n-desgastadas-335458",
+      "fuente_secundaria": "https://www.kia.com/es/todo-sobre-kia/territorio-kia/mantenimiento-y-cuidado-del-vehiculo/cambiar-pastillas-discos-freno-kia/",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true,
+      "nota": "Es criterio de fabricante, no de ley. Ver dudas: Bosch fija 4 mm."
+    },
+    {
+      "id": "umbral_sustitucion_bosch_4mm",
+      "descripcion": "Límite de desgaste a 4 mm de espesor de pastilla, medido sin la placa de soporte (lista de comprobación Bosch Aftermarket, punto 17).",
+      "valor": {"mm": 4},
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.boschaftermarket.com/xrm/media/images/services/news_3/23_2_bosch_brakes/bosch_disc_brakes_tips_tests_repair.pdf",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true
+    },
+    {
+      "id": "intervalo_delanteras_km",
+      "descripcion": "Pastillas delanteras: sustituir cada 25.000-50.000 km (valor medio, según Brembo). Kia: 'a partir de los 30.000 km, orientativamente'.",
+      "valor": {"min_km": 25000, "max_km": 50000},
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.bremboparts.com/europe/es/asistencia/mantenimiento/c%C3%B3mo-puedo-saber-si-mis-pastillas-de-freno-est%C3%A1n-desgastadas-335458",
+      "fuente_secundaria": "https://www.kia.com/es/todo-sobre-kia/territorio-kia/mantenimiento-y-cuidado-del-vehiculo/cambiar-pastillas-discos-freno-kia/",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true,
+      "etiqueta_pagina": "Estimación (depende de conducción, peso y modelo)"
+    },
+    {
+      "id": "intervalo_traseras_km",
+      "descripcion": "Pastillas traseras: Brembo solo dice que su duración 'llega a duplicarse' respecto a las delanteras; no da kilómetros. No se calcula un rango propio.",
+      "valor": null,
+      "valor_cualitativo": "hasta el doble que las delanteras",
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.bremboparts.com/europe/es/asistencia/mantenimiento/c%C3%B3mo-puedo-saber-si-mis-pastillas-de-freno-est%C3%A1n-desgastadas-335458",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true,
+      "nota": "Verificado solo el enunciado cualitativo. Presentar como 'suelen durar bastante más', sin cifra en km."
+    },
+    {
+      "id": "frecuencia_revision",
+      "descripcion": "Revisar las pastillas al menos una vez al año o en cada mantenimiento (Brembo). Bosch Car Service (página en inglés): revisión de frenos cada 12-18 meses.",
+      "valor": {"meses_min": 12, "meses_max": 18},
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.bremboparts.com/europe/es/asistencia/mantenimiento/c%C3%B3mo-puedo-saber-si-mis-pastillas-de-freno-est%C3%A1n-desgastadas-335458",
+      "fuente_secundaria": "https://www.boschcarservice.com/xc/en/services/brake-repair/",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true
+    },
+    {
+      "id": "senales_desgaste",
+      "descripcion": "Señales: espesor < 3 mm; testigo en el salpicadero (sensor eléctrico); chirrido metálico o silbido al frenar; pedal blando o con vibración; mayor distancia de frenada; (Bosch) ruido de roce fuerte = pastillas agotadas, vehículo que tira hacia un lado, freno de mano con recorrido excesivo.",
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.bremboparts.com/europe/es/asistencia/mantenimiento/c%C3%B3mo-puedo-saber-si-mis-pastillas-de-freno-est%C3%A1n-desgastadas-335458",
+      "fuente_secundaria": "https://www.boschcarservice.com/xc/en/services/brake-repair/",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true
+    },
+    {
+      "id": "comprobacion_grosor_disco",
+      "descripcion": "El espesor mínimo del disco (MIN TH, en mm) está estampado en el borde exterior o en la campana del disco. Medir con calibre en al menos 4 puntos y comparar el valor más bajo con MIN TH; si es inferior (Hella: igual o inferior), sustituir el disco. Sustituir los discos por pares (ambos lados del eje) aunque solo uno baje del límite.",
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.bremboparts.com/europe/es/asistencia/mantenimiento/el-espesor-m%C3%ADnimo-del-disco-de-freno-212337",
+      "fuente_secundaria": "https://www.hella.com/techworld/es/ti/pdf/Comprobar-el-grosor-minimo-del-disco-de-freno/Comprobar-el-grosor-minimo-del-disco-de-freno.pdf",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true,
+      "nota": "No existe un mm universal: depende del modelo. No publicar cifra genérica."
+    },
+    {
+      "id": "discos_cuando_cambiar",
+      "descripcion": "Brembo: en general, sustituir los discos cada dos cambios de pastillas y revisarlos en cada mantenimiento. Hella: pastillas nuevas solo si no se ha superado MIN TH. Bosch: al cambiar discos, cambiar siempre las pastillas; cambiar discos por ruido de roce, corrosión o daños. Kia: discos pueden durar 60.000-120.000 km.",
+      "valor": {"cada_n_cambios_pastillas": 2, "km_min": 60000, "km_max": 120000},
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.bremboparts.com/europe/es/asistencia/mantenimiento/el-espesor-m%C3%ADnimo-del-disco-de-freno-212337",
+      "fuentes_secundarias": [
+        "https://www.hella.com/techworld/uk/technical/brakes/changing-brake-pads-brake-discs-and-brake-calipers/",
+        "https://www.boschaftermarket.com/xrm/media/images/services/news_3/23_2_bosch_brakes/bosch_disc_brakes_tips_tests_repair.pdf",
+        "https://www.kia.com/es/todo-sobre-kia/territorio-kia/mantenimiento-y-cuidado-del-vehiculo/cambiar-pastillas-discos-freno-kia/"
+      ],
+      "fecha_consulta": "2026-12-18",
+      "verificado": true,
+      "etiqueta_pagina": "Estimación orientativa para los km; la regla MIN TH es la que decide"
+    },
+    {
+      "id": "frenos_defectos_itv_estadistica",
+      "descripcion": "Según AECA-ITV, en 2024 los frenos fueron la cuarta causa de defectos graves en las ITV, con el 11,4 % del total.",
+      "valor": {"porcentaje": 11.4, "anio": 2024},
+      "tipo": "tecnico_mercado",
+      "fuente": "https://revista.dgt.es/es/motor/tecnologia-seguridad/2025/1015-N275-vehiculo-al-dia-frenos.shtml",
+      "fecha_consulta": "2026-12-18",
+      "verificado": true,
+      "vigencia": "dato de 2024"
+    },
+    {
+      "id": "precio_taller_pastillas_eje",
+      "descripcion": "Pastillas por eje, piezas y mano de obra, taller medio en España: 200-400 EUR. Juego de ambos ejes: 400-800 EUR. Discos: 350-900 EUR (no se aclara si por eje). Pastillas y discos juntos: 500-1.300 EUR. Los talleres oficiales suelen ser más caros y los independientes más baratos. El eje delantero suele costar algo más.",
+      "valor": {"pastillas_por_eje_eur": [200, 400], "pastillas_ambos_ejes_eur": [400, 800], "discos_eur": [350, 900], "pastillas_y_discos_eur": [500, 1300]},
+      "tipo": "tecnico_mercado",
+      "fuente": "https://totalrenting.es/reparacion/mantenimiento/cuanto-cuesta-cambiar-frenos-coche/",
+      "fecha_consulta": "2026-12-18",
+      "verificado": false,
+      "vigencia": "Publicado 05/08/2026, actualizado 22/08/2026 (precios 2026)",
+      "etiqueta_pagina": "Estimación: no es dato oficial. Fuente: Total Renting (empresa de renting), sin metodología publicada. Pedir presupuesto cerrado."
+    },
+    {
+      "id": "precio_taller_motor_es_2020",
+      "descripcion": "Motor.es (21/05/2020): pastillas delanteras 70-120 EUR y traseras 60-110 EUR (par, con instalación).",
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.motor.es/noticias/cuanto-cuesta-cambiar-las-pastillas-de-freno-202067565.html",
+      "fecha_consulta": "2026-12-18",
+      "verificado": false,
+      "accion": "eliminar",
+      "motivo": "Datos de 2020, sin fuente propia, muy por debajo de las cifras de 2026; no usar."
+    }
+  ],
+  "descartado_o_sin_cifra": [
+    {"fuente": "https://www.motor.mapfre.es/consejos-practicos/consejos-de-mantenimiento/cuando-cambiar-discos-de-freno/", "motivo": "Aseguradora, no fabricante. Da pastillas ~60.000 km y discos ~120.000 km (coincide en orden con Kia/Brembo, solo como contraste) pero afirma un espesor mínimo de disco de 'entre 1,45 y 1,55 cm', cifra que no se puede confirmar y que contradice que cada disco lleve su propio MIN TH. No se usa."},
+    {"fuente": "https://vs-protech-portal.mmm.azure.zf.com/media/mexico/downloads/folleto_boletin_pastillasdefreno_trw_digital.pdf", "motivo": "Boletín TRW/ZF México: cifra de espesor mínimo de rotor (0,050 mm) claramente errónea y sin umbral para pastillas. No se usa."},
+    {"fuente": "https://vs-protech-portal.mmm.azure.zf.com/es/media/master/downloads/xzm200.pdf", "motivo": "TRW/ZF: guía de montaje sin cifras de mm ni criterios de sustitución."},
+    {"fuente": "https://www.boschaftermarket.com/xrm/media/images/country_specific/es/news_11/campaign/25_5_influencer_9/bosch_editorial_frenos.pdf", "motivo": "Bosch ES (editorial de frenos): sin umbrales ni intervalos."},
+    {"fuente": "https://revista.dgt.es/es/motor/tecnologia-seguridad/2025/1015-N275-vehiculo-al-dia-frenos.shtml", "motivo": "DGT: solo consejos generales y la estadística AECA-ITV; sin mm ni km."},
+    {"fuente": "ATE", "motivo": "No se encontró ni leyó una página de ATE con umbral de pastillas; no se cita ATE como fuente de cifras."}
+  ],
+  "pista_gemini": [
+    {"pista": "Espesor total mínimo de pastilla con soporte metálico 7-8 mm, y límite técnico 2-3 mm de los fabricantes", "verificado": false, "estado": "no confirmada en ninguna fuente leída; no usar"}
+  ],
+  "dudas": [
+    "Umbral de cambio: Brembo y Kia dicen 3 mm; Bosch (lista de taller) dice 4 mm medidos sin placa de soporte. No se elige: la página puede decir 'entre 3 y 4 mm según el fabricante' citando ambas, o dar 3 mm como mínimo de fabricante y recomendar cambiar antes.",
+    "Brembo habla de 'menos de 3 mm' y Hella de 'igual o inferior a MIN TH' para el disco: criterio de comparación ligeramente distinto (< frente a <=); usar 'alcanza o baja del valor MIN TH'.",
+    "Brembo y Kia dan 25.000-50.000 km (delanteras) y 60.000-120.000 km (discos); Mapfre da ~60.000 km para pastillas. Las diferencias son normales (conducción, peso del coche); presentar como rango orientativo.",
+    "Calificación ITV leída por posición de columna en PDF: comprobado en el manual v7.9 (DG para desgaste excesivo) y coincide con la pista de Gemini; se recomienda una segunda lectura visual del PDF por el revisor.",
+    "El RD 920/2017 consultado es el texto publicado en BOE 08/11/2017; no se comprobó si alguna modificación posterior cambió el Anexo I (el manual ITV v7.9 de 01/01/2026 sí es vigente)."
+  ],
+  "bloqueos": "Ninguno (sin 403). BOE, industria.gob.es, Brembo, Bosch, Hella, Kia, Mapfre, DGT y Total Renting se leyeron correctamente.",
+  "resumen": {
+    "verificados_true": 13,
+    "total_valores": 16,
+    "eliminar": ["itv_milimetros_minimos_oficiales (no hay mm legales)", "precio_taller_motor_es_2020"],
+    "estimacion": ["umbrales 3/4 mm de fabricante", "intervalos km delanteras y discos", "traseras (solo 'hasta el doble')", "precios taller 2026 (Total Renting, verificado:false)"],
+    "solo_un_anio": ["precios taller 2026", "estadística ITV 2024"]
+  }
+}

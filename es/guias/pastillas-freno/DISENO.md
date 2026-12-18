@@ -1,0 +1,12 @@
+# Diseño: pastillas de freno (guía, es)
+- Concepto: el banco de medición del taller. Disco de freno ventilado y pastilla dibujados en CSS puro; el espesor se lee como en un calibre, con la pastilla creciendo o encogiendo y marcas fijas en 3 y 4 mm. Distinto de la varilla crema (aceite), el papel de póliza (seguros) y el salpicadero oscuro (neumáticos).
+- Paleta: gris acero #dfe3e8 (fondo con rejilla de perforaciones en puntos), grafito #14181d (texto y placa de soporte), rojo pinza #b3261e (aviso/cambiar, contraste AA), verde #17613a (margen correcto), ocre #7a5b00 sobre #fff6cf (zona de decisión 3-4 mm). Sello "Estimación": borde discontinuo grafito sobre amarillo claro.
+- Tipografías (Google Fonts, 2): Barlow Condensed 700 (títulos) y Roboto Mono 500 (sellos y cifras); texto en fuente del sistema.
+- Fondo: puntos de perforación (radial-gradient) sobre acero; tarjetas blancas con borde superior grafito y cinta de franjas rojas y grafito solo decorativa y fina.
+- Interacción principal (arriba): deslizador de espesor restante 0-12 mm (más campo numérico con coma decimal) que dibuja la pastilla y dice qué hacer, con la zona 3-4 mm explicada por fabricante.
+- Segunda: diagnóstico por síntomas (casillas, resultado en vivo: sin señales / revisar pronto / revisión urgente).
+- Tercera: comparativa delanteras/traseras con barras: delanteras 25.000-50.000 km (estimación) y traseras sin cifra (solo "suelen durar bastante más").
+- Cuarta: selector de trabajo con rango de precio de taller 2026 (estimación, Total Renting).
+- Requisitos: contraste AA, foco visible (anillo ocre 3 px), objetivos de 44 px, 360 px sin scroll horizontal (tablas con scroll interno), prefers-reduced-motion respetado (sin transiciones), sin librerías, HTML < 150 KB.
+- Primer pantallazo del móvil: kicker, H1, intro de 3 frases y el deslizador con la pastilla dibujada y su veredicto.
+- Contenido: cero mm legales (no existen); 3-4 mm = criterio de fabricante; ITV solo defectos leídos (grave/muy grave); recomendar taller si no hay experiencia.
