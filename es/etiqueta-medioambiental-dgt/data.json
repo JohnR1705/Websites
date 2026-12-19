@@ -1,0 +1,37 @@
+{
+ "calculadora": "Etiqueta medioambiental DGT (distintivo ambiental) y acceso a ZBE - España",
+ "fecha_consulta": "2026-12-19",
+ "investigacion": {"herramienta": "BOE (texto consolidado, descargado con curl) y WebSearch; Gemini no usado", "modelo": null, "consultas": 0},
+ "clasificacion_anexo_II_E": {
+  "norma": "Real Decreto 2822/1998, Reglamento General de Vehículos, anexo II.E (texto consolidado, apartado añadido por la Orden PCI/810/2018, en vigor desde el 01-08-2018)",
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+  "fuente_modificacion": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-10856",
+  "verificado": true, "tipo": "legal",
+  "cero_emisiones": "L, M1, N1, M2, M3, N2, N3: BEV, REEV, hidrógeno (HICEV), pila de combustible, o PHEV con autonomía mínima de 40 km (NEDC)",
+  "eco": "M1/N1 y M2/M3/N2/N3: PHEV con autonomía < 40 km, HEV, gas natural, GNC, GLP (GNL en pesados); en todo caso deben cumplir los criterios de C. L: PHEV < 40 km y HEV",
+  "C": "M1/N1: gasolina Euro 4, 5 o 6; diésel Euro 6. M2/M3/N2/N3: gasolina o diésel Euro VI. L: Euro 4 y Euro 3",
+  "B": "M1/N1: gasolina Euro 3 o diésel Euro 4 o 5. M2/M3/N2/N3: gasolina o diésel Euro IV o V. L: Euro 2",
+  "A": "Todo vehículo a motor que no cumple las condiciones de 0, ECO, C o B; no tiene distintivo"
+ },
+ "distintivo_V25": {
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+  "verificado": true, "tipo": "legal",
+  "colocacion": "ángulo inferior derecho del parabrisas, cara interior; sin parabrisas, sitio bien visible",
+  "diametro_max_mm": {"con_parabrisas": 97, "resto": 87},
+  "colores": {"0": "fondo azul", "ECO": "fondo verde y azul", "C": "fondo verde", "B": "fondo amarillo", "A": "no se crea distintivo"},
+  "obligatoriedad": "La Administración competente puede establecer la obligatoriedad de colocarlo en su instrumento normativo"
+ },
+ "zbe": {
+  "ley": {"norma": "Ley 7/2021, de cambio climático y transición energética, art. 14.3", "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8447", "valor": "municipios de más de 50.000 habitantes y territorios insulares: planes de movilidad con ZBE antes de 2023", "verificado": true, "tipo": "legal"},
+  "rd": {"norma": "Real Decreto 1052/2022, ZBE, arts. 2 y 5", "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-22689", "valor": "las entidades locales delimitan y regulan la ZBE en su normativa municipal; las restricciones usan la clasificación del anexo II.E del RGV y afectan prioritariamente a los vehículos de más potencial contaminante; priorizan el acceso de los cero emisiones; excepciones solo justificadas", "verificado": true, "tipo": "legal"},
+  "ordenanzas_municipales": {"valor": null, "tipo": "legal", "motivo": "Cada ayuntamiento fija qué etiquetas pueden entrar y cuándo; no se verificó ninguna ordenanza concreta. La página no da reglas de ciudades."}
+ },
+ "fechas_matriculacion_euro": {
+  "valor": null, "verificado": false, "tipo": "tecnico_mercado",
+  "motivo": "EUR-Lex (Reglamento CE 715/2007 y Directiva 98/69/CE) devolvió 202 vacío a curl y límite de tasa en WebFetch; dgt.es inaccesible desde el entorno. El BOE clasifica por norma Euro, no por fecha.",
+  "estimacion_publicada": {"Euro 3": "hacia 2001-2005", "Euro 4": "hacia 2006-2010", "Euro 5": "hacia 2011-2015", "Euro 6": "hacia finales de 2015"},
+  "marca": "Estimación (orientativo, no oficial): la norma Euro real es la del registro/ficha técnica"
+ },
+ "eliminado": ["precio del distintivo (no verificado, cifra de mercado)", "reglas de acceso de ciudades concretas (Madrid, Barcelona…)", "fechas oficiales de aplicación de Euro 5/6 por matriculación", "etiqueta de vehículos Euro 5 de moto (no citada en el anexo II.E)"],
+ "dudas": ["Anexo II.E cita Euro 4/Euro 3 para L en C pero no Euro 5; la página no etiqueta motos Euro 5.", "Texto no dice explícitamente qué etiqueta recibe un híbrido que no cumple los criterios de C; la página aplica la clasificación por norma Euro (interpretación)."]
+}
