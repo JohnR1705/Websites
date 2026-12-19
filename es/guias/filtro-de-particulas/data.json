@@ -1,0 +1,294 @@
+{
+ "tema": "Filtro de partículas (FAP/DPF/GPF): qué es, testigo, regeneración y coste",
+ "pais": "es",
+ "slug": "filtro-de-particulas",
+ "tipo_pagina": "guia",
+ "issue": 52,
+ "fecha_consulta": "2026-12-19",
+ "investigacion": {
+  "herramienta": "Gemini con grounding + WebSearch + WebFetch/curl",
+  "modelo": "gemini-3.5-flash",
+  "consultas_gemini": 1,
+  "nota": "Gemini solo dio pistas y casi todas sus URLs devolvieron 404 (inventadas): descartadas. Las fuentes de la página se localizaron con WebSearch y se leyeron enteras. Las de Volvo devolvieron 403 y no se usan."
+ },
+ "valores": [
+  {
+   "id": "reg715_art5_2",
+   "descripcion": "Art. 5.2 Reglamento (CE) 715/2007: prohibido el uso de dispositivos de desactivación que reduzcan la eficacia de los sistemas de control de emisiones, salvo excepciones (protección del motor, arranque, ensayos). Texto original de 2007, leído en EUR-Lex.",
+   "valor": "prohibición con excepciones",
+   "tipo": "legal",
+   "fuente": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32007R0715",
+   "fecha_consulta": "2026-12-19",
+   "verificado": true,
+   "nota": "Dirigido a la homologación del fabricante; no se cita ninguna sanción al conductor."
+  },
+  {
+   "id": "reg715_anexo1_gpf",
+   "descripcion": "Anexo I (texto original 2007): las normas de masa de partículas de vehículos de encendido por chispa se aplican solo a los de inyección directa (notas 2 y 4).",
+   "valor": "solo inyección directa",
+   "tipo": "legal",
+   "fuente": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32007R0715",
+   "fecha_consulta": "2026-12-19",
+   "verificado": true
+  },
+  {
+   "id": "rd920_art9",
+   "descripcion": "Art. 9 RD 920/2017: defecto leve = favorable; grave = desfavorable; muy grave = negativo.",
+   "valor": "leve/grave/muy grave",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841",
+   "fecha_consulta": "2026-12-19",
+   "verificado": true
+  },
+  {
+   "id": "rd920_anexo1_8_2_1_1",
+   "descripcion": "Anexo I 8.2.1.1 (gasolina): equipo de control de emisiones montado por el fabricante ausente, modificado o claramente defectuoso = defecto grave.",
+   "valor": "grave",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841",
+   "fecha_consulta": "2026-12-19",
+   "verificado": true
+  },
+  {
+   "id": "rd920_anexo1_8_2_2_1",
+   "descripcion": "Anexo I 8.2.2.1 (diésel): ausencia o funcionamiento claramente defectuoso del equipo de control de emisiones instalado por el fabricante = defecto grave. Opacidad 8.2.2.2 medida o lectura del DAB.",
+   "valor": "grave",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841",
+   "fecha_consulta": "2026-12-19",
+   "verificado": true
+  },
+  {
+   "id": "rd920_art6_7b",
+   "descripcion": "Art. 6.7.b RD 920/2017: puede exigirse inspección antes de fecha cuando componentes de protección del medio ambiente hayan sido alterados o modificados (art. 8 RD 866/2010).",
+   "valor": "inspección extraordinaria",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841",
+   "fecha_consulta": "2026-12-19",
+   "verificado": true,
+   "nota": "Art. 8 del RD 866/2010 no leído; solo se cita la remisión."
+  },
+  {
+   "id": "sancion_dgt",
+   "descripcion": "Multa o sanción por circular con el filtro anulado o averiado.",
+   "valor": null,
+   "tipo": "legal",
+   "fuente": null,
+   "fecha_consulta": "2026-12-19",
+   "verificado": false,
+   "nota": "Norma sancionadora no leída: la página no da cifra y remite a la DGT/ITV. RACE dice que no hay multa específica por llevarlo averiado."
+  },
+  {
+   "id": "funcion_dpf",
+   "descripcion": "El filtro retiene hollín en celdas cerámicas; sensores detectan saturación y se regenera quemando el hollín.",
+   "valor": "cualitativo",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.race.es/filtro-de-particulas",
+   "fecha_consulta": "2026-12-19",
+   "verificado": true,
+   "nota": "Fuente especializada (RACE), no manual de fabricante."
+  },
+  {
+   "id": "regen_40_700",
+   "descripcion": "RACE: al ~40 % de saturación se fuerza la regeneración; ~700 ºC; cada ~1.000 km, 2-3 min.",
+   "valor": "40 %; 700 ºC; 1.000 km",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.race.es/filtro-de-particulas",
+   "fecha_consulta": "2026-12-19",
+   "verificado": false,
+   "estimacion": true,
+   "nota": "Contradice a Mapfre (600-800 km; quema 350-450 ºC con catalizador). Se publica como dato de fuente con sello Estimación."
+  },
+  {
+   "id": "regen_rpm_race",
+   "descripcion": "RACE: con el testigo, si el manual lo contempla, circular a 2.300-2.500 rpm con una marcha más corta (otro artículo RACE: unos 20 min a 2.000-2.500 rpm; Mapfre: >2.500 rpm y media hora).",
+   "valor": "2.000-2.500 rpm; 20-30 min",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.race.es/limpiar-filtro-particulas",
+   "fecha_consulta": "2026-12-19",
+   "verificado": false,
+   "estimacion": true,
+   "nota": "Tres fuentes con cifras distintas: se muestran como rango de fuentes; manda el manual."
+  },
+  {
+   "id": "trayectos_cortos",
+   "descripcion": "El hollín aumenta con trayectos cortos y urbanos porque el motor no se calienta ni sube de régimen (Mapfre, RACE).",
+   "valor": "cualitativo",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.motor.mapfre.es/consejos-practicos/consejos-de-mantenimiento/regeneracion-forzada-del-filtro-de-particulas/",
+   "fecha_consulta": "2026-12-19",
+   "verificado": true
+  },
+  {
+   "id": "cuando_no_regenerar",
+   "descripcion": "No forzar si hay pérdida de potencia importante, testigo rojo, sobrecalentamiento, ruidos, humo abundante o motor inestable; no repetir indefinidamente; no apagar durante la regeneración.",
+   "valor": "cualitativo",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.race.es/circular-averia-filtro-particulas",
+   "fecha_consulta": "2026-12-19",
+   "verificado": true
+  },
+  {
+   "id": "gpf_gasolina",
+   "descripcion": "Filtro de partículas en gasolina: solo en inyección directa (motor.es 2018); RACE: la gasolina quema más fácil las partículas.",
+   "valor": "cualitativo",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.motor.es/practicos/filtros-particulas-diesel-gasolina-tipos-201849902.html",
+   "fecha_consulta": "2026-12-19",
+   "verificado": true
+  },
+  {
+   "id": "limpieza_aditivo",
+   "descripcion": "Aditivo en el depósito: 15-30 EUR (RACE); ~10 EUR (Mapfre 2023).",
+   "valor": {
+    "min_eur": 10,
+    "max_eur": 30
+   },
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.race.es/limpiar-filtro-particulas",
+   "fecha_consulta": "2026-12-19",
+   "verificado": false,
+   "estimacion": true,
+   "vigencia": "Fecha de publicación no indicada (RACE); Mapfre 18-03-2023."
+  },
+  {
+   "id": "limpieza_diagnosis",
+   "descripcion": "Regeneración con máquina de diagnosis: ~50 EUR (RACE).",
+   "valor": {
+    "aprox_eur": 50
+   },
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.race.es/limpiar-filtro-particulas",
+   "fecha_consulta": "2026-12-19",
+   "verificado": false,
+   "estimacion": true,
+   "vigencia": "Fecha de publicación no indicada."
+  },
+  {
+   "id": "limpieza_ultrasonidos",
+   "descripcion": "Ultrasonidos: ~100 EUR, ~1 h (RACE).",
+   "valor": {
+    "aprox_eur": 100
+   },
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.race.es/limpiar-filtro-particulas",
+   "fecha_consulta": "2026-12-19",
+   "verificado": false,
+   "estimacion": true,
+   "vigencia": "Fecha de publicación no indicada."
+  },
+  {
+   "id": "limpieza_detergente",
+   "descripcion": "Desmontar y lavar con detergente: ~150 EUR (RACE).",
+   "valor": {
+    "aprox_eur": 150
+   },
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.race.es/limpiar-filtro-particulas",
+   "fecha_consulta": "2026-12-19",
+   "verificado": false,
+   "estimacion": true,
+   "vigencia": "Fecha de publicación no indicada."
+  },
+  {
+   "id": "saturacion_96",
+   "descripcion": "RACE: si la saturación es 96 % o más, la máquina de diagnosis no puede limpiarlo y hay que desmontar.",
+   "valor": "96 %",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.race.es/limpiar-filtro-particulas",
+   "fecha_consulta": "2026-12-19",
+   "verificado": false,
+   "estimacion": true
+  },
+  {
+   "id": "recuperacion_vaciado",
+   "descripcion": "Algunos talleres abren y vacían las celdas: ~400 EUR (RACE).",
+   "valor": {
+    "aprox_eur": 400
+   },
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.race.es/filtro-de-particulas",
+   "fecha_consulta": "2026-12-19",
+   "verificado": false,
+   "estimacion": true,
+   "nota": "Práctica que puede afectar a la homologación: la página no la recomienda."
+  },
+  {
+   "id": "sustitucion_race",
+   "descripcion": "Filtro nuevo en coche de valor medio: 800-1.000 EUR más mano de obra (RACE).",
+   "valor": {
+    "min_eur": 800,
+    "max_eur": 1000,
+    "mano_obra": "aparte"
+   },
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.race.es/filtro-de-particulas",
+   "fecha_consulta": "2026-12-19",
+   "verificado": false,
+   "estimacion": true,
+   "vigencia": "Fecha de publicación no indicada."
+  },
+  {
+   "id": "sustitucion_mapfre",
+   "descripcion": "Filtro nuevo desde 500-600 EUR, más de 2.000 EUR en casos específicos (Mapfre/Motor Mundial); total con montaje ~1.000-1.200 EUR (18-03-2023).",
+   "valor": {
+    "min_eur": 500,
+    "max_eur": 2000,
+    "total_montado_eur": [
+     1000,
+     1200
+    ]
+   },
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.motor.mapfre.es/consejos-practicos/consejos-de-mantenimiento/coste-cambiar-filtro-particulas/",
+   "fecha_consulta": "2026-12-19",
+   "verificado": false,
+   "estimacion": true,
+   "vigencia": "Fecha de publicación no indicada; artículo de limpieza del 18-03-2023."
+  }
+ ],
+ "pista_gemini": [
+  "Cifra '~700 ºC' y '2.300-2.500 rpm' coinciden con RACE, pero se toman de RACE leída, no de Gemini.",
+  "Gemini citó VW/Bosch/DGT con URL que no existen: descartado."
+ ],
+ "descartados": [
+  {
+   "id": "intervalos_marca",
+   "motivo": "No se localizó ningún manual de fabricante legible con el procedimiento de regeneración: se remite al manual del propietario."
+  },
+  {
+   "id": "multa",
+   "motivo": "Cifra legal sin fuente oficial leída: eliminada."
+  },
+  {
+   "id": "mapfre_nox",
+   "motivo": "El artículo de limpieza de Mapfre atribuye el filtro a reducir NOx (error técnico): solo se usa su rango de precios, marcado como estimación."
+  }
+ ],
+ "dudas": [
+  "Fuentes de mercado contradictorias: regeneración cada 1.000 km (RACE) o 600-800 km (Mapfre); 20 min, 30 min o tiempo del manual; 700 ºC frente a 350-450 ºC.",
+  "Precios sin fecha de publicación clara (RACE) o de 2023 (Mapfre): estimaciones.",
+  "No se leyó el Manual de procedimiento de inspección de ITV ni el RD 866/2010: solo RD 920/2017 y su anexo I.",
+  "No se leyó ningún manual de fabricante ni página de la DGT sobre el filtro."
+ ],
+ "resumen": {
+  "verificados_true": 10,
+  "total_valores": 21,
+  "eliminar": [
+   "multa por circular sin filtro"
+  ],
+  "estimacion": [
+   "regen_40_700",
+   "regen_rpm_race",
+   "limpieza_aditivo",
+   "limpieza_diagnosis",
+   "limpieza_ultrasonidos",
+   "limpieza_detergente",
+   "saturacion_96",
+   "recuperacion_vaciado",
+   "sustitucion_race",
+   "sustitucion_mapfre"
+  ],
+  "solo_un_anio": []
+ }
+}
