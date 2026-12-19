@@ -59,7 +59,7 @@ for (const p of paginas) {
     if (!/<time datetime="\d{4}-\d{2}-\d{2}"/.test(s) && !/dateModified/.test(s)) e("falta fecha de actualización visible o dateModified");
     if (!s.includes('href="/sobre-nosotros/"')) a("no enlaza a /sobre-nosotros/");
   }
-  if ((s.match(/ca-pub-8890553883160723/g) || []).length !== 1) e("AdSense ausente o duplicado");
+  if ((s.match(/ca-pub-2830642800156066/g) || []).length !== 1) e("AdSense ausente o duplicado");
   if ((s.match(/gtag\/js\?id=G-230DP62TQ4/g) || []).length !== 1) e("GA4 ausente o duplicado");
   for (const m of s.matchAll(/<img\b[^>]*>/g)) if (!/\balt=/.test(m[0])) e("imagen sin alt");
   if (!sitemap.includes(`<loc>${u}</loc>`)) e("no está en sitemap.xml");
