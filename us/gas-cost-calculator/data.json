@@ -1,0 +1,415 @@
+{
+  "tema": "Gas cost calculator for a trip: distance, MPG, price per gallon (EIA weekly), fuel type, round trip, passengers split, gas vs EV comparison",
+  "pais": "us",
+  "slug": "gas-cost-calculator",
+  "tipo_pagina": "calculadora",
+  "issue": 54,
+  "fecha_consulta": "2026-12-19",
+  "investigacion": {
+    "herramienta": "curl a la API oficial api.eia.gov (clave DEMO_KEY publica de EIA), curl a epa.gov y ecfr.gov, pdftotext sobre el informe EPA-420-R-26-001",
+    "modelo": "ninguno; GEMINI_API_KEY existe pero no se uso (las fuentes oficiales se localizaron directamente)",
+    "consultas_gemini": 0,
+    "bloqueos": [
+      "www.eia.gov (todas las paginas HTML: 403 Access Denied; se uso la API oficial api.eia.gov, que responde)",
+      "www.fueleconomy.gov: 503 'Site Down for Maintenance' el 2026-12-19; no se pudo leer; no hay cifras de MPG por modelo ni precio EV de ahi"
+    ]
+  },
+  "valores": [
+    {
+      "id": "eia_precios_semanales",
+      "descripcion": "Precio medio minorista semanal (dolares por galon, impuestos incluidos) de gasolina Regular, Midgrade, Premium, All grades y diesel No 2, por area EIA. Dato de la semana del lunes 2026-12-14. Campo editable en la pagina.",
+      "periodo_dato": "2026-12-14",
+      "unidad": "USD/gal",
+      "tipo": "tecnico_mercado",
+      "verificado": true,
+      "fuente": "https://api.eia.gov/v2/petroleum/pri/gnd/data/ (EIA Open Data API v2, serie Weekly Retail Gasoline and Diesel Prices; equivale a https://www.eia.gov/dnav/pet/pet_pri_gnd_dcus_nus_w.htm, que devuelve 403 al acceso automatico)",
+      "fecha_consulta": "2026-12-19",
+      "vigencia": "solo la semana 2026-12-14; cambia cada semana (EIA publica los lunes); la pagina debe mostrar la fecha y dejar el precio editable",
+      "areas": {
+        "R20": {
+          "nombre": "PADD 2",
+          "regular": 3.13,
+          "midgrade": 3.634,
+          "premium": 4.219,
+          "all_grades": 3.224,
+          "diesel": 4.828,
+          "regular_semana_anterior_2026_12_07": 3.166,
+          "tipo": "region_PADD"
+        },
+        "SMN": {
+          "nombre": "MINNESOTA",
+          "regular": 3.076,
+          "midgrade": 3.46,
+          "premium": 3.98,
+          "all_grades": 3.148,
+          "regular_semana_anterior_2026_12_07": 3.181,
+          "tipo": "estado"
+        },
+        "YBOS": {
+          "nombre": "BOSTON",
+          "regular": 3.396,
+          "midgrade": 4.026,
+          "premium": 4.406,
+          "all_grades": 3.584,
+          "regular_semana_anterior_2026_12_07": 3.493,
+          "tipo": "ciudad"
+        },
+        "NUS": {
+          "nombre": "U.S.",
+          "regular": 3.393,
+          "midgrade": 4.019,
+          "premium": 4.421,
+          "all_grades": 3.533,
+          "diesel": 5.015,
+          "regular_semana_anterior_2026_12_07": 3.464,
+          "tipo": "nacional"
+        },
+        "STX": {
+          "nombre": "TEXAS",
+          "regular": 2.886,
+          "midgrade": 3.412,
+          "premium": 3.767,
+          "all_grades": 2.998,
+          "regular_semana_anterior_2026_12_07": 2.948,
+          "tipo": "estado"
+        },
+        "SMA": {
+          "nombre": "MASSACHUSETTS",
+          "regular": 3.354,
+          "midgrade": 4.028,
+          "premium": 4.412,
+          "all_grades": 3.538,
+          "regular_semana_anterior_2026_12_07": 3.449,
+          "tipo": "estado"
+        },
+        "SNY": {
+          "nombre": "NEW YORK",
+          "regular": 3.601,
+          "midgrade": 4.072,
+          "premium": 4.475,
+          "all_grades": 3.727,
+          "regular_semana_anterior_2026_12_07": 3.677,
+          "tipo": "estado"
+        },
+        "Y05SF": {
+          "nombre": "SAN FRANCISCO",
+          "regular": 5.09,
+          "midgrade": 5.392,
+          "premium": 5.614,
+          "all_grades": 5.248,
+          "regular_semana_anterior_2026_12_07": 5.162,
+          "tipo": "ciudad"
+        },
+        "Y44HO": {
+          "nombre": "HOUSTON",
+          "regular": 2.902,
+          "midgrade": 3.512,
+          "premium": 3.871,
+          "all_grades": 3.048,
+          "regular_semana_anterior_2026_12_07": 2.969,
+          "tipo": "ciudad"
+        },
+        "YDEN": {
+          "nombre": "DENVER",
+          "regular": 2.912,
+          "midgrade": 3.4,
+          "premium": 3.696,
+          "all_grades": 3.091,
+          "regular_semana_anterior_2026_12_07": 2.986,
+          "tipo": "ciudad"
+        },
+        "SFL": {
+          "nombre": "FLORIDA",
+          "regular": 3.261,
+          "midgrade": 3.728,
+          "premium": 4.06,
+          "all_grades": 3.364,
+          "regular_semana_anterior_2026_12_07": 3.358,
+          "tipo": "estado"
+        },
+        "SCA": {
+          "nombre": "CALIFORNIA",
+          "regular": 5.051,
+          "midgrade": 5.39,
+          "premium": 5.536,
+          "all_grades": 5.173,
+          "diesel": 6.522,
+          "regular_semana_anterior_2026_12_07": 5.132,
+          "tipo": "estado"
+        },
+        "R1X": {
+          "nombre": "PADD 1A",
+          "regular": 3.411,
+          "midgrade": 4.119,
+          "premium": 4.461,
+          "all_grades": 3.561,
+          "diesel": 5.636,
+          "regular_semana_anterior_2026_12_07": 3.511,
+          "tipo": "region_PADD"
+        },
+        "Y35NY": {
+          "nombre": "NEW YORK CITY",
+          "regular": 3.448,
+          "midgrade": 4.045,
+          "premium": 4.404,
+          "all_grades": 3.63,
+          "regular_semana_anterior_2026_12_07": 3.573,
+          "tipo": "ciudad"
+        },
+        "R10": {
+          "nombre": "PADD 1",
+          "regular": 3.346,
+          "midgrade": 3.882,
+          "premium": 4.261,
+          "all_grades": 3.468,
+          "diesel": 5.155,
+          "regular_semana_anterior_2026_12_07": 3.425,
+          "tipo": "region_PADD"
+        },
+        "SWA": {
+          "nombre": "WASHINGTON",
+          "regular": 4.136,
+          "midgrade": 4.472,
+          "premium": 4.683,
+          "all_grades": 4.235,
+          "regular_semana_anterior_2026_12_07": 4.281,
+          "tipo": "estado"
+        },
+        "R40": {
+          "nombre": "PADD 4",
+          "regular": 3.098,
+          "midgrade": 3.433,
+          "premium": 3.752,
+          "all_grades": 3.231,
+          "diesel": 4.892,
+          "regular_semana_anterior_2026_12_07": 3.26,
+          "tipo": "region_PADD"
+        },
+        "YORD": {
+          "nombre": "CHICAGO",
+          "regular": 3.698,
+          "midgrade": 4.371,
+          "premium": 4.909,
+          "all_grades": 3.882,
+          "regular_semana_anterior_2026_12_07": 3.692,
+          "tipo": "ciudad"
+        },
+        "SOH": {
+          "nombre": "OHIO",
+          "regular": 2.831,
+          "midgrade": 3.43,
+          "premium": 3.983,
+          "all_grades": 2.932,
+          "regular_semana_anterior_2026_12_07": 2.824,
+          "tipo": "estado"
+        },
+        "R1Y": {
+          "nombre": "PADD 1B",
+          "regular": 3.603,
+          "midgrade": 4.144,
+          "premium": 4.46,
+          "all_grades": 3.724,
+          "diesel": 5.675,
+          "regular_semana_anterior_2026_12_07": 3.704,
+          "tipo": "region_PADD"
+        },
+        "Y05LA": {
+          "nombre": "LOS ANGELES",
+          "regular": 5.004,
+          "midgrade": 5.385,
+          "premium": 5.443,
+          "all_grades": 5.124,
+          "regular_semana_anterior_2026_12_07": 5.085,
+          "tipo": "ciudad"
+        },
+        "YMIA": {
+          "nombre": "MIAMI",
+          "regular": 3.303,
+          "midgrade": 3.757,
+          "premium": 4.09,
+          "all_grades": 3.443,
+          "regular_semana_anterior_2026_12_07": 3.397,
+          "tipo": "ciudad"
+        },
+        "R50": {
+          "nombre": "PADD 5",
+          "regular": 4.511,
+          "midgrade": 5.035,
+          "premium": 5.208,
+          "all_grades": 4.663,
+          "diesel": 5.894,
+          "regular_semana_anterior_2026_12_07": 4.614,
+          "tipo": "region_PADD"
+        },
+        "R30": {
+          "nombre": "PADD 3",
+          "regular": 2.944,
+          "midgrade": 3.465,
+          "premium": 3.83,
+          "all_grades": 3.049,
+          "diesel": 4.713,
+          "regular_semana_anterior_2026_12_07": 3.003,
+          "tipo": "region_PADD"
+        },
+        "SCO": {
+          "nombre": "COLORADO",
+          "regular": 2.988,
+          "midgrade": 3.388,
+          "premium": 3.718,
+          "all_grades": 3.139,
+          "regular_semana_anterior_2026_12_07": 3.104,
+          "tipo": "estado"
+        },
+        "R1Z": {
+          "nombre": "PADD 1C",
+          "regular": 3.172,
+          "midgrade": 3.676,
+          "premium": 4.062,
+          "all_grades": 3.285,
+          "diesel": 4.913,
+          "regular_semana_anterior_2026_12_07": 3.232,
+          "tipo": "region_PADD"
+        },
+        "R5XCA": {
+          "nombre": "PADD 5 EXCEPT CALIFORNIA",
+          "regular": 3.916,
+          "midgrade": 4.382,
+          "premium": 4.596,
+          "all_grades": 4.03,
+          "diesel": 5.35,
+          "regular_semana_anterior_2026_12_07": 4.037,
+          "tipo": "region_PADD"
+        },
+        "Y48SE": {
+          "nombre": "SEATTLE",
+          "regular": 4.423,
+          "midgrade": 4.916,
+          "premium": 4.958,
+          "all_grades": 4.539,
+          "regular_semana_anterior_2026_12_07": 4.526,
+          "tipo": "ciudad"
+        },
+        "YCLE": {
+          "nombre": "CLEVELAND",
+          "regular": 2.85,
+          "midgrade": 3.554,
+          "premium": 4.16,
+          "all_grades": 2.978,
+          "regular_semana_anterior_2026_12_07": 2.886,
+          "tipo": "ciudad"
+        }
+      },
+      "notas": "Diesel: serie EPD2D (No 2 Diesel, todos los contenidos de azufre). Midgrade y Premium no existen en todas las areas como serie 'reformulada/convencional' (se uso el agregado). Denver convencional = None en EIA. Ciudades/estados publicados por EIA: Boston, Chicago, Cleveland, Denver, Houston, Los Angeles, Miami, New York City, San Francisco, Seattle; CA, CO, FL, MA, MN, NY, OH, TX, WA."
+    },
+    {
+      "id": "eia_electricidad_residencial_us",
+      "descripcion": "Precio medio de la electricidad residencial en EE. UU., ultimo mes publicado, para la comparativa gasolina vs electrico.",
+      "valor": 18.17,
+      "unidad": "centavos USD/kWh",
+      "periodo_dato": "2026-09",
+      "serie_reciente": {
+        "2026-09": 18.17,
+        "2026-08": 18.16,
+        "2026-07": 18.31,
+        "2026-06": 18.35,
+        "2026-05": 18.44,
+        "2026-04": 18.86,
+        "2026-03": 18.6,
+        "2026-02": 17.65,
+        "2026-01": 17.45,
+        "2025-12": 17.11
+      },
+      "tipo": "tecnico_mercado",
+      "verificado": true,
+      "fuente": "https://api.eia.gov/v2/electricity/retail-sales/data/ (EIA Open Data API v2, Electric Power Monthly / Form EIA-861M, sector RES, US)",
+      "fecha_consulta": "2026-12-19",
+      "vigencia": "mes 2026-09; EIA publica con ~2-3 meses de retraso; la tabla web de Electric Power Monthly (epm_table_grapher.php?t=epmt_5_6_a) da 403. La carga domestica; en cargadores publicos el precio es mayor (sin dato oficial: eliminar o marcar estimacion)."
+    },
+    {
+      "id": "epa_kwh_por_galon_equivalente",
+      "descripcion": "Un galon de gasolina equivale a 33.705 kWh de electricidad (definicion regulatoria de 'gasoline gallon equivalent'). Se usa para convertir MPGe a kWh por 100 millas: kWh/100mi = 3370.5 / MPGe.",
+      "valor": 33.705,
+      "unidad": "kWh/gal equivalente",
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-Q/part-600 (40 CFR 600.002, definicion 'Gasoline gallon equivalent'; leida via https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-40.xml?part=600)",
+      "fecha_consulta": "2026-12-19",
+      "vigencia": "permanente (reglamento vigente)",
+      "nota": "No confundir con 12.307 kWh/gal, factor de equivalencia petroleo de 10 CFR 474.3 (cumplimiento CAFE), que no se usa aqui."
+    },
+    {
+      "id": "epa_mpg_por_clase_my2024",
+      "descripcion": "Consumo real estimado (mpg) de vehiculos NUEVOS modelo 2024 por tipo, EPA Automotive Trends Report (Table 3.2). Incluye BEV/PHEV en mpg equivalente (MPGe) segun el informe, lo que eleva Car SUV y Sedan.",
+      "unidad": "mpg",
+      "periodo_dato": "MY2024 (y 2025 preliminar)",
+      "valores": {
+        "sedan_wagon": {
+          "2024": 33.5,
+          "2025_prelim": 36.2,
+          "cuota_produccion_2024": "23.7%"
+        },
+        "car_suv": {
+          "2024": 39.2,
+          "2025_prelim": 37.6,
+          "cuota_produccion_2024": "10.6%"
+        },
+        "truck_suv": {
+          "2024": 25.7,
+          "2025_prelim": 26.3,
+          "cuota_produccion_2024": "49.6%"
+        },
+        "minivan_van": {
+          "2024": 26.1,
+          "2025_prelim": 28.2,
+          "cuota_produccion_2024": "2.0%"
+        },
+        "pickup": {
+          "2024": 20.5,
+          "2025_prelim": 21.3,
+          "cuota_produccion_2024": "14.1%"
+        },
+        "media_flota_nueva": {
+          "2024": 27.2,
+          "sin_BEV_PHEV_2024": 25.5,
+          "nota_sin_BEV": "27.2 menos 1.7 mpg segun el texto del informe; derivado, no cifra publicada directa"
+        }
+      },
+      "tipo": "tecnico_mercado",
+      "verificado": true,
+      "fuente": "https://www.epa.gov/system/files/documents/2026-02/420r26001.pdf (EPA-420-R-26-001, Feb 2026, Table 3.2, p. 42) y https://www.epa.gov/automotive-trends/highlights-automotive-trends-report",
+      "fecha_consulta": "2026-12-19",
+      "vigencia": "modelo 2024 (informe de feb 2026); el siguiente informe saldra en 2027",
+      "advertencia": "Son coches nuevos, no la flota en circulacion (mas antigua y menos eficiente). Mostrar como valor de partida orientativo editable, no como el MPG del coche del usuario; el usuario debe usar el MPG de su etiqueta (fueleconomy.gov, no accesible hoy)."
+    },
+    {
+      "id": "mpg_flota_en_circulacion",
+      "descripcion": "MPG medio de la flota en circulacion (FHWA/BTS)",
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "verificado": false,
+      "motivo": "No se leyo fuente oficial (FHWA Highway Statistics / BTS). Si se quiere, mostrar solo como estimacion con rango o eliminar; usar los MPG EPA de arriba."
+    },
+    {
+      "id": "consumo_ev_kwh_100mi",
+      "descripcion": "Consumo tipico de un electrico (kWh/100 mi)",
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "verificado": false,
+      "motivo": "fueleconomy.gov (etiquetas por modelo) devuelve 503; no hay media oficial leida. Dejar campo editable (el usuario introduce kWh/100 mi o MPGe de su etiqueta) y convertir con 33.705; cualquier valor por defecto sera 'Estimacion'."
+    },
+    {
+      "id": "impuestos_estatales_gasolina",
+      "descripcion": "Impuesto estatal/federal por galon",
+      "valor": null,
+      "tipo": "legal",
+      "verificado": false,
+      "motivo": "No necesario: el precio EIA ya incluye impuestos. No mostrar desglose fiscal (no se verifico ninguna tasa)."
+    }
+  ],
+  "dudas": [
+    "EIA 'Regular' nacional 3.393 USD/gal (semana 2026-12-14) vs 'All grades' 3.533: usar Regular como valor por defecto.",
+    "Precios de California (5.05 regular) y costa oeste muy por encima de Texas/Ohio (2.83-2.89): ofrecer selector de area.",
+    "MPG EPA por clase incluye BEV/PHEV; Car SUV 39.2 mpg no representa un SUV de gasolina."
+  ],
+  "instrucciones_actualizacion": "Cada lunes EIA publica nuevos precios: repetir la consulta a api.eia.gov (facets product EPMR/EPMM/EPMP/EPD2D, process PTE) y actualizar periodo_dato; si no se actualiza, la pagina debe mostrar la fecha 2026-12-14 con aviso."
+}

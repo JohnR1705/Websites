@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gas Cost Calculator for a Trip: MPG, Price, Gas vs EV</title>
+<meta name="description" content="Estimate trip gas cost from miles, MPG and weekly EIA prices by state. See gallons, cost per mile and per passenger, plus a gas vs electric comparison.">
+<link rel="canonical" href="https://costetaller.com/us/gas-cost-calculator/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="costetaller.com">
+<meta property="og:title" content="Gas Cost Calculator for a Trip: MPG, Price, Gas vs EV">
+<meta property="og:description" content="Estimate trip gas cost from miles, MPG and weekly EIA prices by state. See gallons, cost per mile and per passenger, plus a gas vs electric comparison.">
+<meta property="og:url" content="https://costetaller.com/us/gas-cost-calculator/">
+<meta property="og:image" content="https://costetaller.com/og-imagen.png">
+<meta property="og:image:alt" content="CifraTaller car cost calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gas Cost Calculator for a Trip: MPG, Price, Gas vs EV">
+<meta name="theme-color" content="#101214">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Gas cost calculator for a trip","url":"https://costetaller.com/us/gas-cost-calculator/","description":"Estimate trip gas cost from miles, MPG and weekly EIA prices by state. See gallons, cost per mile and per passenger, plus a gas vs electric comparison.","inLanguage":"en-US","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","dateModified":"2026-12-19","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"CifraTaller","url":"https://costetaller.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate the gas cost of a road trip?","acceptedAnswer":{"@type":"Answer","text":"Divide the miles you will drive by your car's MPG to get gallons, then multiply by the price per gallon. For a 600-mile round trip at 27.2 mpg, that is 22.06 gallons, and at the EIA U.S. average regular price of $3.393 (week of December 14, 2026) it costs about $74.85. Divide by the number of people to split it."}},{"@type":"Question","name":"What price per gallon should I enter?","acceptedAnswer":{"@type":"Answer","text":"Start with the EIA weekly average for your state or region, which the calculator fills in, then replace it with the price you actually see at stations on your route. EIA prices are for the week of December 14, 2026 and change every week, so the number you see on the road will differ. They already include taxes."}},{"@type":"Question","name":"How much more does gas cost in California than in Texas?","acceptedAnswer":{"@type":"Answer","text":"In the EIA week of December 14, 2026, regular averaged $5.051 per gallon in California and $2.886 in Texas, a gap of $2.165. On a 600-mile trip at 27.2 mpg that is 22.06 gallons, so the same drive costs about $47.76 more in California ($111.42 versus $63.66)."}},{"@type":"Question","name":"What MPG should I use if I do not know my car's?","acceptedAnswer":{"@type":"Answer","text":"Use the combined figure on the window sticker or in the owner's manual. As a rough, orientative start, EPA reports real-world averages for new model year 2024 vehicles of 20.5 mpg for pickups, 25.7 for truck SUVs and 33.5 for sedans. These are estimates and include electric and plug-in hybrid vehicles, which lifts some classes above what a gas-only car gets."}},{"@type":"Question","name":"Is driving an electric car cheaper on a road trip?","acceptedAnswer":{"@type":"Answer","text":"At home charging prices it usually is: at the EIA U.S. residential average of 18.17 cents per kWh and a 30 kWh per 100 miles estimate, 600 miles costs about $32.71 versus $74.85 in gas. The calculator converts MPGe using 33.705 kWh per gallon equivalent. Public fast chargers cost more than home electricity, and this page has no official price for them, so it does not model them."}},{"@type":"Question","name":"Do I need to add gas taxes to the price?","acceptedAnswer":{"@type":"Answer","text":"No. The EIA retail prices are what drivers pay at the pump, with federal, state and local taxes already included, so adding per-gallon taxes on top would count them twice. If you type your own price, use the number on the pump sign."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://costetaller.com/","name":"Maintenance cost calculator"}},{"@type":"ListItem","position":2,"item":{"@id":"https://costetaller.com/us/gas-cost-calculator/","name":"Gas cost calculator"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap">
+<style>
+:root{--bg:#e8e5de;--pump:#f7f5ef;--line:#c9c4b8;--tx:#1b1f24;--mut:#4a525b;--lcd:#101214;--amb:#ffb81c;--yel:#ffc82c;--red:#c8281c;--ev:#0b7a68;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background-color:var(--bg);background-image:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1px),radial-gradient(rgba(0,0,0,.05) 1px,transparent 1px);background-size:14px 14px,23px 23px;background-position:0 0,7px 9px}
+.stripe{height:14px;background:repeating-linear-gradient(-45deg,var(--yel) 0 14px,#1b1f24 14px 28px)}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 40px}
+.hero{padding:14px 0 2px}
+.crumb{font-size:.86rem;color:var(--mut);margin:0}
+.kicker{font:13px "Share Tech Mono",ui-monospace,monospace;color:var(--red);margin:10px 0 0;letter-spacing:.08em;text-transform:uppercase}
+h1,h2{font-family:"Share Tech Mono",ui-monospace,monospace;font-weight:400;line-height:1.15;margin:0}
+h1{font-size:clamp(1.6rem,7vw,2.5rem);margin:6px 0 8px}
+h2{font-size:1.45rem;margin:0 0 10px}
+h3{font-size:1.05rem;margin:16px 0 4px}
+p{margin:0 0 10px}
+.lead{max-width:68ch}
+.fecha{font-size:.86rem;color:var(--mut)}
+a{color:#0a4f9c}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #000;outline-offset:2px}
+.card{background:var(--pump);border:2px solid var(--line);border-radius:var(--r);padding:16px;margin-top:16px}
+.card.calc{border-top:6px solid var(--yel)}
+.tag{display:inline-block;font:12px "Share Tech Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;padding:1px 7px;border:2px solid var(--red);color:var(--red);border-radius:4px;vertical-align:middle}
+.tag.of{border-color:var(--ev);color:var(--ev)}
+.note{background:#fff6d6;border:1px dashed #8a6a00;border-radius:8px;padding:8px 10px;font-size:.9rem;margin:0 0 12px}
+.form{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.form .full{grid-column:1/-1}
+@media(min-width:700px){.form{grid-template-columns:repeat(3,minmax(0,1fr))}}
+label,.lg{display:block;font-weight:600;font-size:.95rem;margin-bottom:3px}
+input[type=text],select{width:100%;min-height:44px;padding:8px 10px;font:inherit;color:var(--tx);background:#fff;border:2px solid #7d776a;border-radius:8px}
+input[type=range]{width:100%;min-height:44px;accent-color:#1b1f24}
+.seg{display:flex;gap:8px}
+.seg label{position:relative;margin:0;flex:1}
+.seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border:2px solid #7d776a;border-radius:8px;background:#fff;font-weight:700}
+.seg input:checked+span{background:#1b1f24;color:#fff;border-color:#1b1f24}
+.seg input:focus-visible+span{outline:3px solid #000;outline-offset:2px}
+.err{color:var(--red);font-size:.92rem;font-weight:600;min-height:1.2em;margin:6px 0 0}
+.dock{position:sticky;bottom:0;z-index:2;margin:14px -4px 0;padding:10px 14px;background:var(--lcd);border:3px solid #1b1f24;border-radius:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px;box-shadow:0 -6px 14px rgba(0,0,0,.3)}
+.dock small{display:block;color:#c9c9c9;font:12px "Share Tech Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.lcd{font:clamp(1.5rem,7.5vw,2.4rem) "Share Tech Mono",ui-monospace,monospace;color:var(--amb);line-height:1.1;text-shadow:0 0 10px rgba(255,184,28,.4)}
+.dock .big{grid-column:1/-1}
+.dock .big .lcd{font-size:clamp(2.2rem,11vw,3.2rem)}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.st{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.st b{display:block;font:1.3rem "Share Tech Mono",ui-monospace,monospace;word-break:break-word}
+.st span{font-size:.82rem;color:var(--mut)}
+.bars{display:grid;gap:8px;margin:10px 0}
+.bar{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:center;font-size:.92rem}
+.bar i{display:block;height:24px;border-radius:5px;min-width:3px}
+.bar .g{background:#1b1f24}.bar .e{background:var(--ev)}
+.bar div.t{display:flex;align-items:center;gap:8px;font-weight:700}
+.msg{margin-top:10px;padding:10px 12px;border-left:4px solid var(--ev);background:#e6f3f0;border-radius:6px;font-size:.93rem}
+.msg.red{border-color:var(--red);background:#fbe9e7}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:8px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:.92rem}
+caption{text-align:left;padding:8px 10px;font-weight:700}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+thead th{background:#efece4;font-size:.86rem}
+tbody th{font-weight:600}
+.mini{display:inline-block;height:8px;background:#1b1f24;border-radius:4px;vertical-align:middle}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details p{margin:4px 0 10px}
+.formula{font:1rem "Share Tech Mono",ui-monospace,monospace;background:var(--lcd);color:var(--amb);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:pre-wrap}
+.aviso{font-size:.88rem;color:var(--mut)}
+.btn{min-height:44px;padding:8px 14px;font:inherit;font-weight:700;color:#1b1f24;background:var(--yel);border:2px solid #1b1f24;border-radius:8px;cursor:pointer}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.share input{flex:1 1 200px}
+ul.pasos,ol.pasos{padding-left:22px;margin:0 0 10px}
+ul.pasos li,ol.pasos li{margin-bottom:6px}
+.fuentes li{margin-bottom:6px;overflow-wrap:anywhere}
+footer{margin-top:24px;font-size:.92rem;text-align:center;color:var(--mut)}
+@media(min-width:760px){.wrap{padding:0 20px 48px}}
+@media(prefers-reduced-motion:no-preference){.bar i,.mini{transition:width .35s}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2830642800156066" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-230DP62TQ4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-230DP62TQ4");</script>
+</head>
+<body>
+<div class="stripe" aria-hidden="true"></div>
+<div class="wrap">
+<header class="hero">
+  <nav aria-label="Breadcrumb" class="crumb"><a href="/">Home</a> › United States › Gas cost calculator</nav>
+  <p class="kicker">United States · Road trips · USD, miles, MPG</p>
+  <h1>Gas cost calculator for a trip</h1>
+  <p class="lead">Enter your miles, your car's MPG and the price per gallon, and get the gallons you will burn, the total cost, the cost per mile and each passenger's share. Prices come preloaded from the U.S. Energy Information Administration (EIA) weekly survey by state, region and city, so a drive across California and one across Texas start from very different pump prices. A gas versus electric comparison shows what the same trip would cost on a plug.</p>
+  <p class="fecha">Fuel prices: EIA, week of <time datetime="2026-12-14">December 14, 2026</time>. Page reviewed <time datetime="2026-12-19">December 19, 2026</time>. Estimate for planning, not a receipt.</p>
+</header>
+
+<section class="card calc" aria-labelledby="h-calc">
+  <h2 id="h-calc">Trip gas cost calculator</h2>
+  <p class="note"><span class="tag of">EIA data</span> Pump prices are the EIA weekly averages for the week of <strong>December 14, 2026</strong> and <strong>change every week</strong> (EIA publishes on Mondays). They include taxes already. Edit the price to match the station you will use.</p>
+  <div class="form">
+    <div class="full"><span class="lg" id="lt">Trip type</span>
+      <div class="seg" role="radiogroup" aria-labelledby="lt"><label><input type="radio" name="rt" value="1"><span>One way</span></label><label><input type="radio" name="rt" value="2" checked><span>Round trip</span></label></div></div>
+    <div><label for="mi">Distance, one way (miles)</label><input type="text" id="mi" inputmode="decimal" value="300" autocomplete="off"></div>
+    <div class="full" style="grid-row:auto"><label for="mir">Distance slider (0 to 3,000 miles)</label><input type="range" id="mir" min="0" max="3000" step="10" value="300"></div>
+    <div><label for="mp">Your car's MPG</label><input type="text" id="mp" inputmode="decimal" value="27.2" autocomplete="off"></div>
+    <div class="full"><label for="cl">Starting point by vehicle class <span class="tag">Estimate</span></label>
+      <select id="cl"><option value="">Choose a class (fills the MPG field)</option><option value="33.5">Sedan/wagon: 33.5 mpg</option><option value="39.2">Car SUV: 39.2 mpg</option><option value="25.7">Truck SUV: 25.7 mpg</option><option value="26.1">Minivan/van: 26.1 mpg</option><option value="20.5">Pickup: 20.5 mpg</option><option value="27.2">All new vehicles: 27.2 mpg</option></select>
+      <p class="aviso" style="margin:4px 0 0"><span class="tag">Estimate</span> EPA model year 2024 averages for new vehicles. They include battery-electric and plug-in hybrid vehicles in miles per gallon equivalent, which pushes Car SUV and Sedan up. A gas-only SUV or sedan gets less. Your window sticker or owner's manual is the better number.</p></div>
+    <div><label for="ar">Area for price</label><select id="ar"><optgroup label="United States"><option value="NUS" selected>U.S. average</option></optgroup><optgroup label="EIA regions (PADD)"><option value="R10">PADD 1 (East Coast)</option><option value="R1X">PADD 1A (New England)</option><option value="R1Y">PADD 1B (Central Atlantic)</option><option value="R1Z">PADD 1C (Lower Atlantic)</option><option value="R20">PADD 2 (Midwest)</option><option value="R30">PADD 3 (Gulf Coast)</option><option value="R40">PADD 4 (Rocky Mountain)</option><option value="R50">PADD 5 (West Coast)</option><option value="R5XCA">PADD 5 except California</option></optgroup><optgroup label="States"><option value="SCA">California</option><option value="SCO">Colorado</option><option value="SFL">Florida</option><option value="SMA">Massachusetts</option><option value="SMN">Minnesota</option><option value="SNY">New York</option><option value="SOH">Ohio</option><option value="STX">Texas</option><option value="SWA">Washington</option></optgroup><optgroup label="Cities"><option value="YBOS">Boston</option><option value="YORD">Chicago</option><option value="YCLE">Cleveland</option><option value="YDEN">Denver</option><option value="Y44HO">Houston</option><option value="Y05LA">Los Angeles</option><option value="YMIA">Miami</option><option value="Y35NY">New York City</option><option value="Y05SF">San Francisco</option><option value="Y48SE">Seattle</option></optgroup></select></div>
+    <div><label for="fu">Fuel type</label><select id="fu"><option value="regular">Regular</option><option value="midgrade">Midgrade</option><option value="premium">Premium</option><option value="diesel">Diesel</option></select></div>
+    <div><label for="pr">Price per gallon ($)</label><input type="text" id="pr" inputmode="decimal" value="3.393" autocomplete="off"></div>
+    <div class="full"><p class="aviso" id="pn" style="margin:0"></p></div>
+    <div><label for="px">People sharing the cost</label><input type="text" id="px" inputmode="numeric" value="2" autocomplete="off"></div>
+  </div>
+  <h3>Gas versus electric</h3>
+  <div class="form">
+    <div><label for="kw">Electric car, kWh per 100 miles <span class="tag">Estimate</span></label><input type="text" id="kw" inputmode="decimal" value="30" autocomplete="off"></div>
+    <div><label for="mg">Same car in MPGe</label><input type="text" id="mg" inputmode="decimal" value="112.4" autocomplete="off"></div>
+    <div><label for="ep">Electricity price (cents per kWh)</label><input type="text" id="ep" inputmode="decimal" value="18.17" autocomplete="off"></div>
+    <div class="full"><p class="aviso" style="margin:0"><span class="tag">Estimate</span> The 30 kWh/100 mi default is a placeholder, not an official average. Use your car's label value or MPGe. MPGe converts with 33.705 kWh per gallon equivalent. The price is the EIA U.S. residential average for September 2026, so it fits home charging, not public fast chargers.</p></div>
+  </div>
+  <p class="err" id="er" role="alert"></p>
+
+  <div class="dock" aria-live="polite" aria-atomic="true">
+    <div class="big"><small>Total gas cost</small><div class="lcd" id="o-cost">$0.00</div></div>
+    <div><small>Gallons</small><div class="lcd" id="o-gal">0.0</div></div>
+    <div><small>Per mile</small><div class="lcd" id="o-pm">$0.000</div></div>
+    <div><small>Per person</small><div class="lcd" id="o-pp">$0.00</div></div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <h3>Same trip, gas versus electric</h3>
+  <div class="bars" id="bars" aria-hidden="true"></div>
+  <div class="msg" id="evmsg"></div>
+
+  <h3>Same trip in other places</h3>
+  <p class="aviso">Uses your miles, MPG and fuel type with each area's EIA price for December 14, 2026.</p>
+  <div class="tw"><table id="cmp"><caption>Trip gas cost by state</caption><thead><tr><th scope="col">Area</th><th scope="col" class="n">$/gal</th><th scope="col" class="n">Trip cost</th><th scope="col">Relative</th></tr></thead><tbody></tbody></table></div>
+
+  <div class="share"><input type="text" id="lnk" readonly aria-label="Shareable link to this calculation"><button type="button" class="btn" id="cp">Copy link</button></div>
+</section>
+
+<section class="card" aria-labelledby="h-use">
+  <h2 id="h-use">How to use it, step by step</h2>
+  <ol class="pasos">
+    <li><strong>Set the distance.</strong> Type the one-way miles from your maps app, then pick round trip if you will drive back. The slider and the box stay in sync.</li>
+    <li><strong>Enter your MPG.</strong> Use the combined figure on your window sticker. If you do not know it, pick a vehicle class as a rough starting point, then replace it.</li>
+    <li><strong>Pick the area and fuel.</strong> The price per gallon fills in from the EIA table for that area and grade. Driving through several states? Use the U.S. average, or type the price you saw at the last station.</li>
+    <li><strong>Add the people.</strong> Count everyone who splits the bill, driver included. The per-person figure is the total divided by that number.</li>
+    <li><strong>Read the result.</strong> The amber display shows the total, gallons, cost per mile and share per person. Below it, the electric bars show the same miles on home electricity.</li>
+  </ol>
+  <h3>How to read the numbers</h3>
+  <p>Cost per mile is the number to carry to other trips: multiply it by any distance. If it looks high, the cause is almost always a low MPG (towing, a pickup, winter) or a price from a high-priced area. Highway speed, a loaded roof box and cold weather all lower real MPG, so keep a margin of 10% or more on a long trip.</p>
+</section>
+
+<section class="card" aria-labelledby="h-form">
+  <h2 id="h-form">The formula and a worked road trip</h2>
+  <p>Trip gas cost has three links, each a plain division or multiplication:</p>
+  <div class="formula">miles driven = one-way miles x (1 or 2)
+gallons      = miles driven / MPG
+cost         = gallons x price per gallon
+per mile     = cost / miles driven
+per person   = cost / people</div>
+  <p>For an electric car the chain changes at the middle step: kWh = miles driven x kWh per 100 mi / 100, and cost = kWh x price per kWh. A car rated in MPGe converts with the EPA definition of one gallon of gasoline equivalent as 33.705 kWh: kWh per 100 mi = 3,370.5 / MPGe.</p>
+  <h3>Example: a 600-mile round trip, four people</h3>
+  <p>Take 300 miles each way, so 600 miles in all, in a car that gets 27.2 mpg (the EPA all-new-vehicles average for model year 2024). Gallons: 600 / 27.2 = 22.06. At the U.S. average regular price of $3.393 per gallon, the cost is 22.06 x 3.393 = <strong>$74.85</strong>, which is $0.125 per mile and $18.71 each for four people.</p>
+  <p>Now move the same trip. In California, regular was $5.051, so the trip costs $111.42. In Texas, at $2.886, it costs $63.66. The $2.165 per gallon gap between the two states adds up to <strong>$47.76</strong> on 22.06 gallons, with the same car and the same miles.</p>
+  <p>Electric version: at 30 kWh per 100 miles, 600 miles use 180 kWh. At 18.17 cents per kWh that is $32.71, or $8.18 per person. That is about 56% less than gas at the U.S. average, but only if you charge at home rates. The 30 kWh/100 mi figure is our Estimate, so change it to your car.</p>
+</section>
+
+<section class="card" aria-labelledby="h-tab">
+  <h2 id="h-tab">Pump prices by state, region and city</h2>
+  <p>EIA weekly retail prices in dollars per gallon, taxes included, for the week of December 14, 2026. Accessed December 19, 2026. Source: <a href="https://api.eia.gov/v2/petroleum/pri/gnd/data/">EIA Open Data API, weekly retail gasoline and diesel prices</a>, the same series as the EIA <a href="https://www.eia.gov/dnav/pet/pet_pri_gnd_dcus_nus_w.htm">weekly retail price table</a>.</p>
+  <div class="tw"><table><caption>Regular, midgrade and premium gasoline by state and U.S. average</caption><thead><tr><th scope="col">Area</th><th scope="col" class="n">Regular</th><th scope="col" class="n">Midgrade</th><th scope="col" class="n">Premium</th><th scope="col" class="n">Regular vs Dec 7</th></tr></thead><tbody><tr><th scope="row">U.S. average</th><td class="n">$3.393</td><td class="n">$4.019</td><td class="n">$4.421</td><td class="n">-0.071</td></tr><tr><th scope="row">California</th><td class="n">$5.051</td><td class="n">$5.390</td><td class="n">$5.536</td><td class="n">-0.081</td></tr><tr><th scope="row">Colorado</th><td class="n">$2.988</td><td class="n">$3.388</td><td class="n">$3.718</td><td class="n">-0.116</td></tr><tr><th scope="row">Florida</th><td class="n">$3.261</td><td class="n">$3.728</td><td class="n">$4.060</td><td class="n">-0.097</td></tr><tr><th scope="row">Massachusetts</th><td class="n">$3.354</td><td class="n">$4.028</td><td class="n">$4.412</td><td class="n">-0.095</td></tr><tr><th scope="row">Minnesota</th><td class="n">$3.076</td><td class="n">$3.460</td><td class="n">$3.980</td><td class="n">-0.105</td></tr><tr><th scope="row">New York</th><td class="n">$3.601</td><td class="n">$4.072</td><td class="n">$4.475</td><td class="n">-0.076</td></tr><tr><th scope="row">Ohio</th><td class="n">$2.831</td><td class="n">$3.430</td><td class="n">$3.983</td><td class="n">+0.007</td></tr><tr><th scope="row">Texas</th><td class="n">$2.886</td><td class="n">$3.412</td><td class="n">$3.767</td><td class="n">-0.062</td></tr><tr><th scope="row">Washington</th><td class="n">$4.136</td><td class="n">$4.472</td><td class="n">$4.683</td><td class="n">-0.145</td></tr></tbody></table></div>
+  <p class="aviso">In the EIA weekly series used here, diesel is listed for California but not for the other states shown, so the calculator uses the U.S. diesel average ($5.015) for states without a diesel figure. Edit the price if you know the local one.</p>
+  <div class="tw"><table><caption>Gasoline and diesel by EIA region</caption><thead><tr><th scope="col">Area</th><th scope="col" class="n">Regular</th><th scope="col" class="n">Midgrade</th><th scope="col" class="n">Premium</th><th scope="col" class="n">Diesel</th><th scope="col" class="n">Regular vs Dec 7</th></tr></thead><tbody><tr><th scope="row">PADD 1 (East Coast)</th><td class="n">$3.346</td><td class="n">$3.882</td><td class="n">$4.261</td><td class="n">$5.155</td><td class="n">-0.079</td></tr><tr><th scope="row">PADD 1A (New England)</th><td class="n">$3.411</td><td class="n">$4.119</td><td class="n">$4.461</td><td class="n">$5.636</td><td class="n">-0.100</td></tr><tr><th scope="row">PADD 1B (Central Atlantic)</th><td class="n">$3.603</td><td class="n">$4.144</td><td class="n">$4.460</td><td class="n">$5.675</td><td class="n">-0.101</td></tr><tr><th scope="row">PADD 1C (Lower Atlantic)</th><td class="n">$3.172</td><td class="n">$3.676</td><td class="n">$4.062</td><td class="n">$4.913</td><td class="n">-0.060</td></tr><tr><th scope="row">PADD 2 (Midwest)</th><td class="n">$3.130</td><td class="n">$3.634</td><td class="n">$4.219</td><td class="n">$4.828</td><td class="n">-0.036</td></tr><tr><th scope="row">PADD 3 (Gulf Coast)</th><td class="n">$2.944</td><td class="n">$3.465</td><td class="n">$3.830</td><td class="n">$4.713</td><td class="n">-0.059</td></tr><tr><th scope="row">PADD 4 (Rocky Mountain)</th><td class="n">$3.098</td><td class="n">$3.433</td><td class="n">$3.752</td><td class="n">$4.892</td><td class="n">-0.162</td></tr><tr><th scope="row">PADD 5 (West Coast)</th><td class="n">$4.511</td><td class="n">$5.035</td><td class="n">$5.208</td><td class="n">$5.894</td><td class="n">-0.103</td></tr><tr><th scope="row">PADD 5 except California</th><td class="n">$3.916</td><td class="n">$4.382</td><td class="n">$4.596</td><td class="n">$5.350</td><td class="n">-0.121</td></tr></tbody></table></div>
+  <p>The PADD regions are the five Petroleum Administration for Defense Districts EIA uses: PADD 1 is the East Coast (split into 1A New England, 1B Central Atlantic and 1C Lower Atlantic), PADD 2 the Midwest, PADD 3 the Gulf Coast, PADD 4 the Rocky Mountains and PADD 5 the West Coast. The West Coast region sits well above the rest of the country, and California is the main reason: PADD 5 regular is $4.511 but PADD 5 without California is $3.916. Gulf Coast PADD 3 is the cheapest region at $2.944.</p>
+  <div class="tw"><table><caption>Gasoline by city</caption><thead><tr><th scope="col">Area</th><th scope="col" class="n">Regular</th><th scope="col" class="n">Midgrade</th><th scope="col" class="n">Premium</th><th scope="col" class="n">Regular vs Dec 7</th></tr></thead><tbody><tr><th scope="row">Boston</th><td class="n">$3.396</td><td class="n">$4.026</td><td class="n">$4.406</td><td class="n">-0.097</td></tr><tr><th scope="row">Chicago</th><td class="n">$3.698</td><td class="n">$4.371</td><td class="n">$4.909</td><td class="n">+0.006</td></tr><tr><th scope="row">Cleveland</th><td class="n">$2.850</td><td class="n">$3.554</td><td class="n">$4.160</td><td class="n">-0.036</td></tr><tr><th scope="row">Denver</th><td class="n">$2.912</td><td class="n">$3.400</td><td class="n">$3.696</td><td class="n">-0.074</td></tr><tr><th scope="row">Houston</th><td class="n">$2.902</td><td class="n">$3.512</td><td class="n">$3.871</td><td class="n">-0.067</td></tr><tr><th scope="row">Los Angeles</th><td class="n">$5.004</td><td class="n">$5.385</td><td class="n">$5.443</td><td class="n">-0.081</td></tr><tr><th scope="row">Miami</th><td class="n">$3.303</td><td class="n">$3.757</td><td class="n">$4.090</td><td class="n">-0.094</td></tr><tr><th scope="row">New York City</th><td class="n">$3.448</td><td class="n">$4.045</td><td class="n">$4.404</td><td class="n">-0.125</td></tr><tr><th scope="row">San Francisco</th><td class="n">$5.090</td><td class="n">$5.392</td><td class="n">$5.614</td><td class="n">-0.072</td></tr><tr><th scope="row">Seattle</th><td class="n">$4.423</td><td class="n">$4.916</td><td class="n">$4.958</td><td class="n">-0.103</td></tr></tbody></table></div>
+  <h3>Other reference values</h3>
+  <div class="tw"><table><caption>Constants used in the calculator</caption><thead><tr><th scope="col">Value</th><th scope="col" class="n">Figure</th><th scope="col">Source and date</th></tr></thead><tbody>
+  <tr><th scope="row">Electricity, U.S. residential average, September 2026</th><td class="n">18.17 cents/kWh</td><td><a href="https://api.eia.gov/v2/electricity/retail-sales/data/">EIA Electric Power Monthly API</a>, accessed Dec 19, 2026</td></tr>
+  <tr><th scope="row">One gallon of gasoline equivalent</th><td class="n">33.705 kWh</td><td><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-Q/part-600">40 CFR 600.002</a>, accessed Dec 19, 2026</td></tr>
+  <tr><th scope="row">Real-world MPG, new model year 2024: sedan/wagon, car SUV, truck SUV, minivan/van, pickup</th><td class="n">33.5, 39.2, 25.7, 26.1, 20.5</td><td><a href="https://www.epa.gov/system/files/documents/2026-02/420r26001.pdf">EPA Automotive Trends Report</a>, Table 3.2, accessed Dec 19, 2026. Estimate for your car.</td></tr>
+  <tr><th scope="row">Real-world MPG, all new vehicles, model year 2024</th><td class="n">27.2</td><td>Same report. Includes BEV and PHEV; Estimate.</td></tr>
+  </tbody></table></div>
+  <p class="aviso"><span class="tag">Estimate</span> The EPA MPG figures are for new vehicles, not the older cars on the road, and the fleet average counts electric and plug-in hybrid models in miles per gallon equivalent. They are a starting point only. This page does not list per-gallon fuel taxes because EIA prices already include them.</p>
+</section>
+
+<section class="card" aria-labelledby="h-faq">
+  <h2 id="h-faq">Frequently asked questions</h2>
+  <details><summary>How do I calculate the gas cost of a road trip?</summary><p>Divide the miles you will drive by your car's MPG to get gallons, then multiply by the price per gallon. For a 600-mile round trip at 27.2 mpg, that is 22.06 gallons, and at the EIA U.S. average regular price of $3.393 (week of December 14, 2026) it costs about $74.85. Divide by the number of people to split it.</p></details>
+  <details><summary>What price per gallon should I enter?</summary><p>Start with the EIA weekly average for your state or region, which the calculator fills in, then replace it with the price you actually see at stations on your route. EIA prices are for the week of December 14, 2026 and change every week, so the number you see on the road will differ. They already include taxes.</p></details>
+  <details><summary>How much more does gas cost in California than in Texas?</summary><p>In the EIA week of December 14, 2026, regular averaged $5.051 per gallon in California and $2.886 in Texas, a gap of $2.165. On a 600-mile trip at 27.2 mpg that is 22.06 gallons, so the same drive costs about $47.76 more in California ($111.42 versus $63.66).</p></details>
+  <details><summary>What MPG should I use if I do not know my car's?</summary><p>Use the combined figure on the window sticker or in the owner's manual. As a rough, orientative start, EPA reports real-world averages for new model year 2024 vehicles of 20.5 mpg for pickups, 25.7 for truck SUVs and 33.5 for sedans. These are estimates and include electric and plug-in hybrid vehicles, which lifts some classes above what a gas-only car gets.</p></details>
+  <details><summary>Is driving an electric car cheaper on a road trip?</summary><p>At home charging prices it usually is: at the EIA U.S. residential average of 18.17 cents per kWh and a 30 kWh per 100 miles estimate, 600 miles costs about $32.71 versus $74.85 in gas. The calculator converts MPGe using 33.705 kWh per gallon equivalent. Public fast chargers cost more than home electricity, and this page has no official price for them, so it does not model them.</p></details>
+  <details><summary>Do I need to add gas taxes to the price?</summary><p>No. The EIA retail prices are what drivers pay at the pump, with federal, state and local taxes already included, so adding per-gallon taxes on top would count them twice. If you type your own price, use the number on the pump sign.</p></details>
+</section>
+
+<section class="card" aria-labelledby="h-src">
+  <h2 id="h-src">Sources and limits</h2>
+  <ul class="fuentes">
+    <li>Fuel prices: <a href="https://api.eia.gov/v2/petroleum/pri/gnd/data/">U.S. Energy Information Administration, weekly retail gasoline and diesel prices</a>, week of December 14, 2026. Accessed December 19, 2026.</li>
+    <li>Electricity price: <a href="https://api.eia.gov/v2/electricity/retail-sales/data/">EIA, retail sales of electricity, residential sector</a>, September 2026. Accessed December 19, 2026.</li>
+    <li>Gasoline gallon equivalent: <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-Q/part-600">40 CFR Part 600, section 600.002</a>. Accessed December 19, 2026.</li>
+    <li>MPG by vehicle class: <a href="https://www.epa.gov/system/files/documents/2026-02/420r26001.pdf">EPA, The 2025 EPA Automotive Trends Report (EPA-420-R-26-001)</a> and its <a href="https://www.epa.gov/automotive-trends/highlights-automotive-trends-report">highlights</a>. Accessed December 19, 2026.</li>
+  </ul>
+  <p class="aviso">The calculator is an estimate for planning. Real fuel use depends on speed, load, terrain, weather and driving style, and the price at your station can differ from the EIA area average. EIA prices change weekly; if this page still shows the December 14, 2026 week, type the current price yourself. It does not include tolls, parking or wear costs. Page prepared with AI assistance and checked against the sources above.</p>
+</section>
+
+<footer>
+  <p><a href="/">Home: car maintenance calculator</a> · <a href="/us/car-loan-calculator/">Car loan calculator</a> · <a href="/us/car-sales-tax-calculator/">Car sales tax calculator by state</a></p>
+  <p><a href="/sobre-nosotros/">Sobre CifraTaller</a> · <a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad y cookies</a> · <a href="/contacto/">Contacto</a></p>
+  <p>© costetaller.com</p>
+</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var KWH_GAL=33.705;
+var AREAS={"NUS":{"t":"us","regular":3.393,"midgrade":4.019,"premium":4.421,"diesel":5.015},"R10":{"t":"padd","regular":3.346,"midgrade":3.882,"premium":4.261,"diesel":5.155},"R1X":{"t":"padd","regular":3.411,"midgrade":4.119,"premium":4.461,"diesel":5.636},"R1Y":{"t":"padd","regular":3.603,"midgrade":4.144,"premium":4.46,"diesel":5.675},"R1Z":{"t":"padd","regular":3.172,"midgrade":3.676,"premium":4.062,"diesel":4.913},"R20":{"t":"padd","regular":3.13,"midgrade":3.634,"premium":4.219,"diesel":4.828},"R30":{"t":"padd","regular":2.944,"midgrade":3.465,"premium":3.83,"diesel":4.713},"R40":{"t":"padd","regular":3.098,"midgrade":3.433,"premium":3.752,"diesel":4.892},"R50":{"t":"padd","regular":4.511,"midgrade":5.035,"premium":5.208,"diesel":5.894},"R5XCA":{"t":"padd","regular":3.916,"midgrade":4.382,"premium":4.596,"diesel":5.35},"SCA":{"t":"state","regular":5.051,"midgrade":5.39,"premium":5.536,"diesel":6.522},"SCO":{"t":"state","regular":2.988,"midgrade":3.388,"premium":3.718,"diesel":null},"SFL":{"t":"state","regular":3.261,"midgrade":3.728,"premium":4.06,"diesel":null},"SMA":{"t":"state","regular":3.354,"midgrade":4.028,"premium":4.412,"diesel":null},"SMN":{"t":"state","regular":3.076,"midgrade":3.46,"premium":3.98,"diesel":null},"SNY":{"t":"state","regular":3.601,"midgrade":4.072,"premium":4.475,"diesel":null},"SOH":{"t":"state","regular":2.831,"midgrade":3.43,"premium":3.983,"diesel":null},"STX":{"t":"state","regular":2.886,"midgrade":3.412,"premium":3.767,"diesel":null},"SWA":{"t":"state","regular":4.136,"midgrade":4.472,"premium":4.683,"diesel":null},"YBOS":{"t":"city","regular":3.396,"midgrade":4.026,"premium":4.406,"diesel":null},"YORD":{"t":"city","regular":3.698,"midgrade":4.371,"premium":4.909,"diesel":null},"YCLE":{"t":"city","regular":2.85,"midgrade":3.554,"premium":4.16,"diesel":null},"YDEN":{"t":"city","regular":2.912,"midgrade":3.4,"premium":3.696,"diesel":null},"Y44HO":{"t":"city","regular":2.902,"midgrade":3.512,"premium":3.871,"diesel":null},"Y05LA":{"t":"city","regular":5.004,"midgrade":5.385,"premium":5.443,"diesel":null},"YMIA":{"t":"city","regular":3.303,"midgrade":3.757,"premium":4.09,"diesel":null},"Y35NY":{"t":"city","regular":3.448,"midgrade":4.045,"premium":4.404,"diesel":null},"Y05SF":{"t":"city","regular":5.09,"midgrade":5.392,"premium":5.614,"diesel":null},"Y48SE":{"t":"city","regular":4.423,"midgrade":4.916,"premium":4.958,"diesel":null}};
+var LABEL={"NUS":"U.S. average","R10":"PADD 1 (East Coast)","R1X":"PADD 1A (New England)","R1Y":"PADD 1B (Central Atlantic)","R1Z":"PADD 1C (Lower Atlantic)","R20":"PADD 2 (Midwest)","R30":"PADD 3 (Gulf Coast)","R40":"PADD 4 (Rocky Mountain)","R50":"PADD 5 (West Coast)","R5XCA":"PADD 5 except California","SCA":"California","SCO":"Colorado","SFL":"Florida","SMA":"Massachusetts","SMN":"Minnesota","SNY":"New York","SOH":"Ohio","STX":"Texas","SWA":"Washington","YBOS":"Boston","YORD":"Chicago","YCLE":"Cleveland","YDEN":"Denver","Y44HO":"Houston","Y05LA":"Los Angeles","YMIA":"Miami","Y35NY":"New York City","Y05SF":"San Francisco","Y48SE":"Seattle"};
+function num(s){var t=String(s==null?"":s).replace(/[,\s$]/g,"");if(t===""||!/^-?\d*\.?\d+$|^-?\d+\.$/.test(t))return NaN;return parseFloat(t)}
+function r2(x){return Math.round((x+Number.EPSILON)*100)/100}
+function price(area,fuel){var a=AREAS[area]||AREAS.NUS;var v=a[fuel];if(v==null)return {p:AREAS.NUS[fuel],fallback:true};return {p:v,fallback:false}}
+function calc(o){
+  var e=[];
+  var one=num(o.miles),mpg=num(o.mpg),p=num(o.price),n=num(o.people),kw=num(o.kwh100),ep=num(o.cents);
+  if(!(one>=0))e.push("Enter the distance in miles (0 or more).");
+  if(!(mpg>0))e.push("MPG must be greater than 0.");
+  if(!(p>=0))e.push("Enter the price per gallon.");
+  if(!(n>=1)||Math.floor(n)!==n||n>50)e.push("People must be a whole number from 1 to 50.");
+  if(!(kw>0))e.push("Enter the electric car's kWh per 100 miles.");
+  if(!(ep>=0))e.push("Enter the electricity price in cents per kWh.");
+  if(e.length)return {ok:false,errors:e};
+  var trip=one*(o.round?2:1),gal=trip/mpg,cost=gal*p;
+  var kwh=trip*kw/100,ecost=kwh*ep/100;
+  return {ok:true,trip:trip,gal:gal,cost:cost,perMile:trip>0?cost/trip:0,perPerson:cost/n,
+    ev:{kwh:kwh,cost:ecost,perMile:trip>0?ecost/trip:0,perPerson:ecost/n},saving:cost-ecost,pct:cost>0?(cost-ecost)/cost*100:0,people:n}
+}
+function mpgeToKwh(m){return 100*KWH_GAL/m}
+function kwhToMpge(k){return 100*KWH_GAL/k}
+if(typeof module!=="undefined")module.exports={calc:calc,num:num,price:price,mpgeToKwh:mpgeToKwh,kwhToMpge:kwhToMpge,AREAS:AREAS,KWH_GAL:KWH_GAL};
+if(typeof document==="undefined")return;
+var $=function(i){return document.getElementById(i)};
+var fmt=function(x,d){return x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})};
+var usd=function(x,d){return "$"+fmt(x,d)};
+var touched=false;
+function round(){return document.querySelector('input[name="rt"]:checked').value==="2"}
+function setPrice(){
+  var q=price($("ar").value,$("fu").value);
+  $("pr").value=String(q.p);touched=false;
+  $("pn").textContent=q.fallback?"EIA does not publish "+$("fu").value+" for this area, so the U.S. average is filled in. Edit it if you know the local price.":"Filled from EIA, week of December 14, 2026. Editing the box overrides it.";
+}
+function read(){return {miles:$("mi").value,round:round(),mpg:$("mp").value,price:$("pr").value,people:$("px").value,kwh100:$("kw").value,cents:$("ep").value}}
+function paint(){
+  var o=read(),r=calc(o);
+  $("er").textContent=r.ok?"":r.errors.join(" ");
+  if(!r.ok)return;
+  $("o-cost").textContent=usd(r.cost,2);$("o-gal").textContent=fmt(r.gal,1);$("o-pm").textContent=usd(r.perMile,3);$("o-pp").textContent=usd(r.perPerson,2);
+  $("stats").innerHTML='<div class="st"><b>'+fmt(r.trip,0)+' mi</b><span>Miles driven</span></div><div class="st"><b>'+fmt(r.gal,2)+' gal</b><span>Fuel needed</span></div><div class="st"><b>'+usd(r.perMile*100,1).replace("$","")+'&cent;</b><span>Gas, cents per mile</span></div><div class="st"><b>'+usd(r.perPerson,2)+'</b><span>Each of '+r.people+' '+(r.people===1?"person":"people")+'</span></div>';
+  var mx=Math.max(r.cost,r.ev.cost,0.01);
+  $("bars").innerHTML='<div class="bar"><div>Gas</div><div class="t"><i class="g" style="width:'+Math.max(r.cost/mx*70,1)+'%"></i>'+usd(r.cost,2)+'</div></div><div class="bar"><div>Electric</div><div class="t"><i class="e" style="width:'+Math.max(r.ev.cost/mx*70,1)+'%"></i>'+usd(r.ev.cost,2)+'</div></div>';
+  var m=$("evmsg");
+  m.className="msg"+(r.saving<0?" red":"");
+  m.textContent=(r.saving>=0?"On these inputs the electric car costs "+usd(r.saving,2)+" less ("+fmt(r.pct,0)+"%)":"On these inputs the electric car costs "+usd(-r.saving,2)+" more")+": "+fmt(r.ev.kwh,1)+" kWh at "+fmt(num(o.cents),2)+" cents is "+usd(r.ev.cost,2)+" versus "+usd(r.cost,2)+" for "+fmt(r.gal,2)+" gallons. The kWh per 100 miles is an Estimate and home electricity is assumed.";
+  var fu=$("fu").value,rows=[],k;
+  for(k in AREAS){var a=AREAS[k];if(a[fu]==null)continue;if(a.t==="city")continue;if(a.t==="padd"&&fu!=="diesel")continue;rows.push({n:LABEL[k],p:a[fu]})}
+  rows.sort(function(a,b){return b.p-a.p});
+  var top=rows.length?rows[0].p:1,mpg=num(o.mpg),h="";
+  rows.forEach(function(x){var c=r.trip/mpg*x.p;h+='<tr><th scope="row">'+x.n+'</th><td class="n">'+usd(x.p,3)+'</td><td class="n">'+usd(c,2)+'</td><td><span class="mini" style="width:'+Math.round(x.p/top*100)+'px"></span></td></tr>'});
+  document.querySelector("#cmp tbody").innerHTML=h;
+  var u=location.origin+location.pathname+"?d="+encodeURIComponent(o.miles)+"&r="+(o.round?2:1)+"&m="+encodeURIComponent(o.mpg)+"&a="+$("ar").value+"&f="+fu+"&n="+encodeURIComponent(o.people)+"&k="+encodeURIComponent(o.kwh100)+"&e="+encodeURIComponent(o.cents)+(touched?"&p="+encodeURIComponent(o.price):"");
+  $("lnk").value=u;
+}
+function load(){
+  var q=new URLSearchParams(location.search),ok=/^[0-9.,]{1,10}$/;
+  [["d","mi"],["m","mp"],["n","px"],["k","kw"],["e","ep"]].forEach(function(p){var v=q.get(p[0]);if(v&&ok.test(v))$(p[1]).value=v});
+  var r=q.get("r");if(r==="1"||r==="2")document.querySelector('input[name="rt"][value="'+r+'"]').checked=true;
+  var a=q.get("a");if(a&&AREAS[a])$("ar").value=a;
+  var f=q.get("f");if(f&&/^(regular|midgrade|premium|diesel)$/.test(f))$("fu").value=f;
+  setPrice();
+  var p=q.get("p");if(p&&ok.test(p)){$("pr").value=p;touched=true}
+  $("mg").value=fmt(kwhToMpge(num($("kw").value)||30),1).replace(/,/g,"");
+  $("mir").value=Math.min(3000,num($("mi").value)||0);
+}
+$("mi").addEventListener("input",function(){var v=num($("mi").value);if(v>=0)$("mir").value=Math.min(3000,v);paint()});
+$("mir").addEventListener("input",function(){$("mi").value=$("mir").value;paint()});
+$("cl").addEventListener("change",function(){if($("cl").value){$("mp").value=$("cl").value;paint()}});
+$("ar").addEventListener("change",function(){setPrice();paint()});
+$("fu").addEventListener("change",function(){setPrice();paint()});
+$("pr").addEventListener("input",function(){touched=true;paint()});
+$("kw").addEventListener("input",function(){var v=num($("kw").value);if(v>0)$("mg").value=String(Math.round(kwhToMpge(v)*10)/10);paint()});
+$("mg").addEventListener("input",function(){var v=num($("mg").value);if(v>0)$("kw").value=String(Math.round(mpgeToKwh(v)*100)/100);paint()});
+["mp","px","ep"].forEach(function(i){$(i).addEventListener("input",paint)});
+Array.prototype.forEach.call(document.querySelectorAll('input[name="rt"]'),function(i){i.addEventListener("change",paint)});
+$("cp").addEventListener("click",function(){var l=$("lnk");l.select();try{if(navigator.clipboard)navigator.clipboard.writeText(l.value);else document.execCommand("copy")}catch(x){}$("cp").textContent="Copied";setTimeout(function(){$("cp").textContent="Copy link"},1500)});
+load();paint();
+})();
+</script>
+<script>(function(){var h=0;function f(e){if(h||!e.target.matches||!e.target.matches("input,select,textarea"))return;h=1;if(typeof gtag==="function")gtag("event","calculadora_uso",{pagina:location.pathname});}document.addEventListener("change",f,true);document.addEventListener("input",f,true);})();</script>
+</body>
+</html>
