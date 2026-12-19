@@ -1,0 +1,86 @@
+{
+ "tema": "Tarifa oficial de la revisión técnico-mecánica y de emisiones contaminantes (RTM) en CDA, Colombia, 2026",
+ "pais": "co",
+ "slug": "calculadora-precio-tecnomecanica",
+ "fecha_consulta": "2026-12-19",
+ "investigacion": {
+  "herramienta": "Gemini (grounding) como pista + WebSearch + WebFetch + curl con ca-bundle",
+  "modelo": "gemini-3.5-flash",
+  "consultas": 1,
+  "nota": "Gemini no es fuente. Sus cifras de rango en UVT/UVB, ANSV, periodicidad y RUNT se confirmaron una a una en los textos oficiales; su cifra de SICOV (35.492 COP) y los totales en pesos NO se pudieron confirmar y no se usan. Gemini citó URLs de alcaldiabogota.gov.co con ids erróneos para varias normas; se localizaron los ids correctos por búsqueda."
+ },
+ "parametros": {
+  "uvb_2026_cop": {"valor": 12110, "tipo": "legal", "vigencia": "2026", "verificado": true,
+   "fuente": "https://cijuf.org.co/node/28793", "fuente_cruzada": "https://normograma.com/keralty/compilacion/docs/resolucion_minhacienda_3488_2025.htm",
+   "documento": "Resolución 3488 de 2025 del Ministerio de Hacienda y Crédito Público (Diario Oficial 53.354, 31-12-2025), art. 1: UVB 2026 = $12.110",
+   "fecha_consulta": "2026-12-19",
+   "nota": "Leída en dos transcripciones del acto (cijuf.org.co y Centro Normativo Keralty). La página oficial de minhacienda.gov.co devuelve solo JavaScript y no se pudo leer."},
+  "iva_tarifa_general": {"valor": 0.19, "tipo": "legal", "verificado": true,
+   "fuente": "http://www.secretariasenado.gov.co/senado/basedoc/estatuto_tributario_pr019.html",
+   "documento": "Estatuto Tributario, art. 468 (modificado por art. 184 de la Ley 1819 de 2016): tarifa general del IVA 19 %",
+   "fecha_consulta": "2026-12-19",
+   "nota": "La tarifa general está leída. La norma que confirme sobre qué base se cobra el IVA en la factura de un CDA (solo precio del CDA o también valores de terceros) NO se leyó: la página lo aplica solo al precio del CDA y lo marca como supuesto."}
+ },
+ "rango_cda_uvb_2024": {
+  "documento": "Resolución 20243040003125 de 2024 (MinTransporte, Diario Oficial 52.668, 13-02-2024), art. 2, que modifica el art. 3.3.2.1 de la Resolución Única Compilatoria 20223040045295 de 2022. Reconfirmada sin cambios en el art. 2 de la Resolución 20263040030265 del 31-07-2026 (que añade remolques).",
+  "fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/8_RESOLUCIONES/RESOLUCIONES%202024/Resoluci%C3%B3n%2020243040003125%20de%202024.pdf",
+  "fuente_2026": "https://www.runt.gov.co/sites/default/files/normas/Resoluci%C3%B3n%2020263040030265%20del%2031%20de%20julio%20de%202026%20RTM%20Remolques%20Semirremolques.pdf",
+  "fecha_consulta": "2026-12-19", "tipo": "legal", "vigencia": "2026 (se actualiza cada año con la UVB)", "verificado": true,
+  "unidad": "UVB",
+  "valores": {
+   "moto": {"inferior": 10.96, "superior": 12.98},
+   "liviano": {"inferior": 17.84, "superior": 21.36},
+   "pesado": {"inferior": 28.92, "superior": 34.86}
+  },
+  "historico_uvt_2021": {"moto": [2.55, 3.02], "liviano": [4.15, 4.97], "pesado": [6.73, 8.11], "unidad": "UVT(i)",
+   "fuente": "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?dt=S&i=120239", "documento": "Resolución 20213040063835 de 2021 (tabla leída como imagen incrustada); reproducida en el art. 3.3.2.1 de la Resolución 20223040045295 de 2022. Sustituida por la tabla en UVB.", "verificado": true, "tipo": "legal", "uso_en_pagina": "solo como contexto histórico, no se calcula con ella"}
+ },
+ "ansv_uvb_2024": {
+  "documento": "Resolución 20243040003125 de 2024, art. 5, que modifica el art. 3.8.1.3 de la Resolución 20223040045295 de 2022: valores a transferir al Fondo Nacional de Seguridad Vial por cada RTM, en UVB, liquidados al múltiplo de cien pesos siguiente. Antigüedad = año de la revisión menos año modelo del RUNT.",
+  "fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/8_RESOLUCIONES/RESOLUCIONES%202024/Resoluci%C3%B3n%2020243040003125%20de%202024.pdf",
+  "fecha_consulta": "2026-12-19", "tipo": "legal", "vigencia": "2026 (se actualiza cada año con la UVB)", "verificado": true, "unidad": "UVB",
+  "columnas": ["moto", "liviano_particular", "liviano_publico", "pesado_particular", "pesado_publico"],
+  "bandas": {
+   "0-2": [0.701, 0.735, 0.692, 0.696, 0.662],
+   "3-7": [0.726, 0.765, 0.718, 0.722, 0.683],
+   "8-17": [0.748, 0.795, 0.739, 0.744, 0.701],
+   "17 o más": [0.726, 0.765, 0.718, 0.722, 0.683]
+  },
+  "duda": "La tabla impresa en el Diario Oficial usa 8-17 y 17 a más: el año 17 aparece en las dos bandas con valores distintos. La página no elige: para 17 años muestra el rango entre ambas."
+ },
+ "runt": {
+  "valor_cop": 5600, "tipo": "legal", "vigencia": "desde 5 días hábiles tras publicar la Resolución 20253040051705 de 17-12-2025 (tarifas RUNT 2026)", "verificado": true,
+  "fuente": "https://www.runt.gov.co/sites/default/files/normas/RESOLUCION%20%20NO%2020253040051705%20de%202025%20tarifas%202026%20RUNT.pdf",
+  "documento": "Resolución 20253040051705 de 2025, art. 1, Registro Nacional Automotor, fila 1: Revisión técnico-mecánica y de emisiones contaminantes = $5.600 (leído en la imagen del PDF)",
+  "fecha_consulta": "2026-12-19"
+ },
+ "periodicidad": {
+  "primera_particular_no_moto_anos": {"valor": 5, "excepcion_6_anos": {"desde": "2017-05-20", "hasta": "2018-05-19", "anos": 6}, "tipo": "legal", "verificado": true,
+   "fuente": "https://www.runt.gov.co/sites/default/files/normas/20234000000637_51460.pdf",
+   "documento": "Circular Externa MinTransporte 20234000000637 de 19-10-2023, que cita el art. 179 de la Ley 2294 de 2023 (art. 52 de la Ley 769 de 2002): 5.º año desde la matrícula; excepción por expectativa legítima para matriculados entre 20-05-2017 y 19-05-2018 (6.º año). La Ley 2294 en sí no se leyó en el Diario Oficial: se lee la cita que hace la Circular.",
+   "fecha_consulta": "2026-12-19"},
+  "primera_moto_y_servicio_publico_anos": {"valor": 2, "tipo": "legal", "verificado": true,
+   "fuente": "https://www.runt.gov.co/sites/default/files/normas/20234000000637_51460.pdf",
+   "documento": "Misma Circular, cita del art. 179 de la Ley 2294: vehículos nuevos de servicio público y motocicletas y similares, primera revisión al cumplir 2 años desde la matrícula. También en la Resolución 20223040045295 (infracción C.35, num. 3).",
+   "fecha_consulta": "2026-12-19"},
+  "despues_anual": {"valor": "anual", "tipo": "legal", "verificado": true,
+   "fuente": "https://www.runt.gov.co/sites/default/files/normas/MinTransporte-Resolucion-2022-N0045295_20220804.pdf",
+   "documento": "Resolución 20223040045295 de 2022, infracción C.35 a) 1: todos los vehículos, incluidas las motocicletas, anualmente",
+   "fecha_consulta": "2026-12-19",
+   "nota": "El mismo texto conserva una línea antigua (particulares, primeros 6 años, cada 2 años) que contradice la regla anual; la página no la usa y lo declara."}
+ },
+ "eliminadas_no_verificadas": [
+  {"concepto": "Valor del SICOV (operador del sistema de control y vigilancia)", "tipo": "legal", "motivo": "No se encontró una resolución oficial con el importe; las de la Supertransporte leídas (2878 de 2026, oficio 20248600142911) no lo fijan.", "pista_gemini": "~35.492 COP IVA incluido (2026)", "verificado": false, "valor": null},
+  {"concepto": "Recaudo bancario / operador de recaudo", "tipo": "legal", "motivo": "Solo existe la obligación (art. 3.3.2.7); no se leyó el valor.", "valor": null, "verificado": false},
+  {"concepto": "Seguro de responsabilidad civil extracontractual por certificado", "tipo": "legal", "motivo": "El art. 8 de la Res. 3318/2015 fija coberturas en SMMLV pero no la prima que se cobra al usuario.", "valor": null, "verificado": false},
+  {"concepto": "Total en pesos por tipo y antigüedad que publica la prensa (p. ej. moto desde $217.781)", "tipo": "legal", "motivo": "Solo fuentes secundarias (prensa); no se reproduce ninguna.", "valor": null, "verificado": false},
+  {"concepto": "Descuento o precio de vehículos eléctricos", "tipo": "legal", "motivo": "La tabla oficial leída no distingue eléctricos; la prensa sí. No leído.", "valor": null, "verificado": false},
+  {"concepto": "Tarifa de remolques y semirremolques (14,40-17,22 UVB)", "tipo": "legal", "motivo": "Leída en la Res. 20263040030265 de 31-07-2026, pero fuera del alcance de la página y sin confirmar su vigencia/publicación.", "valor": null, "verificado": false}
+ ],
+ "dudas": [
+  "Banda de antigüedad en 17 años: la tabla de la ANSV imprime 8-17 y 17 a más.",
+  "Si el IVA grava solo el precio del CDA o más conceptos: no se leyó norma ni circular que lo diga.",
+  "El 'quinto año' de la Ley 2294: la Circular lo expresa como 'a partir del quinto año contado desde la fecha de matrícula'; la página orienta la fecha a los 5 años cumplidos.",
+  "No se pudo leer ni suin-juriscol.gov.co ni funcionpublica.gov.co (sin conexión), ni dian.gov.co/normograma DIAN, ni minhacienda.gov.co (JavaScript), ni mintransporte.gov.co para estas normas; se usaron alcaldiabogota.gov.co (Régimen Legal de Bogotá), sidn.ramajudicial.gov.co (Diario Oficial escaneado) y runt.gov.co (archivo de normas)."
+ ]
+}
