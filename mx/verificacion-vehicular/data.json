@@ -1,0 +1,362 @@
+{
+  "tema": "Verificación vehicular CDMX y Estado de México: calendario por terminación de placa, costo, multa extemporánea y Hoy No Circula por holograma",
+  "pais": "mx",
+  "slug": "verificacion-vehicular",
+  "tipo_pagina": "calculadora",
+  "issue": 56,
+  "fecha_consulta": "2026-12-19",
+  "investigacion": {
+    "herramienta": "Gemini con Google Search (solo localizar fuentes) + curl/pdftotext sobre documentos oficiales + WebSearch",
+    "modelo": "gemini-3.5-flash",
+    "consultas_gemini": 4,
+    "nota": "Una consulta (Edomex) se lanzó con la misma pregunta; ninguna cifra de Gemini se aceptó sin leer la fuente. Hosts no accesibles desde el entorno (conexión rechazada, no 403): sedema.cdmx.gob.mx, consejeria.cdmx.gob.mx, sma/legislacion/retys/edomex.gob.mx, dof.gob.mx (nota_detalle), web.archive.org. Se leyó la Gaceta Oficial CDMX en el espejo oficial de SEDEMA (proyectos.sedema.cdmx.gob.mx). Respondió 403: legislacion.scjn.gob.mx, ipomex.org.mx y data.consejeria (000)."
+  },
+  "vigencia_global": "Datos de CDMX y UMA válidos solo para 2026 (programa 2.º semestre vigente 1-jul a 31-dic-2026; UMA hasta 31-ene-2027). Falta para 2027: Aviso del programa 1.er semestre 2027 (Gaceta CDMX, ~1-ene-2027) y UMA 2027 (INEGI, enero 2027).",
+  "valores": [
+    {
+      "id": "uma_diaria_2026",
+      "descripcion": "Valor diario de la UMA (INEGI), vigente del 1-feb-2026 al 31-ene-2027. Mensual 3,566.22; anual 42,794.64. Variación 3.69 %.",
+      "valor": 117.31,
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf",
+      "fecha_consulta": "2026-12-19",
+      "vigencia": "Solo 2026: del 1-feb-2026 al 31-ene-2027. El INEGI publica el valor 2027 en enero de 2027 (vigente desde el 1-feb-2027); mientras tanto no existe. Fuente primaria leída: comunicado INEGI 1/26 de 8-ene-2026.",
+      "fuente_secundaria": "https://www.inegi.org.mx/temas/uma/ (página renderizada con JS; sin cifra legible en curl)"
+    },
+    {
+      "id": "cdmx_calendario_2s_2026",
+      "descripcion": "Calendario CDMX 2.º semestre 2026 por engomado y último dígito de placa (Tabla 1 del Programa). Placas con letras/símbolos: último dígito numérico; sin dígito: periodo 9 o 0; si el dígito no coincide con el engomado, manda el dígito.",
+      "valor": [
+        {
+          "engomado": "amarillo",
+          "placa": [
+            5,
+            6
+          ],
+          "periodo": "julio y agosto",
+          "ampliacion_hasta": "15-sep-2026"
+        },
+        {
+          "engomado": "rosa",
+          "placa": [
+            7,
+            8
+          ],
+          "periodo": "agosto y septiembre",
+          "ampliacion_hasta": "15-oct-2026"
+        },
+        {
+          "engomado": "rojo",
+          "placa": [
+            3,
+            4
+          ],
+          "periodo": "septiembre y octubre",
+          "ampliacion_hasta": "15-nov-2026"
+        },
+        {
+          "engomado": "verde",
+          "placa": [
+            1,
+            2
+          ],
+          "periodo": "octubre y noviembre",
+          "ampliacion_hasta": "15-dic-2026"
+        },
+        {
+          "engomado": "azul",
+          "placa": [
+            9,
+            0
+          ],
+          "periodo": "noviembre y diciembre",
+          "ampliacion_hasta": "15-ene-2027"
+        }
+      ],
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_26-07-01_DGCA.pdf",
+      "fecha_consulta": "2026-12-19",
+      "vigencia": "Solo 2.º semestre 2026 (Aviso en vigor desde 1-jul-2026; Gaceta Oficial CDMX 1-jul-2026, núm. 5.1.1 y 5.1.9). El programa del 1.er semestre 2027 aún no está publicado a 19-dic-2026 (el listado de SEDEMA no lo incluye). La ampliación de 15 días solo aplica a quien tuvo rechazo en los últimos 7 días del periodo, en el mismo verificentro y sin adeudos."
+    },
+    {
+      "id": "cdmx_calendario_1s_2026",
+      "descripcion": "Calendario CDMX 1.er semestre 2026 (Tabla 1).",
+      "valor": [
+        {
+          "engomado": "amarillo",
+          "placa": [
+            5,
+            6
+          ],
+          "periodo": "enero y febrero"
+        },
+        {
+          "engomado": "rosa",
+          "placa": [
+            7,
+            8
+          ],
+          "periodo": "febrero y marzo"
+        },
+        {
+          "engomado": "rojo",
+          "placa": [
+            3,
+            4
+          ],
+          "periodo": "marzo y abril"
+        },
+        {
+          "engomado": "verde",
+          "placa": [
+            1,
+            2
+          ],
+          "periodo": "abril y mayo"
+        },
+        {
+          "engomado": "azul",
+          "placa": [
+            9,
+            0
+          ],
+          "periodo": "mayo y junio"
+        }
+      ],
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_26-01-02_DGCA.pdf",
+      "fecha_consulta": "2026-12-19",
+      "vigencia": "Solo 1.er semestre 2026 (ya vencido). Sirve de referencia: el patrón de bimestres se repite cada año pero el de 2027 debe confirmarse en su Gaceta (publicada en torno al 1-ene)."
+    },
+    {
+      "id": "cdmx_tarifa_verificacion_uma",
+      "descripcion": "Costo de la verificación en CDMX para todo tipo de constancia (00, 0, 1, 2, Rechazo, Evaluación Técnica): 5.625 UMA vigente + IVA. Se actualiza cada año con la UMA. Segundo intento (y pares) gratis si el anterior fue rechazo en el mismo verificentro.",
+      "valor": {
+        "umas": 5.625,
+        "mas_iva": true
+      },
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_26-07-01_DGCA.pdf",
+      "fecha_consulta": "2026-12-19",
+      "vigencia": "Fórmula vigente mientras el programa lo repita; la cifra en pesos solo vale para 2026 (UMA 117.31). Núm. 7.1 y 7.2 del Aviso. El 1.er semestre 2026 usaba la misma tarifa (núm. 7.1 del GOCDMX 2-ene-2026)."
+    },
+    {
+      "id": "cdmx_tarifa_verificacion_pesos_2026",
+      "descripcion": "Importe en pesos derivado: 5.625 x 117.31 = 659.87 + IVA 16 % (105.58) = 765.45 MXN. Cálculo propio sobre dos cifras verificadas; el redondeo exacto que cobra el verificentro no está publicado.",
+      "valor": 765.45,
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_26-07-01_DGCA.pdf",
+      "fecha_consulta": "2026-12-19",
+      "vigencia": "Solo 2026 (hasta que cambie la UMA, 1-feb-2027)",
+      "fuente_iva": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf (art. 1: tasa 16 %)",
+      "nota": "Derivado por cálculo; mostrar como 'aprox.' por posible diferencia de redondeo."
+    },
+    {
+      "id": "cdmx_multa_extemporanea_uma",
+      "descripcion": "Multa por verificación extemporánea CDMX: 20 UMA vigente; da 30 días naturales (desde el día siguiente al pago) para aprobar. No exime de Hoy No Circula (salvo trasladarse con cita al verificentro). En el 1.er semestre 2026 si no se aprobaba en esos 30 días se pagaban 40 UMA y luego 80 UMA, repitiendo; el texto del 2.º semestre 2026 no incluye esa escalada.",
+      "valor": 20,
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_26-07-01_DGCA.pdf",
+      "fecha_consulta": "2026-12-19",
+      "vigencia": "2.º semestre 2026 (núm. 10.1.1). Escalada 40/80 UMA solo en el 1.er semestre 2026 (GOCDMX 2-ene-2026, núm. 10.1.2-10.1.3).",
+      "fuente_secundaria": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_26-01-02_DGCA.pdf"
+    },
+    {
+      "id": "cdmx_multa_extemporanea_pesos_2026",
+      "descripcion": "20 x 117.31 = 2,346.20 MXN (cálculo propio).",
+      "valor": 2346.2,
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_26-07-01_DGCA.pdf",
+      "fecha_consulta": "2026-12-19",
+      "vigencia": "Solo 2026 (hasta 31-ene-2027)",
+      "nota": "Derivado por cálculo."
+    },
+    {
+      "id": "cdmx_hnc_hologramas",
+      "descripcion": "Limitaciones por holograma (Programa Hoy No Circula, resumidas en núm. 14 del Aviso): holograma 1 = un día entre semana y dos sábados al mes (quinto sábado según condiciones ambientales); holograma 2 = un día entre semana y todos los sábados; sin holograma vigente o con multa extemporánea o foráneo = como holograma 2 (foráneo sin holograma reconocido: además lunes a viernes 05:00-11:00). 0 = exento (el Aviso lo da por seis meses); 00 = exento por dos años; Exento = exento. Contingencia ambiental puede anular exenciones.",
+      "valor": {
+        "1": "1 día entre semana + 2 sábados/mes",
+        "2": "1 día entre semana + todos los sábados",
+        "0": "exento",
+        "00": "exento",
+        "Exento": "exento",
+        "sin_holograma_o_multa_extemporanea": "como holograma 2"
+      },
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_26-07-01_DGCA.pdf",
+      "fecha_consulta": "2026-12-19",
+      "vigencia": "Vigente con el Aviso del 2.º semestre 2026; revisar en el siguiente Aviso"
+    },
+    {
+      "id": "cdmx_hnc_exentos",
+      "descripcion": "Exentos de limitaciones (núm. 14.1): tractores agrícolas, maquinaria de construcción y minera, motocicletas, PBV <= 400 kg, eléctricos o celda de combustible, híbridos PHEV/REEV/HEV (holograma Exento), auto antiguo/clásico con matrícula CDMX, placa demostración/traslado, tecnología sin NOM aplicable, holograma Exento, 00 (2 años), 0 (6 meses), Autorregulación, placas de discapacidad, Pase Turístico (según condiciones). Salvo contingencia ambiental.",
+      "valor": [
+        "tractores agrícolas",
+        "maquinaria construcción/minera",
+        "motocicletas",
+        "PBV <= 400 kg",
+        "eléctricos y celda de combustible",
+        "híbridos PHEV, REEV y HEV",
+        "auto antiguo/clásico (matrícula CDMX)",
+        "demostración/traslado",
+        "holograma Exento",
+        "holograma 00",
+        "holograma 0",
+        "autorregulación",
+        "placas de discapacidad",
+        "pase turístico"
+      ],
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_26-07-01_DGCA.pdf",
+      "fecha_consulta": "2026-12-19",
+      "vigencia": "2.º semestre 2026"
+    },
+    {
+      "id": "cdmx_exentos_de_verificar",
+      "descripcion": "Exentos de la obligación de verificar (núm. 2): tractores agrícolas, maquinaria de construcción y minera, motocicletas, PBV <= 400 kg, eléctricos, híbridos conectables, de rango extendido y híbridos, auto antiguo, demostración/traslado y tecnología sin NOM aplicable. Holograma 00 exime de verificar mientras dure. Constancia Exento gratis en CDMX; voluntaria para placas de otro estado (no Edomex): 2 años, 4.8 UMA + IVA.",
+      "valor": [
+        "motocicletas",
+        "eléctricos",
+        "híbridos (PHEV, REEV, HEV)",
+        "PBV <= 400 kg",
+        "auto antiguo",
+        "demostración/traslado",
+        "tractores y maquinaria"
+      ],
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_26-07-01_DGCA.pdf",
+      "fecha_consulta": "2026-12-19",
+      "vigencia": "2.º semestre 2026. El Aviso no dice que los híbridos suaves (MHEV) estén exentos; no afirmarlo en la página."
+    },
+    {
+      "id": "cdmx_vehiculo_nuevo_180_dias",
+      "descripcion": "Vehículo nuevo o con cambio de placa en CDMX: verificar dentro de 180 días naturales desde la tarjeta de circulación; pasados 30 días sin holograma limita como holograma 2 (núm. 14.2 VII); vencido el plazo, multa extemporánea.",
+      "valor": {
+        "dias": 180,
+        "dias_sin_restriccion_hnc": 30
+      },
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_26-07-01_DGCA.pdf",
+      "fecha_consulta": "2026-12-19",
+      "vigencia": "2.º semestre 2026"
+    },
+    {
+      "id": "hnc_dias_por_terminacion",
+      "descripcion": "Hoy No Circula (CDMX y ZMVM): lunes 5-6 (amarillo), martes 7-8 (rosa), miércoles 3-4 (rojo), jueves 1-2 (verde), viernes 9-0 y permisos/matrículas sin número (azul). Horario habitual 05:00-22:00. Holograma 1: sábados 1.º y 3.º no circulan terminaciones impares, 2.º y 4.º pares (según la lógica de la herramienta oficial de Edomex); holograma 2: todos los sábados.",
+      "valor": {
+        "lunes": [
+          5,
+          6
+        ],
+        "martes": [
+          7,
+          8
+        ],
+        "miercoles": [
+          3,
+          4
+        ],
+        "jueves": [
+          1,
+          2
+        ],
+        "viernes": [
+          9,
+          0
+        ]
+      },
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://sseguridad.edomex.gob.mx/hoy-no-circula",
+      "fecha_consulta": "2026-12-19",
+      "vigencia": "Vigente en condiciones normales; sin fecha de fin publicada. Mapa semanal leído en la página oficial de la Secretaría de Seguridad del Edomex y en la nota de la CAMe (lunes 5-6): https://www.gob.mx/comisionambiental/articulos/lunes-dejan-de-circular-vehiculos-con-engomado-amarillo-o-terminacion-de-placas-5-y-6-89061. El Decreto original del Programa HNC (Gaceta CDMX) no se pudo leer. La regla sabatina impar/par y el horario 05:00-22:00 salen de la herramienta/JS de ese sitio y de la afirmación de Gemini: no del Decreto.",
+      "nota": "El horario y la alternancia impar/par de sábados: tratar como informativos."
+    },
+    {
+      "id": "edomex_hnc_exentos",
+      "descripcion": "Edomex (condiciones normales): exentos holograma 00 y 0, eléctricos e híbridos, emergencia, transporte escolar y funerario autorizados, personas con discapacidad con identificación, foráneos con pase turístico. No aplica en contingencia.",
+      "valor": [
+        "holograma 00",
+        "holograma 0",
+        "eléctricos e híbridos",
+        "emergencia",
+        "escolar y funerario",
+        "discapacidad",
+        "pase turístico"
+      ],
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://sseguridad.edomex.gob.mx/hoy-no-circula",
+      "fecha_consulta": "2026-12-19",
+      "vigencia": "Vigente en condiciones normales"
+    },
+    {
+      "id": "edomex_multa_extemporanea_uma",
+      "descripcion": "Multa por verificación extemporánea en Edomex: 30 UMA (tabla de sanciones HNC de la Secretaría de Seguridad). Otras: sin holograma 20 UMA, circular en día restringido 20 UMA, sensor remoto 24 UMA.",
+      "valor": 30,
+      "tipo": "legal",
+      "verificado": false,
+      "fuente": "https://sseguridad.edomex.gob.mx/hoy-no-circula",
+      "fecha_consulta": "2026-12-19",
+      "vigencia": "Sin fecha de fin; cifra en UMA vigente (117.31 x 30 = 3,519.30 MXN en 2026, cálculo propio)",
+      "nota": "La fuente es la Secretaría de Seguridad (informativa), no el Código Financiero/Biodiversidad; la base legal exacta no se pudo leer.",
+      "nota_publicacion": "No se publica: fuente es tabla informativa, no la norma (regla 1)."
+    },
+    {
+      "id": "edomex_calendario",
+      "descripcion": "Calendario Edomex por terminación de placa y bimestres.",
+      "valor": null,
+      "tipo": "legal",
+      "verificado": false,
+      "fuente": null,
+      "fecha_consulta": "2026-12-19",
+      "vigencia": null,
+      "motivo": "sma.edomex.gob.mx, legislacion.edomex.gob.mx, retys.edomex.gob.mx y edomex.gob.mx no responden desde este entorno (conexión rechazada por el proxy, no un 403 del sitio). No se pudo leer la norma.",
+      "pista_gemini": "Gemini dice que el calendario Edomex coincide con el de CDMX (5-6 ene-feb/jul-ago, 7-8 feb-mar/ago-sep, 3-4 mar-abr/sep-oct, 1-2 abr-may/oct-nov, 9-0 may-jun/nov-dic). Plausible pero NO verificado."
+    },
+    {
+      "id": "edomex_tarifa_verificacion",
+      "descripcion": "Costo de verificación en Edomex por holograma.",
+      "valor": null,
+      "tipo": "legal",
+      "verificado": false,
+      "fuente": null,
+      "fecha_consulta": "2026-12-19",
+      "vigencia": null,
+      "motivo": "Mismo bloqueo de hosts oficiales de Edomex.",
+      "pista_gemini": "Gemini: 00 = 10.20 UMA, 0 = 5.20 UMA, 1 y 2 = 4.00 UMA. NO verificado; no usar."
+    }
+  ],
+  "dudas": [
+    "El Aviso CDMX 2.º sem. 2026 dice en 5.1 que el 00 exime de verificar 'hasta por tres ocasiones' pero 4.8 y 8.7 hablan de 2 años por holograma; no se ha elegido: la página no debe detallar renovaciones del 00.",
+    "Holograma 0: el Aviso lo exime de HNC 'por seis meses'; la página debe decir que cada holograma 0 dura un semestre.",
+    "Importe exacto en pesos que cobra el verificentro (765.45 es cálculo; Gemini y prensa citan 765).",
+    "Edomex: tarifa y calendario sin fuente oficial leída; la multa de 30 UMA viene de la tabla informativa de la Secretaría de Seguridad, y Gemini habló de 30 a 35 UMA (sin verificar).",
+    "Alternancia impar/par de sábados del holograma 1 en CDMX: el Aviso solo dice 'dos sábados al mes'; la regla impar/par sale del sitio de Edomex."
+  ],
+  "para_el_constructor": {
+    "eliminar_legal": [
+      "Tarifa de verificación Edomex por holograma",
+      "Calendario Edomex por placa (o mostrarlo diciendo 'consulta SMA Edomex')",
+      "Cualquier calendario 2027 y cifras en pesos para 2027"
+    ],
+    "estimacion": [],
+    "solo_2026": [
+      "UMA 117.31",
+      "calendario CDMX 2.º semestre",
+      "importes en pesos",
+      "multa 20 UMA = 2,346.20"
+    ]
+  }
+}
