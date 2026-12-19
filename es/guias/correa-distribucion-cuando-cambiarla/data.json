@@ -1,0 +1,37 @@
+{
+  "tema": "Correa de distribución: cuándo cambiarla, síntomas, correa bañada en aceite y cuánto cuesta",
+  "pais": "es",
+  "slug": "correa-distribucion-cuando-cambiarla",
+  "tipo_pagina": "guia",
+  "issue": 51,
+  "fecha_consulta": "2026-12-19",
+  "investigacion": {
+    "herramienta": "WebSearch + WebFetch (sin GEMINI_API_KEY)",
+    "modelo": null,
+    "consultas_gemini": 0,
+    "nota": "No se usó Gemini. Las fuentes se abrieron y leyeron. Los PDF de manuales de fabricante no se pudieron localizar legibles: no hay ningún intervalo oficial de marca; se remite al manual del propietario."
+  },
+  "valores": [
+    {"id": "intervalo_fabricante_rige", "descripcion": "El plazo de sustitución lo fija cada fabricante (km, años o lo que ocurra antes); no existe un plazo único.", "valor": "según manual del fabricante", "tipo": "tecnico_mercado", "fuente": "https://www.race.es/cadena-correa-distribucion-comparativa", "fecha_consulta": "2026-12-19", "verificado": true},
+    {"id": "intervalo_fabricante_rige_bosch", "descripcion": "Sustituir los componentes de la transmisión según las recomendaciones del fabricante (Bosch Aftermarket).", "valor": "según manual del fabricante", "tipo": "tecnico_mercado", "fuente": "https://www.boschaftermarket.com/xrm/media/images/country_specific/es/news_11/campaign/25_5_influencer_9/bosch_editorial_correas.pdf", "fecha_consulta": "2026-12-19", "verificado": true},
+    {"id": "dano_motor_probabilidad", "descripcion": "Un fallo de la transmisión principal puede causar daños importantes en el motor con probabilidad superior al 90 %.", "valor": ">90 %", "tipo": "tecnico_mercado", "fuente": "https://www.boschaftermarket.com/xrm/media/images/country_specific/es/news_11/campaign/25_5_influencer_9/bosch_editorial_correas.pdf", "fecha_consulta": "2026-12-19", "verificado": true},
+    {"id": "kit_componentes", "descripcion": "El kit incluye correa, tensores, poleas guía, pernos y tuercas; el kit con bomba de agua añade la bomba.", "valor": "kit", "tipo": "tecnico_mercado", "fuente": "https://www.boschaftermarket.com/xrm/media/images/country_specific/es/news_11/campaign/25_5_influencer_9/bosch_editorial_correas.pdf", "fecha_consulta": "2026-12-19", "verificado": true},
+    {"id": "correa_banada_aceite_sintomas_aceite", "descripcion": "Correa húmeda: aceite con la homologación indicada en el manual; síntomas: testigo de presión de aceite, ruidos, pérdida de rendimiento, restos en aceite o filtro, correa agrietada o ensanchada, avisos de sincronización. Testigo rojo de aceite: parar y apagar.", "valor": "cualitativo", "tipo": "tecnico_mercado", "fuente": "https://www.race.es/correa-de-distribucion-humeda", "fecha_consulta": "2026-12-19", "verificado": true},
+    {"id": "correa_banada_aceite_bosch", "descripcion": "La correa en baño de aceite exige el aceite de motor especificado por el fabricante y respetar su intervalo de cambio de aceite.", "valor": "cualitativo", "tipo": "tecnico_mercado", "fuente": "https://www.boschaftermarket.com/xrm/media/images/country_specific/es/news_11/campaign/25_5_influencer_9/bosch_editorial_correas.pdf", "fecha_consulta": "2026-12-19", "verificado": true},
+    {"id": "intervalo_mercado_anos", "descripcion": "Cada 5 años; 4 años en clima muy húmedo o extremo con pocos km.", "valor": {"anos": 5, "anos_clima_extremo": 4}, "tipo": "tecnico_mercado", "estimacion": true, "fuente": "https://www.motor.mapfre.es/consejos-practicos/consejos-de-mantenimiento/cuando-cambiar-correa-distribucion/", "fecha_consulta": "2026-12-19", "verificado": false, "nota": "Blog de aseguradora (nov. 2021), no manual de fabricante: se publica como Estimación."},
+    {"id": "intervalo_mercado_km", "descripcion": "Entre 60.000 y 150.000 km según coche; reducción del 20 % si se conduce sobre todo por ciudad.", "valor": {"km_min": 60000, "km_max": 150000, "reduccion_ciudad_pct": 20}, "tipo": "tecnico_mercado", "estimacion": true, "fuente": "https://www.motor.mapfre.es/consejos-practicos/consejos-de-mantenimiento/cuando-cambiar-correa-distribucion/", "fecha_consulta": "2026-12-19", "verificado": false, "nota": "Estimación; manda el manual del coche. La calculadora, sin plazo del manual, compara los km con 60.000 (extremo bajo; 48.000 con el recorte del 20 % en ciudad) y los años con 5, toma el mayor ratio y nunca da un mensaje tranquilizador: dice que sin el plazo del manual no puede asegurar que estés dentro y alerta si el ratio es >=1."},
+    {"id": "sintomas_desgaste", "descripcion": "Tarda en arrancar o ruido raro al arrancar, grietas visibles, vibración con el coche parado, ruido extraño, zonas muy brillantes.", "valor": "cualitativo", "tipo": "tecnico_mercado", "estimacion": true, "fuente": "https://www.motor.mapfre.es/consejos-practicos/consejos-de-mantenimiento/cuando-cambiar-correa-distribucion/", "fecha_consulta": "2026-12-19", "verificado": false},
+    {"id": "precio_cambio_normal", "descripcion": "Cambio normal: 300 a 1.000 euros.", "valor": {"min_eur": 300, "max_eur": 1000}, "tipo": "tecnico_mercado", "estimacion": true, "fuente": "https://www.motor.mapfre.es/consejos-practicos/consejos-de-mantenimiento/cuando-cambiar-correa-distribucion/", "fecha_consulta": "2026-12-19", "verificado": false, "vigencia": "Publicado en 2021: puede estar desfasado.", "nota": "Precio de mercado no oficial; presupuesto cerrado en taller."},
+    {"id": "precio_tras_rotura", "descripcion": "Tras una rotura sin daños mayores: 1.500 a 2.000 euros.", "valor": {"min_eur": 1500, "max_eur": 2000}, "tipo": "tecnico_mercado", "estimacion": true, "fuente": "https://www.motor.mapfre.es/consejos-practicos/consejos-de-mantenimiento/cuando-cambiar-correa-distribucion/", "fecha_consulta": "2026-12-19", "verificado": false, "vigencia": "Publicado en 2021."}
+  ],
+  "descartados": [
+    {"id": "wynns_intervalos", "motivo": "Documento comercial de un fabricante de aditivos (Wynn's, 120.000-200.000 km, >6.000 euros): no se usa por interés comercial."},
+    {"id": "precios_otros_medios", "motivo": "Cifras de 3.000 euros de averia y similares en prensa (motor16, etc.): no leidas ni contrastadas; no se usan."},
+    {"id": "intervalos_por_marca", "motivo": "Manuales de marca no localizados: no se da ningún intervalo por marca."}
+  ],
+  "dudas": [
+    "No se leyó ningún manual de fabricante ni DGT/OCU con intervalo concreto; RACE y Bosch solo dicen que lo fija el fabricante.",
+    "Mapfre (2021) no cita su fuente de intervalos y precios."
+  ],
+  "resumen": {"verificados_true": 6, "total_valores": 11, "eliminar": ["intervalos por marca", "cifras de Wynn's", "precios de averia de prensa"], "estimacion": ["5 años / 60.000-150.000 km", "reduccion 20 % ciudad", "300-1.000 euros", "1.500-2.000 euros", "sintomas de desgaste (Mapfre)"], "solo_un_anio": []}
+}
