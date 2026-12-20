@@ -1,0 +1,21 @@
+{
+  "pagina": "es/guias/alternador-coche",
+  "issue": 65,
+  "fecha_consulta": "2026-12-20",
+  "investigacion": {"herramienta": "WebSearch + WebFetch; Gemini no usado", "modelo": null, "consultas_gemini": 0, "nota": "Ninguna cifra procede de Gemini."},
+  "cifras": {
+    "tension_regulada_v": {"valor": "11,7-15,3", "unidad": "V", "tipo": "tecnico_mercado", "estimacion": true, "alcance": "Tension regulada con motor a unas 2.500 rpm, corriente de salida <=10 A; es de un Kia Rio (YB) concreto, no vale para todos los coches", "fuente": "https://es.kirmanual.com/kia_rio_yb_sistema_de_carga-421.html", "fecha_consulta": "2026-12-20", "verificado": false, "nota": "Sitio de terceros que reproduce el manual de taller; no es la web oficial del fabricante. Se publica como orientativo con sello Estimacion."},
+    "tension_reposo_v": {"valor": "12,5-12,9", "unidad": "V", "tipo": "tecnico_mercado", "estimacion": true, "alcance": "Tension en reposo de la bateria a 20 C (mismo manual de taller Kia Rio YB)", "fuente": "https://es.kirmanual.com/kia_rio_yb_sistema_de_carga-421.html", "fecha_consulta": "2026-12-20", "verificado": false},
+    "precio_alternador_nuevo_eur": {"valor": "350-700 (Autodoc) y 400-600 (Autopista)", "unidad": "EUR, recambio y mano de obra", "tipo": "tecnico_mercado", "estimacion": true, "fuente": "https://www.autodoc.es/info/cuanto-cuesta-cambiar-el-alternador-de-un-coche ; https://www.autopista.es/noticias-motor/cuanto-cuesta-cambiar-alternador-coche-ecn_309714_102.html", "fecha_consulta": "2026-12-20", "verificado": false, "nota": "Medio comercial/prensa, no oficial. Autodoc fechado 23-10-2026; Autopista 19-05-2025."},
+    "precio_alternador_reacondicionado_eur": {"valor": "250-450 (Autodoc, reacondicionado/intercambio) y 120-200 (Autopista, reacondicionado o usado)", "unidad": "EUR", "tipo": "tecnico_mercado", "estimacion": true, "fuente": "las mismas dos URL", "fecha_consulta": "2026-12-20", "verificado": false, "nota": "Autodoc 150-280 EUR para segunda mano de desguace."},
+    "mano_obra_horas": {"valor": "1-2 h a 40-80 EUR/h", "tipo": "tecnico_mercado", "estimacion": true, "fuente": "https://www.autopista.es/noticias-motor/cuanto-cuesta-cambiar-alternador-coche-ecn_309714_102.html", "fecha_consulta": "2026-12-20", "verificado": false}
+  },
+  "procedimientos": {
+    "testigo_carga_kia": {"texto": "Se enciende si hay una averia en el alternador o en el sistema de carga electrica. Conducir con cuidado al lugar seguro mas cercano y parar; apagar motor y comprobar si la correa del alternador esta floja o rota; si esta bien, puede haber problema en el sistema de carga: revision profesional lo antes posible.", "fuente": "https://ownersmanual.kia.com/full_webhelp/CD/2024/es_ES/topics/chapter4_16_1.html", "fecha_consulta": "2026-12-20", "verificado": true},
+    "testigo_carga_hyundai": {"texto": "Mismo aviso y mismos pasos; si el testigo sigue encendido durante la conduccion, revision por distribuidor autorizado.", "fuente": "https://ownersmanual.hyundai.com/full_webhelp/NX4/2025/es_GN/warning_indicator_lights.html", "fecha_consulta": "2026-12-20", "verificado": true},
+    "direccion_asistida_kia": {"texto": "Con el testigo de carga encendido o tension de bateria baja, el alternador o la bateria pueden no funcionar con normalidad y la direccion puede requerir mas esfuerzo; revision cuanto antes.", "fuente": "https://ownersmanual.kia.com/full_webhelp/ON/2024/es_ES/topics/chapter4_14_1.html", "fecha_consulta": "2026-12-20", "verificado": true},
+    "prueba_tension_manual_taller": {"texto": "Con luces y accesorios apagados, motor a unos 2.500 rpm: la tension debe quedar en el rango del manual; si no, regulador o alternador defectuosos. Comprobar antes la correa y que la bateria este en buen estado.", "fuente": "https://es.kirmanual.com/kia_rio_yb_sistema_de_carga-421.html", "fecha_consulta": "2026-12-20", "verificado": false}
+  },
+  "no_verificado": ["Vida util del alternador (no publicada)", "Tension tipica 13,5-14,5 V sin fuente: no se usa", "Cifras legales: ninguna usada"],
+  "resumen": {"cifras_oficiales_verificadas": 3, "total_cifras_y_procedimientos": 9, "estimaciones": 5}
+}
