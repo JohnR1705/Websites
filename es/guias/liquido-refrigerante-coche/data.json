@@ -1,0 +1,39 @@
+{
+  "pais": "es",
+  "slug": "guias/liquido-refrigerante-coche",
+  "tipo": "articulo",
+  "fecha_consulta": "2026-12-20",
+  "nota": "Articulo sobre liquido refrigerante. No se ha podido leer ninguna fuente oficial espanola/europea con cifras (ECHA 'client_error', EUR-Lex CLP 'documento demasiado grande', INSST sin contenido, DGT y SEAT sin respuesta/403). Por eso la pagina no publica cifras de intervalos, precios ni temperaturas. Unica fuente leida: ATSDR (agencia federal de EE. UU.), dato cualitativo de toxicidad.",
+  "investigacion": {"herramienta": "Gemini con grounding de Google Search (solo pista)", "modelo": "gemini-3.5-flash", "consultas": 1},
+  "cifras": {
+    "etilenglicol_toxicidad": {
+      "valor": "El etilenglicol (base de los anticongelantes) es inodoro, de sabor dulce; pequenas cantidades accidentales no suelen afectar gravemente, cantidades mayores pueden causar enfermedad grave o la muerte; sus productos de degradacion forman cristales que pueden acumularse en los rinones.",
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.atsdr.cdc.gov/toxfaqs/tfacts96.pdf",
+      "organismo": "ATSDR (Agencia para Sustancias Toxicas y Registro de Enfermedades, EE. UU.)",
+      "fecha_consulta": "2026-12-20",
+      "verificado": true,
+      "uso_en_pagina": "Aviso de seguridad (dato cualitativo, sin cifra)"
+    },
+    "mezcla_50_agua": {
+      "valor": "mezcla habitual 50 % concentrado / 50 % agua",
+      "tipo": "tecnico_mercado",
+      "fuente": null,
+      "verificado": false,
+      "pista_gemini": "50 % con agua desmineralizada; punto de congelacion cercano a -37 C; norma UNE 26-361-88",
+      "uso_en_pagina": "Solo como ejemplo de calculo con sello Estimacion; sin temperaturas; se remite al envase y al manual"
+    },
+    "denominaciones_g12_g13": {
+      "valor": "G12, G12+, G12++, G13 y G12evo son denominaciones del grupo Volkswagen (especificaciones TL 774)",
+      "tipo": "tecnico_mercado",
+      "fuente": null,
+      "verificado": false,
+      "pista_gemini": "TL 774-D (G12), 774-F (G12+), 774-G (G12++), 774-J (G13), 774-L (G12evo); erwin.volkswagen.de y glysantin.com no leidos",
+      "uso_en_pagina": "Se explica que son nombres comerciales/de fabricante, marcado Estimacion; sin tabla de compatibilidades"
+    },
+    "intervalos_cambio": {"valor": null, "tipo": "tecnico_mercado", "verificado": false, "pista_gemini": "Toyota 160.000 km/10 anos luego 80.000/5; Renault 4-5 anos; SEAT 'de por vida'", "motivo": "Manuales no legibles (403/client_error). No se publica ninguna cifra."},
+    "precio_cambio_taller": {"valor": null, "tipo": "tecnico_mercado", "verificado": false, "motivo": "Sin fuente oficial ni comparador legible. No se publica rango de precios."},
+    "cifras_legales": {"valor": null, "tipo": "legal", "motivo": "Ninguna cifra legal usada. Sin multas ni tasas."}
+  },
+  "dudas": ["Fuentes oficiales espanolas (INSST, ECHA, DGT) no legibles desde el sistema: no verificado."]
+}
