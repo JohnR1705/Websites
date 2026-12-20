@@ -34,8 +34,8 @@ t('amarillo 31-08 en periodo, 01-09 ampliación, 16-09 terminó',F.estado(5,'202
 t('azul 02-01-2027 ampliación; 16-01-2027 otro año',F.estado(9,'2027-01-02')==='ampliacion'&&F.estado(9,'2027-01-16')==='otro');
 t('antes de julio: antes; fecha mal formada: null',F.estado(5,'2026-06-30')==='antes'&&F.estado(5,'19/12/2026')===null&&F.estado(11,'2026-12-19')===null);
 // HNC
-t('holograma 1, terminación 5: lunes y dos sábados (impar)',(x=>x.limita&&x.dia==='lunes'&&x.sab==='dos'&&x.par===false)(F.hnc(5,'1')));
-t('holograma 1, terminación 0: viernes, sábado par',(x=>x.dia==='viernes'&&x.par===true)(F.hnc(0,'1')));
+t('holograma 1, terminación 5: lunes y dos sábados',(x=>x.limita&&x.dia==='lunes'&&x.sab==='dos'&&x.par===undefined)(F.hnc(5,'1')));
+t('holograma 1, terminación 0: viernes, sin alternancia impar/par',(x=>x.dia==='viernes'&&!('par' in x))(F.hnc(0,'1')));
 t('holograma 2 y sin holograma: todos los sábados',F.hnc(3,'2').sab==='todos'&&F.hnc(3,'sin').sab==='todos'&&F.hnc(3,'sin').dia==='miércoles');
 t('0, 00 y Exento: sin limitación',['0','00','exento'].every(h=>F.hnc(1,h).limita===false));
 t('holograma desconocido o dígito inválido = null',F.hnc(1,'9')===null&&F.hnc(12,'1')===null);

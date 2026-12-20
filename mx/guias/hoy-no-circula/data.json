@@ -1,0 +1,269 @@
+{
+  "tema": "Hoy No Circula CDMX y Estado de México: día por terminación, hologramas 1/2/0/00, sábados, horario, doble HNC y multas",
+  "pais": "mx",
+  "slug": "hoy-no-circula",
+  "tipo_pagina": "guia",
+  "issue": 68,
+  "fecha_consulta": "2026-12-20",
+  "investigacion": {
+    "herramienta": "curl + pdftotext + WebSearch sobre fuentes oficiales (Gaceta CDMX, CAMe, Secretaría de Seguridad Edomex, INEGI)",
+    "modelo": null,
+    "consultas_gemini": 0,
+    "nota": "GEMINI_API_KEY existe pero no se usó; todo lo verificado se leyó en la fuente. Hosts que fallaron: data.consejeria.cdmx.gob.mx (SSL), sedema.cdmx.gob.mx (conexión rechazada), sedema /storage (reset). No se desactivó la verificación TLS."
+  },
+  "vigencia_global": "Aviso del Programa de Verificación 2.º sem. 2026 (1-jul a 31-dic-2026) y UMA 2026 (hasta 31-ene-2027). Falta para 2027: Aviso 1.er semestre 2027 (Gaceta CDMX, ~2-ene-2027) y UMA 2027 (INEGI, enero).",
+  "valores": [
+    {
+      "id": "uma_diaria_2026",
+      "descripcion": "Valor diario de la UMA (INEGI), 1-feb-2026 a 31-ene-2027. Mensual 3,566.22; anual 42,794.64.",
+      "valor": 117.31,
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf",
+      "fecha_consulta": "2026-12-20",
+      "vigencia": "Solo 2026 (hasta 31-ene-2027); el valor 2027 lo publica el INEGI en enero de 2027."
+    },
+    {
+      "id": "hnc_dias_por_terminacion",
+      "descripcion": "Día de la semana sin circular por terminación de placa/engomado (hologramas 1 y 2). Fuente leída: Secretaría de Seguridad del Edomex (la misma rotación figura en el programa de la ZMVM).",
+      "valor": {
+        "lunes": [
+          5,
+          6
+        ],
+        "martes": [
+          7,
+          8
+        ],
+        "miercoles": [
+          3,
+          4
+        ],
+        "jueves": [
+          1,
+          2
+        ],
+        "viernes": [
+          9,
+          0
+        ]
+      },
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://sseguridad.edomex.gob.mx/hoy-no-circula",
+      "fecha_consulta": "2026-12-20",
+      "vigencia": "Condiciones normales, sin fecha de fin publicada",
+      "fuente_secundaria": "https://www.gob.mx/comisionambiental/articulos/lunes-dejan-de-circular-vehiculos-con-engomado-amarillo-o-terminacion-de-placas-5-y-6-89061 (CAMe, solo el lunes 5 y 6; nota de 2017)",
+      "nota": "Engomado: amarillo 5-6, rosa 7-8, rojo 3-4, verde 1-2, azul 9-0 (rotulación de la Gaceta 2018 y del Aviso 2026 para sábados/contingencia). Permisos y matrículas sin número: viernes."
+    },
+    {
+      "id": "hnc_horario",
+      "descripcion": "Las restricciones valen de lunes a sábado, 'generalmente' de 5:00 a 22:00 h (redacción de la Secretaría de Seguridad del Edomex). La misma franja 5:00-22:00 figura en la Gaceta CDMX del Programa de Contingencias para la restricción vehicular.",
+      "valor": {
+        "inicio": "05:00",
+        "fin": "22:00"
+      },
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://sseguridad.edomex.gob.mx/hoy-no-circula",
+      "fecha_consulta": "2026-12-20",
+      "fuente_secundaria": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_19-05-28_programacontingencias.pdf",
+      "nota": "La Gaceta 2026 no fija el horario base; lo da la página oficial del Edomex ('generalmente')."
+    },
+    {
+      "id": "hnc_holograma_1",
+      "descripcion": "Holograma 1: un día entre semana (según terminación) y dos sábados cada mes; si el mes tiene quinto sábado, circula según condiciones ambientales que defina el programa o aviso de SEDEMA/CAMe.",
+      "valor": {
+        "entre_semana": "1 día",
+        "sabados": "2 al mes",
+        "quinto_sabado": "según condiciones ambientales definidas en aviso"
+      },
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_26-07-01_DGCA.pdf",
+      "fecha_consulta": "2026-12-20",
+      "vigencia": "Aviso 2.º semestre 2026 (núm. 4.10 y 14.2.I)"
+    },
+    {
+      "id": "hnc_holograma_2",
+      "descripcion": "Holograma 2: un día entre semana y todos los sábados del mes.",
+      "valor": {
+        "entre_semana": "1 día",
+        "sabados": "todos"
+      },
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_26-07-01_DGCA.pdf",
+      "fecha_consulta": "2026-12-20",
+      "vigencia": "Aviso 2.º semestre 2026 (núm. 4.11 y 14.2.II)"
+    },
+    {
+      "id": "hnc_holograma_00_0_exentos",
+      "descripcion": "00 exento (hasta 2 años) y 0 exento (hasta 6 meses) en condiciones normales; también eléctricos, celda de combustible, híbridos, motocicletas, holograma Exento, discapacidad, etc. NO se eximen si hay contingencia y la CAMe restringe (doble Hoy No Circula).",
+      "valor": {
+        "00": "exento 2 años",
+        "0": "exento 6 meses",
+        "contingencia": "pueden ser restringidos"
+      },
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_26-07-01_DGCA.pdf",
+      "fecha_consulta": "2026-12-20",
+      "vigencia": "Aviso 2.º semestre 2026 (núm. 14.1, XI y XII)",
+      "fuente_secundaria": "https://sseguridad.edomex.gob.mx/hoy-no-circula",
+      "nota": "El Edomex confirma exención de 00/0, eléctricos e híbridos, emergencia, escolar y funerario, discapacidad, pase turístico; no aplica en contingencia."
+    },
+    {
+      "id": "hnc_sin_holograma",
+      "descripcion": "Sin holograma vigente o con multa de verificación extemporánea (matrícula CDMX): se limita como holograma 2 (un día entre semana y todos los sábados). Foráneo sin holograma reconocido: como holograma 2 y además de lunes a viernes 05:00-11:00.",
+      "valor": {
+        "cdmx": "como holograma 2",
+        "foraneo": "como holograma 2 + L-V 05:00-11:00"
+      },
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_26-07-01_DGCA.pdf",
+      "fecha_consulta": "2026-12-20",
+      "vigencia": "Aviso 2.º semestre 2026 (núm. 14.2.III-V)"
+    },
+    {
+      "id": "hnc_sabatino_alternancia_impar_par",
+      "descripcion": "Qué terminación descansa en cada sábado para holograma 1 (impar/par por sábado del mes). NO se pudo leer en fuente oficial: el Aviso 2026 solo dice 'dos sábados cada mes'. La regla difundida por prensa (1.º y 3.º impares, 2.º y 4.º pares) y la afirmación previa sobre la herramienta del Edomex no se confirmaron.",
+      "valor": null,
+      "tipo": "legal",
+      "verificado": false,
+      "fuente": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_26-07-01_DGCA.pdf",
+      "fecha_consulta": "2026-12-20",
+      "nota": "Decreto original del Programa HNC (Gaceta CDMX 2014) no accesible (SSL/cortes de conexión). Solo pista de prensa (El Universal, UnoTV, Expansión), no fuente. La página debe mostrar solo 'dos sábados al mes' y remitir a CAMe/SEDEMA, o eliminar la tabla de sábados por terminación.",
+      "accion_constructor": "ELIMINAR la cifra de impar/par por sábado; mantener la regla general verificada"
+    },
+    {
+      "id": "hnc_sabatino_transporte_colectivo",
+      "descripcion": "Solo transporte colectivo de pasajeros autorizado con holograma 1 o 2: un sábado del mes según terminación, de 10:00 a 22:00 h: 1.º sábado 5-6; 2.º 7-8; 3.º 3-4. (Lista completa 4.º 1-2 y 5.º 9-0 solo en Gaceta 2018.) No aplica a autos particulares.",
+      "valor": {
+        "1": [
+          5,
+          6
+        ],
+        "2": [
+          7,
+          8
+        ],
+        "3": [
+          3,
+          4
+        ]
+      },
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_26-07-01_DGCA.pdf",
+      "fecha_consulta": "2026-12-20",
+      "vigencia": "Aviso 2.º semestre 2026 (núm. 14.2.VI)",
+      "fuente_secundaria": "https://www.gob.mx/cms/uploads/attachment/file/341806/Programa_de_Verificaci_n_Vehicular_2o_Semestre_2018_CDMX.pdf"
+    },
+    {
+      "id": "contingencia_doble_hnc",
+      "descripcion": "Doble Hoy No Circula (Fase I y Fase II de contingencia por ozono/PM, Programa para Prevenir y Responder a Contingencias, Gaceta CDMX 28-may-2019): de 5:00 a 22:00 h, ADEMÁS del HNC normal, no circulan todos los vehículos con holograma 2; holograma 1 según terminación par o non alternada 'con base en la última activación'; hologramas 0 y 00 según la terminación que les tocaría ese día en el HNC (en sábado o domingo la CAMe rota 5-6, 7-8, 3-4, 1-2, 9-0). Exentos: eléctricos e híbridos, matrícula ecológica/Exento, emergencia, funerarios, discapacidad, etc. Taxis restringidos pueden circular 5:00-10:00. La medida aparece en la Fase I y en la Fase II (tabla de la Gaceta, columnas sombreadas).",
+      "valor": {
+        "horario": "05:00-22:00",
+        "holograma_2": "todos",
+        "holograma_1": "par o non alternada",
+        "holograma_0_00": "terminación del día del HNC",
+        "fases": [
+          "I",
+          "II"
+        ]
+      },
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_19-05-28_programacontingencias.pdf",
+      "fecha_consulta": "2026-12-20",
+      "vigencia": "Programa vigente desde 28-may-2019; la activación la decreta la CAMe caso a caso (aire.cdmx.gob.mx, gob.mx/comisionambiental)",
+      "nota": "Fase I y II se activan por ICA de ozono o PM: Fase I > 150 puntos (ozono > 154 ppb); Fase II > 200 puntos (ozono > 204 ppb). Motocicletas 50% solo en Fase II. Se leyó la tabla en imagen; el texto extraído no marca columnas.",
+      "fuente_secundaria": "https://www.gob.mx/comisionambiental/prensa/continua-la-fase-i-de-contingencia-ambiental-atmosferica-por-ozono-en-la-zona-metropolitana-del-valle-de-mexico-15-00-hrs (CAMe, 9-dic-2026, Fase I activa)"
+    },
+    {
+      "id": "contingencia_umbrales_ica",
+      "descripcion": "Umbrales de activación: Fase I ozono > 150 puntos IMECA (> 154 ppb), PM10 > 150 (> 214 µg/m3), PM2.5 > 150 (> 97.4 µg/m3); Fase II > 200 puntos (ozono > 204 ppb; PM10 > 354 µg/m3; PM2.5 > 150.4 µg/m3).",
+      "valor": {
+        "fase_I_ozono_puntos": 150,
+        "fase_II_ozono_puntos": 200
+      },
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_19-05-28_programacontingencias.pdf",
+      "fecha_consulta": "2026-12-20",
+      "vigencia": "Programa de 2019, vigente salvo reforma"
+    },
+    {
+      "id": "edomex_multas_hnc_uma",
+      "descripcion": "Tabla oficial de la Secretaría de Seguridad del Edomex: sin holograma 20 UMA (multa y corralón); vehículo evidentemente contaminante 20 UMA (multa y corralón); circular en día restringido 20 UMA (multa); sensor remoto 24 UMA (multa y retiro de placa); verificación extemporánea 30 UMA (multa).",
+      "valor": {
+        "sin_holograma": 20,
+        "contaminante": 20,
+        "dia_restringido": 20,
+        "sensor_remoto": 24,
+        "extemporanea": 30
+      },
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://sseguridad.edomex.gob.mx/hoy-no-circula",
+      "fecha_consulta": "2026-12-20",
+      "vigencia": "Sin fecha de fin; sitio actualizado 17-dic-2026 (según la propia página)",
+      "nota": "Fuente oficial del gobierno estatal leída directamente; la base legal (Código/Ley) no se leyó. Cifra en UMA, no en pesos."
+    },
+    {
+      "id": "edomex_multas_hnc_pesos_2026",
+      "descripcion": "Importes con UMA 2026 (117.31), cálculo propio: 20 UMA = 2,346.20; 24 UMA = 2,815.44; 30 UMA = 3,519.30 MXN.",
+      "valor": {
+        "20": 2346.2,
+        "24": 2815.44,
+        "30": 3519.3
+      },
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://sseguridad.edomex.gob.mx/hoy-no-circula",
+      "fecha_consulta": "2026-12-20",
+      "vigencia": "Solo 2026 (hasta 31-ene-2027)",
+      "nota": "Derivado por cálculo; UMA de INEGI leída."
+    },
+    {
+      "id": "cdmx_multa_circular_dia_restringido",
+      "descripcion": "Multa en CDMX por circular en día restringido: el Aviso 2026 solo remite a sanciones del Reglamento de la Ley Ambiental/Tránsito (núm. 13.7.4) sin cifra; no se leyó el reglamento.",
+      "valor": null,
+      "tipo": "legal",
+      "verificado": false,
+      "fuente": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_26-07-01_DGCA.pdf",
+      "fecha_consulta": "2026-12-20",
+      "accion_constructor": "ELIMINAR la cifra; decir que la sanciona la autoridad (SEDEMA/SSC) y remitir a SEDEMA"
+    },
+    {
+      "id": "cdmx_multa_extemporanea_uma",
+      "descripcion": "Multa por verificación extemporánea CDMX 20 UMA (2.º semestre 2026); no exime del HNC (se limita como holograma 2).",
+      "valor": 20,
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/gacetas/GOCDMX_26-07-01_DGCA.pdf",
+      "fecha_consulta": "2026-12-20",
+      "vigencia": "2.º semestre 2026; coincide con /mx/verificacion-vehicular/",
+      "nota": "Ya verificada en esa página; 20 x 117.31 = 2,346.20 MXN."
+    }
+  ],
+  "dudas": [
+    "Alternancia impar/par de los sábados para holograma 1: sin fuente oficial legible; la prensa la da, pero el Aviso 2026 solo dice 'dos sábados al mes'.",
+    "Horario 5:00-22:00: el Edomex dice 'generalmente'; el Decreto del HNC no se pudo leer.",
+    "La Gaceta de Contingencias es de 2019; los umbrales y medidas pueden haberse reformado (no se halló reforma)."
+  ],
+  "para_el_constructor": {
+    "eliminar": [
+      "hnc_sabatino_alternancia_impar_par",
+      "cdmx_multa_circular_dia_restringido"
+    ],
+    "estimaciones": [],
+    "solo_2026": [
+      "uma_diaria_2026",
+      "edomex_multas_hnc_pesos_2026"
+    ],
+    "coherencia": "Consistente con mx/verificacion-vehicular/data.json (UMA 117.31, 20 UMA extemporánea, holograma sin vigencia = como 2). edomex_multa_extemporanea_uma figura como verificado:true en ambas páginas (tabla oficial de la Secretaría de Seguridad del Edomex, consultada el 20-12-2026)."
+  }
+}
