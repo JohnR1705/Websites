@@ -1,0 +1,25 @@
+{
+  "pagina": "es/guias/testigo-aceite-encendido",
+  "issue": 66,
+  "fecha_consulta": "2026-12-20",
+  "investigacion": {"herramienta": "WebSearch + WebFetch; Gemini no usado (no hacia falta: las fuentes salieron de WebSearch)", "modelo": null, "consultas_gemini": 0, "nota": "Ninguna cifra procede de Gemini."},
+  "cifras": {
+    "espera_varilla_min": {"valor": 15, "unidad": "minutos", "tipo": "tecnico_mercado", "alcance": "manual Hyundai (Tucson/SX2 HEV 2025, es_ES): esperar 15 min tras apagar para que el aceite vuelva al carter", "fuente": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2025/es_ES/id8300ed3a9fb.html", "fecha_consulta": "2026-12-20", "verificado": true},
+    "borrado_aviso_km": {"valor": 50, "unidad": "km", "tipo": "tecnico_mercado", "alcance": "manual Kia (CD 2024, es_ES): el mensaje 'Aceite del motor bajo' se borra a unos 50 km de anadir aceite; si persiste, taller", "fuente": "https://ownersmanual.kia.com/full_webhelp/CD/2024/es_ES/topics/chapter4_15_4.html", "fecha_consulta": "2026-12-20", "verificado": true}
+  },
+  "procedimientos": {
+    "presion_baja_kia": {"texto": "Conducir con cuidado al lugar seguro mas cercano y parar; apagar motor, comprobar nivel y anadir si esta bajo; si sigue encendido tras anadir o no hay aceite, taller; seguir conduciendo puede causar fallo del motor; sistema de proteccion limita la potencia", "fuente": "https://ownersmanual.kia.com/full_webhelp/CD/2027/en_GB/topics/t00164.html", "fecha_consulta": "2026-12-20", "verificado": true},
+    "presion_baja_hyundai": {"texto": "Mismo procedimiento; no detener el motor de inmediato puede causar danos graves; el manual no indica color", "fuente": "https://ownersmanual.hyundai.com/full_webhelp/NX4/2025/es_GN/warning_indicator_lights.html", "fecha_consulta": "2026-12-20", "verificado": true},
+    "nivel_bajo_hyundai": {"texto": "Testigo de nivel: se enciende al dar contacto hasta arrancar y cuando hay que comprobar el nivel; si nivel bajo, parar, apagar, comprobar y anadir", "fuente": "https://ownersmanual.hyundai.com/full_webhelp/NX4/2025/es_GN/warning_indicator_lights.html", "fecha_consulta": "2026-12-20", "verificado": true},
+    "varilla_hyundai": {"texto": "Terreno nivelado; esperar 15 min; limpiar, reinsertar del todo, extraer; nivel entre F y L; si por debajo de L anadir hasta F; solo el aceite especificado", "fuente": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2025/es_ES/id8300ed3a9fb.html", "fecha_consulta": "2026-12-20", "verificado": true},
+    "senalizacion_dgt": {"texto": "Senalizar con baliza V16 (o triangulo si no se tiene), salir con chaleco reflectante por el lado sin circulacion, esperar fuera de la calzada o tras barrera, 112", "fuente": "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/consejos-extranjeros/en-caso-de-emergencia/", "fecha_consulta": "2026-12-20", "verificado": true}
+  },
+  "fuente_especializada": {
+    "race": {"texto": "Rojo = problema grave de presion, parar y apagar, no circular; ambar = normalmente nivel bajo; lista de causas (nivel bajo, fugas, bomba, filtro obstruido, sensor, aceite inadecuado o degradado, sobrecalentamiento, fallo electrico). Es un club de automovilistas, no un fabricante: se usa para el color y las causas, no para cifras.", "fuente": "https://www.race.es/testigo-aceite-coche", "fecha_consulta": "2026-12-20", "verificado": false, "nota": "Los manuales de Kia y Hyundai leidos no indican el color de ninguno de los dos testigos; el color rojo/ambar de la pagina se atribuye al RACE."}
+  },
+  "costes_reparacion": {"valor": null, "tipo": "tecnico_mercado", "motivo": "No hay fuente fiable en espanol para Espana (solo blogs y paginas de Mexico). Eliminado de la pagina; la pagina enlaza al coste del cambio de aceite de /es/guias/cambio-aceite-coche/.", "verificado": false},
+  "dudas": [
+    "Los manuales Kia/Hyundai no dicen el color de los testigos; el rojo=presion y ambar=nivel se apoya en el RACE y en la convencion.",
+    "Tras reponer aceite con el testigo rojo y apagarse: los manuales permiten seguir hasta taller; la pagina recomienda llamar a asistencia ante la duda."
+  ]
+}
