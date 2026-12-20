@@ -1,0 +1,27 @@
+import fs from 'fs';
+const s=fs.readFileSync(new URL('../mx/guias/hoy-no-circula/index.html',import.meta.url),'utf8');
+const pure=s.match(/\/\*PURE\*\/([\s\S]*?)\/\*FINPURE\*\//)[1];
+const F=new Function(pure+';return {evaluar,DIAS}')();
+let ok=0,n=0;const t=(m,c)=>{n++;if(c)ok++;console.log(c?'OK':'FALLA',n,m)};
+const k=(...a)=>{const r=F.evaluar(...a);return r&&r.e+':'+r.k};
+t('holo 2, placa 7, martes: no circula',k(7,'2','mar','no')==='no:dia');
+t('holo 2, placa 7, miércoles: circula',k(7,'2','mie','no')==='si:libre');
+t('holo 1, placa 0 (borde), viernes: no circula',k(0,'1','vie','no')==='no:dia');
+t('holo 2, sábado: no circula',k(3,'2','sab','no')==='no:sab2');
+t('holo 1, sábado: revisar (sin alternancia inventada)',k(3,'1','sab','no')==='rev:sab1');
+t('holo 00 y 0 exentos en normal',k(5,'00','lun','no')==='si:exento'&&k(5,'0','lun','no')==='si:exento');
+t('contingencia holo 2: no circula',k(1,'2','mie','I')==='no:cont2'&&k(1,'2','sab','II')==='no:cont2');
+t('contingencia holo 0, placa 3, miércoles: no circula; jueves: circula',k(3,'0','mie','I')==='no:cont0'&&k(3,'0','jue','I')==='si:cont0libre');
+t('contingencia holo 1 fuera de su día: revisar',k(3,'1','lun','I')==='rev:cont1');
+t('contingencia holo 1 en su día: no circula',k(5,'1','lun','II')==='no:dia');
+t('contingencia 00 sábado: revisar',k(3,'00','sab','I')==='rev:sab0c');
+t('entradas inválidas = null',F.evaluar(10,'1','lun','no')===null&&F.evaluar(2.5,'1','lun','no')===null&&F.evaluar('5','1','lun','no')===null&&F.evaluar(5,'3','lun','no')===null&&F.evaluar(5,'1','dom','no')===null&&F.evaluar(5,'1','lun','III')===null);
+t('cada dígito cae en un solo día',[0,1,2,3,4,5,6,7,8,9].every(d=>Object.keys(F.DIAS).filter(x=>F.DIAS[x].includes(d)).length===1));
+// Datos = data.json
+const d=JSON.parse(fs.readFileSync(new URL('../mx/guias/hoy-no-circula/data.json',import.meta.url),'utf8'));
+const v=id=>d.valores.find(x=>x.id===id);
+const dj=v('hnc_dias_por_terminacion').valor,mp={lun:'lunes',mar:'martes',mie:'miercoles',jue:'jueves',vie:'viernes'};
+t('días por terminación = data.json',Object.keys(mp).every(x=>JSON.stringify(F.DIAS[x])===JSON.stringify(dj[mp[x]])));
+t('multas pesos = UMA 117.31 x UMA',[20,24,30].every(u=>Math.round(u*117.31*100)/100===v('edomex_multas_hnc_pesos_2026').valor[u]));
+t('página sin cifras no verificadas (alternancia impar/par ni multa CDMX)',!/1\.º y 3\.º|impares|pares y/i.test(s)&&v('hnc_sabatino_alternancia_impar_par').verificado===false&&v('cdmx_multa_circular_dia_restringido').verificado===false);
+console.log(ok+'/'+n);process.exit(ok===n?0:1);

@@ -253,7 +253,7 @@
     },
     {
       "id": "hnc_dias_por_terminacion",
-      "descripcion": "Hoy No Circula (CDMX y ZMVM): lunes 5-6 (amarillo), martes 7-8 (rosa), miércoles 3-4 (rojo), jueves 1-2 (verde), viernes 9-0 y permisos/matrículas sin número (azul). Horario habitual 05:00-22:00. Holograma 1: sábados 1.º y 3.º no circulan terminaciones impares, 2.º y 4.º pares (según la lógica de la herramienta oficial de Edomex); holograma 2: todos los sábados.",
+      "descripcion": "Hoy No Circula (CDMX y ZMVM): lunes 5-6 (amarillo), martes 7-8 (rosa), miércoles 3-4 (rojo), jueves 1-2 (verde), viernes 9-0 y permisos/matrículas sin número (azul). Horario habitual 05:00-22:00. Holograma 1: dos sábados al mes (consulta el calendario de la CAMe/SEDEMA); holograma 2: todos los sábados.",
       "valor": {
         "lunes": [
           5,
@@ -280,8 +280,8 @@
       "verificado": true,
       "fuente": "https://sseguridad.edomex.gob.mx/hoy-no-circula",
       "fecha_consulta": "2026-12-19",
-      "vigencia": "Vigente en condiciones normales; sin fecha de fin publicada. Mapa semanal leído en la página oficial de la Secretaría de Seguridad del Edomex y en la nota de la CAMe (lunes 5-6): https://www.gob.mx/comisionambiental/articulos/lunes-dejan-de-circular-vehiculos-con-engomado-amarillo-o-terminacion-de-placas-5-y-6-89061. El Decreto original del Programa HNC (Gaceta CDMX) no se pudo leer. La regla sabatina impar/par y el horario 05:00-22:00 salen de la herramienta/JS de ese sitio y de la afirmación de Gemini: no del Decreto.",
-      "nota": "El horario y la alternancia impar/par de sábados: tratar como informativos."
+      "vigencia": "Vigente en condiciones normales; sin fecha de fin publicada. Mapa semanal leído en la página oficial de la Secretaría de Seguridad del Edomex y en la nota de la CAMe (lunes 5-6): https://www.gob.mx/comisionambiental/articulos/lunes-dejan-de-circular-vehiculos-con-engomado-amarillo-o-terminacion-de-placas-5-y-6-89061. El Decreto original del Programa HNC (Gaceta CDMX) no se pudo leer. El horario 05:00-22:00 sale de ese sitio, no del Decreto. Qué sábados corresponden a cada terminación no se publica: el Aviso solo dice 'dos sábados al mes'.",
+      "nota": "El horario: tratar como informativo. Sábados del holograma 1: solo 'dos sábados al mes'; consultar la CAMe/SEDEMA."
     },
     {
       "id": "edomex_hnc_exentos",
@@ -306,12 +306,12 @@
       "descripcion": "Multa por verificación extemporánea en Edomex: 30 UMA (tabla de sanciones HNC de la Secretaría de Seguridad). Otras: sin holograma 20 UMA, circular en día restringido 20 UMA, sensor remoto 24 UMA.",
       "valor": 30,
       "tipo": "legal",
-      "verificado": false,
+      "verificado": true,
       "fuente": "https://sseguridad.edomex.gob.mx/hoy-no-circula",
-      "fecha_consulta": "2026-12-19",
+      "fecha_consulta": "2026-12-20",
       "vigencia": "Sin fecha de fin; cifra en UMA vigente (117.31 x 30 = 3,519.30 MXN en 2026, cálculo propio)",
-      "nota": "La fuente es la Secretaría de Seguridad (informativa), no el Código Financiero/Biodiversidad; la base legal exacta no se pudo leer.",
-      "nota_publicacion": "No se publica: fuente es tabla informativa, no la norma (regla 1)."
+      "nota": "Verificado según la tabla de sanciones de la Secretaría de Seguridad del Edomex, leída directamente; la base legal (Código/Ley) no se leyó. No es una cifra del Aviso CDMX.",
+      "nota_publicacion": "Se publica citando la tabla de sanciones de la Secretaría de Seguridad del Edomex y aclarando que la base legal no se leyó."
     },
     {
       "id": "edomex_calendario",
@@ -342,8 +342,8 @@
     "El Aviso CDMX 2.º sem. 2026 dice en 5.1 que el 00 exime de verificar 'hasta por tres ocasiones' pero 4.8 y 8.7 hablan de 2 años por holograma; no se ha elegido: la página no debe detallar renovaciones del 00.",
     "Holograma 0: el Aviso lo exime de HNC 'por seis meses'; la página debe decir que cada holograma 0 dura un semestre.",
     "Importe exacto en pesos que cobra el verificentro (765.45 es cálculo; Gemini y prensa citan 765).",
-    "Edomex: tarifa y calendario sin fuente oficial leída; la multa de 30 UMA viene de la tabla informativa de la Secretaría de Seguridad, y Gemini habló de 30 a 35 UMA (sin verificar).",
-    "Alternancia impar/par de sábados del holograma 1 en CDMX: el Aviso solo dice 'dos sábados al mes'; la regla impar/par sale del sitio de Edomex."
+    "Edomex: tarifa y calendario sin fuente oficial leída; la multa de 30 UMA viene de la tabla de sanciones de la Secretaría de Seguridad (leída 2026-12-20; base legal no leída).",
+    "Qué sábados descansa cada terminación con holograma 1: no publicado; el Aviso solo dice 'dos sábados al mes' (consulta CAMe/SEDEMA)."
   ],
   "para_el_constructor": {
     "eliminar_legal": [
