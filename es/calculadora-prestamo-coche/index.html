@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Préstamo coche: calcula cuota, intereses y TAE</title>
+<meta name="description" content="Simulador de préstamo coche: calcula la cuota mensual, los intereses, el coste total y la TAE con comisiones, con tabla de amortización y comparación de plazos.">
+<link rel="canonical" href="https://costetaller.com/es/calculadora-prestamo-coche/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="costetaller.com">
+<meta property="og:title" content="Préstamo coche: cuota, intereses y TAE con comisiones">
+<meta property="og:description" content="Cuota mensual, coste total y TAE de tu financiación, con tabla de amortización y comparación de plazos.">
+<meta property="og:url" content="https://costetaller.com/es/calculadora-prestamo-coche/">
+<meta property="og:image" content="https://costetaller.com/og-imagen.png">
+<meta property="og:image:alt" content="CifraTaller, calculadoras del coche">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3edda">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de préstamo y financiación de coche","url":"https://costetaller.com/es/calculadora-prestamo-coche/","description":"Simulador de préstamo coche: calcula la cuota mensual, los intereses, el coste total y la TAE con comisiones, con tabla de amortización y comparación de plazos.","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"es-ES","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"dateModified":"2026-12-20","publisher":{"@type":"Organization","name":"CifraTaller","url":"https://costetaller.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se calcula la cuota de un préstamo para comprar un coche?","acceptedAnswer":{"@type":"Answer","text":"Con el sistema francés, la cuota es constante: se multiplica el importe financiado por el tipo mensual (TIN dividido entre 12) y se divide entre uno menos (1 + tipo mensual) elevado a menos el número de cuotas. Con 15.000,00 € a 48 meses y un TIN del 7 % (cifras de ejemplo ilustrativo), la cuota sale a 359,19 €. Las comisiones no cambian la cuota, pero sí la TAE."}},{"@type":"Question","name":"¿Qué diferencia hay entre TIN y TAE en un préstamo de coche?","acceptedAnswer":{"@type":"Answer","text":"El TIN (en la Ley 16/2011, tipo deudor) es solo el interés anual nominal. La TAE añade al interés las comisiones y otros gastos que impone el crédito y los expresa como un porcentaje anual comparable entre ofertas, calculado con la equivalencia de flujos del anexo I de la Ley 16/2011. Por eso la TAE es igual o mayor que el TIN con pagos mensuales: aunque no haya comisiones, el pago mensual de intereses ya eleva la tasa anual efectiva."}},{"@type":"Question","name":"¿Qué comisiones y gastos entran en la TAE?","acceptedAnswer":{"@type":"Answer","text":"Entran los intereses, las comisiones (apertura, estudio), los impuestos del crédito y cualquier gasto conocido por el prestamista, y los seguros solo si contratarlos es condición para conseguir el crédito. No entran los gastos de notaría, los costes por incumplir el contrato ni los gastos del coche distintos del precio, como la transferencia o el impuesto de matriculación. Esta calculadora incluye las comisiones de apertura y de estudio; si tu oferta añade un seguro obligatorio, súmalo como comisión en euros."}},{"@type":"Question","name":"¿Puedo devolver el préstamo antes de tiempo y cuánto me pueden cobrar?","acceptedAnswer":{"@type":"Answer","text":"Sí: la Ley 16/2011 permite amortizar total o parcialmente en cualquier momento, con derecho a reducir los intereses y costes del tiempo que falta. Con tipo fijo, el prestamista puede cobrar como máximo el 1 % del importe devuelto si falta más de un año para el vencimiento y el 0,5 % si falta un año o menos. El Real Decreto-ley 44/2026 mantiene esos topes en su artículo 46. Mira siempre la cláusula de tu contrato."}},{"@type":"Question","name":"¿Puedo echarme atrás después de firmar la financiación?","acceptedAnswer":{"@type":"Answer","text":"La Ley 16/2011 reconoce un derecho de desistimiento de 14 días naturales desde la firma, o desde que recibes las condiciones del contrato si es más tarde, sin dar motivos y sin penalización. Debes avisar al prestamista dentro del plazo y devolver el capital con el interés acumulado en un máximo de 30 días. El Real Decreto-ley 44/2026 mantiene los 14 días naturales en su artículo 44. En un préstamo vinculado a la compra del coche, consulta además qué ocurre con el contrato de compraventa."}},{"@type":"Question","name":"¿Qué TAE es normal en un préstamo de coche?","acceptedAnswer":{"@type":"Answer","text":"No hay una cifra oficial específica para coches. Como referencia, el Banco de España publica la TAE media de las nuevas operaciones de crédito al consumo de los hogares: 7,54 % en octubre de 2026 (datos consultados el 20 de diciembre de 2026). Incluye todo el crédito al consumo, no solo coches, y cada oferta depende de tu perfil, del plazo y del coche, así que úsala solo como punto de comparación."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://costetaller.com/","name":"Calculadora de mantenimiento"}},{"@type":"ListItem","position":2,"item":{"@id":"https://costetaller.com/es/calculadora-prestamo-coche/","name":"Préstamo de coche"}}]}</script>
+<style>
+:root{--paper:#f3edda;--band:#d3e6d6;--ink:#1a2236;--mut:#47506a;--blue:#1c4e9a;--red:#a8261c;--ocre:#7a5200;--card:#fffdf5;--line:#1a2236;--r:10px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background-color:var(--paper);
+background-image:repeating-linear-gradient(180deg,transparent 0 30px,rgba(120,170,130,.2) 30px 60px)}
+body::before,body::after{content:"";position:fixed;top:0;bottom:0;width:14px;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(26,34,54,.28) 0 3px,transparent 3.5px) 0 0/14px 30px repeat-y,rgba(26,34,54,.04)}
+body::before{left:0;border-right:1px dashed rgba(26,34,54,.25)}
+body::after{right:0;border-left:1px dashed rgba(26,34,54,.25)}
+.wrap{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:0 26px}
+a{color:var(--blue);text-underline-offset:2px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 12px;border-radius:6px;z-index:9}
+.skip:focus{left:8px}
+nav.mig{font-size:.85rem;padding:12px 0 0;color:var(--mut)}
+header.hero{padding:14px 0 6px}
+.kicker{font:700 .72rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+h1{font-size:clamp(1.65rem,5.4vw,2.7rem);line-height:1.1;margin:.45rem 0 .5rem;letter-spacing:-.02em}
+.lead{max-width:64ch;margin:0 0 6px;color:#2b344b}
+.rev{font-size:.82rem;color:var(--mut);margin:6px 0 0}
+h2{font-size:1.45rem;line-height:1.25;margin:0 0 .6rem}
+h3{font-size:1.05rem;margin:1.1rem 0 .3rem}
+section{margin:30px 0}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:4px 4px 0 rgba(26,34,54,.14);min-width:0}
+.grid{display:grid;grid-template-columns:1fr;gap:18px;margin:18px 0}
+@media(min-width:900px){.grid{grid-template-columns:1fr 1fr;align-items:start}.grid .ticket{position:sticky;top:12px}}
+label,.lbl{display:block;font-size:.86rem;font-weight:700;margin:12px 0 4px}
+input,select,button{font:inherit;color:var(--ink)}
+input[type=text],input[type=number],select{width:100%;min-height:44px;background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px}
+input[aria-invalid=true]{border-color:var(--red);background:#fff4f2}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:420px){.r2{grid-template-columns:1fr}}
+.rowu{display:grid;grid-template-columns:1fr 86px;gap:8px}
+.hint{font-size:.8rem;color:var(--mut);margin:3px 0 0}
+.err{font-size:.82rem;color:var(--red);font-weight:700;margin:3px 0 0;min-height:0}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--blue)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button.b{min-height:44px;padding:8px 14px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:700;cursor:pointer}
+button.b.alt{background:transparent;color:var(--ink)}
+button.b:hover{filter:brightness(1.15)}
+.ticket{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;position:relative;
+box-shadow:4px 4px 0 rgba(26,34,54,.14);background-image:radial-gradient(circle at 8px 100%,var(--paper) 0 6px,transparent 6.5px);background-size:16px 12px;background-repeat:repeat-x;background-position:0 100%}
+.ribbon{display:inline-block;font:700 .72rem/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ocre);border:1.5px dashed var(--ocre);padding:6px 8px;border-radius:6px;margin:0 0 10px}
+.ribbon[hidden]{display:none}
+.cuota{font:800 clamp(2.1rem,9vw,3.1rem)/1.05 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:2px 0}
+.cuota small{font-size:.38em;font-weight:700;color:var(--mut)}
+.stamp{position:absolute;right:14px;top:64px;transform:rotate(7deg);border:3px double var(--red);color:var(--red);border-radius:8px;padding:4px 10px;text-align:center;font:800 1.1rem/1.1 ui-monospace,Menlo,monospace;background:rgba(255,253,245,.85)}
+.stamp span{display:block;font-size:.62rem;letter-spacing:.1em}
+.sum{font-size:.95rem;margin:6px 0 10px;min-height:3em}
+dl.st{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:10px 0;font-size:.95rem}
+dl.st dt{border-top:1px dotted rgba(26,34,54,.45);padding-top:4px;color:#2b344b}
+dl.st dd{margin:0;border-top:1px dotted rgba(26,34,54,.45);padding-top:4px;text-align:right;font:700 .98rem ui-monospace,Menlo,Consolas,monospace}
+dl.st dt.big,dl.st dd.big{font-weight:800}
+.split{display:flex;height:22px;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;margin:10px 0 4px;background:#fff}
+.split i{display:block;min-width:0}
+.s1{background:var(--blue)}.s2{background:var(--red)}.s3{background:repeating-linear-gradient(45deg,var(--ink) 0 4px,#fff 4px 8px)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;margin:0}
+.leg b{display:inline-block;width:12px;height:12px;border:1px solid var(--ink);vertical-align:-1px;margin-right:4px}
+.cmpbde{font-size:.88rem;margin:10px 0 0;padding:8px 10px;border:1.5px dashed var(--ink);border-radius:8px;background:rgba(211,230,214,.5)}
+.plz{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.plz button{width:100%;display:grid;grid-template-columns:70px 1fr;gap:4px 12px;align-items:center;text-align:left;min-height:56px;background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+.plz button[aria-pressed=true]{background:#e4efff;border-color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.plz .n{font:800 1rem ui-monospace,Menlo,monospace}
+.plz .t{font-size:.85rem;display:flex;flex-wrap:wrap;gap:2px 14px}
+.plz .t b{font-family:ui-monospace,Menlo,monospace}
+.plz .bar{grid-column:1/-1;height:10px;background:var(--band);border-radius:5px;overflow:hidden;display:flex}
+.plz .bar i{display:block;height:100%}
+.plz .bar .a{background:var(--red)}.plz .bar .c{background:repeating-linear-gradient(45deg,var(--ink) 0 4px,#fff 4px 8px)}
+.tw{overflow-x:auto;border:1.5px solid var(--ink);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid rgba(26,34,54,.2);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--band);font-size:.8rem}
+td.tx,th.tx{text-align:left;white-space:normal}
+caption{text-align:left;font-size:.82rem;color:var(--mut);padding:6px 10px;caption-side:bottom}
+details.am{margin-top:12px}
+details.am summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+details.am .tw{max-height:420px;overflow:auto}
+.ej{border-left:5px solid var(--blue);background:var(--card);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+.ej p{margin:.4rem 0}
+.fm{font:600 .95rem ui-monospace,Menlo,Consolas,monospace;background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:10px 12px;overflow-x:auto;margin:10px 0;white-space:pre-wrap}
+ol.pasos{padding-left:1.2rem}ol.pasos li{margin:.4rem 0}
+.aviso{border:1.5px solid var(--red);border-radius:8px;padding:10px 14px;background:#fff4f2;font-size:.92rem}
+.cols{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
+footer{padding:22px 0 40px;font-size:.88rem}
+footer p{margin:.4rem 0}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.mini{position:sticky;bottom:8px;margin:14px -6px 0;background:var(--ink);color:var(--paper);border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;gap:10px;font:700 .95rem ui-monospace,Menlo,monospace;box-shadow:0 4px 14px rgba(26,34,54,.35)}
+@media(min-width:900px){.mini{display:none}}
+@media(max-width:480px){.wrap{padding:0 20px}.stamp{position:static;display:inline-block;transform:rotate(-3deg);margin:0 0 8px}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2830642800156066" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-230DP62TQ4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-230DP62TQ4");</script>
+</head>
+<body>
+<a class="skip" href="#calc">Ir a la calculadora</a>
+<div class="wrap">
+<nav class="mig" aria-label="Migas de pan"><a href="/">Portada</a> › Préstamo de coche</nav>
+<header class="hero">
+<span class="kicker">Financiación · España</span>
+<h1>Préstamo coche: cuota, intereses y TAE</h1>
+<p class="lead">Escribe el precio, la entrada, el plazo y el TIN de la oferta que te han dado y verás al instante la cuota mensual, lo que pagarás de intereses y comisiones, y la TAE real, calculada como la define la ley. Después puedes comparar plazos y ver mes a mes cuánto capital amortizas.</p>
+<p class="rev">Revisado el <time datetime="2026-12-20">20 de diciembre de 2026</time> · Cálculo orientativo, no es una oferta de crédito.</p>
+</header>
+
+<main>
+<div class="grid" id="calc">
+<form class="card" id="f" novalidate aria-label="Datos del préstamo del coche">
+<h2 style="font-size:1.2rem">Datos de la financiación</h2>
+<div class="r2">
+<div><label for="precio">Precio del coche (€)</label><input type="text" id="precio" inputmode="decimal" autocomplete="off" aria-describedby="e-precio"><p class="err" id="e-precio"></p></div>
+<div><label for="entrada">Entrada que pagas (€)</label><input type="text" id="entrada" inputmode="decimal" autocomplete="off" aria-describedby="e-entrada"><p class="err" id="e-entrada"></p></div>
+</div>
+<label for="financiado">Importe financiado (€)</label>
+<input type="text" id="financiado" inputmode="decimal" autocomplete="off" aria-describedby="h-fin e-financiado">
+<p class="hint" id="h-fin">Déjalo vacío para usar precio menos entrada, o escribe la cantidad que figure en tu oferta.</p><p class="err" id="e-financiado"></p>
+<label for="n">Plazo (meses)</label>
+<input type="number" id="n" min="1" max="120" step="1" inputmode="numeric" aria-describedby="e-n">
+<input type="range" id="nr" min="6" max="120" step="1" aria-label="Plazo en meses, deslizador">
+<p class="hint" id="h-n">Equivale a <span id="anios">4 años</span>. Máximo 120 meses en esta calculadora.</p><p class="err" id="e-n"></p>
+<label for="tin">TIN: tipo de interés nominal anual (%)</label>
+<input type="text" id="tin" inputmode="decimal" autocomplete="off" aria-describedby="h-tin e-tin">
+<p class="hint" id="h-tin">Es el "tipo deudor" de tu oferta. Escribe 0 si es sin intereses. <strong id="n-ej" hidden>El 7 % que ves es solo un ejemplo ilustrativo, no un dato de mercado.</strong></p><p class="err" id="e-tin"></p>
+<div class="r2">
+<div><label for="apertura">Comisión de apertura</label><div class="rowu"><input type="text" id="apertura" inputmode="decimal" autocomplete="off" aria-describedby="e-apertura"><select id="uApertura" aria-label="Unidad de la comisión de apertura"><option value="pct">%</option><option value="eur">€</option></select></div><p class="err" id="e-apertura"></p></div>
+<div><label for="estudio">Comisión de estudio</label><div class="rowu"><input type="text" id="estudio" inputmode="decimal" autocomplete="off" aria-describedby="e-estudio"><select id="uEstudio" aria-label="Unidad de la comisión de estudio"><option value="pct">%</option><option value="eur">€</option></select></div><p class="err" id="e-estudio"></p></div>
+</div>
+<p class="hint">Las comisiones en % se aplican sobre el importe financiado y se pagan al firmar. Déjalas vacías si no hay.</p>
+<div class="btns">
+<button type="button" class="b alt" id="b-ej">Cargar ejemplo ilustrativo</button>
+<button type="button" class="b alt" id="b-vaciar">Vaciar</button>
+<button type="button" class="b" id="b-enlace">Copiar enlace</button>
+</div>
+<p class="hint" id="m-enlace" role="status"></p>
+<div class="mini" aria-hidden="true"><span id="mini-c">Cuota —</span><span id="mini-t">TAE —</span></div>
+</form>
+
+<div class="ticket" aria-labelledby="t-res">
+<div class="stamp" aria-hidden="true"><span>TAE</span><b id="stamp-tae">—</b></div>
+<span class="ribbon" id="ribbon">Ejemplo ilustrativo: no es una oferta ni un dato de mercado</span>
+<h2 id="t-res" style="font-size:1.1rem;margin:0">Tu cuota mensual</h2>
+<p class="cuota" id="r-cuota">—<small> /mes</small></p>
+<p class="sum" id="r-sum" aria-live="polite" aria-atomic="true">Rellena los campos para ver el resultado.</p>
+<dl class="st">
+<dt>Importe financiado</dt><dd id="r-fin">—</dd>
+<dt>Intereses totales</dt><dd id="r-int">—</dd>
+<dt>Comisiones</dt><dd id="r-com">—</dd>
+<dt class="big">Coste total del crédito</dt><dd class="big" id="r-coste">—</dd>
+<dt class="big">Importe total adeudado</dt><dd class="big" id="r-total">—</dd>
+<dt>TAE (con comisiones)</dt><dd id="r-tae">—</dd>
+<dt>Desembolso total con la entrada</dt><dd id="r-des">—</dd>
+</dl>
+<div class="split" role="img" aria-label="Reparto del importe adeudado entre capital, intereses y comisiones" id="r-split"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
+<p class="leg" id="r-leg"><span><b class="s1"></b>Capital</span><span><b class="s2"></b>Intereses</span><span><b class="s3"></b>Comisiones</span></p>
+<p class="cmpbde" id="r-bde"></p>
+</div>
+</div>
+
+<section aria-labelledby="h-plz">
+<h2 id="h-plz">Comparación de plazos: cuánto cuesta alargar el préstamo</h2>
+<p>Con el mismo importe, TIN y comisiones que has escrito arriba, estas son las cuotas y los costes totales a distintos plazos. La barra roja son los intereses y la rayada las comisiones; pulsa un plazo para aplicarlo a la calculadora. Un plazo largo baja la cuota, pero casi siempre sube el total que pagas.</p>
+<ul class="plz" id="plz"><li>Rellena la calculadora para comparar plazos.</li></ul>
+</section>
+
+<section aria-labelledby="h-am">
+<h2 id="h-am">Tabla de amortización</h2>
+<p>En el sistema francés la cuota es fija, pero su contenido cambia: al principio casi todo son intereses y, según baja la deuda, pesa cada vez más el capital. Abajo tienes el resumen por años y, desplegable, el cuadro mes a mes.</p>
+<div class="tw"><table id="t-anios"><caption>Resumen por años del préstamo calculado arriba.</caption><thead><tr><th scope="col">Año</th><th scope="col">Pagado</th><th scope="col">Capital</th><th scope="col">Intereses</th><th scope="col">Deuda pendiente</th></tr></thead><tbody><tr><td colspan="5" class="tx">Rellena la calculadora para ver la tabla.</td></tr></tbody></table></div>
+<details class="am"><summary>Ver el cuadro mensual completo</summary>
+<div class="tw"><table id="t-meses"><caption>Cuota a cuota. La última cuota se ajusta para dejar la deuda en cero.</caption><thead><tr><th scope="col">Mes</th><th scope="col">Cuota</th><th scope="col">Intereses</th><th scope="col">Capital</th><th scope="col">Pendiente</th></tr></thead><tbody></tbody></table></div>
+</details>
+</section>
+
+<section aria-labelledby="h-uso">
+<h2 id="h-uso">Cómo usar el simulador de préstamo coche y leer el resultado</h2>
+<ol class="pasos">
+<li><strong>Precio y entrada.</strong> Pon el precio final del coche y lo que pagarás de tu bolsillo. El importe financiado sale solo de la resta; si la oferta lleva otra cantidad (por ejemplo, porque financias también un seguro), escríbela en su casilla.</li>
+<li><strong>Plazo y TIN.</strong> Usa los de la oferta. El TIN aparece en el contrato como tipo deudor. Si todavía no tienes oferta, prueba varios valores para ver cómo reacciona la cuota, sin tomarlos como una previsión de mercado.</li>
+<li><strong>Comisiones.</strong> Introduce la de apertura y la de estudio, en porcentaje o en euros. Son las que más distancian la TAE del TIN en préstamos cortos.</li>
+<li><strong>Lee el resultado en este orden:</strong> primero la cuota (¿cabe en tu presupuesto mensual?), después el coste total del crédito (lo que pagas de más por financiar) y por último la TAE, que es la cifra para comparar ofertas entre sí.</li>
+<li><strong>Compara plazos.</strong> Mira cuántos euros extra cuesta pasar de un plazo al siguiente y decide si el alivio mensual compensa.</li>
+</ol>
+<p>Cuidado con una trampa habitual: comparar solo la cuota. Dos ofertas con la misma cuota pueden tener TAE distintas si una cobra comisión de apertura y la otra no, o si una tiene más plazo. La TAE y el coste total del crédito son los datos que resuelven la comparación.</p>
+</section>
+
+<section aria-labelledby="h-formula">
+<h2 id="h-formula">Cómo se calcula: cuota francesa y TAE por equivalencia de flujos</h2>
+<h3>La cuota</h3>
+<p>El préstamo se devuelve con <em>n</em> cuotas mensuales iguales. Si <em>P</em> es el importe financiado y <em>i</em> el tipo mensual (el TIN dividido entre 12), la cuota <em>C</em> es:</p>
+<p class="fm">C = P · i / (1 − (1 + i)^−n)</p>
+<p>Cada mes, el interés es el tipo mensual por la deuda pendiente; el resto de la cuota amortiza capital. Con TIN del 0 % no hay fórmula que valga: la cuota es simplemente P / n. Las cuotas se redondean al céntimo y la última se ajusta para que la deuda quede exactamente en cero.</p>
+<h3>La TAE</h3>
+<p>La Ley 16/2011 (anexo I) define la TAE como la tasa anual que iguala el valor actual de lo que recibes con el valor actual de lo que pagas, incluyendo las comisiones. Es una equivalencia financiera, no una suma de porcentajes. Con pagos mensuales y el mes normalizado como un doceavo de año, hay que encontrar el tipo mensual <em>j</em> que cumple:</p>
+<p class="fm">P = Comisiones + Σ Cₖ / (1 + j)^k      (k = 1 … n)
+TAE = (1 + j)^12 − 1</p>
+<p>No existe una fórmula cerrada para <em>j</em> cuando hay comisiones, así que la calculadora lo resuelve por bisección: parte de un intervalo donde la ecuación cambia de signo, lo divide por la mitad una y otra vez hasta que la diferencia es prácticamente nula y se queda con ese valor. Equivale a la función TIR de las hojas de cálculo y converge siempre porque el valor actual de las cuotas baja a medida que sube <em>j</em>. La ley exige expresar la TAE con al menos un decimal; aquí se muestran dos.</p>
+<div class="ej">
+<p><strong>Ejemplo resuelto (ilustrativo, no es una oferta).</strong> Coche de 19.000 €, entrada de 4.000 €, importe financiado de 15.000 € a 48 meses, TIN del 7 % y comisión de apertura del 1 % (150 €).</p>
+<p>Tipo mensual: i = 7 % / 12 = 0,5833 %. Factor (1 + i)^−48 = 0,756399. Cuota = 15.000 · i / (1 − 0,756399) = <strong>359,19 €</strong> (la última, 359,37 €, absorbe los céntimos).</p>
+<p>Primer mes: intereses = 15.000 · i = 87,50 €; capital amortizado = 271,69 €; deuda pendiente = 14.728,31 €.</p>
+<p>Intereses de las 48 cuotas: 2.241,30 €. Con la comisión, el coste total del crédito es 2.241,30 € + 150,00 € = <strong>2.391,30 €</strong> y el importe total adeudado, 17.391,30 €. Sumando la entrada, el desembolso total es 21.391,30 €.</p>
+<p>TAE: resolviendo la ecuación se obtiene j = 0,6266 % al mes, es decir, TAE = (1 + j)^12 − 1 = <strong>7,78 %</strong>. Sin la comisión de apertura, la TAE sería del 7,23 %: ese 1 % inicial añade más de medio punto.</p>
+</div>
+<p>Con esos mismos datos y distintos plazos (tabla orientativa, calculada con el mismo método):</p>
+<div class="tw"><table><caption>Ejemplo ilustrativo: 15.000 € financiados, TIN 7 %, comisión de apertura 1 %.</caption><thead><tr><th scope="col">Plazo</th><th scope="col">Cuota</th><th scope="col">Intereses</th><th scope="col">Coste total</th><th scope="col">TAE</th></tr></thead><tbody>
+<tr><th scope="row">36 meses</th><td>463,16 €</td><td>1.673,61 €</td><td>1.823,61 €</td><td>7,96 %</td></tr>
+<tr><th scope="row">48 meses</th><td>359,19 €</td><td>2.241,30 €</td><td>2.391,30 €</td><td>7,78 %</td></tr>
+<tr><th scope="row">60 meses</th><td>297,02 €</td><td>2.821,04 €</td><td>2.971,04 €</td><td>7,68 %</td></tr>
+<tr><th scope="row">72 meses</th><td>255,74 €</td><td>3.412,85 €</td><td>3.562,85 €</td><td>7,61 %</td></tr>
+</tbody></table></div>
+<p>Pasar de 36 a 72 meses baja la cuota de 463,16 € a 255,74 €, pero los intereses suben de 1.673,61 € a 3.412,85 €. La TAE baja un poco al alargar el plazo porque la comisión, que es fija, se reparte entre más meses, pero eso no significa que salga más barato: el coste total en euros es mayor.</p>
+</section>
+
+<section aria-labelledby="h-tin">
+<h2 id="h-tin">TIN, TAE y qué gastos cuentan en un préstamo de coche</h2>
+<p>El TIN es el precio del dinero: el interés anual nominal. La TAE es el coste de todo el crédito expresado en porcentaje anual. En España la ley obliga a darte la TAE y el importe total adeudado antes de firmar, por lo que son los dos datos con los que debes comparar a los bancos, a las financieras y a la financiación del concesionario. Según la Ley 16/2011 (artículos 6 y 32), esto es lo que cuenta y lo que no:</p>
+<div class="tw"><table><caption>Fuente: artículos 6 y 32 de la Ley 16/2011, texto consolidado del BOE consultado el 20-12-2026.</caption><thead><tr><th scope="col" class="tx">Concepto</th><th scope="col" class="tx">¿Entra en la TAE?</th><th scope="col" class="tx">En esta calculadora</th></tr></thead><tbody>
+<tr><th scope="row" class="tx">Intereses</th><td class="tx">Sí</td><td class="tx">Sí, vía TIN</td></tr>
+<tr><th scope="row" class="tx">Comisión de apertura o de estudio</th><td class="tx">Sí, son comisiones del crédito</td><td class="tx">Sí, dos casillas</td></tr>
+<tr><th scope="row" class="tx">Impuestos y otros gastos del crédito conocidos por el prestamista</th><td class="tx">Sí</td><td class="tx">Súmalos como comisión en euros</td></tr>
+<tr><th scope="row" class="tx">Seguro</th><td class="tx">Solo si contratarlo es condición para obtener el crédito en esas condiciones</td><td class="tx">Si es obligatorio, súmalo como comisión en euros</td></tr>
+<tr><th scope="row" class="tx">Gastos de notaría</th><td class="tx">No</td><td class="tx">No</td></tr>
+<tr><th scope="row" class="tx">Gastos del coche distintos del precio (transferencia, matriculación…)</th><td class="tx">No</td><td class="tx">No</td></tr>
+<tr><th scope="row" class="tx">Intereses o gastos por incumplir el contrato</th><td class="tx">No</td><td class="tx">No</td></tr>
+</tbody></table></div>
+<p>Los costes que no entran en la TAE siguen saliendo de tu bolsillo. Si compras un coche usado, calcula aparte el <a href="/es/calculadora-itp-coche-segunda-mano/">ITP de la compraventa</a>; si es nuevo, el <a href="/es/calculadora-impuesto-matriculacion/">impuesto de matriculación</a>. Después piensa en el uso: la <a href="/es/calcular-gasto-gasolina-viaje/">calculadora de gasto de gasolina de un viaje</a> te ayuda a ver si la cuota más el combustible caben en tu presupuesto.</p>
+</section>
+
+<section aria-labelledby="h-bde">
+<h2 id="h-bde">Referencia del Banco de España: TAE media del crédito al consumo</h2>
+<p>No existe un tipo oficial "de coche". Lo más cercano que publica una fuente oficial es la TAE media de las nuevas operaciones de crédito al consumo de los hogares, que recoge cada mes el Banco de España en su Boletín Estadístico (cuadro 19.6). La última cifra que hemos podido leer es la de <strong>7,54 % en octubre de 2026</strong>, con el archivo actualizado el 2 de diciembre de 2026 y consultado el 20 de diciembre de 2026.</p>
+<div class="tw"><table><caption>TAE, nuevas operaciones, crédito al consumo (hogares). Fuente: Banco de España, <a href="https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be1906.csv" rel="noopener">serie BE_19_6.2</a>, consultada el 20-12-2026.</caption><thead><tr><th scope="col">Mes</th><th scope="col">TAE media</th></tr></thead><tbody>
+<tr><th scope="row">julio de 2026</th><td>7,73 %</td></tr>
+<tr><th scope="row">agosto de 2026</th><td>8,01 %</td></tr>
+<tr><th scope="row">septiembre de 2026</th><td>7,54 %</td></tr>
+<tr><th scope="row">octubre de 2026</th><td>7,54 %</td></tr>
+</tbody></table></div>
+<p><strong>Cómo usarla.</strong> La calculadora compara tu TAE con esta media, pero solo como punto de referencia: incluye todo el crédito al consumo (tarjetas, reformas, electrodomésticos, coches…), no un préstamo de coche concreto. Una oferta por encima o por debajo no es buena ni mala por sí sola; depende de tu perfil, del plazo, de si el coche es nuevo o usado y de lo que ofrezca la financiación. <strong>No usamos esta media como TIN:</strong> es una TAE, y el TIN de tu oferta lo tienes que escribir tú.</p>
+</section>
+
+<section aria-labelledby="h-ley">
+<h2 id="h-ley">Tus derechos al financiar un coche en España</h2>
+<p>Un préstamo a un particular para comprar un coche suele ser un crédito al consumo, y lo regula la Ley 16/2011, de 24 de junio, que a fecha de esta revisión sigue vigente, aunque cambia pronto: el Real Decreto-ley 44/2026, de 24 de noviembre (BOE del 25-11-2026), la deroga con efectos del 25 de enero de 2027 y mantiene de forma provisional, hasta su desarrollo reglamentario, los artículos 10, 12, 16.1.i), 16.3, 16.4, 18, 19, 20, 22.3 y 32 y los anexos I, II y III, es decir, la información previa y el cálculo de la TAE. Quedan fuera de la Ley 16/2011, entre otros, los créditos con garantía hipotecaria inmobiliaria y los de menos de 200 euros.</p>
+<div class="cols">
+<div class="card"><h3 style="margin-top:0">Información antes de firmar</h3><p>El prestamista debe darte, gratis y con antelación, la <em>Información normalizada europea sobre el crédito al consumo</em>, con el tipo deudor, la TAE, el importe total adeudado y un ejemplo representativo (artículo 10). Compara esa hoja entre ofertas y guárdala: es la cifra a la que te puedes aferrar.</p></div>
+<div class="card"><h3 style="margin-top:0">Desistir en 14 días</h3><p>Puedes desistir del contrato en 14 días naturales sin dar motivos ni pagar penalización; devuelves el capital y los intereses devengados (artículo 28 de la Ley 16/2011; artículo 44 del Real Decreto-ley 44/2026).</p></div>
+<div class="card"><h3 style="margin-top:0">Pagar antes de tiempo</h3><p>Puedes amortizar todo o parte en cualquier momento. Con tipo fijo, la compensación máxima es del 1 % de lo reembolsado si queda más de un año y del 0,5 % si queda un año o menos (artículo 30; artículo 46 del Real Decreto-ley).</p></div>
+<div class="card"><h3 style="margin-top:0">Límite de TAE desde 2027</h3><p>El Real Decreto-ley 44/2026 fija, hasta su desarrollo reglamentario, una TAE máxima de 22 puntos porcentuales con carácter general (disposición transitoria 3.ª), aplicable desde la entrada en vigor de los artículos 70 a 72, tres meses después de su publicación. Cuenta también el coste de los servicios accesorios. Si tu oferta se acerca a esa cifra, consulta el texto en el BOE.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="h-2mano">
+<h2 id="h-2mano">Financiar un coche de segunda mano: qué mirar</h2>
+<p>La mecánica del préstamo es la misma que para un coche nuevo, pero hay detalles que cambian la decisión al financiar un coche usado:</p>
+<ul>
+<li><strong>Comparar con un préstamo personal.</strong> La financiación del concesionario y un préstamo personal del banco se comparan con la misma vara: TAE y coste total del crédito. Introduce las dos ofertas por separado y fíjate en la diferencia en euros, no solo en el porcentaje.</li>
+<li><strong>Ajustar plazo y vida útil.</strong> Si el coche ya tiene años y kilómetros, evita que el préstamo dure más que el tiempo en que piensas conservarlo: acabarías pagando cuotas de un coche que ya vendiste o que necesita reparaciones importantes. Cada entidad pone sus propios límites de plazo según la antigüedad, así que pregunta.</li>
+<li><strong>Costes aparte.</strong> En una compraventa entre particulares o a un profesional, el comprador paga el <a href="/es/calculadora-itp-coche-segunda-mano/">ITP según su comunidad</a> y la tasa de transferencia. No entran en la TAE, pero hay que tenerlos en la entrada o financiarlos expresamente.</li>
+<li><strong>Entrada mayor, menos intereses.</strong> Cada euro que pagas de entrada es un euro que no genera intereses ni comisión de apertura proporcional. Prueba a subirla y mira cuánto baja el coste total.</li>
+<li><strong>Revisa las comisiones.</strong> Una comisión de apertura se cobra al principio y no depende del plazo. En un plazo corto pesa mucho más en la TAE que en uno largo, como muestra el ejemplo resuelto.</li>
+</ul>
+</section>
+
+<section aria-labelledby="h-faq">
+<h2 id="h-faq">Preguntas frecuentes sobre el préstamo de coche</h2>
+<h3>¿Cómo se calcula la cuota de un préstamo para comprar un coche?</h3>
+<p>Con el sistema francés, la cuota es constante: se multiplica el importe financiado por el tipo mensual (TIN dividido entre 12) y se divide entre uno menos (1 + tipo mensual) elevado a menos el número de cuotas. Con 15.000,00 € a 48 meses y un TIN del 7 % (cifras de ejemplo ilustrativo), la cuota sale a 359,19 €. Las comisiones no cambian la cuota, pero sí la TAE.</p>
+<h3>¿Qué diferencia hay entre TIN y TAE en un préstamo de coche?</h3>
+<p>El TIN (en la Ley 16/2011, tipo deudor) es solo el interés anual nominal. La TAE añade al interés las comisiones y otros gastos que impone el crédito y los expresa como un porcentaje anual comparable entre ofertas, calculado con la equivalencia de flujos del anexo I de la Ley 16/2011. Por eso la TAE es igual o mayor que el TIN con pagos mensuales: aunque no haya comisiones, el pago mensual de intereses ya eleva la tasa anual efectiva.</p>
+<h3>¿Qué comisiones y gastos entran en la TAE?</h3>
+<p>Entran los intereses, las comisiones (apertura, estudio), los impuestos del crédito y cualquier gasto conocido por el prestamista, y los seguros solo si contratarlos es condición para conseguir el crédito. No entran los gastos de notaría, los costes por incumplir el contrato ni los gastos del coche distintos del precio, como la transferencia o el impuesto de matriculación. Esta calculadora incluye las comisiones de apertura y de estudio; si tu oferta añade un seguro obligatorio, súmalo como comisión en euros.</p>
+<h3>¿Puedo devolver el préstamo antes de tiempo y cuánto me pueden cobrar?</h3>
+<p>Sí: la Ley 16/2011 permite amortizar total o parcialmente en cualquier momento, con derecho a reducir los intereses y costes del tiempo que falta. Con tipo fijo, el prestamista puede cobrar como máximo el 1 % del importe devuelto si falta más de un año para el vencimiento y el 0,5 % si falta un año o menos. El Real Decreto-ley 44/2026 mantiene esos topes en su artículo 46. Mira siempre la cláusula de tu contrato.</p>
+<h3>¿Puedo echarme atrás después de firmar la financiación?</h3>
+<p>La Ley 16/2011 reconoce un derecho de desistimiento de 14 días naturales desde la firma, o desde que recibes las condiciones del contrato si es más tarde, sin dar motivos y sin penalización. Debes avisar al prestamista dentro del plazo y devolver el capital con el interés acumulado en un máximo de 30 días. El Real Decreto-ley 44/2026 mantiene los 14 días naturales en su artículo 44. En un préstamo vinculado a la compra del coche, consulta además qué ocurre con el contrato de compraventa.</p>
+<h3>¿Qué TAE es normal en un préstamo de coche?</h3>
+<p>No hay una cifra oficial específica para coches. Como referencia, el Banco de España publica la TAE media de las nuevas operaciones de crédito al consumo de los hogares: 7,54 % en octubre de 2026 (datos consultados el 20 de diciembre de 2026). Incluye todo el crédito al consumo, no solo coches, y cada oferta depende de tu perfil, del plazo y del coche, así que úsala solo como punto de comparación.</p>
+</section>
+
+<section aria-labelledby="h-fuentes">
+<h2 id="h-fuentes">Fuentes, límites del cálculo y revisión</h2>
+<div class="aviso"><strong>Aviso:</strong> esta calculadora es orientativa. No es una oferta, un asesoramiento financiero ni un sustituto de la Información normalizada europea que debe darte el prestamista. La cifra definitiva es la de tu contrato. Los valores que aparecen precargados son un ejemplo ilustrativo, no datos de mercado.</div>
+<div class="tw" style="margin-top:12px"><table><caption>Fuentes oficiales leídas. Fecha de consulta de todas: 20-12-2026.</caption><thead><tr><th scope="col" class="tx">Dato</th><th scope="col" class="tx">Fuente</th></tr></thead><tbody>
+<tr><td class="tx">Definiciones, información previa, desistimiento, reembolso anticipado, cálculo de la TAE (arts. 3, 6, 10, 28, 30, 32 y anexo I)</td><td class="tx"><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2011-10970" rel="noopener">Ley 16/2011 de contratos de crédito al consumo, BOE-A-2011-10970</a></td></tr>
+<tr><td class="tx">Derogación desde el 25-1-2027, vigencia provisional de artículos, límite de TAE de 22 puntos (disp. transitoria 3.ª), arts. 44, 46 y 70</td><td class="tx"><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2026-24702" rel="noopener">Real Decreto-ley 44/2026, BOE-A-2026-24702</a></td></tr>
+<tr><td class="tx">TAE media del crédito al consumo, octubre de 2026 (7,54 %)</td><td class="tx"><a href="https://www.bde.es/webbe/es/estadisticas/temas/tipos-interes.html" rel="noopener">Banco de España, Boletín Estadístico, tipos de interés, serie BE_19_6.2</a></td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Qué calcula:</strong> préstamo con cuota constante (sistema francés), tipo fijo, comisiones pagadas al firmar y cuotas a final de cada mes. Para la TAE usa la convención del anexo I: meses de igual duración (un doceavo de año).</li>
+<li><strong>Qué no calcula:</strong> tipo variable, carencia, cuota final o "balloon" (financiaciones con valor futuro garantizado), seguros financiados en la cuota, ni intereses de demora. Si tu oferta incluye alguno, la TAE de tu contrato mandará.</li>
+<li><strong>Cifras sin fuente:</strong> no publicamos un TIN medio de préstamos de coche, plazos máximos ni porcentajes de endeudamiento recomendados porque no hemos podido leerlos en una fuente oficial.</li>
+<li>Las páginas de CifraTaller se preparan con ayuda de IA y se verifican contra las fuentes oficiales citadas; mira <a href="/sobre-nosotros/">cómo trabajamos</a>.</li>
+</ul>
+</section>
+</main>
+
+<footer>
+<p><a href="/">Portada: calculadora de mantenimiento del coche</a></p>
+<p>Otras calculadoras: <a href="/es/calcular-gasto-gasolina-viaje/">Gasto de gasolina de un viaje</a> · <a href="/es/calculadora-impuesto-matriculacion/">Impuesto de matriculación (modelo 576)</a> · <a href="/es/calculadora-itp-coche-segunda-mano/">ITP de un coche de segunda mano</a></p>
+<p><a href="/sobre-nosotros/">Sobre CifraTaller</a> · <a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad y cookies</a> · <a href="/contacto/">Contacto</a></p>
+<p>© costetaller.com</p>
+</footer>
+</div>
+<script>
+const BDE={"tae":7.5443,"mes":"2026-10","mesTexto":"octubre de 2026","consulta":"2026-12-20"};
+const EJEMPLO={precio:'19000',entrada:'4000',financiado:'',n:'48',tin:'7',apertura:'1',estudio:'',uApertura:'pct',uEstudio:'pct'};
+function num(s){if(typeof s==='number')return s;s=String(s==null?'':s).trim().replace(/[\s€%\u00a0]/g,'');if(!s)return NaN;if(s.indexOf(',')>-1)s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return /^-?(\d+\.?\d*|\.\d+)$/.test(s)?parseFloat(s):NaN;}
+function r2(x){return Math.round((x+Number.EPSILON)*100)/100;}
+function cuotaFrancesa(P,n,tin){var i=tin/1200;return i===0?P/n:P*i/-Math.expm1(-n*Math.log1p(i));}
+function cuadro(P,n,tin){var i=tin/1200,c=r2(cuotaFrancesa(P,n,tin)),s=P,f=[],k,int,cap,cu;for(k=1;k<=n;k++){int=r2(s*i);if(k===n){cap=r2(s);cu=r2(cap+int);}else{cu=c;cap=r2(c-int);}s=r2(s-cap);f.push({k:k,cuota:cu,interes:int,capital:cap,saldo:s});}return{cuota:c,filas:f};}
+function taeBiseccion(P,pagos,com){var f=function(j){var s=com-P,k;for(k=0;k<pagos.length;k++)s+=pagos[k]/Math.pow(1+j,k+1);return s;};if(f(0)<=0)return{tae:0,j:0,iter:0};var lo=0,hi=1,it=0;while(f(hi)>0&&hi<1e6)hi*=2;while(it<200&&hi-lo>1e-15){var m=(lo+hi)/2;if(f(m)>0)lo=m;else hi=m;it++;}var j=(lo+hi)/2;return{tae:(Math.pow(1+j,12)-1)*100,j:j,iter:it};}
+function resolver(inp){var e={},precio=num(inp.precio),entr=num(inp.entrada),fin=num(inp.financiado),n=num(inp.n),tin=num(inp.tin);
+if(isNaN(entr))entr=0;if(isNaN(fin)&&!isNaN(precio))fin=precio-entr;
+if(!(entr>=0))e.entrada='La entrada no puede ser negativa.';
+if(!isNaN(precio)&&entr>precio)e.entrada='La entrada no puede superar el precio del coche.';
+if(isNaN(fin)||fin<=0)e.financiado='Indica un importe a financiar mayor que 0 (o precio y entrada).';
+else if(fin>1e7)e.financiado='El importe es demasiado grande para esta calculadora (máximo 10.000.000 €).';
+if(isNaN(n)||n<1||n>120||Math.floor(n)!==n)e.n='El plazo debe ser un número entero de meses entre 1 y 120.';
+if(isNaN(tin))tin=0;if(String(inp.tin==null?'':inp.tin).trim()==='')e.tin='Indica el TIN de tu oferta (puede ser 0).';else if(tin<0||tin>60)e.tin='El TIN debe estar entre 0 y 60 %.';
+var ap=num(inp.apertura),es=num(inp.estudio);if(isNaN(ap))ap=0;if(isNaN(es))es=0;
+var uA=inp.uApertura==='eur'?'eur':'pct',uE=inp.uEstudio==='eur'?'eur':'pct';
+if(ap<0||(uA==='pct'&&ap>20)||(uA==='eur'&&ap>fin))e.apertura=uA==='pct'?'La comisión de apertura debe estar entre 0 y 20 %.':'La comisión de apertura no puede superar el importe financiado.';
+if(es<0||(uE==='pct'&&es>20)||(uE==='eur'&&es>fin))e.estudio=uE==='pct'?'La comisión de estudio debe estar entre 0 y 20 %.':'La comisión de estudio no puede superar el importe financiado.';
+return{e:e,precio:precio,entr:entr,P:fin,n:n,tin:tin,ap:ap,es:es,uA:uA,uE:uE};}
+function simular(P,n,tin,comEur){var t=cuadro(P,n,tin),pagos=t.filas.map(function(x){return x.cuota;}),pag=pagos.reduce(function(a,b){return a+b;},0),int=t.filas.reduce(function(a,x){return a+x.interes;},0),T=taeBiseccion(P,pagos,comEur);
+return{cuota:t.cuota,ultima:t.filas[t.filas.length-1].cuota,filas:t.filas,pagadoCuotas:r2(pag),intereses:r2(int),comisiones:r2(comEur),costeTotal:r2(int+comEur),totalAdeudado:r2(P+int+comEur),tae:T.tae,iter:T.iter};}
+function calcular(inp){var q=resolver(inp);if(Object.keys(q.e).length)return{ok:false,errores:q.e};
+var com=r2((q.uA==='pct'?q.P*q.ap/100:q.ap)+(q.uE==='pct'?q.P*q.es/100:q.es));
+var r=simular(q.P,q.n,q.tin,com);r.ok=true;r.P=q.P;r.n=q.n;r.tin=q.tin;r.entrada=q.entr;r.precio=isNaN(q.precio)?q.P+q.entr:q.precio;r.desembolso=r2(q.entr+r.pagadoCuotas+com);r.com=com;return r;}
+function comparar(inp,plazos){var q=resolver(inp);if(Object.keys(q.e).length)return[];var com=r2((q.uA==='pct'?q.P*q.ap/100:q.ap)+(q.uE==='pct'?q.P*q.es/100:q.es));return plazos.map(function(n){var r=simular(q.P,n,q.tin,com);return{n:n,cuota:r.cuota,intereses:r.intereses,costeTotal:r.costeTotal,totalAdeudado:r.totalAdeudado,tae:r.tae};});}
+/*ENDLOGIC*/
+
+(function(){
+var $=function(id){return document.getElementById(id);};
+var CAMPOS=['precio','entrada','financiado','n','tin','apertura','estudio'],UNI=['uApertura','uEstudio'];
+var PLAZOS=[24,36,48,60,72,84,96],ejemploActivo=false;
+var fe=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',useGrouping:'always'});
+var fp=new Intl.NumberFormat('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+var eur=function(x){return fe.format(x).replace(/\u00a0/g,' ');};
+var pc=function(x){return fp.format(x)+' %';};
+function leer(){var o={};CAMPOS.forEach(function(c){o[c]=$(c).value;});UNI.forEach(function(c){o[c]=$(c).value;});return o;}
+function nodo(t,txt,cls){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e;}
+function setErrores(er){['precio','entrada','financiado','n','tin','apertura','estudio'].forEach(function(c){var m=er&&er[c]||'';$('e-'+c).textContent=m;$(c).setAttribute('aria-invalid',m?'true':'false');});}
+function rellenar(o){CAMPOS.forEach(function(c){$(c).value=o[c]||'';});UNI.forEach(function(c){$(c).value=o[c]||'pct';});}
+function pintar(){
+ var inp=leer(),r=calcular(inp),q=resolver(inp);
+ var auto=(!isNaN(q.precio))?q.precio-q.entr:NaN;
+ $('financiado').placeholder=(!isNaN(auto)&&auto>0)?'Automático: '+eur(auto):'Automático';
+ var n=num(inp.n);if(!isNaN(n)&&n>=1&&n<=120){$('nr').value=Math.max(6,n);$('anios').textContent=(n%12===0?(n/12)+(n/12===1?' año':' años'):Math.floor(n/12)+' a. y '+(n%12)+' m.');}
+ $('ribbon').hidden=!ejemploActivo;$('n-ej').hidden=!ejemploActivo;
+ var vacio=CAMPOS.every(function(c){return String(inp[c]).trim()==='';});
+ if(!r.ok){
+  setErrores(vacio?{}:r.errores);
+  ['r-fin','r-int','r-com','r-coste','r-total','r-tae','r-des'].forEach(function(i){$(i).textContent='—';});
+  $('r-cuota').firstChild.nodeValue='—';$('stamp-tae').textContent='—';$('mini-c').textContent='Cuota —';$('mini-t').textContent='TAE —';
+  $('r-sum').textContent=vacio?'Rellena los campos para ver el resultado.':'Revisa los campos marcados en rojo para ver el resultado.';
+  $('r-bde').textContent='';var sp=$('r-split').children;for(var k=0;k<3;k++)sp[k].style.width='0';
+  $('plz').replaceChildren(nodo('li','Rellena la calculadora para comparar plazos.'));
+  $('t-anios').tBodies[0].replaceChildren();$('t-meses').tBodies[0].replaceChildren();
+  return;
+ }
+ setErrores({});
+ $('r-cuota').firstChild.nodeValue=eur(r.cuota);
+ $('r-fin').textContent=eur(r.P);$('r-int').textContent=eur(r.intereses);$('r-com').textContent=eur(r.comisiones);
+ $('r-coste').textContent=eur(r.costeTotal);$('r-total').textContent=eur(r.totalAdeudado);$('r-tae').textContent=pc(r.tae);$('stamp-tae').textContent=pc(r.tae);$('mini-c').textContent='Cuota '+eur(r.cuota);$('mini-t').textContent='TAE '+pc(r.tae)+(ejemploActivo?' (ejemplo)':'');$('r-des').textContent=eur(r.desembolso);
+ var ultima=r.ultima!==r.cuota?' (la última, '+eur(r.ultima)+')':'';
+ $('r-sum').textContent='Pagarás '+r.n+' cuotas de '+eur(r.cuota)+ultima+'. Devuelves '+eur(r.totalAdeudado)+' por '+eur(r.P)+' prestados: '+eur(r.costeTotal)+' de coste. TAE: '+pc(r.tae)+'.';
+ var tot=r.totalAdeudado,w=[r.P/tot*100,r.intereses/tot*100,r.comisiones/tot*100],sp2=$('r-split').children;
+ for(var j=0;j<3;j++)sp2[j].style.width=w[j]+'%';
+ $('r-split').setAttribute('aria-label','Reparto del importe adeudado: capital '+w[0].toFixed(1).replace('.',',')+' %, intereses '+w[1].toFixed(1).replace('.',',')+' %, comisiones '+w[2].toFixed(1).replace('.',',')+' %');
+ $('r-leg').replaceChildren();
+ [['s1','Capital',w[0]],['s2','Intereses',w[1]],['s3','Comisiones',w[2]]].forEach(function(x){var s=nodo('span');var b=nodo('b');b.className=x[0];s.appendChild(b);s.appendChild(document.createTextNode(x[1]+' '+w[['s1','s2','s3'].indexOf(x[0])].toFixed(1).replace('.',',')+' %'));$('r-leg').appendChild(s);});
+ var d=r.tae-BDE.tae,cmp=Math.abs(d)<0.005?'igual a':(d>0?pc(Math.abs(d)).replace(' %',' puntos')+' por encima de':pc(Math.abs(d)).replace(' %',' puntos')+' por debajo de');
+ $('r-bde').textContent=ejemploActivo?'Cambia algún dato del ejemplo para compararlo con la media del Banco de España.':'Tu TAE está '+cmp+' la media del Banco de España para el crédito al consumo en '+BDE.mesTexto+' ('+pc(BDE.tae)+'). Es una media de todo el crédito al consumo, no de coches: úsala solo como referencia.';
+ pintarPlazos(inp,r);pintarTablas(r);
+}
+function pintarPlazos(inp,r){
+ var lista=PLAZOS.slice();if(lista.indexOf(r.n)<0){lista.push(r.n);lista.sort(function(a,b){return a-b;});}
+ var cs=comparar(inp,lista),max=Math.max.apply(null,cs.map(function(c){return c.costeTotal;}))||1,ul=$('plz');ul.replaceChildren();
+ cs.forEach(function(c){
+  var li=nodo('li'),b=nodo('button',null);b.type='button';b.setAttribute('aria-pressed',c.n===r.n?'true':'false');
+  b.setAttribute('aria-label','Plazo de '+c.n+' meses: cuota '+eur(c.cuota)+', coste total '+eur(c.costeTotal)+', TAE '+pc(c.tae)+(c.n===r.n?' (plazo actual)':'. Pulsa para aplicarlo'));
+  b.appendChild(nodo('span',c.n+' m.','n'));
+  var t=nodo('span',null,'t');[['Cuota ',eur(c.cuota)],['Intereses ',eur(c.intereses)],['Coste total ',eur(c.costeTotal)],['TAE ',pc(c.tae)]].forEach(function(p){var s=nodo('span',p[0]);s.appendChild(nodo('b',p[1]));t.appendChild(s);});
+  b.appendChild(t);
+  var bar=nodo('span',null,'bar'),a=nodo('i',null,'a'),k=nodo('i',null,'c');a.style.width=(c.intereses/max*100)+'%';k.style.width=((c.costeTotal-c.intereses)/max*100)+'%';bar.appendChild(a);bar.appendChild(k);b.appendChild(bar);
+  b.addEventListener('click',function(){$('n').value=c.n;ejemploActivo=false;pintar();});
+  li.appendChild(b);ul.appendChild(li);});
+}
+function pintarTablas(r){
+ var ta=$('t-anios').tBodies[0],tm=$('t-meses').tBodies[0],fa=document.createDocumentFragment(),fm=document.createDocumentFragment(),y,a,i,f,tr;
+ var anios=Math.ceil(r.n/12);
+ for(y=1;y<=anios;y++){var pg=0,ca=0,ia=0,sd=0;for(i=(y-1)*12;i<Math.min(y*12,r.n);i++){f=r.filas[i];pg+=f.cuota;ca+=f.capital;ia+=f.interes;sd=f.saldo;}
+  tr=nodo('tr');tr.appendChild(nodo('th',String(y)));tr.lastChild.scope='row';[pg,ca,ia,sd].forEach(function(v){tr.appendChild(nodo('td',eur(v)));});fa.appendChild(tr);}
+ ta.replaceChildren(fa);
+ r.filas.forEach(function(f){tr=nodo('tr');tr.appendChild(nodo('th',String(f.k)));tr.lastChild.scope='row';[f.cuota,f.interes,f.capital,f.saldo].forEach(function(v){tr.appendChild(nodo('td',eur(v)));});fm.appendChild(tr);});
+ tm.replaceChildren(fm);
+}
+var usado=false;
+function usar(){if(usado)return;usado=true;if(typeof gtag==='function')gtag('event','calculadora_uso',{pagina:location.pathname});}
+$('f').addEventListener('input',function(e){ejemploActivo=false;if(e.target.id==='nr'){$('n').value=e.target.value;}pintar();},false);
+$('f').addEventListener('change',usar,false);
+$('f').addEventListener('input',usar,false);
+$('f').addEventListener('submit',function(e){e.preventDefault();});
+$('b-ej').addEventListener('click',function(){rellenar(EJEMPLO);ejemploActivo=true;usar();pintar();});
+$('b-vaciar').addEventListener('click',function(){rellenar({});ejemploActivo=false;pintar();$('precio').focus();});
+var P={precio:'p',entrada:'e',financiado:'f',n:'n',tin:'t',apertura:'a',estudio:'s',uApertura:'ua',uEstudio:'us'};
+function enlace(){var o=leer(),u=new URLSearchParams();Object.keys(P).forEach(function(k){if(String(o[k]).trim()!==''&&!(k.charAt(0)==='u'&&o[k]==='pct'))u.set(P[k],String(o[k]).trim());});var s=u.toString();return location.origin+location.pathname+(s?'?'+s:'');}
+$('b-enlace').addEventListener('click',function(){var u=enlace(),m=$('m-enlace');
+ var ok=function(){m.textContent='Enlace copiado: lleva tus datos, no los guardamos.';};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){m.textContent=u;});}else{m.textContent=u;}});
+(function iniciar(){var s=new URLSearchParams(location.search),o={},hay=false;
+ Object.keys(P).forEach(function(k){var v=s.get(P[k]);if(v!==null){o[k]=v.slice(0,20);hay=true;}});
+ if(hay){if(o.uApertura!=='eur')o.uApertura='pct';if(o.uEstudio!=='eur')o.uEstudio='pct';rellenar(o);}else{rellenar(EJEMPLO);ejemploActivo=true;}
+ pintar();})();
+})();
+</script>
+</body>
+</html>
