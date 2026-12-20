@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "pagina": "https://costetaller.com/es/calculadora-prestamo-coche/",
+    "revision": "2026-12-20",
+    "nota_general": "La calculadora no necesita cifras fiscales ni de precios: el cálculo es matemático (sistema francés y TAE por equivalencia de flujos, Anexo I de la Ley 16/2011). Las cifras que muestra la página como dato son las de este archivo: la TAE media del Banco de España (octubre de 2026) y los límites legales leídos en el BOE. Todo lo demás (importes, TIN, plazos, comisiones) lo introduce la persona o es un ejemplo ilustrativo marcado como tal.",
+    "investigacion": {
+      "herramienta": "curl contra la API de legislación consolidada del BOE y contra los CSV del Boletín Estadístico del Banco de España; Gemini con grounding de Google Search solo como pista",
+      "modelo": "gemini-3.5-flash",
+      "consultas_gemini": 1,
+      "nota": "Gemini no es fuente. Su única respuesta (definición de TEDR y una URL de glosario) no se pudo confirmar: la URL del glosario devuelve 404. No se usa nada de lo que dijo."
+    }
+  },
+  "banco_de_espana": {
+    "descripcion": "Tipos de interés de nuevas operaciones de crédito al consumo a hogares e ISFLSH, entidades de crédito y EFC. Boletín Estadístico, capítulo 19.",
+    "tae_credito_consumo": {
+      "serie": "DN_1TI2T0087 (BE_19_6.2), cuadro 19.6, TAE, nuevas operaciones, crédito al consumo, porcentaje, mensual",
+      "fuente": "https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be1906.csv",
+      "pagina_indice": "https://www.bde.es/webbe/es/estadisticas/temas/tipos-interes.html",
+      "fecha_consulta": "2026-12-20",
+      "archivo_actualizado": "2026-12-02",
+      "ultimo_dato": { "mes": "2026-10", "valor": 7.5443 },
+      "serie_reciente": [
+        { "mes": "2026-07", "valor": 7.7277 },
+        { "mes": "2026-08", "valor": 8.0101 },
+        { "mes": "2026-09", "valor": 7.5353 },
+        { "mes": "2026-10", "valor": 7.5443 }
+      ],
+      "verificado": true,
+      "alcance": "Todo el crédito al consumo de hogares (no solo coches). Incluye comisiones porque es TAE."
+    },
+    "tedr_credito_consumo": {
+      "serie": "DN_1TI2T0007 (BE_19_4.8), cuadro 19.4, TEDR, tipo medio ponderado, crédito al consumo",
+      "fuente": "https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be1904.csv",
+      "fecha_consulta": "2026-12-20",
+      "ultimo_dato": { "mes": "2026-10", "valor": 6.8505 },
+      "de_1_a_5_anios": { "mes": "2026-10", "valor": 6.4480 },
+      "verificado": true,
+      "uso_en_la_pagina": "ninguno",
+      "motivo": "No he podido leer en fuente del Banco de España qué significa exactamente TEDR (la página de glosario devuelve 404), así que no se presenta como TIN ni se usa. Se guarda solo como dato leído."
+    },
+    "tin_precargado": null,
+    "tin_nota": "No hay TIN oficial para préstamos de coche. El campo TIN de la página lo introduce la persona; el valor 7 % del ejemplo es ilustrativo y está marcado así."
+  },
+  "normativa": {
+    "ley_16_2011": {
+      "titulo": "Ley 16/2011, de 24 de junio, de contratos de crédito al consumo (BOE-A-2011-10970)",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-10970",
+      "lectura": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10970/texto",
+      "fecha_consulta": "2026-12-20",
+      "verificado": true,
+      "estado": "Derogada con efectos de 25-1-2027 por el RDL 44/2026; hasta el desarrollo reglamentario mantienen vigencia los arts. 10, 12, 16.1.i), 16.3, 16.4, 18, 19, 20, 22.3 y 32 y los anexos I, II y III (disposición transitoria 11.ª del RDL).",
+      "articulos_leidos": {
+        "art_3": "Excluye, entre otros, los créditos garantizados con hipoteca inmobiliaria y los de importe total inferior a 200 euros.",
+        "art_6": "Definiciones: coste total del crédito (intereses, comisiones, impuestos y otros gastos conocidos por el prestamista, salvo gastos de notaría; incluye seguros si son condición para obtener el crédito), importe total adeudado, TAE y tipo deudor.",
+        "art_10": "Información previa gratuita mediante la Información normalizada europea sobre el crédito al consumo (anexo II), con TAE, importe total adeudado y ejemplo representativo.",
+        "art_28": "Desistimiento en 14 días naturales, sin indicar motivos ni penalización; se devuelve el capital y el interés acumulado.",
+        "art_30": "Reembolso anticipado total o parcial en cualquier momento; compensación máxima del 1 % del importe reembolsado si queda más de un año y del 0,5 % si queda un año o menos, solo con tipo deudor fijo.",
+        "art_32_anexo_I": "TAE: ecuación de equivalencia de flujos; el mes normalizado es 1/12 de año (365/12 días); resultado con al menos un decimal; excluye gastos por incumplimiento y gastos distintos del precio de compra."
+      }
+    },
+    "rdl_44_2026": {
+      "titulo": "Real Decreto-ley 44/2026, de 24 de noviembre, de contratos de créditos al consumo y de protección de los prestatarios en la cesión de carteras de créditos dudosos (BOE-A-2026-24702, BOE de 25-11-2026)",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24702",
+      "lectura": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2026-24702/texto",
+      "fecha_consulta": "2026-12-20",
+      "verificado": true,
+      "articulos_leidos": {
+        "entrada_en_vigor": "Disposición final 14.ª: con carácter general a los dos meses de su publicación; los arts. 70, 71 y 72 (limitación de costes) a los tres meses.",
+        "art_34": "El cálculo de la TAE sigue la fórmula que fije un real decreto; en todo caso equivale al valor actual de todos los compromisos.",
+        "art_44": "Desistimiento en 14 días naturales.",
+        "art_46": "Reembolso anticipado con los mismos límites de compensación (1 % y 0,5 %).",
+        "dt_3": "Hasta el desarrollo reglamentario, la TAE máxima se fija en 22 puntos porcentuales (con una regla distinta para créditos vinculados a compras de hasta 1.500 euros a menos de 12 meses).",
+        "art_70": "El coste total del crédito, en TAE, no puede superar el límite aplicable; para ello cuenta el coste de los servicios accesorios."
+      },
+      "duda": "No he comprobado si el tope de 22 puntos cubre todos los préstamos de coche concretos (por ejemplo, según el tipo de prestamista). La página lo cita como regla general del texto y remite al BOE."
+    }
+  },
+  "ejemplo_ilustrativo": {
+    "nota": "No es dato ni oferta: sirve para ver cómo funciona la calculadora. No procede de ninguna fuente.",
+    "precio": 19000, "entrada": 4000, "financiado": 15000, "plazo_meses": 48, "tin_pct": 7, "apertura_pct": 1, "estudio_pct": 0
+  },
+  "cifras_eliminadas": [
+    "TIN medio de los préstamos de coche: no existe fuente oficial específica leída; no se publica.",
+    "Plazos máximos o antigüedad máxima del coche para financiar: dependen de cada entidad; no se publica ninguna cifra.",
+    "Porcentajes de endeudamiento recomendados: sin fuente oficial leída; no se publican."
+  ]
+}
