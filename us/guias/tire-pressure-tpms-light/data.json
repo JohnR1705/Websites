@@ -1,0 +1,146 @@
+{
+  "pais": "us",
+  "slug": "guias/tire-pressure-tpms-light",
+  "tipo": "guia",
+  "issue": "JohnR1705/Websites#67",
+  "fecha_consulta": "2026-12-20",
+  "vigencia": "49 CFR 571.138 y 571.110 segun eCFR actualizado al 2026-12-17",
+  "cifras": {
+    "tpms_umbral_aviso": {
+      "valor": "25 % por debajo de la presion en frio recomendada por el fabricante (o el minimo de la columna 3 de la Tabla 1, el que sea mayor)",
+      "fuente": "https://www.law.cornell.edu/cfr/text/49/571.138",
+      "detalle": "49 CFR 571.138 S4.2(a), leido en Cornell LII y en la API de eCFR (titulo 49 actualizado al 2026-12-17).",
+      "fecha_consulta": "2026-12-20",
+      "verificado": true,
+      "unidad": "%",
+      "fuente_equivalente": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-49.xml?part=571&section=571.138"
+    },
+    "tpms_tiempo_deteccion": {
+      "valor": "no mas de 20 minutos tras alcanzar el umbral, en 1 a 4 neumaticos",
+      "fuente": "https://www.law.cornell.edu/cfr/text/49/571.138",
+      "detalle": "S4.2(a). El testigo debe seguir encendido mientras la presion siga por debajo del umbral y el contacto este en ON, o hasta que se reinicie segun las instrucciones del fabricante (S4.2(b)).",
+      "fecha_consulta": "2026-12-20",
+      "verificado": true,
+      "unidad": "minutos",
+      "fuente_equivalente": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-49.xml?part=571&section=571.138"
+    },
+    "tpms_testigo_fallo_parpadeo": {
+      "valor": "testigo combinado: parpadea 60-90 s al detectar un fallo y luego queda fijo mientras exista el fallo; se repite en cada arranque",
+      "fuente": "https://www.law.cornell.edu/cfr/text/49/571.138",
+      "detalle": "S4.4(c). Con testigo dedicado, muestra la palabra 'TPMS' y permanece encendido mientras exista el fallo (S4.4(b)). Aviso de fallo en maximo 20 min (S4.4(a)).",
+      "fecha_consulta": "2026-12-20",
+      "verificado": true,
+      "unidad": "segundos",
+      "fuente_equivalente": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-49.xml?part=571&section=571.138"
+    },
+    "tpms_causas_fallo_cambio_ruedas": {
+      "valor": "el fallo puede deberse, entre otras causas, a neumaticos o ruedas de reemplazo que impiden el funcionamiento del TPMS; revisar el testigo tras cambiar ruedas",
+      "fuente": "https://www.law.cornell.edu/cfr/text/49/571.138",
+      "detalle": "Texto obligatorio del manual del propietario, S4.5(a).",
+      "fecha_consulta": "2026-12-20",
+      "verificado": true,
+      "fuente_equivalente": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-49.xml?part=571&section=571.138"
+    },
+    "tpms_no_sustituye_mantenimiento": {
+      "valor": "el TPMS no sustituye el mantenimiento: revisar cada neumatico, incluido el de repuesto, una vez al mes en frio y inflar a la presion de la placa/etiqueta; conducir con un neumatico muy desinflado lo sobrecalienta; la baja presion reduce eficiencia, vida del neumatico y puede afectar al frenado",
+      "fuente": "https://www.law.cornell.edu/cfr/text/49/571.138",
+      "detalle": "Texto obligatorio del manual, S4.5(a).",
+      "fecha_consulta": "2026-12-20",
+      "verificado": true,
+      "fuente_equivalente": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-49.xml?part=571&section=571.138"
+    },
+    "tpms_boton_reset_manual": {
+      "valor": "el manual puede incluir informacion sobre el tiempo que tarda en apagarse el testigo y sobre como usar un boton de reinicio, si existe",
+      "fuente": "https://www.law.cornell.edu/cfr/text/49/571.138",
+      "detalle": "S4.5(b). La norma NO fija un procedimiento unico de reinicio: es el del fabricante.",
+      "fecha_consulta": "2026-12-20",
+      "verificado": true,
+      "fuente_equivalente": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-49.xml?part=571&section=571.138"
+    },
+    "placa_ubicacion": {
+      "valor": "placa 'Tire and Loading Information' fijada en el pilar B del lado del conductor; si no hay pilar B, borde delantero de la puerta trasera; si no cabe, borde trasero de la puerta del conductor, o superficie interior junto al asiento del conductor",
+      "fuente": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-49.xml?part=571&section=571.110",
+      "detalle": "49 CFR 571.110 S4.3, leido via API eCFR. La Cornell LII de 571.110 no se leyo.",
+      "fecha_consulta": "2026-12-20",
+      "verificado": true,
+      "fuente_equivalente": "https://www.law.cornell.edu/cfr/text/49/571.110"
+    },
+    "placa_contenido_presion": {
+      "valor": "la placa indica la presion de inflado en frio recomendada para neumaticos delanteros, traseros y de repuesto (o 'none' si no hay repuesto)",
+      "fuente": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-49.xml?part=571&section=571.110",
+      "detalle": "571.110 S4.3(c).",
+      "fecha_consulta": "2026-12-20",
+      "verificado": true
+    },
+    "nhtsa_presion_correcta": {
+      "valor": "la presion correcta es la que indica el fabricante del vehiculo, NO la impresa en el neumatico; esta en el borde o pilar de la puerta del conductor o en el manual",
+      "fuente": "https://www.nhtsa.gov/equipment/tires",
+      "detalle": "Leido en NHTSA via WebFetch (el acceso directo con curl devolvio 403, no se uso ningun rodeo).",
+      "fecha_consulta": "2026-12-20",
+      "verificado": true
+    },
+    "nhtsa_revision_mensual_en_frio": {
+      "valor": "revisar todos los neumaticos, incluido el repuesto, al menos una vez al mes y en frio (vehiculo sin circular al menos 3 horas)",
+      "fuente": "https://www.nhtsa.gov/equipment/tires",
+      "detalle": "Misma pagina NHTSA.",
+      "fecha_consulta": "2026-12-20",
+      "verificado": true
+    },
+    "nhtsa_testigo_en_madrugada_fria": {
+      "valor": "con frio la presion puede bajar del umbral por la noche y subir al calentarse los neumaticos; entonces el testigo puede apagarse solo",
+      "fuente": "https://www.nhtsa.gov/equipment/tires",
+      "detalle": "Misma pagina NHTSA. Explica el efecto cualitativo de la temperatura; NO da cifra de PSI por grado.",
+      "fecha_consulta": "2026-12-20",
+      "verificado": true
+    },
+    "doe_no_usar_presion_maxima_flanco": {
+      "valor": "no usar la presion maxima impresa en el flanco; la presion recomendada suele estar en la etiqueta del marco de la puerta del conductor, la guantera y el manual",
+      "fuente": "https://www.fueleconomy.gov/feg/maintain.jsp",
+      "detalle": "Leido en fueleconomy.gov (DOE/EPA) via WebFetch.",
+      "fecha_consulta": "2026-12-20",
+      "verificado": true
+    },
+    "doe_consumo_por_psi": {
+      "valor": "la baja presion puede reducir el rendimiento de combustible ~0,2 % por cada 1 psi de caida en la presion media de todos los neumaticos",
+      "fuente": "https://www.fueleconomy.gov/feg/maintain.jsp",
+      "detalle": "Misma pagina; util para enlazar con us/gas-cost-calculator.",
+      "fecha_consulta": "2026-12-20",
+      "verificado": true,
+      "unidad": "% por psi"
+    },
+    "temperatura_psi_por_10F": {
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "regla_habitual": "~1 psi por cada 10 F",
+      "unidad": "psi/F",
+      "motivo": "No se encontro fuente oficial (NHTSA, DOE, 49 CFR) con esta cifra; los resultados de busqueda eran PDFs de boletines tecnicos sin leer. La pagina puede mostrarla solo como estimacion con sello 'Estimacion', o cualitativa (NHTSA).",
+      "fuente": null,
+      "fecha_consulta": "2026-12-20",
+      "verificado": false
+    },
+    "pasos_reinicio_tpms": {
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "motivo": "El procedimiento depende de marca/modelo (boton, menu, conducir tras inflar). 571.138 S4.5(b) solo menciona que el manual puede describirlo. La pagina debe dar pasos genericos marcados como orientativos y remitir al manual.",
+      "fuente": "https://www.law.cornell.edu/cfr/text/49/571.138",
+      "fecha_consulta": "2026-12-20",
+      "verificado": false
+    },
+    "presion_tipica_suv_normal": {
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "motivo": "No hay valor oficial universal; depende de cada vehiculo (placa). No publicar cifra concreta o marcar rango como estimacion.",
+      "fuente": null,
+      "fecha_consulta": "2026-12-20",
+      "verificado": false
+    }
+  },
+  "dudas": [
+    "Cornell LII (571.138) y eCFR coinciden en S4.2 a S4.5; la fecha del texto de Cornell no se pudo leer."
+  ],
+  "investigacion": {
+    "herramienta": "WebFetch/curl a eCFR API y Cornell LII; Gemini no usada (apoyo opcional)",
+    "modelo": null,
+    "consultas_gemini": 0
+  }
+}
