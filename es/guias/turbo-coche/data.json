@@ -1,0 +1,167 @@
+{
+  "pagina": "es/guias/turbo-coche",
+  "issue": 77,
+  "fecha_consulta": "2026-12-21",
+  "investigacion": {
+    "herramienta": "WebSearch + WebFetch (sin GEMINI_API_KEY usada)",
+    "modelo": null,
+    "consultas": 9,
+    "nota": "Gemini no se usó. Fuentes leídas por WebFetch; el extracto de WebFetch lo resume un modelo pequeño, así que las frases literales conviene recontrastarlas al maquetar."
+  },
+  "valores": {
+    "funcionamiento": {
+      "texto": "El turbo usa los gases de escape para mover la rueda de turbina (hasta 350.000 rpm según Garrett); un eje la une al compresor, que aspira y comprime aire ambiente; ese aire pasa por un intercooler que lo hace más denso antes de entrar al motor, con lo que mejora la combustión y la potencia.",
+      "fuente": "https://www.garrettmotion.com/turbocharger-technology/how-a-turbo-works",
+      "fecha_consulta": "2026-12-21",
+      "verificado": true,
+      "tipo": "tecnico"
+    },
+    "causas_fallo_principales": {
+      "texto": "Garrett: más del 90 % de los fallos de turbo están relacionados con el aceite (falta de lubricación y aceite contaminado, sobre todo por carbonilla abrasiva); menos del 1 % son defecto de fabricación. Otras causas: cuerpos extraños, sobrevelocidad/temperatura excesiva. El daño del turbo suele ser síntoma de un problema de fondo.",
+      "fuente": "https://www.garrettmotion.com/news/newsroom/article/why-do-turbochargers-fail",
+      "fecha_consulta": "2026-12-21",
+      "verificado": true,
+      "tipo": "tecnico",
+      "fuente_secundaria": "https://www.garrettmotion.com/turbo-replacement/turbo-diagnostics/"
+    },
+    "causas_lubricacion_y_aceite": {
+      "texto": "MAHLE: el envejecimiento y el calor forman depósitos de coque en el conducto de alimentación y estrangulan el caudal; tubos doblados o sellantes líquidos pueden obstruir; fallos de bomba o válvulas de control de presión; un filtro de partículas (DPF) obstruido empuja el aceite del cojinete; aceite de baja calidad o viejo forma carbonilla abrasiva y el desgaste sube mucho.",
+      "fuente": "https://workshop-heroes.mahle.com/en/article/turbocharger-heart-attack",
+      "fecha_consulta": "2026-12-21",
+      "verificado": true,
+      "tipo": "tecnico"
+    },
+    "garrett_conduccion": {
+      "texto": "Garrett: acelerar fuerte en frío no da tiempo a que el aceite circule; apagar el motor en caliente puede formar carbonilla en el turbo y llevar al fallo del cojinete; el ralentí prolongado también se desaconseja.",
+      "fuente": "https://www.garrettmotion.com/news/newsroom/article/why-do-turbochargers-fail",
+      "fecha_consulta": "2026-12-21",
+      "verificado": true,
+      "tipo": "tecnico"
+    },
+    "ralenti_tras_exigir_nissan": {
+      "texto": "Manual Nissan Qashqai 2024 (turbo): si el motor ha estado mucho tiempo a altas rpm, dejarlo al ralentí unos minutos antes de apagar; no acelerar a altas rpm nada más arrancar; cambiar el aceite según el plan y usar solo el aceite recomendado.",
+      "fuente": "https://www.nissan.ie/ownership/car-owner-manual/manuals/iom/qashqai/0j12/e1/2024/turbocharger-system-1.shtml",
+      "fecha_consulta": "2026-12-21",
+      "verificado": true,
+      "tipo": "tecnico",
+      "nota": "Manual en inglés (sitio irlandés). Cita textual: 'let it idle for a few minutes prior to shutdown'."
+    },
+    "ralenti_tras_exigir_mazda": {
+      "texto": "Manual Mazda CX-5 (SKYACTIV-D 2.2): tras circular a velocidad de autopista o subir una cuesta larga, ralentí al menos 30 segundos antes de parar; no es necesario si actúa i-stop; cambiar aceite y filtro según mantenimiento programado; solo aceite recomendado y sin aditivos extra.",
+      "fuente": "https://owners-manual.mazda.com/gen/en/cx-5/cx-5_8ft1ee17b/contents/04091000.html",
+      "fecha_consulta": "2026-12-21",
+      "verificado": true,
+      "tipo": "tecnico",
+      "nota": "Cada fabricante da un tiempo distinto (30 s Mazda, 'unos minutos' Nissan): la página debe decir que manda el manual del propio coche. No existe un tiempo universal."
+    },
+    "ralenti_mapfre": {
+      "texto": "Mapfre (aseguradora, fuente secundaria): tras conducción exigente en autopista, dejar el motor al ralentí antes de apagarlo para que el aceite se enfríe gradualmente; en ciudad hace menos falta; esperar unos minutos tras arrancar y conducir con suavidad los primeros diez minutos.",
+      "fuente": "https://www.motor.mapfre.es/consejos-practicos/consejos-de-mantenimiento/trucos-para-que-no-se-estropee-el-turbo/",
+      "fecha_consulta": "2026-12-21",
+      "verificado": false,
+      "tipo": "tecnico",
+      "nota": "Leída pero no es fabricante ni administración; solo apoyo. Su 'esperar unos minutos al ralentí al arrancar' contradice la práctica de Garrett/Nissan (no acelerar fuerte, pero no ralentí largo): no usarlo."
+    },
+    "sintomas": {
+      "texto": "Síntomas habituales: pérdida de potencia, silbido o ruido metálico al acelerar, humo azulado/blanquecino, consumo de aceite que sube sin fuga visible, testigo de motor o modo emergencia. Garrett (fabricante) agrupa los síntomas en falta de potencia, ruidos y humo/consumo excesivo de aceite, y avisa de que antes de cambiar el turbo hay que diagnosticar (filtros, mangueras, inyección, escape/catalizador/DPF, fugas del intercooler, aceite según especificación, ventilación del cárter).",
+      "fuente": "https://www.garrettmotion.com/wp-content/uploads/2018/07/troubleshooting-poster-ES.pdf",
+      "fecha_consulta": "2026-12-21",
+      "verificado": true,
+      "tipo": "tecnico",
+      "fuentes_secundarias": [
+        "https://www.diariomotor.com/como/averias/sintomas-turbo-roto/",
+        "https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/como-saber-si-turbo-averiado-sintomas-precio-2026"
+      ],
+      "nota": "Verificado por Garrett solo los 3 grupos de síntomas. Silbido, color del humo y modo emergencia vienen de prensa (Diariomotor 25-12-2019, Carwow 29-09-2026): verificado=false para esos detalles. Garrett NO asocia colores de humo con causas; no inventar tabla color-causa."
+    },
+    "modo_emergencia": {
+      "texto": "El modo emergencia (modo degradado) es una protección: la centralita recorta potencia a propósito para llegar al taller; puede limitar revoluciones o presión del turbo. Causas habituales: presión de turbo fuera de lo esperado, válvula EGR, caudalímetro, DPF obstruido, mariposa electrónica. Con luz ámbar fija: ir con calma al taller; con testigo de motor parpadeando: ir directo al taller sin exigir al motor; con testigo rojo (presión de aceite, temperatura): parar cuando sea seguro y llamar a grúa.",
+      "fuente": "https://www.autonocion.com/modo-emergencia-coche-que-es-por-que-salta-que-hacer/",
+      "fecha_consulta": "2026-12-21",
+      "verificado": false,
+      "tipo": "tecnico",
+      "nota": "Prensa (Autonocion 09-11-2026). Parte confirmada por manual de fabricante: Škoda (manual en español, testigos) dice que con el DPF sin poder limpiarse la electrónica pasa a 'modo de emergencia' con potencia reducida y que un programa de emergencia permite llegar al siguiente servicio autorizado.",
+      "fuente_fabricante": "https://skoda.es/_doc/eb79b2d8-7385-474c-9215-7c99c7a7035a",
+      "verificado_fabricante": true
+    },
+    "intervalo_cambio_aceite_turbo": {
+      "texto": null,
+      "verificado": false,
+      "tipo": "tecnico_mercado",
+      "nota": "No existe un intervalo universal. Ningún manual leído da km. Lo verificable: seguir el plan y la especificación de aceite del manual del propio coche (Nissan, Mazda). La cifra de 'cada 10.000 km' que circula en Motor16 es de prensa y sin fuente: eliminar o dejar como estimación marcada."
+    },
+    "coste_sustitucion_turbo_completa": {
+      "texto": "Sustitución completa: entre 1.200 y 2.500 EUR según modelo (Carwow, 29-09-2026). Motor16 (31-08-2026): 1.000 a 2.500 EUR.",
+      "min_eur": 1200,
+      "max_eur": 2500,
+      "fuente": "https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/como-saber-si-turbo-averiado-sintomas-precio-2026",
+      "fuente_secundaria": "https://www.motor16.com/las-ultimas-noticias/averia-turbo-coche-aceite-filtros/",
+      "fecha_consulta": "2026-12-21",
+      "verificado": false,
+      "tipo": "tecnico_mercado",
+      "vigencia": "2026",
+      "etiqueta": "Estimación",
+      "nota": "Dato de mercado de prensa, no tarifa oficial. Publicar con sello Estimación y rango, diciendo que varía mucho por modelo y taller."
+    },
+    "coste_turbo_nuevo_pieza_RACE": {
+      "texto": "Turbo nuevo (pieza): unos 1.000 EUR en coche antiguo, más de 1.500 EUR en coche nuevo (RACE, 23-03-2023).",
+      "fuente": "https://www.race.es/merece-la-pena-reparar-turbo",
+      "fecha_consulta": "2026-12-21",
+      "verificado": false,
+      "tipo": "tecnico_mercado",
+      "vigencia": "2023 (desfasado; Carwow 2026 lo cita igual)",
+      "etiqueta": "Estimación"
+    },
+    "coste_reparacion_carrete": {
+      "texto": "Reparar el carrete (cartucho interno): 300-800 EUR con mano de obra (Carwow 2026); RACE 2023 lo cifra en unos 500 EUR (300 pieza + 200 mano de obra, taller Eurekar).",
+      "min_eur": 300,
+      "max_eur": 800,
+      "fuente": "https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/como-saber-si-turbo-averiado-sintomas-precio-2026",
+      "fuente_secundaria": "https://www.race.es/merece-la-pena-reparar-turbo",
+      "fecha_consulta": "2026-12-21",
+      "verificado": false,
+      "tipo": "tecnico_mercado",
+      "vigencia": "2026",
+      "etiqueta": "Estimación"
+    },
+    "coste_mano_obra_y_reacondicionado": {
+      "texto": "Mano de obra de sustitución 200-400 EUR según accesibilidad; turbo reacondicionado cuesta aprox. la mitad de uno nuevo y con garantía (solo Carwow).",
+      "fuente": "https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/como-saber-si-turbo-averiado-sintomas-precio-2026",
+      "fecha_consulta": "2026-12-21",
+      "verificado": false,
+      "tipo": "tecnico_mercado",
+      "vigencia": "2026",
+      "etiqueta": "Estimación",
+      "nota": "Una sola fuente: mejor omitir 'la mitad' o marcarlo claramente."
+    },
+    "coste_cambio_aceite_filtro": {
+      "texto": "70-120 EUR (Motor16, sin fuente citada).",
+      "fuente": "https://www.motor16.com/las-ultimas-noticias/averia-turbo-coche-aceite-filtros/",
+      "fecha_consulta": "2026-12-21",
+      "verificado": false,
+      "tipo": "tecnico_mercado",
+      "etiqueta": "Estimación",
+      "nota": "Sin fuente propia: eliminar, o remitir a la guía de cambio de aceite del sitio."
+    }
+  },
+  "eliminar": [
+    "Cualquier tabla color de humo -> causa (ni Garrett ni manuales la dan).",
+    "Intervalo 'aceite cada 10.000 km' (solo prensa, sin fuente).",
+    "Temperaturas del turbo (~600 C) y 'esperar a 90 C' de Motor16 (sin fuente).",
+    "Tiempo universal de ralentí (2 minutos, etc.): cada fabricante dice lo suyo.",
+    "Cualquier cifra de precio de piezas por marca/modelo (sin fuente)."
+  ],
+  "dudas": [
+    "No se encontró fuente DGT sobre el turbo; no hay norma legal aplicable, el artículo no necesita tarifa oficial.",
+    "Contradicción de consejos sobre ralentí: Mapfre/prensa recomiendan esperar unos minutos tras arrancar, Garrett desaconseja ralentí prolongado y Nissan/Mazda solo piden evitar altas rpm al arrancar. Se sigue a los fabricantes.",
+    "Motor16 es incoherente consigo mismo (titular 1.500 EUR, texto hasta 2.500 EUR); se usa Carwow como cifra principal.",
+    "Mapfre turbo-roto no se pudo leer (error del sitio). Kia/Mazda no verificados para modo emergencia específico del turbo.",
+    "Los extractos de WebFetch son resúmenes de un modelo; recontrastar citas literales antes de entrecomillar en la página."
+  ],
+  "resumen": {
+    "valores_totales": 15,
+    "verificados_true": 6,
+    "verificado_false_con_fuente_leida": 9,
+    "nota": "modo_emergencia cuenta false por la fuente de prensa, aunque Škoda (fabricante) confirma la parte del DPF."
+  }
+}
