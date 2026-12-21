@@ -1,0 +1,97 @@
+{
+  "pagina": "es/guias/aceite-caja-de-cambios",
+  "issue": 75,
+  "fecha_consulta": "2026-12-21",
+  "investigacion": {"herramienta": "WebSearch + WebFetch; sin Gemini", "modelo": null, "consultas_gemini": 0, "nota": "GEMINI_API_KEY no se uso. Las paginas se leyeron con el lector web de WebFetch (resumen del contenido, no texto literal completo); las cifras de manuales Kia/Hyundai se copiaron de ese resultado."},
+  "intervalos_fabricante_kia": {
+    "tipo": "tecnico_mercado",
+    "fuente": "https://ownersmanual.kia.com/full_webhelp/CD/2024/es_ES/topics/chapter9_4_1.html",
+    "fecha_consulta": "2026-12-21",
+    "verificado": true,
+    "nota": "Manual Kia (serie CD 2024, Europa). Ejemplo de un fabricante, no regla general: cada modelo y ano tiene el suyo.",
+    "manual_uso_normal": {"valor": "No es necesario realizar comprobaciones ni mantenimiento", "verificado": true},
+    "manual_uso_adverso_km": {"valor": 120000, "unidad": "km", "verificado": true},
+    "dct_uso_normal": {"valor": "No es necesario realizar comprobaciones ni mantenimiento", "verificado": true},
+    "dct_uso_adverso_km": {"valor": 120000, "unidad": "km", "verificado": true},
+    "automatica_uso_adverso_km": {"valor": 90000, "unidad": "km", "verificado": true, "nota": "Tabla de la AT del 1.6 MPI (fuera de Europa en la tabla normal: sin mantenimiento en uso normal)."},
+    "sumergido_en_agua": {"valor": "El liquido de la transmision se debe cambiar cada vez que se sumerja en agua.", "verificado": true}
+  },
+  "kia_pagina_cuando_cambiar": {
+    "tipo": "tecnico_mercado",
+    "fuente": "https://www.kia.com/pr/discover-kia/ask/when-to-change-the-transmission-fluid.html",
+    "fecha_consulta": "2026-12-21",
+    "verificado": true,
+    "automatica_uso_severo_km": {"valor": 90000, "verificado": true},
+    "senal": "Si el liquido se ha oscurecido o parece sucio, probablemente sea el momento de cambiarlo.",
+    "nota": "Pagina de Kia (Puerto Rico) que solo trata la caja automatica; no dice consecuencias de no cambiarlo."
+  },
+  "especificacion_fluidos_kia": {
+    "tipo": "tecnico_mercado",
+    "fuente": "https://ownersmanual.kia.com/full_webhelp/CD/2024/es_ES/topics/chapter10_8.html",
+    "fecha_consulta": "2026-12-21",
+    "verificado": true,
+    "manual": {"especificacion": "SAE 70W, API GL-4", "cantidad_l": "1,5 a 1,6", "verificado": true},
+    "dct": {"especificacion": "Kia genuine DCTF 70W SYNTHETIC PLUS (la tabla no da API ni SAE)", "cantidad_l": "1,6 a 1,7", "verificado": true},
+    "automatica": {"especificacion": "ATF SP4M-1", "cantidad_l": "6,7", "verificado": true, "nota": "Solo el 1.6 MPI."}
+  },
+  "especificacion_fluidos_hyundai": {
+    "tipo": "tecnico_mercado",
+    "fuente": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2025/es_ES/ideebd8cfc412.html",
+    "fecha_consulta": "2026-12-21",
+    "verificado": true,
+    "dct": {"especificacion": "HYUNDAI Genuine DCTF 70W SYNTHETIC PLUS", "cantidad_l": "1,6-1,7", "verificado": true},
+    "nota": "Hyundai SX2 HEV: solo aparece DCT; sin filas de caja manual ni automatica."
+  },
+  "cvt_honda": {
+    "tipo": "tecnico_mercado",
+    "fuente": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/A30A2424IOM/enu/details/131244047-13794.html",
+    "fecha_consulta": "2026-12-21",
+    "verificado": true,
+    "liquido": "Honda HCF-2",
+    "avisos": ["No mezclar HCF-2 con otros liquidos de transmision", "Que lo compruebe y lo cambie, si procede, un concesionario"],
+    "intervalo": {"valor": null, "verificado": false, "motivo": "El manual (Accord 2024, EE. UU., en ingles) no da kilometros ni meses; la pagina CVT no tiene cifra."},
+    "nota": "Ejemplo de un solo modelo; no es regla de todas las CVT."
+  },
+  "clasificacion_api_sae": {
+    "tipo": "tecnico_mercado",
+    "fuente": "https://API.org/-/media/Files/Certification/Engine-Oil-Diesel/Publications/1560-Ninth-Edition-November-2023-Reaffirmed.pdf",
+    "fecha_consulta": "2026-12-21",
+    "verificado": true,
+    "GL4": "Lubricantes para ejes con engranajes conicos espirales en condiciones moderadas a severas de velocidad y carga (API 1560 lo lista como categoria no vigente).",
+    "GL5": "Lubricantes para engranajes, sobre todo hipoides, en ejes; categoria vigente.",
+    "SAE_J306": "Define el grado de viscosidad de los lubricantes de engranajes, ademas del nivel de prestacion.",
+    "nota": "Leido con lector web (resumen). La API define GL-4 para ejes; los fabricantes de coches la usan tambien para cajas manuales (Kia la pide en su manual)."
+  },
+  "dsg_prensa": {
+    "tipo": "tecnico_mercado",
+    "fuente": "https://www.auto-motor-und-sport.de/tech-zukunft/dsg-oelwechsel-erklaert-intervalle-fuer-dq200-dq250-dq381/",
+    "fecha_consulta": "2026-12-21",
+    "verificado": false,
+    "estimacion": true,
+    "DQ250_km": 60000,
+    "DQ381_km": 120000,
+    "DQ200_fabricante": "sin cambio requerido; expertos aconsejan 100000 km",
+    "DQ200_expertos_km": 100000,
+    "senales": ["tirones al arrancar", "cambios retrasados", "modo de emergencia"],
+    "nota": "Revista alemana (prensa); no es manual de Volkswagen. La web de Volkswagen Alemania que se leyo no trata el aceite de caja. Se publica solo con sello Estimacion."
+  },
+  "intervalos_prensa_genericos": {
+    "tipo": "tecnico_mercado",
+    "verificado": false,
+    "estimacion": true,
+    "bumper": {"fuente": "https://www.bumper.co/es/blog/cambiar-aceite-caja-de-cambios", "fecha_articulo": "2026-10-01", "normal": "80000 km o 5 anos", "intenso_minimo": "45000 km o 3 anos", "senales": ["ruidos o vibraciones", "fugas"], "nota": "Empresa de financiacion de reparaciones; no cita fuente."},
+    "motor16": {"fuente": "https://www.motor16.com/las-ultimas-noticias/aceite-caja-automatica-cambio-60000-km/", "fecha_articulo": "2026-11-16", "automatica_km": "60000 a 80000 km, o 4-5 anos", "nota": "Prensa; no cita documento concreto."}
+  },
+  "precios_taller": {
+    "tipo": "tecnico_mercado",
+    "verificado": false,
+    "estimacion": true,
+    "moneda": "EUR",
+    "vigencia": "2026 (fecha de las dos fuentes de prensa); sin revision oficial",
+    "cambio_aceite_caja_general": {"minimo": 75, "maximo": 145, "fuente": "https://www.bumper.co/es/blog/cambiar-aceite-caja-de-cambios", "fecha_articulo": "2026-10-01", "nota": "Media en Espana segun Bumper, sin separar manual y automatica; sin fuente de datos."},
+    "cambio_aceite_automatica": {"minimo": 150, "maximo": 300, "fuente": "https://www.motor16.com/las-ultimas-noticias/aceite-caja-automatica-cambio-60000-km/", "fecha_articulo": "2026-11-16", "nota": "Segun modelo, tipo de caja y zona; sin fuente de datos."},
+    "averia_si_se_descuida": {"minimo": 2000, "maximo": 6000, "fuente": "https://www.motor16.com/las-ultimas-noticias/aceite-caja-automatica-cambio-60000-km/", "nota": "Afirmacion de prensa sin estudio; no se muestra como cifra."},
+    "motivo": "No hay tarifa oficial ni estudio de consumidores leido con el precio del cambio de aceite de caja (OCU solo da revision anual completa)."
+  },
+  "eliminado": ["Intervalos genericos como regla (solo con sello Estimacion)", "Cifras de averia como dato (solo mencionada como afirmacion de prensa sin estudio)"]
+}
