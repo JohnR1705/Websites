@@ -1,0 +1,211 @@
+{
+  "pagina": "us/guias/engine-coolant",
+  "issue": 87,
+  "fecha_consulta": "2026-12-22",
+  "investigacion": {
+    "herramienta": "WebSearch + WebFetch (Gemini no se uso; la clave existe en el entorno pero no hizo falta, y Gemini no es fuente)",
+    "modelo": null,
+    "consultas": 14
+  },
+  "valores": {
+    "iat_intervalo": {
+      "valor": "2 anios o 24,000 millas",
+      "descripcion": "AAA: IAT verde, raro como primera carga en coches modernos",
+      "fuente": "https://aaa.com/autorepair/articles/Engine-Coolant-101-The-Right-Coolant-For-Your-Vehicle",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "oat_intervalo": {
+      "valor": "5 anios o 50,000 millas",
+      "descripcion": "AAA: OAT, no compatible con otros tipos; colores naranja, amarillo, rojo, morado",
+      "fuente": "https://aaa.com/autorepair/articles/Engine-Coolant-101-The-Right-Coolant-For-Your-Vehicle",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "hoat_intervalo": {
+      "valor": "5 anios o 50,000 millas por defecto; algunos fabricantes hasta 10 anios / 150,000 millas",
+      "descripcion": "AAA: HOAT principalmente naranja y amarillo",
+      "fuente": "https://aaa.com/autorepair/articles/Engine-Coolant-101-The-Right-Coolant-For-Your-Vehicle",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "color_no_fiable": {
+      "valor": "Color no es el metodo mas fiable; OAT y HOAT suelen ser naranja o amarillo",
+      "descripcion": "AAA",
+      "fuente": "https://aaa.com/autorepair/articles/Engine-Coolant-101-The-Right-Coolant-For-Your-Vehicle",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "color_no_indicativo": {
+      "valor": "Colores variados 'no completamente indicativos' del tipo correcto",
+      "descripcion": "O'Reilly; IAT verde, OAT verde/morado/amarillo/rojo/naranja, HOAT naranja o amarillo",
+      "fuente": "https://www.oreillyauto.com/how-to-hub/types-and-colors-of-antifreeze",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "no_mezclar": {
+      "valor": "OAT no compatible con otros tipos; mezclar puede causar corrosion; volver al refrigerante de fabrica requiere flush completo",
+      "descripcion": "AAA y O'Reilly",
+      "fuente": "https://aaa.com/autorepair/articles/Engine-Coolant-101-The-Right-Coolant-For-Your-Vehicle",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado",
+      "fuente_2": "https://www.oreillyauto.com/how-to-hub/types-and-colors-of-antifreeze"
+    },
+    "coolant_vs_antifreeze": {
+      "valor": "Antifreeze = glicol concentrado; coolant = mezcla con agua, normalmente 50/50; algunas mezclas hasta 70 % agua / 30 % anticongelante en estados calidos",
+      "descripcion": "AAA Auto Club Group (7-feb-2025)",
+      "fuente": "https://acg.aaa.com/connect/blogs/5c/auto/difference-between-engine-coolant-and-antifreeze",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "honda_civic_2022_premezcla": {
+      "valor": "Honda Type 2 premezclado 50/50; no anadir anticongelante puro ni agua; revisar primero el deposito de reserva; MIN a MAX; dejar enfriar motor y radiador antes de quitar el tapon; tras usar coolant no-Honda, flush y rellenar con el de Honda",
+      "descripcion": "Manual del propietario Honda Civic 2022",
+      "fuente": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202222IOM/enu/details/131229047-13690.html",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "honda_pilot_2025_sobrecalentamiento": {
+      "valor": "Pasos: aparcar, intermitentes, comprobar ventilador, esperar enfriar, revisar deposito, no abrir tapon en caliente; agua solo temporal",
+      "descripcion": "Manual del propietario Honda Pilot 2025",
+      "fuente": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15886.html",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "toyota_2025_camry_intervalo": {
+      "valor": "Primero 100,000 millas / 120 meses; despues cada 50,000 millas / 60 meses",
+      "descripcion": "Toyota Camry 2025 maintenance guide (nota 3)",
+      "fuente": "https://www.toyota.com/content/dam/toyota/brochures/pdf/2025/T-MMS-25Camry.pdf",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "kia_2027_intervalo": {
+      "valor": "Primero 120,000 millas o 120 meses; despues cada 24,000 millas o 24 meses",
+      "descripcion": "Manual Kia 2027 (codigo LQ2AH, modelo no nombrado en la pagina)",
+      "fuente": "https://ownersmanual.kia.com/full_webhelp/LQ2AH/2027/en_US/topics/t00774.html",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "ford_2009_intervalo": {
+      "valor": "Primero 6 anios o 105,000 millas; despues cada 3 anios o 45,000 millas (Premium Gold)",
+      "descripcion": "Ford 2009 Scheduled Maintenance Guide; no da intervalo para condiciones especiales",
+      "fuente": "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/09frdmg1e.pdf",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "gm_dexcool_intervalo": {
+      "valor": "5 anios o 150,000 millas (DEX-COOL); con otro coolant 30,000 millas o 24 meses; mezcla 50/50 con agua limpia potable",
+      "descripcion": "Manual GM antiguo (Chevrolet S-10), anio no indicado",
+      "fuente": "https://www.manualslib.com/manual/27282/Chevrolet-S-10.html?page=267",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado",
+      "nota": "Pagina sin anio; la proteccion de congelacion/ebullicion perdio los signos menos en la extraccion de texto"
+    },
+    "gm_dexcool_proteccion": {
+      "valor": "Congelacion ~ -34 F (la pagina extraida muestra '34 F (37 C)' sin signo menos) y ebullicion hasta 265 F (129 C)",
+      "descripcion": "Solo para ese coolant GM al 50/50",
+      "fuente": "https://www.manualslib.com/manual/27282/Chevrolet-S-10.html?page=267",
+      "fecha_consulta": "2026-12-22",
+      "verificado": false,
+      "tipo": "tecnico_mercado",
+      "marcar_estimacion": true
+    },
+    "intervalo_general_aaa": {
+      "valor": "30,000 millas o 2 anios, lo que ocurra primero",
+      "descripcion": "AAA",
+      "fuente": "https://aaa.com/autorepair/articles/Engine-Coolant-101-The-Right-Coolant-For-Your-Vehicle",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "toyota_colores_2008_mexico": {
+      "valor": "Toyota Genuine LLC (Red) o Super LLC (Pink)",
+      "descripcion": "Calendario Toyota Mexico 2008; solo se usa para los colores que nombra, no para intervalos US",
+      "fuente": "https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-05Yaris/pdf/Yaris05SMG.pdf",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado",
+      "nota": "Texto escaneado desordenado"
+    },
+    "sintomas_acg": {
+      "valor": [
+        "motor se sobrecalienta",
+        "vapor constante bajo el capo",
+        "temperatura mas alta de lo normal",
+        "olor dulce a jarabe",
+        "check engine",
+        "coolant oxidado"
+      ],
+      "descripcion": "AAA Auto Club Group",
+      "fuente": "https://acg.aaa.com/connect/blogs/5c/auto/difference-between-engine-coolant-and-antifreeze",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "kbb_marron": {
+      "valor": "Coolant marron sugiere corrosion; no mezclar tipos ni colores",
+      "descripcion": "KBB (2020, mod. 2022)",
+      "fuente": "https://www.kbb.com/ownership-faq/coolant-flush-questions-answers/",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "coste_flush_kbb_usd": {
+      "valor": "131-209",
+      "descripcion": "Promedio KBB, articulo de 2020 modificado 2022",
+      "fuente": "https://www.kbb.com/ownership-faq/coolant-flush-questions-answers/",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado",
+      "marcar_estimacion": true,
+      "unidad": "USD",
+      "nota": "No es oficial"
+    },
+    "coste_flush_costhelper_usd": {
+      "valor": "40-200 (taller estandar media 99; concesionario media 109; DIY 10-50)",
+      "descripcion": "CostHelper, copyright 2026; comentarios de lectores hasta 2019",
+      "fuente": "https://cars.costhelper.com/radiator-flush.html",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado",
+      "marcar_estimacion": true,
+      "unidad": "USD",
+      "nota": "No es oficial"
+    },
+    "etilenglicol_toxico": {
+      "valor": "Liquido dulce de colores vivos; puede danar rinones; mantener fuera del alcance de ninos; atencion medica inmediata si se traga",
+      "descripcion": "CDC ATSDR ToxFAQs etilenglicol",
+      "fuente": "https://www.atsdr.cdc.gov/toxfaqs/tfacts96.pdf",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "precio_oficial": {
+      "valor": null,
+      "verificado": false,
+      "tipo": "tecnico_mercado",
+      "motivo": "No existe lista oficial de precios del servicio; se muestran dos rangos de sitios de consumo con sello Estimate."
+    }
+  },
+  "dudas": [
+    "Intervalos de Toyota, Kia, Ford y GM son de un modelo/anio cada uno; no son reglas generales.",
+    "AAA da dos intervalos distintos en una misma pagina (30,000 mi/2 anios general; 5 anios/50,000 mi OAT/HOAT).",
+    "Pagina GM sin anio y con signos menos perdidos: -34 F / 265 F marcados como estimacion.",
+    "No se leyo ninguna fuente sobre sintomas de fuga mas alla de AAA ACG y KBB.",
+    "Kia: la pagina no nombra el modelo."
+  ],
+  "pista_gemini": null
+}
