@@ -1,0 +1,401 @@
+{
+ "tema": "Pico y placa en Colombia: Bogotá, Medellín, Cali y Bucaramanga (restricción por dígito, horarios, motos, excepciones, temporadas y multas)",
+ "pais": "co",
+ "slug": "pico-y-placa",
+ "tipo_pagina": "guia",
+ "issue": 80,
+ "fecha_consulta": "2026-12-22",
+ "investigacion": {
+  "herramienta": "WebFetch, WebSearch y curl sobre fuentes oficiales (Alcaldía de Bogotá/SDM, Alcaldía de Medellín, Alcaldía de Cali, Dirección de Tránsito de Bucaramanga); lectura de la Resolución 854 de 2025 y piezas oficiales como imágenes",
+  "modelo": "gemini-3.5-flash (apoyo)",
+  "consultas_gemini": 1,
+  "nota": "Gemini se usó una vez para localizar la URL del Decreto 652 de 2025; ninguna cifra procede de Gemini: todo se confirmó leyendo el decreto y las páginas oficiales. movilidadbogota.gov.co y medellin.gov.co (curl) bloquearon la descarga directa; se leyeron con WebFetch. El PDF del Decreto 1490 de Medellín se leyó en 100.000 de 116.000 caracteres (faltan artículos finales)."
+ },
+ "vigencia_global": "Bogotá: calendario de diciembre de 2026. Medellín: 2.º semestre 2026 (Decreto 1490, desde 3-ago-2026). Cali: 2.º semestre 2026 (desde 1-jul-2026). Bucaramanga: 5-oct a 31-dic-2026, suspendida desde el 28-dic. Falta para 2027: calendario SDM de enero, decreto de Medellín 1.er sem. 2027, decreto/comunicado de Cali 2027 y resolución de Bucaramanga 2027.",
+ "ciudades_eliminadas": [
+  {
+   "ciudad": "Otras (Barranquilla, Cartagena, Pereira, Manizales…)",
+   "motivo": "No se verificó en fuente oficial; se remite a la secretaría de movilidad o tránsito de cada ciudad."
+  }
+ ],
+ "valores": [
+  {
+   "id": "bog_horario",
+   "descripcion": "Horario de la restricción a particulares en el perímetro urbano de Bogotá: 6:00 a 21:00, días hábiles (Decreto 652 de 2025, art. 227).",
+   "valor": "06:00-21:00",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=191872",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "Sin fecha de fin; la Administración puede rotar los grupos con 10 días de antelación (art. 227, par.)"
+  },
+  {
+   "id": "bog_regla_diciembre_2026",
+   "descripcion": "Grupos por paridad del día. Días pares: placas terminadas en 1-5 con restricción (pueden circular 6-0). Días impares: restricción para 6,7,8,9,0 (pueden circular 1-5).",
+   "valor": {
+    "pares_restringidos": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "impares_restringidos": [
+     6,
+     7,
+     8,
+     9,
+     0
+    ]
+   },
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/pico-y-placa-bogota-vehiculos-particulares-1-31-de-diciembre-de-2026",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "Diciembre de 2026 (calendario de la SDM publicado el 9-dic-2026). Falta: calendario de enero de 2027.",
+   "fuente_secundaria": "https://www.movilidadbogota.gov.co/preguntas-frecuentes/en-que-consiste-la-restriccion-establecida-para-vehiculos-particulares (SDM, misma regla; la leí con WebFetch)",
+   "nota": "Verificado día a día contra el calendario: 1,3,7,9,15,17,21,23,29,31 pueden 1-5; 2,10,14,16,22,24,28,30 pueden 6-0. No hay restricción en festivos (art. 226 par. 1) ni fines de semana."
+  },
+  {
+   "id": "bog_navidad_discrepancia",
+   "descripcion": "El art. 226 par. 2 del Decreto 652 dice que la restricción no aplica desde el día hábil siguiente al 25 de diciembre hasta el viernes hábil antes del puente de Reyes; el par. transitorio del Decreto 657 de 2025 la limitó en 2025-26 a dos días. El calendario SDM de diciembre de 2026 publica restricción el 28, 29, 30 y 31 de diciembre. No encontré norma de 2026 que lo concilie.",
+   "valor": null,
+   "tipo": "legal",
+   "verificado": false,
+   "fuente": "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=191872",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "Pendiente",
+   "dudas": "Prima el calendario vigente de la SDM; la página dice que se consulte el de enero.",
+   "fuente_secundaria": "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/pico-y-placa-bogota-vehiculos-particulares-1-31-de-diciembre-de-2026"
+  },
+  {
+   "id": "bog_regional",
+   "descripcion": "Pico y placa regional (ingreso a Bogotá el último día de los puentes festivos, 9 corredores): 12:00-16:00 restringidas placas impares; 16:00-20:00 restringidas pares incluido 0 (Decreto 652, art. 229). El 27-dic-2026 rige por el puente de Navidad según la SDM.",
+   "valor": {
+    "12-16": "impares",
+    "16-20": "pares y 0"
+   },
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=191872",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "Vigente; la SDM puede rotar los grupos con 10 días de antelación (art. 229 par. 1)",
+   "fuente_secundaria": "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/pico-y-placa-bogota-vehiculos-particulares-1-31-de-diciembre-de-2026"
+  },
+  {
+   "id": "bog_excepciones",
+   "descripcion": "Excepciones (art. 230): eléctricos y de cero emisiones (num. 1), motocicletas (num. 11), híbridos con motor de combustión y eléctrico (num. 17), Pico y Placa Solidario (num. 18), más emergencias, discapacidad (1 vehículo por persona), diplomáticos, etc. Registro de exceptuados de la SDM (par. 1). Pico y Placa Regional: aplican las excepciones salvo el Solidario (art. 229 par. 2, mod. Decreto 657/2025).",
+   "valor": [
+    "electricos",
+    "motos",
+    "hibridos",
+    "solidario"
+   ],
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=191872",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "Texto del decreto sin fecha de fin para eléctricos ni híbridos; una nota de prensa (Cambio Colombia, 5-oct-2026) dice que la de híbridos podría vencer a finales de 2027, sin norma oficial que lo confirme.",
+   "fuente_secundaria": "https://cambiocolombia.com/los-carros-hibridos-tendran-pico-y-placa-en-bogota-desde-2028-lo-que-podria-cambiar-en-la-ciudad/ (prensa, NO oficial)"
+  },
+  {
+   "id": "bog_solidario",
+   "descripcion": "Pico y Placa Solidario: permiso voluntario de pago por día, mes o semestre para circular sin la restricción; se tramita en picoyplacasolidario.movilidadbogota.gov.co; requiere sensibilización anual (art. 225). No vale en el día sin carro ni en el regional.",
+   "valor": [
+    "diario",
+    "mensual",
+    "semestral"
+   ],
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://bogota.gov.co/mi-ciudad/movilidad/2026-12/pico-y-placa-bogota-vehiculos-particulares-1-31-de-diciembre-de-2026",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "Vigente. El importe depende del simulador de la SDM: no se publica cifra.",
+   "nota": "Importes: no publicados (se eliminan); la página remite al simulador de tarifa de la SDM."
+  },
+  {
+   "id": "bog_sancion",
+   "descripcion": "Incumplir la medida lleva la sanción C 14 del Código Nacional de Tránsito (art. 235); amonestaciones los 5 primeros días hábiles de cada rotación (art. 234).",
+   "valor": "C 14",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=191872",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "Vigente. La cuantía en pesos o SMDLV de la C 14 no figura en el decreto: no se publica para Bogotá.",
+   "nota": "Ley 769 de 2002, art. 131, no se pudo leer con la cuantía (Función Pública cortó la página)."
+  },
+  {
+   "id": "med_norma",
+   "descripcion": "Decreto 1490 de 2026 (30-jul-2026) de la Alcaldía de Medellín: rotación y reglamentación del pico y placa del segundo semestre de 2026, desde el lunes 3-ago-2026.",
+   "valor": "Decreto 1490 de 2026",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.medellin.gov.co/es/wp-content/uploads/2022/07/Decreto-1490-de-2026.pdf",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "Segundo semestre de 2026; sin fecha de fin propia en la parte leída (se cortó al final). Falta: decreto del primer semestre de 2027.",
+   "nota": "Un PDF borrador (Decreto_1720211767_de_2026) existe en la misma web; se usó la versión final 1490."
+  },
+  {
+   "id": "med_rotacion",
+   "descripcion": "Rotación carros, camionetas, camperos y motocarros (último dígito) y motos (primer dígito), igual tabla: lunes 5 y 8; martes 1 y 4; miércoles 0 y 2; jueves 3 y 6; viernes 7 y 9. Horario 5:00-20:00, días hábiles.",
+   "valor": {
+    "lun": [
+     5,
+     8
+    ],
+    "mar": [
+     1,
+     4
+    ],
+    "mie": [
+     0,
+     2
+    ],
+    "jue": [
+     3,
+     6
+    ],
+    "vie": [
+     7,
+     9
+    ]
+   },
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.medellin.gov.co/es/wp-content/uploads/2022/07/Decreto-1490-de-2026.pdf",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "Desde 3-ago-2026 (2.º semestre 2026)",
+   "fuente_secundaria": "https://www.medellin.gov.co/es/sala-de-prensa/noticias/la-nueva-rotacion-del-pico-y-placa-en-medellin-comenzara-a-regir-a-partir-del-lunes-3-de-agosto/ (Secretaría de Movilidad, 24-jul-2026: horario 5:00-20:00 y 'primer número' para motos). Medios confirman tabla completa (Publimetro 20-dic-2026).",
+   "nota": "El texto leído decía 'martes: 1 a 4' por abreviar; la tabla completa solo cierra con 1 y 4 (los diez dígitos sin repetir) y coincide con la prensa."
+  },
+  {
+   "id": "med_exenciones",
+   "descripcion": "Exentos automáticamente por RUNT: eléctricos, híbridos (gasolina-eléctrico, diésel-eléctrico), gas (GNV, gas-gasolina), hidrógeno, etanol; en motos, eléctricas por RUNT. Otras exenciones por solicitud (discapacidad, servicios públicos, etc.); mensajería y domicilios en moto hasta un año.",
+   "valor": [
+    "electrico",
+    "hibrido",
+    "gas"
+   ],
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.medellin.gov.co/es/wp-content/uploads/2022/07/Decreto-1490-de-2026.pdf",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "2.º semestre 2026",
+   "fuente_secundaria": "https://www.medellin.gov.co/es/sala-de-prensa/noticias/la-nueva-rotacion-del-pico-y-placa-en-medellin-comenzara-a-regir-a-partir-del-lunes-3-de-agosto/"
+  },
+  {
+   "id": "med_sancion",
+   "descripcion": "Comparendo de 15 salarios mínimos diarios legales vigentes (SMDLV) y posible inmovilización; sanción pedagógica del 3 al 6-ago-2026, comparendos desde el 10-ago-2026.",
+   "valor": "15 SMDLV",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.medellin.gov.co/es/sala-de-prensa/noticias/la-nueva-rotacion-del-pico-y-placa-en-medellin-comenzara-a-regir-a-partir-del-lunes-3-de-agosto/",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "Desde 10-ago-2026. No se convierte a pesos (ver sm_2026)."
+  },
+  {
+   "id": "med_suspension_dic_2026",
+   "descripcion": "Suspensión informada por prensa del 23-dic-2026 al 11-ene-2027 y regreso el 12-ene-2027 (anuncio del alcalde en X, 20-dic-2026). NO leído en fuente oficial.",
+   "valor": "23-dic-2026 a 11-ene-2027",
+   "tipo": "legal",
+   "verificado": false,
+   "fuente": null,
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "Sin confirmar",
+   "fuente_prensa": "https://www.publimetro.co/medellin/2026/12/20/medellin-tendra-20-dias-sin-pico-y-placa-fico-confirmo-las-fechas-y-como-regresara-la-medida/",
+   "nota": "La página dice 'según prensa, sin confirmar' y manda a la Secretaría de Movilidad de Medellín. Las páginas oficiales de Medellín que sí leí de suspensión son de 2024 y 2025."
+  },
+  {
+   "id": "cal_rotacion",
+   "descripcion": "Rotación 2.º semestre 2026 desde el 1-jul-2026: lunes 9 y 0; martes 1 y 2; miércoles 3 y 4; jueves 5 y 6; viernes 7 y 8. Horario 6:00-19:00 continuo (no fines de semana ni festivos, según el comunicado del 1.er semestre).",
+   "valor": {
+    "lun": [
+     9,
+     0
+    ],
+    "mar": [
+     1,
+     2
+    ],
+    "mie": [
+     3,
+     4
+    ],
+    "jue": [
+     5,
+     6
+    ],
+    "vie": [
+     7,
+     8
+    ]
+   },
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.cali.gov.co/movilidad/publicaciones/193096/pico-y-placa-rota-en-cali-para-el-segundo-semestre-de-2026-nueva-medida-rige-desde-el-1-de-julio/",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "Desde 1-jul-2026; el comunicado no da fecha final. Falta: decreto/comunicado de 2027.",
+   "fuente_secundaria": "https://www.cali.gov.co/publicaciones/190703/asi-sera-la-nueva-rotacion-del-pico-y-placa-en-cali-para-el-primer-semestre-de-2026/",
+   "nota": "Comunicado de la Secretaría de Movilidad Distrital del 23-jun-2026; no cita número de decreto."
+  },
+  {
+   "id": "cal_excepciones",
+   "descripcion": "Excepciones del acto del 1.er semestre 2026 (comunicado del 23-dic-2025): híbridos y eléctricos, motocicletas, vehículos de carga de 5 t o más, oficiales/diplomáticos, emergencias, discapacidad con exención, y quienes paguen la tasa por congestión (Acuerdo 0563 de 2023). Remite al Decreto 4112.010.20.497 de 2021. En el esquema solidario de agosto-2026 se mantuvieron las motocicletas exentas.",
+   "valor": [
+    "hibridos",
+    "electricos",
+    "motos",
+    "tasa_congestion"
+   ],
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.cali.gov.co/publicaciones/190703/asi-sera-la-nueva-rotacion-del-pico-y-placa-en-cali-para-el-primer-semestre-de-2026/",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "1.er semestre 2026; el comunicado del 2.º semestre no repite el listado (consulte la Secretaría de Movilidad de Cali).",
+   "fuente_secundaria": "https://www.cali.gov.co/boletines/publicaciones/193646/cali-implementa-esquema-solidario-de-pico-y-placa-para-apoyar-la-atencion-de-la-emergencia/"
+  },
+  {
+   "id": "cal_tasa_congestion",
+   "descripcion": "Tasa por congestión (con 40 % de descuento) para circular en día de restricción: semestral $2.920.000; mensual $480.000; diario $121.000 (pago virtual el día hábil anterior antes de las 5:00 p. m.).",
+   "valor": {
+    "semestral": 2920000,
+    "mensual": 480000,
+    "diario": 121000
+   },
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.cali.gov.co/publicaciones/190874/arrancaron-los-operativos-de-pico-y-placa-en-cali/",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "Valores del 1.er semestre de 2026 (comunicado 14-ene-2026). No leí los del 2.º semestre: se publican con esa etiqueta."
+  },
+  {
+   "id": "cal_sancion",
+   "descripcion": "La multa por incumplir equivale a medio salario mínimo (comunicado oficial del 14-ene-2026; cita infracción C-14 del art. 131 Ley 769/2002 en el comunicado del 23-dic-2025).",
+   "valor": "0,5 SMMLV",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.cali.gov.co/publicaciones/190874/arrancaron-los-operativos-de-pico-y-placa-en-cali/",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "1.er semestre 2026; semana pedagógica sin sanciones en enero. No se convierte a pesos."
+  },
+  {
+   "id": "cal_2027_prensa",
+   "descripcion": "Diario Occidente (17-dic-2026) informa que desde el 1-ene-2027 los dígitos se correrán un día; el propio texto dice que falta la publicación oficial del decreto. NO se publican los dígitos.",
+   "valor": null,
+   "tipo": "legal",
+   "verificado": false,
+   "fuente": null,
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "Sin verificar",
+   "fuente_prensa": "https://occidente.co/cali/pico-y-placa-en-cali-corre-digitos-en-2027/"
+  },
+  {
+   "id": "buc_norma",
+   "descripcion": "Resolución 854 de 2025 (30-dic-2025) de la Dirección de Tránsito de Bucaramanga: rotación trimestral (primer lunes de cada trimestre) entre el 13-ene-2026 y el 31-dic-2026.",
+   "valor": "Resolución 854 de 2025",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://transitobucaramanga.gov.co/consulta_resoluciones_DTB/uploads/RESOLUCION-854-2025-PICOYPLACA.pdf",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "13-ene-2026 a 31-dic-2026. Falta: resolución de 2027.",
+   "nota": "PDF escaneado: leído como imagen."
+  },
+  {
+   "id": "buc_rotacion_oct_dic",
+   "descripcion": "Rotación 5-oct a 31-dic-2026 (lunes a viernes, 6:00-20:00): lunes 5 y 6; martes 7 y 8; miércoles 9 y 0; jueves 1 y 2; viernes 3 y 4. Sábados 9:00-13:00 con rotación semanal: 26-dic-2026, placas 1 y 2 (último sábado del periodo).",
+   "valor": {
+    "lun": [
+     5,
+     6
+    ],
+    "mar": [
+     7,
+     8
+    ],
+    "mie": [
+     9,
+     0
+    ],
+    "jue": [
+     1,
+     2
+    ],
+    "vie": [
+     3,
+     4
+    ]
+   },
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://transitobucaramanga.gov.co/dtb/wp-content/uploads/2026/10/1-pico-y-placa-oct-a-dic-2026-lunes.png",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "5-oct-2026 a 31-dic-2026, salvo la suspensión desde el 28-dic",
+   "fuente_secundaria": "https://transitobucaramanga.gov.co/consulta_resoluciones_DTB/uploads/RESOLUCION-854-2025-PICOYPLACA.pdf (tabla 4, p. 7) y https://transitobucaramanga.gov.co/dtb/wp-content/uploads/2026/06/El-6-de-julio-rotan-los-digitos-del-Pico-y-Placa.pdf",
+   "nota": "Las cinco piezas gráficas del 5-oct-2026 y la tabla 4 de la resolución coinciden."
+  },
+  {
+   "id": "buc_alcance",
+   "descripcion": "Aplica a vehículos particulares y públicos (excepto taxis), oficiales, diplomáticos, consulares y de importación temporal; motocicletas por el último dígito numérico de la placa, sin contar letras (art. 1, par. 2).",
+   "valor": [
+    "carro",
+    "moto"
+   ],
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://transitobucaramanga.gov.co/consulta_resoluciones_DTB/uploads/RESOLUCION-854-2025-PICOYPLACA.pdf",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "2026"
+  },
+  {
+   "id": "buc_excepciones",
+   "descripcion": "Exentos sin autorización (art. 2): híbridos (gasolina o diésel más electricidad, registrados en la licencia), GNV de fábrica o convertidos modelo 2019 o posterior con certificado vigente, eléctricos matriculados, transporte público, funerarios, emergencias, fuerzas de seguridad, funcionarios listados.",
+   "valor": [
+    "electricos",
+    "hibridos",
+    "gnv"
+   ],
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://transitobucaramanga.gov.co/consulta_resoluciones_DTB/uploads/RESOLUCION-854-2025-PICOYPLACA.pdf",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "2026"
+  },
+  {
+   "id": "buc_suspension",
+   "descripcion": "Suspensión desde el 28-dic-2026 (Resolución 804 de 2026); la medida regresa el 12-ene-2027.",
+   "valor": "28-dic-2026 a 11-ene-2027",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://transitobucaramanga.gov.co/dtb/wp-content/uploads/2026/12/22122026-Suspension-Pico-y-Placa.png",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "Fin de año 2026"
+  },
+  {
+   "id": "buc_sancion",
+   "descripcion": "Multa de 15 SMDLV y posible inmovilización.",
+   "valor": "15 SMDLV",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://transitobucaramanga.gov.co/dtb/wp-content/uploads/2026/06/El-6-de-julio-rotan-los-digitos-del-Pico-y-Placa.pdf",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "Comunicado de junio de 2026. No se convierte a pesos."
+  },
+  {
+   "id": "sm_2026",
+   "descripcion": "El salario mínimo de 2026 se fijó con el Decreto 1469 de 2025 ($1.750.905), suspendido provisionalmente por el Consejo de Estado, y luego con el Decreto 159 de 2026 (19-feb-2026), transitorio hasta la sentencia. Por eso la página no convierte los SMDLV a pesos.",
+   "valor": 1750905,
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://apps.procuraduria.gov.co/Normograma/compilacion/docs/decreto_0159_2026.htm",
+   "fecha_consulta": "2026-12-22",
+   "vigencia": "Transitorio; 2027 sin publicar",
+   "nota": "Dato de contexto, la página no lo usa como cifra de multa."
+  }
+ ],
+ "dudas": [
+  "Bogotá: discrepancia entre el art. 226 par. 2 del Decreto 652 y el calendario de diciembre de 2026 (restricción 28-31 dic).",
+  "Medellín: suspensión 23-dic a 11-ene solo en prensa.",
+  "Cali: 2027 solo en prensa; no se leyó fin del 2.º semestre ni exenciones del 2.º semestre.",
+  "Cuantía de la C 14 en Bogotá no leída en fuente oficial."
+ ]
+}
