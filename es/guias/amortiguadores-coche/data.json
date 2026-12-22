@@ -1,0 +1,202 @@
+{
+  "pagina": "es/guias/amortiguadores-coche",
+  "tema": "Amortiguadores del coche: sintomas de desgaste, cada cuanto revisar/cambiar, por que por parejas, copelas y precios orientativos",
+  "pais": "es",
+  "fecha_consulta": "2026-12-22",
+  "investigacion": {
+    "herramienta": "WebSearch + WebFetch + descarga directa del PDF oficial (curl, pdftotext)",
+    "modelo": "no se uso Gemini (no hizo falta; la clave no se uso ni se imprimio)",
+    "consultas": 14
+  },
+  "valores": {
+    "itv_manual_version_vigente": {
+      "valor": "Manual de procedimiento de inspeccion de las estaciones ITV, version 7.9, aplicable desde 01/01/2026 (la 7.8 se aprobo por Resolucion de 6-4-2025, BOE num. 91 de 15-4-2025, y fue aplicable desde 28-4-2025)",
+      "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+      "fuente_complementaria": "https://www.boe.es/boe/dias/2025/04/15/pdfs/BOE-A-2025-7645.pdf",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "legal",
+      "vigencia": "Version 7.9 desde 01/01/2026; el Ministerio puede publicar una nueva version. Comprobar en https://industria.gob.es/Calidad-Industrial/vehiculos/Paginas/inspeccion-tecnica-vehiculos.aspx"
+    },
+    "itv_metodo_suspension_amortiguadores": {
+      "valor": "Apartado 8.4 Suspension (Seccion I, categorias M, N, O; pag. 194 del manual): inspeccion visual del estado y fijacion de resortes, topes, amortiguadores, barras, articulaciones y rotulas, con atencion a operatividad, fijaciones y holguras, fisuras, soldaduras de reparacion, danos, corrosion, desgaste o juego excesivo, existencia de amortiguadores y existencia de fugas de aceite, y estado de silentblocks y casquillos. Referencia reglamentaria: Reglamento General de Vehiculos, art. 12.7.",
+      "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "legal",
+      "vigencia": "Manual v7.9 (desde 01/01/2026)",
+      "nota": "El manual describe una inspeccion visual; en el apartado 8.4 no aparece una prueba de eficacia del amortiguador con cifras."
+    },
+    "itv_defecto_amortiguacion": {
+      "valor": "Defecto 8.4.4 'Estado/fijacion defectuoso de los dispositivos de amortiguacion o ausencia de alguno de ellos' = defecto grave (DG)",
+      "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "legal",
+      "vigencia": "Manual v7.9 (desde 01/01/2026). Leido tambien en v7.6.0 (2022) con la misma calificacion."
+    },
+    "itv_defecto_perdida_aceite": {
+      "valor": "Defecto 8.4.6 'Perdida de aceite u otro fluido' (suspension): marcado (X) en la columna de defecto leve (DL) y X en la de defecto grave (DG). El manual no aclara en ese apartado cuando cuenta como leve o grave; no afirmar el umbral.",
+      "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "legal",
+      "vigencia": "Manual v7.9 (desde 01/01/2026)",
+      "duda": "El significado exacto de '(X)' no se encontro definido en el manual; la pagina debe decir solo 'una fuga puede calificarse de leve o grave segun el caso' o consultar la estacion ITV."
+    },
+    "itv_consecuencia_defecto_grave": {
+      "valor": "Un defecto grave inhabilita para circular salvo traslado al taller; inspeccion desfavorable; nueva inspeccion en plazo no superior a dos meses (art. 11 del Real Decreto 920/2017). El defecto leve debe repararse lo antes posible y no obliga a nueva inspeccion.",
+      "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "legal",
+      "vigencia": "Manual v7.9 (preambulo, calificacion de defectos)"
+    },
+    "intervalo_revision_20000_km_fabricante_coche": {
+      "valor": "Peugeot recomienda que un especialista revise los amortiguadores cada 20.000 km",
+      "fuente": "https://peugeot.co.za/owners/maintain-your-car/maintenance/shock-absorbers.html",
+      "fecha_consulta": "2026-12-22",
+      "verificado": false,
+      "tipo": "tecnico_mercado",
+      "marcar_estimacion": true,
+      "nota": "Sello en la pagina: Orientativo. El revisor recibio 403 y no se pudo reconfirmar de forma independiente (WebFetch si abrio, copia en cache sin fecha). Pagina de Peugeot Sudafrica (fabricante), no de Espana. Citar como 'Peugeot' sin decir que es el manual del propietario espanol."
+    },
+    "intervalo_revision_20000_km_fabricante_amortiguadores": {
+      "valor": "KYB recomienda inspeccion cada ano o 12.000 millas (20.000 km) y sustitucion hacia 50.000 millas (80.000 km), pero eso es de KYB USA y lo da como orientacion ('KYB and most industry experts')",
+      "fuente": "https://kyb.com/resources/shock-strut-basics/reasons-to-replace-shocks/",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado",
+      "marcar_estimacion": true,
+      "nota": "Pagina de KYB EE. UU. Es orientacion del fabricante, no norma."
+    },
+    "intervalo_revision_20000_km_bilstein": {
+      "valor": "Bilstein recomienda revisar las piezas relevantes para la seguridad al menos cada 20.000 km",
+      "fuente": "https://tyrepress.com/2015/02/bilstein-recommends-shock-absorber-check-every-20000-km",
+      "fecha_consulta": "2026-12-22",
+      "verificado": false,
+      "tipo": "tecnico_mercado",
+      "marcar_estimacion": true,
+      "nota": "Fuente secundaria (prensa del sector, 5-2-2015), no la web de Bilstein. No usar como dato verificado; corroborado por Peugeot y KYB."
+    },
+    "vida_util_orientativa_km": {
+      "valor": "Entre 60.000 y 100.000 km segun estilo de conduccion y estado de las carreteras; no hay un kilometraje exacto",
+      "fuente": "https://www.kia.com/es/todo-sobre-kia/territorio-kia/mantenimiento-y-cuidado-del-vehiculo/cambiar-amortiguadores-coche/",
+      "fuente_complementaria": "https://www.motor.es/practicos/cuando-cambiar-amortiguadores-2026112783.html",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado",
+      "marcar_estimacion": true,
+      "nota": "Kia Espana (fabricante, actualizada 20/08/2026) y Motor.es (25/02/2026, 'los fabricantes suelen recomendar entre 60.000 y 100.000 km'). Es orientativo, no existe intervalo oficial. No hay intervalo de amortiguadores en la tabla de mantenimiento del manual del propietario Kia consultado (solo rotulas de suspension)."
+    },
+    "sintomas_desgaste": {
+      "valor": [
+        "rebotes excesivos tras badenes o baches",
+        "perdida de estabilidad en curvas y balanceo",
+        "frenadas mas largas",
+        "neumaticos con desgaste irregular",
+        "golpes o ruidos metalicos",
+        "fuga de aceite en el cuerpo del amortiguador",
+        "volante con vibraciones o coche que se inclina hacia un lado",
+        "faros que oscilan de noche"
+      ],
+      "fuente": "https://www.kia.com/es/todo-sobre-kia/territorio-kia/mantenimiento-y-cuidado-del-vehiculo/cambiar-amortiguadores-coche/",
+      "fuente_complementaria": "https://peugeot.co.za/owners/maintain-your-car/maintenance/shock-absorbers.html",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado",
+      "nota": "Lista de sintomas de Kia Espana; Peugeot anade deriva en curvas cerradas, 'flotar' en curvas largas, golpes secos en badenes, ruedas que saltan al acelerar, fuga de aceite y desgaste anormal de neumaticos. 'Morro que se hunde al frenar' lo cita consumer.es (2005, no oficial): usar redactado propio basado en 'frenadas mas largas' (Kia)."
+    },
+    "fuga_vs_sudor": {
+      "valor": "KYB: un 'sudor' ligero y uniforme que no crece ni pasa del asiento del muelle es funcionamiento normal; aceite que se extiende mas alla del asiento del muelle, superficie muy aceitosa o goteo que empeora indica fuga y requiere sustitucion",
+      "fuente": "https://kyb-europe.com/iberia/wp-content/uploads/sites/38/2025/09/Technical-Bulletin-Leaking-vs-Sweating-ES.pdf",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "por_que_por_parejas": {
+      "valor": "Bilstein: para recuperar el 100 % de seguridad, amortiguadores y muelles se cambian siempre por parejas en cada eje (fuente secundaria). TRW/ZF: 'Changing in pairs is safer because it equalizes the damping force across both shocks' y las distancias de frenada pueden reducirse hasta un 5 % al cambiar por parejas. Kia Espana: 'siempre por pares' (delanteros o traseros).",
+      "fuente": "https://aftermarket.zf.com/en/aftermarket-portal/our-portfolio/passenger-cars/products/shock-absorbers-dampers",
+      "fuente_complementaria": "https://www.kia.com/es/todo-sobre-kia/territorio-kia/mantenimiento-y-cuidado-del-vehiculo/cambiar-amortiguadores-coche/",
+      "fecha_consulta": "2026-12-22",
+      "verificado": true,
+      "tipo": "tecnico_mercado",
+      "nota": "El 5 % de frenada es afirmacion comercial de TRW/ZF: citarla atribuida, no como dato oficial."
+    },
+    "copelas": {
+      "valor": "Las copelas (soporte superior del amortiguador) unen la parte superior del amortiguador a la torreta de la carroceria; llevan un silentblock de goma que absorbe vibraciones y un rodamiento axial que permite girar al amortiguador con la direccion. Fallo: golpe seco en baches, chasquido al girar el volante parado, direccion imprecisa, desgaste irregular de neumaticos, posible defecto en ITV si hay holgura excesiva. La reparacion implica desmontar el amortiguador, comprimir el muelle y cambiar rodamiento y goma, por parejas.",
+      "fuente": "https://www.race.es/ruido-copelas-amortiguador",
+      "fuente_complementaria": "https://aftermarket.zf.com/en/aftermarket-portal/our-portfolio/passenger-cars/products/shock-absorbers-dampers",
+      "fecha_consulta": "2026-12-22",
+      "verificado": false,
+      "tipo": "tecnico_mercado",
+      "marcar_estimacion": true,
+      "nota": "RACE (club del automovil, 29/09/2026) es fuente fiable pero no oficial ni de fabricante. ZF dice que un fallo del soporte aumenta ruido y distancias de frenada. No se encontro kilometraje de sustitucion de copelas con fuente fiable: no publicar cifra. Segun el RACE, la ITV podria rechazar por holgura; el manual ITV v7.9 (8.4) contempla 'holgura de rotulas' y estado de articulaciones/silentblocks, no menciona 'copelas' por nombre."
+    },
+    "precio_par_delantero": {
+      "valor": {
+        "min": 300,
+        "max": 400,
+        "unidad": "EUR por par, incluye mano de obra"
+      },
+      "fuente": "https://www.motor.es/practicos/precio-amortiguadores-202064446.html",
+      "fuente_complementaria": "https://testcoches.es/ayuda/precio-amortiguadores/",
+      "fecha_consulta": "2026-12-22",
+      "verificado": false,
+      "tipo": "tecnico_mercado",
+      "marcar_estimacion": true,
+      "vigencia": "Cifras de 2020 (Motor.es) y 2021 (testcoches.es): antiguas; pueden estar desfasadas.",
+      "nota": "Autofacil (26-7-2018, estudio Tallerator): media 316,44 EUR por eje delantero. Bumper (275 EUR por amortiguador delantero): sin fuente enlazada ni fecha confirmada, verificado:false, NO USADO en la pagina. Los rangos varian segun marca, modelo, provincia."
+    },
+    "precio_par_trasero": {
+      "valor": {
+        "min": 250,
+        "max": 350,
+        "unidad": "EUR por par, incluye mano de obra"
+      },
+      "fuente": "https://www.motor.es/practicos/precio-amortiguadores-202064446.html",
+      "fuente_complementaria": "https://testcoches.es/ayuda/precio-amortiguadores/",
+      "fecha_consulta": "2026-12-22",
+      "verificado": false,
+      "tipo": "tecnico_mercado",
+      "marcar_estimacion": true,
+      "vigencia": "Cifras de 2020-2021; antiguas.",
+      "nota": "Autofacil 2018: media 261,37 EUR por eje trasero. Bumper (225 EUR por amortiguador trasero): sin fuente enlazada ni fecha confirmada, verificado:false, NO USADO en la pagina."
+    },
+    "precio_solo_piezas_bricolaje": {
+      "valor": "menos de 100 EUR (la fuente no aclara si por unidad o por par)",
+      "fuente": "https://www.motor.es/practicos/precio-amortiguadores-202064446.html",
+      "fecha_consulta": "2026-12-22",
+      "verificado": false,
+      "tipo": "tecnico_mercado",
+      "marcar_estimacion": true,
+      "nota": "Ambiguo: recomendado ELIMINAR salvo que se aclare."
+    },
+    "precio_autodoc": {
+      "valor": null,
+      "fuente": "https://www.autodoc.es/info/cuanto-cuesta-el-cambio-de-amortiguadores",
+      "fecha_consulta": "2026-12-22",
+      "verificado": false,
+      "tipo": "tecnico_mercado",
+      "nota": "La pagina devolvio error 403 / no se pudo leer; no se usa ninguna cifra de ella."
+    }
+  },
+  "eliminar": [
+    "Cualquier tope de 'km a partir del cual la ITV rechaza' o prueba de eficacia con cifras: el manual 8.4 solo describe inspeccion visual (estado, fijacion, fugas).",
+    "Cifra de vida util de las copelas en km (sin fuente fiable).",
+    "Precio solo piezas bricolaje (ambiguo).",
+    "La cifra 'revisar cada 20.000 km segun fabricantes de amortiguadores' de consumer.es (2005, sin fabricantes nombrados): usar Peugeot y KYB en su lugar."
+  ],
+  "estimaciones": [
+    "vida_util_orientativa_km (60.000-100.000 km)",
+    "intervalo KYB 20.000/80.000 km",
+    "precio_par_delantero 300-400 EUR",
+    "precio_par_trasero 250-350 EUR",
+    "copelas (descripcion y sintomas, fuente RACE no oficial)"
+  ],
+  "dudas": [
+    "Significado exacto de '(X)' en la fila 'perdida de aceite' del apartado 8.4 del manual ITV: no definido; no afirmar cuando es leve o grave.",
+    "Precios de 2018-2021 (Autofacil, Motor.es, testcoches); Bumper descartado (sin fuente enlazada ni fecha confirmada): publicar el rango como estimacion antigua con fecha.",
+    "Intervalos de fabricantes de coche: Peugeot (web de Sudafrica) y Kia Espana (rango de vida util, sin intervalo de revision); no hay manual del propietario espanol que lo fije."
+  ]
+}
