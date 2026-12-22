@@ -297,7 +297,7 @@ function dip(){var v=+document.getElementById("lv").value,r=document.getElementB
   if(v<30)r.textContent="Below the lower mark. Add oil slowly, a little at a time, and recheck after a few minutes.";
   else if(v<40)r.textContent="Near the lower mark. Manuals say to add oil slowly, being careful not to overfill.";
   else if(v<=70)r.textContent="Between the marks: the level is normal.";
-  else r.textContent="Above the upper mark. Do not drive far: Mazda warns that overfilling may cause engine damage. Ask a technician to correct it."}
+  else r.textContent="Above the upper mark. Mazda warns that overfilling may cause engine damage, so check your owner's manual or ask a technician about removing the excess."}
 document.getElementById("lv").addEventListener("input",dip);dip();
 })();
 </script>
