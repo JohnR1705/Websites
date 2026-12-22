@@ -26,4 +26,7 @@ t('Bogotá: paridad coincide con 21 días del calendario SDM de dic-2026',Object
 t('cifras no verificadas fuera de la página (Cali 2027, Medellín suspensión): marcadas sin verificar',v('cal_2027_prensa').verificado===false&&v('med_suspension_dic_2026').verificado===false&&/Sin confirmar/.test(s));
 t('la página no publica multas en pesos',!/\$\s?\d[\d.]*\s*(por multa|de multa)/i.test(s));
 t('toda cifra verificada tiene fuente y fecha',d.valores.filter(x=>x.verificado).every(x=>x.fuente&&x.fecha_consulta));
+t('Cali: moto exenta con matiz 1.er semestre + comunicado de agosto',/primer semestre de 2026 y el comunicado de agosto/.test(F.CIUDADES.cal.moto.por)&&/Secretaría de Movilidad/.test(F.CIUDADES.cal.moto.por)&&/cal_excepciones/.test(JSON.stringify(d))&&/12-15 ago 2026/.test(v('cal_excepciones').descripcion));
+t('Bucaramanga: resultado menciona sábados 9:00-13:00',/sábados/.test(F.CIUDADES.buc.sab)&&/9:00/.test(F.CIUDADES.buc.sab)&&/1:00/.test(F.CIUDADES.buc.sab));
+t('sin tasa por congestión caducada ni "Mande" ni "área metropolitana" en Medellín',!/2\.920\.000|480\.000|121\.000|tasa por congestión/i.test(s)&&!/tasa_congestion|2920000/.test(JSON.stringify(d))&&!/Mande el calendario/.test(s)&&!/área metropolitana/.test(s));
 console.log(ok+'/'+n);process.exit(ok===n?0:1);

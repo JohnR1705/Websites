@@ -240,33 +240,18 @@
   },
   {
    "id": "cal_excepciones",
-   "descripcion": "Excepciones del acto del 1.er semestre 2026 (comunicado del 23-dic-2025): híbridos y eléctricos, motocicletas, vehículos de carga de 5 t o más, oficiales/diplomáticos, emergencias, discapacidad con exención, y quienes paguen la tasa por congestión (Acuerdo 0563 de 2023). Remite al Decreto 4112.010.20.497 de 2021. En el esquema solidario de agosto-2026 se mantuvieron las motocicletas exentas.",
+   "descripcion": "Excepciones del acto del 1.er semestre 2026 (comunicado del 23-dic-2025): híbridos y eléctricos, motocicletas, vehículos de carga de 5 t o más, oficiales/diplomáticos, emergencias, discapacidad con exención. Remite al Decreto 4112.010.20.497 de 2021. Motocicletas exentas: viene del listado del 1.er semestre 2026; para el 2.º semestre solo lo confirma el esquema de emergencia del 12-15 ago 2026 (\"se mantienen las excepciones\", motocicletas). Confirmar en la Secretaría de Movilidad de Cali.",
    "valor": [
     "hibridos",
     "electricos",
-    "motos",
-    "tasa_congestion"
+    "motos"
    ],
    "tipo": "legal",
    "verificado": true,
    "fuente": "https://www.cali.gov.co/publicaciones/190703/asi-sera-la-nueva-rotacion-del-pico-y-placa-en-cali-para-el-primer-semestre-de-2026/",
    "fecha_consulta": "2026-12-22",
-   "vigencia": "1.er semestre 2026; el comunicado del 2.º semestre no repite el listado (consulte la Secretaría de Movilidad de Cali).",
+   "vigencia": "Listado del 1.er semestre 2026 (23-dic-2025), ratificado para motos por el comunicado de emergencia de agosto 2026; el comunicado del 2.º semestre no repite el listado (consulte la Secretaría de Movilidad de Cali).",
    "fuente_secundaria": "https://www.cali.gov.co/boletines/publicaciones/193646/cali-implementa-esquema-solidario-de-pico-y-placa-para-apoyar-la-atencion-de-la-emergencia/"
-  },
-  {
-   "id": "cal_tasa_congestion",
-   "descripcion": "Tasa por congestión (con 40 % de descuento) para circular en día de restricción: semestral $2.920.000; mensual $480.000; diario $121.000 (pago virtual el día hábil anterior antes de las 5:00 p. m.).",
-   "valor": {
-    "semestral": 2920000,
-    "mensual": 480000,
-    "diario": 121000
-   },
-   "tipo": "legal",
-   "verificado": true,
-   "fuente": "https://www.cali.gov.co/publicaciones/190874/arrancaron-los-operativos-de-pico-y-placa-en-cali/",
-   "fecha_consulta": "2026-12-22",
-   "vigencia": "Valores del 1.er semestre de 2026 (comunicado 14-ene-2026). No leí los del 2.º semestre: se publican con esa etiqueta."
   },
   {
    "id": "cal_sancion",
