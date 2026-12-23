@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV Charging Cost Calculator: Home, Public, Gas vs EV</title>
+<meta name="description" content="Estimate EV charging cost by state: per full charge, per 100 miles, monthly and yearly, at home, Level 2 or DC fast, and compare it with gas.">
+<link rel="canonical" href="https://costetaller.com/us/ev-charging-cost-calculator/">
+<link rel="alternate" hreflang="en-US" href="https://costetaller.com/us/ev-charging-cost-calculator/">
+<link rel="alternate" hreflang="es" href="https://costetaller.com/es/calculadora-coste-cargar-coche-electrico/">
+<link rel="alternate" hreflang="x-default" href="https://costetaller.com/es/calculadora-coste-cargar-coche-electrico/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="costetaller.com">
+<meta property="og:title" content="EV Charging Cost Calculator: Home, Public, Gas vs EV">
+<meta property="og:description" content="Estimate EV charging cost by state: per full charge, per 100 miles, monthly and yearly, at home, Level 2 or DC fast, and compare it with gas.">
+<meta property="og:url" content="https://costetaller.com/us/ev-charging-cost-calculator/">
+<meta property="og:image" content="https://costetaller.com/og-imagen.png">
+<meta property="og:image:alt" content="CifraTaller car cost calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EV Charging Cost Calculator: Home, Public, Gas vs EV">
+<meta name="theme-color" content="#0d2128">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"EV charging cost calculator","url":"https://costetaller.com/us/ev-charging-cost-calculator/","description":"Estimate EV charging cost by state: per full charge, per 100 miles, monthly and yearly, at home, Level 2 or DC fast, and compare it with gas.","inLanguage":"en-US","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","dateModified":"2026-12-23","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"CifraTaller","url":"https://costetaller.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does it cost to charge an electric car at home?","acceptedAnswer":{"@type":"Answer","text":"It depends on your state's electricity price and your car's efficiency. At the EIA U.S. residential average of 18.64 cents per kWh (October 2026) and 30 kWh per 100 miles, 100 miles cost about $5.59 and 1,000 miles a month about $55.92. In Texas (16.17 cents) the same 1,000 miles cost $48.51; in California (32.78 cents) they cost $98.34. The 30 kWh per 100 miles is an estimate, so enter your car's own figure."}},{"@type":"Question","name":"How much does it cost to charge a Tesla?","acceptedAnswer":{"@type":"Answer","text":"There is no single Tesla price, because the cost is battery size or miles driven times your price per kWh, and the efficiency differs by model and year. Enter your car's kWh per 100 miles from its window sticker or the car's display and your usable battery size, and the calculator gives the cost of a full charge. As an example, a 60 kWh battery filled from empty at 18.64 cents per kWh costs $11.18; at a 45 cents per kWh DC fast charger it costs $27.00. Supercharger and other network prices are not official data and vary, so they are editable estimates here."}},{"@type":"Question","name":"Is it cheaper to charge an electric car or buy gas?","acceptedAnswer":{"@type":"Answer","text":"At home, usually yes. With U.S. average prices, 1,000 miles a month costs about $55.92 in electricity versus $122.21 in gas at 27.2 mpg and $3.324 per gallon (EIA, week of December 21, 2026). On a DC fast charger at an assumed 45 cents per kWh the same miles cost $135.00, which is more than gas. The break-even electricity price in that example is about 40.7 cents per kWh."}},{"@type":"Question","name":"How much does public charging cost compared with home charging?","acceptedAnswer":{"@type":"Answer","text":"Public charging is priced by each network, per kWh, per minute or per session, and there is no official national average. This page assumes 30 cents per kWh for Level 2 and 45 cents for DC fast as editable estimates. At those placeholders, 1,000 miles at 30 kWh per 100 miles cost $90.00 on Level 2 and $135.00 on DC fast, against $55.92 at the U.S. average home price. Check the price shown in the charging app before you plug in."}},{"@type":"Question","name":"Which state has the cheapest and most expensive electricity for charging?","acceptedAnswer":{"@type":"Answer","text":"In EIA's October 2026 data the lowest residential average among the 50 states and D.C. was Utah at 12.78 cents per kWh and the highest was Hawaii at 49.68 cents, with California at 32.78 cents. At 30 kWh per 100 miles, 100 miles cost $3.83 in Utah and $14.90 in Hawaii. These are statewide monthly averages, not your utility's rate, so use your own bill if you have one."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://costetaller.com/","name":"Maintenance cost calculator"}},{"@type":"ListItem","position":2,"item":{"@id":"https://costetaller.com/us/ev-charging-cost-calculator/","name":"EV charging cost calculator"}}]}</script>
+<style>
+:root{--bg:#0d2128;--card:#f3f8f6;--line:#c3d3cd;--tx:#14242b;--mut:#44565c;--lime:#b8f23c;--ev:#0b7a68;--red:#b3261e;--gas:#3b4a52;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background-color:var(--bg);background-image:linear-gradient(rgba(184,242,60,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(184,242,60,.05) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 40px}
+.hero{padding:14px 0 2px;color:#e8f3ef}
+.hero a{color:#bfe8ff}
+.crumb{font-size:.86rem;margin:0}
+.kicker{font:700 12px ui-monospace,Menlo,Consolas,monospace;color:var(--lime);margin:12px 0 0;letter-spacing:.1em;text-transform:uppercase}
+h1,h2{line-height:1.15;margin:0}
+h1{font-size:clamp(1.6rem,7vw,2.5rem);margin:6px 0 8px;color:#fff}
+h2{font-size:1.4rem;margin:0 0 10px}
+h3{font-size:1.05rem;margin:16px 0 4px}
+p{margin:0 0 10px}
+.lead{max-width:68ch}
+.fecha{font-size:.86rem;color:#b5cbc5}
+a{color:#0a4f9c}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:16px;margin-top:16px}
+.card.calc{border-top:8px solid var(--lime)}
+.tag{display:inline-block;font:700 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;padding:1px 7px;border:2px solid var(--red);color:var(--red);border-radius:4px;vertical-align:middle}
+.dock .tag{color:#ffb4ab;border-color:#ffb4ab;margin-left:4px}
+.tag.of{border-color:var(--ev);color:var(--ev)}
+.note{background:#fff4d1;border:1px dashed #8a6a00;border-radius:8px;padding:8px 10px;font-size:.9rem;margin:0 0 12px}
+.form{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.form .full{grid-column:1/-1}
+@media(min-width:700px){.form{grid-template-columns:repeat(3,minmax(0,1fr))}}
+label{display:block;font-weight:600;font-size:.93rem;margin-bottom:3px}
+input[type=text],select{width:100%;min-height:44px;padding:8px 10px;font:inherit;color:var(--tx);background:#fff;border:2px solid #6b7f85;border-radius:8px}
+input[type=range]{width:100%;min-height:44px;accent-color:#0b7a68}
+.err{color:var(--red);font-size:.92rem;font-weight:600;min-height:1.2em;margin:6px 0 0}
+.dock{position:sticky;bottom:0;z-index:2;margin:14px -4px 0;padding:10px 14px;background:#0a171c;border:3px solid #0a171c;border-radius:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px;box-shadow:0 -6px 14px rgba(0,0,0,.35)}
+.dock small{display:block;color:#c5d4d0;font:700 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.05em;text-transform:uppercase}
+.led{font:700 clamp(1.15rem,6vw,2rem) ui-monospace,Menlo,Consolas,monospace;color:var(--lime);line-height:1.15}
+.led.gasv{color:#ffd166}
+.cells{display:flex;gap:3px;margin-top:6px}
+.cells i{flex:1;height:8px;border-radius:2px;background:var(--lime)}
+.cells i:nth-child(n+8){background:#2c4650}
+.bars{display:grid;gap:8px;margin:10px 0}
+.bar{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;font-size:.92rem}
+.bar i{display:block;height:24px;border-radius:5px;min-width:3px}
+.bar .e{background:var(--ev)}.bar .l{background:#2f8f9d}.bar .d{background:#c2570c}.bar .m{background:#5a3fb5}.bar .g{background:var(--gas)}
+.bar div.t{display:flex;align-items:center;gap:8px;font-weight:700}
+.msg{margin-top:10px;padding:10px 12px;border-left:4px solid var(--ev);background:#e2f1ed;border-radius:6px;font-size:.93rem}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:8px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+caption{text-align:left;padding:8px 10px;font-weight:700}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.ok{color:#0b6b2e;font-weight:700}td.bad{color:var(--red);font-weight:700}
+thead th{background:#e4eeea;font-size:.84rem}
+tbody th{font-weight:600}
+.scroll{max-height:460px;overflow:auto}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details p{margin:4px 0 10px}
+.formula{font:.95rem ui-monospace,Menlo,Consolas,monospace;background:#0a171c;color:var(--lime);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:pre-wrap}
+.aviso{font-size:.88rem;color:var(--mut)}
+.btn{min-height:44px;padding:8px 14px;font:inherit;font-weight:700;color:#0a171c;background:var(--lime);border:2px solid #0a171c;border-radius:8px;cursor:pointer}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.share input{flex:1 1 200px}
+ol.pasos,ul.pasos{padding-left:22px;margin:0 0 10px}
+ol.pasos li,ul.pasos li{margin-bottom:6px}
+.fuentes li{margin-bottom:6px;overflow-wrap:anywhere}
+footer{margin-top:24px;font-size:.92rem;text-align:center;color:#b5cbc5}
+footer a{color:#bfe8ff}
+@media(min-width:760px){.wrap{padding:0 20px 48px}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2830642800156066" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-230DP62TQ4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-230DP62TQ4");</script>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <nav aria-label="Breadcrumb" class="crumb"><a href="/">Home</a> › United States › EV charging cost calculator</nav>
+  <p class="kicker">United States · kWh, miles, USD</p>
+  <h1>EV Charging Cost Calculator</h1>
+  <p class="lead">Find out how much it costs to charge an electric car: pick your state, enter your car's kWh per 100 miles and your monthly miles, and see the cost of a full charge, of 100 miles, and of a month and a year. Home prices come from the U.S. Energy Information Administration (EIA) for all 50 states and D.C. Public Level 2 and DC fast charging are shown next to it, and a gas car sits beside them for the comparison.</p>
+  <p class="fecha">Electricity: EIA, <time datetime="2026-10">October 2026</time>. Gas: EIA, week of <time datetime="2026-12-21">December 21, 2026</time>. Page reviewed <time datetime="2026-12-23">December 23, 2026</time>. An estimate for planning, not a bill. <a href="/es/calculadora-coste-cargar-coche-electrico/" hreflang="es" lang="es">Versión para España (en español)</a>.</p>
+</header>
+
+<section class="card calc" aria-labelledby="h-calc">
+  <h2 id="h-calc">Cost to charge your electric car</h2>
+  <p class="note"><span class="tag of">EIA data</span> Home price and gas price are official EIA averages and are editable. <span class="tag">Estimate</span> items (kWh per 100 miles, battery size, public charging prices, charging mix) are not official data: replace them with your own numbers.</p>
+  <div class="form">
+    <div class="full"><label for="st">Your state (home electricity price)</label><select id="st"><option value="US" selected>U.S. average (18.64 c/kWh)</option><option value="AL">Alabama (16.8 c/kWh)</option><option value="AK">Alaska (28.54 c/kWh)</option><option value="AZ">Arizona (15.46 c/kWh)</option><option value="AR">Arkansas (13.84 c/kWh)</option><option value="CA">California (32.78 c/kWh)</option><option value="CO">Colorado (17.04 c/kWh)</option><option value="CT">Connecticut (25.26 c/kWh)</option><option value="DE">Delaware (19.9 c/kWh)</option><option value="DC">District of Columbia (26.66 c/kWh)</option><option value="FL">Florida (15.38 c/kWh)</option><option value="GA">Georgia (15.11 c/kWh)</option><option value="HI">Hawaii (49.68 c/kWh)</option><option value="ID">Idaho (13.25 c/kWh)</option><option value="IL">Illinois (19.95 c/kWh)</option><option value="IN">Indiana (18.14 c/kWh)</option><option value="IA">Iowa (14.45 c/kWh)</option><option value="KS">Kansas (15.45 c/kWh)</option><option value="KY">Kentucky (14.17 c/kWh)</option><option value="LA">Louisiana (13.5 c/kWh)</option><option value="ME">Maine (30.44 c/kWh)</option><option value="MD">Maryland (22.2 c/kWh)</option><option value="MA">Massachusetts (30.94 c/kWh)</option><option value="MI">Michigan (22.84 c/kWh)</option><option value="MN">Minnesota (15.8 c/kWh)</option><option value="MS">Mississippi (15.34 c/kWh)</option><option value="MO">Missouri (13.46 c/kWh)</option><option value="MT">Montana (15.12 c/kWh)</option><option value="NE">Nebraska (13.73 c/kWh)</option><option value="NV">Nevada (13.77 c/kWh)</option><option value="NH">New Hampshire (29.24 c/kWh)</option><option value="NJ">New Jersey (23.36 c/kWh)</option><option value="NM">New Mexico (16.15 c/kWh)</option><option value="NY">New York (28.59 c/kWh)</option><option value="NC">North Carolina (16.77 c/kWh)</option><option value="ND">North Dakota (13.42 c/kWh)</option><option value="OH">Ohio (19.77 c/kWh)</option><option value="OK">Oklahoma (14.66 c/kWh)</option><option value="OR">Oregon (16.37 c/kWh)</option><option value="PA">Pennsylvania (22.14 c/kWh)</option><option value="RI">Rhode Island (34.22 c/kWh)</option><option value="SC">South Carolina (16.95 c/kWh)</option><option value="SD">South Dakota (15.75 c/kWh)</option><option value="TN">Tennessee (13.21 c/kWh)</option><option value="TX">Texas (16.17 c/kWh)</option><option value="UT">Utah (12.78 c/kWh)</option><option value="VT">Vermont (25.77 c/kWh)</option><option value="VA">Virginia (17.89 c/kWh)</option><option value="WA">Washington (15.04 c/kWh)</option><option value="WV">West Virginia (16.76 c/kWh)</option><option value="WI">Wisconsin (18.94 c/kWh)</option><option value="WY">Wyoming (15.75 c/kWh)</option></select></div>
+    <div><label for="hc">Home price (cents per kWh)</label><input type="text" id="hc" inputmode="decimal" value="18.64" autocomplete="off"></div>
+    <div class="full"><p class="aviso" id="hn" style="margin:0">Filled from EIA, October 2026 residential average for U.S. average. Editing the box overrides it.</p></div>
+    <div class="full"><label for="cl">Starting point by vehicle size <span class="tag">Estimate</span></label>
+      <select id="cl"><option value="">Choose a profile (fills kWh per 100 miles)</option><option value="26">Compact car: 26 kWh/100 mi</option><option value="32">Midsize SUV: 32 kWh/100 mi</option><option value="45">Large SUV or pickup: 45 kWh/100 mi</option></select>
+      <p class="aviso" style="margin:4px 0 0"><span class="tag">Estimate</span> These are generic placeholders, not official figures for any model. Use the kWh per 100 miles from your car's window sticker or dashboard.</p></div>
+    <div><label for="kw">Car's kWh per 100 miles</label><input type="text" id="kw" inputmode="decimal" value="30" autocomplete="off"></div>
+    <div><label for="mg">Same car in MPGe</label><input type="text" id="mg" inputmode="decimal" value="112.4" autocomplete="off"></div>
+    <div><label for="bt">Usable battery (kWh) <span class="tag">Estimate</span></label><input type="text" id="bt" inputmode="decimal" value="60" autocomplete="off"></div>
+    <div><label for="mi">Miles per month</label><input type="text" id="mi" inputmode="decimal" value="1000" autocomplete="off"></div>
+    <div class="full"><label for="mir">Miles per month slider (0 to 5,000)</label><input type="range" id="mir" min="0" max="5000" step="50" value="1000"></div>
+    <div><label for="l2">Public Level 2 (cents per kWh) <span class="tag">Estimate</span></label><input type="text" id="l2" inputmode="decimal" value="30" autocomplete="off"></div>
+    <div><label for="dc">DC fast (cents per kWh) <span class="tag">Estimate</span></label><input type="text" id="dc" inputmode="decimal" value="45" autocomplete="off"></div>
+    <div><label for="hs">Share charged at home (%) <span class="tag">Estimate</span></label><input type="text" id="hs" inputmode="numeric" value="80" autocomplete="off"></div>
+    <div><label for="ds">Of public charging, share on DC fast (%) <span class="tag">Estimate</span></label><input type="text" id="ds" inputmode="numeric" value="50" autocomplete="off"></div>
+    <div class="full"><h3 style="margin:6px 0 0">Gas car to compare</h3></div>
+    <div><label for="ga">Area for gas price</label><select id="ga"><option value="NUS" selected>U.S. average ($3.324)</option><option value="R10">East Coast (PADD 1) ($3.281)</option><option value="R20">Midwest (PADD 2) ($3.028)</option><option value="R30">Gulf Coast (PADD 3) ($2.920)</option><option value="R40">Rocky Mountain (PADD 4) ($2.975)</option><option value="R50">West Coast (PADD 5) ($4.439)</option><option value="SCA">California ($4.988)</option><option value="SCO">Colorado ($2.861)</option><option value="SFL">Florida ($3.227)</option><option value="SMA">Massachusetts ($3.269)</option><option value="SMN">Minnesota ($2.978)</option><option value="SNY">New York ($3.521)</option><option value="SOH">Ohio ($2.622)</option><option value="STX">Texas ($2.887)</option><option value="SWA">Washington ($4.060)</option></select></div>
+    <div><label for="gp">Regular gas ($ per gallon)</label><input type="text" id="gp" inputmode="decimal" value="3.324" autocomplete="off"></div>
+    <div><label for="mp">Gas car's MPG <span class="tag">Average, editable</span></label><input type="text" id="mp" inputmode="decimal" value="27.2" autocomplete="off"></div>
+    <div class="full"><p class="aviso" style="margin:0">Gas price: EIA weekly regular, week of December 21, 2026 (changes every Monday, taxes included). <span class="tag">Average</span> Default 27.2 mpg is the EPA average for new model year 2024 vehicles, which counts electric and plug-in hybrid models, so a gas-only car usually gets less. Enter your own.</p></div>
+  </div>
+  <p class="err" id="er" role="alert"></p>
+
+  <div class="dock" aria-live="polite" aria-atomic="true">
+    <div><small>EV, your mix, per month <span class="tag">Estimate</span></small><div class="led" id="o-m">$67.24</div></div>
+    <div><small>Gas car, per month</small><div class="led gasv" id="o-g">$122.21</div></div>
+    <div><small><span id="l-s">EV saves per year</span> <span class="tag">Estimate</span></small><div class="led" id="o-s">$660</div></div>
+    <div class="cells" style="grid-column:1/-1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <h3>Cost by way of charging <span class="tag">Estimate</span></h3>
+  <p class="aviso" style="margin:0 0 6px">Uses estimated inputs (kWh per 100 miles, battery size, public prices, charging mix). Only the home and gas prices are official EIA averages.</p>
+  <div class="tw"><table><caption>Home, public Level 2, DC fast, your mix and a gas car</caption><thead><tr><th scope="col">Where</th><th scope="col" class="n">Price, cents/kWh</th><th scope="col" class="n">Full charge</th><th scope="col" class="n">Per 100 mi</th><th scope="col" class="n">Per month</th><th scope="col" class="n">Per year</th><th scope="col" class="n">Saved vs gas, per year</th></tr></thead><tbody id="rt"><tr><th scope="row">Home</th><td class="n">18.64</td><td class="n">$11.18</td><td class="n">$5.59</td><td class="n">$55.92</td><td class="n">$671</td><td class="n ok">+$795</td></tr><tr><th scope="row">Public Level 2</th><td class="n">30.00</td><td class="n">$18.00</td><td class="n">$9.00</td><td class="n">$90.00</td><td class="n">$1,080</td><td class="n ok">+$386</td></tr><tr><th scope="row">DC fast</th><td class="n">45.00</td><td class="n">$27.00</td><td class="n">$13.50</td><td class="n">$135.00</td><td class="n">$1,620</td><td class="n bad">-$154</td></tr><tr><th scope="row">Your mix</th><td class="n">22.41</td><td class="n">$13.45</td><td class="n">$6.72</td><td class="n">$67.24</td><td class="n">$807</td><td class="n ok">+$660</td></tr><tr><th scope="row">Gas car</th><td class="n">$3.324/gal</td><td class="n">n/a</td><td class="n">$12.22</td><td class="n">$122.21</td><td class="n">$1,466</td><td class="n">&ndash;</td></tr></tbody></table></div>
+  <h3>Monthly cost, side by side <span class="tag">Estimate</span></h3>
+  <p class="aviso" style="margin:0 0 6px">Uses estimated inputs, as in the table above.</p>
+  <div class="bars" id="bars" aria-hidden="true"></div>
+  <div class="msg" id="be"></div>
+
+  <div class="share"><input type="text" id="lnk" readonly aria-label="Shareable link to this calculation"><button type="button" class="btn" id="cp">Copy link</button></div>
+</section>
+
+<section class="card" aria-labelledby="h-use">
+  <h2 id="h-use">How to use it, step by step</h2>
+  <ol class="pasos">
+    <li><strong>Pick your state.</strong> The home price fills in from EIA's October 2026 residential average. If you know your utility's rate or a time-of-use night rate, type it over the box.</li>
+    <li><strong>Enter your car's efficiency.</strong> Use kWh per 100 miles from the window sticker. If the sticker only shows MPGe, type it in the MPGe box and the other box converts. No number handy? Use a size profile for a first look, then replace it.</li>
+    <li><strong>Set battery and miles.</strong> Usable battery sets the cost of one full charge; miles per month drives the monthly and yearly totals.</li>
+    <li><strong>Describe how you charge.</strong> Set the share done at home and, of the public part, how much is DC fast. The default is 80% home, with the rest split in half.</li>
+    <li><strong>Compare with gas.</strong> Pick the gas area, check the price and MPG of the car you would otherwise drive, and read the saved-per-year column.</li>
+  </ol>
+  <h3>How to read the result</h3>
+  <p>The per-100-miles figure is the one to carry to other trips: multiply it by any distance. A negative number in the last column means that way of charging costs more than gas for the same miles. The break-even line shows the electricity price at which the two tie, so you can see at a glance how far a public charger sits from it.</p>
+</section>
+
+<section class="card" aria-labelledby="h-form">
+  <h2 id="h-form">The formula and a worked example</h2>
+  <p>Charging cost is energy times price. Energy is the car's consumption times the distance; the price is whatever you pay per kWh where you plug in:</p>
+  <div class="formula">kWh used     = miles x (kWh per 100 mi) / 100
+cost         = kWh used x (cents per kWh) / 100
+full charge  = usable battery kWh x cents per kWh / 100
+range        = usable battery kWh / (kWh per 100 mi) x 100
+gas cost     = miles / MPG x price per gallon
+break-even   = gas price / MPG / (kWh per mi) x 100  (cents per kWh)
+MPGe to kWh  = 3,370.5 / MPGe</div>
+  <p>The last line comes from the EPA definition that one gallon of gasoline equals 33.705 kWh of electricity (40 CFR 600.002).</p>
+  <h3>Example: 1,000 miles a month at 30 kWh per 100 miles</h3>
+  <p>That is 300 kWh a month. At the U.S. average residential price of 18.64 cents per kWh, home charging costs 300 x $0.1864 = <strong>$55.92</strong> a month, or $5.59 per 100 miles. A full 60 kWh battery costs $11.18.</p>
+  <p>The state you live in moves this a lot. In Texas (16.17 cents) the same 300 kWh cost $48.51; in California (32.78 cents) they cost $98.34; the cost per 100 miles is $4.85 against $9.83.</p>
+  <p>The gas car: 1,000 miles at 27.2 mpg burns 36.76 gallons, and at $3.324 per gallon that is <strong>$122.21</strong> a month ($12.22 per 100 miles). Home charging at the U.S. average saves $66.29 a month, about $795 a year.</p>
+  <p>Public charging changes the picture. With the placeholder prices of 30 cents on Level 2 and 45 cents on DC fast, the same 300 kWh cost $90.00 and $135.00. The default mix of 80% home, 10% Level 2 and 10% DC fast works out to 22.41 cents per kWh and $67.24 a month. The DC fast figure is higher than gas, because the break-even price in this example is only 40.7 cents per kWh. That is why most of the saving comes from charging at home or at work, and why a road trip on fast chargers can cost about as much as gas. The public prices are our Estimate; check the app of the network you use.</p>
+</section>
+
+<section class="card" aria-labelledby="h-tab">
+  <h2 id="h-tab">Home electricity price and charging cost by state</h2>
+  <p>EIA average residential price of electricity, October 2026, for the 50 states and the District of Columbia, in cents per kWh. The three cost columns use your inputs above (30 kWh per 100 miles, a 60 kWh battery and 1,000 miles a month until you change them). Source: U.S. EIA, <a href="https://www.eia.gov/electricity/monthly/">Electric Power Monthly</a> / Form EIA-861M, monthly average retail price of electricity, residential sector, October 2026, retrieved via the <a href="https://www.eia.gov/opendata/">EIA Open Data API</a> on 2026-12-23. The values were read through the API, which is not a page you can browse; the linked Electric Power Monthly index is the agency's public release of the same program.</p>
+  <div class="tw scroll"><table><caption>Residential electricity price and charging cost by state</caption><thead><tr><th scope="col">State</th><th scope="col" class="n">Cents per kWh</th><th scope="col" class="n">Per 100 mi</th><th scope="col" class="n">Full charge</th><th scope="col" class="n">Per month</th></tr></thead><tbody><tr><th scope="row">Alabama</th><td class="n">16.80</td><td class="n" data-r="AL">$5.04</td><td class="n" data-f="AL">$10.08</td><td class="n" data-m="AL">$50.40</td></tr><tr><th scope="row">Alaska</th><td class="n">28.54</td><td class="n" data-r="AK">$8.56</td><td class="n" data-f="AK">$17.12</td><td class="n" data-m="AK">$85.62</td></tr><tr><th scope="row">Arizona</th><td class="n">15.46</td><td class="n" data-r="AZ">$4.64</td><td class="n" data-f="AZ">$9.28</td><td class="n" data-m="AZ">$46.38</td></tr><tr><th scope="row">Arkansas</th><td class="n">13.84</td><td class="n" data-r="AR">$4.15</td><td class="n" data-f="AR">$8.30</td><td class="n" data-m="AR">$41.52</td></tr><tr><th scope="row">California</th><td class="n">32.78</td><td class="n" data-r="CA">$9.83</td><td class="n" data-f="CA">$19.67</td><td class="n" data-m="CA">$98.34</td></tr><tr><th scope="row">Colorado</th><td class="n">17.04</td><td class="n" data-r="CO">$5.11</td><td class="n" data-f="CO">$10.22</td><td class="n" data-m="CO">$51.12</td></tr><tr><th scope="row">Connecticut</th><td class="n">25.26</td><td class="n" data-r="CT">$7.58</td><td class="n" data-f="CT">$15.16</td><td class="n" data-m="CT">$75.78</td></tr><tr><th scope="row">Delaware</th><td class="n">19.90</td><td class="n" data-r="DE">$5.97</td><td class="n" data-f="DE">$11.94</td><td class="n" data-m="DE">$59.70</td></tr><tr><th scope="row">District of Columbia</th><td class="n">26.66</td><td class="n" data-r="DC">$8.00</td><td class="n" data-f="DC">$16.00</td><td class="n" data-m="DC">$79.98</td></tr><tr><th scope="row">Florida</th><td class="n">15.38</td><td class="n" data-r="FL">$4.61</td><td class="n" data-f="FL">$9.23</td><td class="n" data-m="FL">$46.14</td></tr><tr><th scope="row">Georgia</th><td class="n">15.11</td><td class="n" data-r="GA">$4.53</td><td class="n" data-f="GA">$9.07</td><td class="n" data-m="GA">$45.33</td></tr><tr><th scope="row">Hawaii</th><td class="n">49.68</td><td class="n" data-r="HI">$14.90</td><td class="n" data-f="HI">$29.81</td><td class="n" data-m="HI">$149.04</td></tr><tr><th scope="row">Idaho</th><td class="n">13.25</td><td class="n" data-r="ID">$3.98</td><td class="n" data-f="ID">$7.95</td><td class="n" data-m="ID">$39.75</td></tr><tr><th scope="row">Illinois</th><td class="n">19.95</td><td class="n" data-r="IL">$5.99</td><td class="n" data-f="IL">$11.97</td><td class="n" data-m="IL">$59.85</td></tr><tr><th scope="row">Indiana</th><td class="n">18.14</td><td class="n" data-r="IN">$5.44</td><td class="n" data-f="IN">$10.88</td><td class="n" data-m="IN">$54.42</td></tr><tr><th scope="row">Iowa</th><td class="n">14.45</td><td class="n" data-r="IA">$4.33</td><td class="n" data-f="IA">$8.67</td><td class="n" data-m="IA">$43.35</td></tr><tr><th scope="row">Kansas</th><td class="n">15.45</td><td class="n" data-r="KS">$4.63</td><td class="n" data-f="KS">$9.27</td><td class="n" data-m="KS">$46.35</td></tr><tr><th scope="row">Kentucky</th><td class="n">14.17</td><td class="n" data-r="KY">$4.25</td><td class="n" data-f="KY">$8.50</td><td class="n" data-m="KY">$42.51</td></tr><tr><th scope="row">Louisiana</th><td class="n">13.50</td><td class="n" data-r="LA">$4.05</td><td class="n" data-f="LA">$8.10</td><td class="n" data-m="LA">$40.50</td></tr><tr><th scope="row">Maine</th><td class="n">30.44</td><td class="n" data-r="ME">$9.13</td><td class="n" data-f="ME">$18.26</td><td class="n" data-m="ME">$91.32</td></tr><tr><th scope="row">Maryland</th><td class="n">22.20</td><td class="n" data-r="MD">$6.66</td><td class="n" data-f="MD">$13.32</td><td class="n" data-m="MD">$66.60</td></tr><tr><th scope="row">Massachusetts</th><td class="n">30.94</td><td class="n" data-r="MA">$9.28</td><td class="n" data-f="MA">$18.56</td><td class="n" data-m="MA">$92.82</td></tr><tr><th scope="row">Michigan</th><td class="n">22.84</td><td class="n" data-r="MI">$6.85</td><td class="n" data-f="MI">$13.70</td><td class="n" data-m="MI">$68.52</td></tr><tr><th scope="row">Minnesota</th><td class="n">15.80</td><td class="n" data-r="MN">$4.74</td><td class="n" data-f="MN">$9.48</td><td class="n" data-m="MN">$47.40</td></tr><tr><th scope="row">Mississippi</th><td class="n">15.34</td><td class="n" data-r="MS">$4.60</td><td class="n" data-f="MS">$9.20</td><td class="n" data-m="MS">$46.02</td></tr><tr><th scope="row">Missouri</th><td class="n">13.46</td><td class="n" data-r="MO">$4.04</td><td class="n" data-f="MO">$8.08</td><td class="n" data-m="MO">$40.38</td></tr><tr><th scope="row">Montana</th><td class="n">15.12</td><td class="n" data-r="MT">$4.54</td><td class="n" data-f="MT">$9.07</td><td class="n" data-m="MT">$45.36</td></tr><tr><th scope="row">Nebraska</th><td class="n">13.73</td><td class="n" data-r="NE">$4.12</td><td class="n" data-f="NE">$8.24</td><td class="n" data-m="NE">$41.19</td></tr><tr><th scope="row">Nevada</th><td class="n">13.77</td><td class="n" data-r="NV">$4.13</td><td class="n" data-f="NV">$8.26</td><td class="n" data-m="NV">$41.31</td></tr><tr><th scope="row">New Hampshire</th><td class="n">29.24</td><td class="n" data-r="NH">$8.77</td><td class="n" data-f="NH">$17.54</td><td class="n" data-m="NH">$87.72</td></tr><tr><th scope="row">New Jersey</th><td class="n">23.36</td><td class="n" data-r="NJ">$7.01</td><td class="n" data-f="NJ">$14.02</td><td class="n" data-m="NJ">$70.08</td></tr><tr><th scope="row">New Mexico</th><td class="n">16.15</td><td class="n" data-r="NM">$4.84</td><td class="n" data-f="NM">$9.69</td><td class="n" data-m="NM">$48.45</td></tr><tr><th scope="row">New York</th><td class="n">28.59</td><td class="n" data-r="NY">$8.58</td><td class="n" data-f="NY">$17.15</td><td class="n" data-m="NY">$85.77</td></tr><tr><th scope="row">North Carolina</th><td class="n">16.77</td><td class="n" data-r="NC">$5.03</td><td class="n" data-f="NC">$10.06</td><td class="n" data-m="NC">$50.31</td></tr><tr><th scope="row">North Dakota</th><td class="n">13.42</td><td class="n" data-r="ND">$4.03</td><td class="n" data-f="ND">$8.05</td><td class="n" data-m="ND">$40.26</td></tr><tr><th scope="row">Ohio</th><td class="n">19.77</td><td class="n" data-r="OH">$5.93</td><td class="n" data-f="OH">$11.86</td><td class="n" data-m="OH">$59.31</td></tr><tr><th scope="row">Oklahoma</th><td class="n">14.66</td><td class="n" data-r="OK">$4.40</td><td class="n" data-f="OK">$8.80</td><td class="n" data-m="OK">$43.98</td></tr><tr><th scope="row">Oregon</th><td class="n">16.37</td><td class="n" data-r="OR">$4.91</td><td class="n" data-f="OR">$9.82</td><td class="n" data-m="OR">$49.11</td></tr><tr><th scope="row">Pennsylvania</th><td class="n">22.14</td><td class="n" data-r="PA">$6.64</td><td class="n" data-f="PA">$13.28</td><td class="n" data-m="PA">$66.42</td></tr><tr><th scope="row">Rhode Island</th><td class="n">34.22</td><td class="n" data-r="RI">$10.27</td><td class="n" data-f="RI">$20.53</td><td class="n" data-m="RI">$102.66</td></tr><tr><th scope="row">South Carolina</th><td class="n">16.95</td><td class="n" data-r="SC">$5.08</td><td class="n" data-f="SC">$10.17</td><td class="n" data-m="SC">$50.85</td></tr><tr><th scope="row">South Dakota</th><td class="n">15.75</td><td class="n" data-r="SD">$4.72</td><td class="n" data-f="SD">$9.45</td><td class="n" data-m="SD">$47.25</td></tr><tr><th scope="row">Tennessee</th><td class="n">13.21</td><td class="n" data-r="TN">$3.96</td><td class="n" data-f="TN">$7.93</td><td class="n" data-m="TN">$39.63</td></tr><tr><th scope="row">Texas</th><td class="n">16.17</td><td class="n" data-r="TX">$4.85</td><td class="n" data-f="TX">$9.70</td><td class="n" data-m="TX">$48.51</td></tr><tr><th scope="row">Utah</th><td class="n">12.78</td><td class="n" data-r="UT">$3.83</td><td class="n" data-f="UT">$7.67</td><td class="n" data-m="UT">$38.34</td></tr><tr><th scope="row">Vermont</th><td class="n">25.77</td><td class="n" data-r="VT">$7.73</td><td class="n" data-f="VT">$15.46</td><td class="n" data-m="VT">$77.31</td></tr><tr><th scope="row">Virginia</th><td class="n">17.89</td><td class="n" data-r="VA">$5.37</td><td class="n" data-f="VA">$10.73</td><td class="n" data-m="VA">$53.67</td></tr><tr><th scope="row">Washington</th><td class="n">15.04</td><td class="n" data-r="WA">$4.51</td><td class="n" data-f="WA">$9.02</td><td class="n" data-m="WA">$45.12</td></tr><tr><th scope="row">West Virginia</th><td class="n">16.76</td><td class="n" data-r="WV">$5.03</td><td class="n" data-f="WV">$10.06</td><td class="n" data-m="WV">$50.28</td></tr><tr><th scope="row">Wisconsin</th><td class="n">18.94</td><td class="n" data-r="WI">$5.68</td><td class="n" data-f="WI">$11.36</td><td class="n" data-m="WI">$56.82</td></tr><tr><th scope="row">Wyoming</th><td class="n">15.75</td><td class="n" data-r="WY">$4.72</td><td class="n" data-f="WY">$9.45</td><td class="n" data-m="WY">$47.25</td></tr><tr><th scope="row">U.S. average</th><td class="n">18.64</td><td class="n" data-r="US">$5.59</td><td class="n" data-f="US">$11.18</td><td class="n" data-m="US">$55.92</td></tr></tbody></table></div>
+  <p class="aviso">A statewide monthly average is not your rate. Utilities inside one state differ, some offer cheaper electric-vehicle or night rates, and prices move with the season. Your bill is the best source.</p>
+  <p>Lowest and highest in this table: Utah (12.78 cents) and Hawaii (49.68 cents), a gap of almost four times. Thirty-nine of the 51 sit between 13 and 25 cents.</p>
+</section>
+
+<section class="card" aria-labelledby="h-why">
+  <h2 id="h-why">What changes the cost of charging</h2>
+  <ul class="pasos">
+    <li><strong>Where you plug in.</strong> Home is normally the cheapest per kWh. Public Level 2 and DC fast charging are priced by each network, by kWh, by minute or by session, so the same car can cost two or three times more away from home.</li>
+    <li><strong>Efficiency.</strong> A small car at 26 kWh per 100 miles and a large pickup at 45 differ by 73% in energy for the same distance. Check the sticker rather than trusting a brand name.</li>
+    <li><strong>Time of use.</strong> Many utilities charge less overnight. If yours does, put that rate in the home price box.</li>
+    <li><strong>Battery size versus miles.</strong> A bigger battery costs more to fill but does not use more energy per mile on its own; the monthly cost depends on miles and consumption, not on battery size.</li>
+    <li><strong>Gas side of the comparison.</strong> A 20 mpg truck and a 40 mpg hybrid give very different savings. Enter the real MPG of the car you are comparing against.</li>
+  </ul>
+  <p>Things this page leaves out: charger installation, any utility or tax incentive, demand charges and battery wear. For gas trips and fuel prices by state use the <a href="/us/gas-cost-calculator/">gas cost calculator</a>; to see how a car payment adds to either, try the <a href="/us/car-loan-calculator/">car loan calculator</a>.</p>
+</section>
+
+<section class="card" aria-labelledby="h-faq">
+  <h2 id="h-faq">Frequently asked questions</h2>
+  <details><summary>How much does it cost to charge an electric car at home?</summary><p>It depends on your state's electricity price and your car's efficiency. At the EIA U.S. residential average of 18.64 cents per kWh (October 2026) and 30 kWh per 100 miles, 100 miles cost about $5.59 and 1,000 miles a month about $55.92. In Texas (16.17 cents) the same 1,000 miles cost $48.51; in California (32.78 cents) they cost $98.34. The 30 kWh per 100 miles is an estimate, so enter your car's own figure.</p></details><details><summary>How much does it cost to charge a Tesla?</summary><p>There is no single Tesla price, because the cost is battery size or miles driven times your price per kWh, and the efficiency differs by model and year. Enter your car's kWh per 100 miles from its window sticker or the car's display and your usable battery size, and the calculator gives the cost of a full charge. As an example, a 60 kWh battery filled from empty at 18.64 cents per kWh costs $11.18; at a 45 cents per kWh DC fast charger it costs $27.00. Supercharger and other network prices are not official data and vary, so they are editable estimates here.</p></details><details><summary>Is it cheaper to charge an electric car or buy gas?</summary><p>At home, usually yes. With U.S. average prices, 1,000 miles a month costs about $55.92 in electricity versus $122.21 in gas at 27.2 mpg and $3.324 per gallon (EIA, week of December 21, 2026). On a DC fast charger at an assumed 45 cents per kWh the same miles cost $135.00, which is more than gas. The break-even electricity price in that example is about 40.7 cents per kWh.</p></details><details><summary>How much does public charging cost compared with home charging?</summary><p>Public charging is priced by each network, per kWh, per minute or per session, and there is no official national average. This page assumes 30 cents per kWh for Level 2 and 45 cents for DC fast as editable estimates. At those placeholders, 1,000 miles at 30 kWh per 100 miles cost $90.00 on Level 2 and $135.00 on DC fast, against $55.92 at the U.S. average home price. Check the price shown in the charging app before you plug in.</p></details><details><summary>Which state has the cheapest and most expensive electricity for charging?</summary><p>In EIA's October 2026 data the lowest residential average among the 50 states and D.C. was Utah at 12.78 cents per kWh and the highest was Hawaii at 49.68 cents, with California at 32.78 cents. At 30 kWh per 100 miles, 100 miles cost $3.83 in Utah and $14.90 in Hawaii. These are statewide monthly averages, not your utility's rate, so use your own bill if you have one.</p></details>
+</section>
+
+<section class="card" aria-labelledby="h-src">
+  <h2 id="h-src">Sources and what is an estimate</h2>
+  <div class="tw"><table><caption>Where each number comes from</caption><thead><tr><th scope="col">Value</th><th scope="col">Status</th><th scope="col">Source and date</th></tr></thead><tbody>
+  <tr><th scope="row">Residential electricity price by state, October 2026</th><td>Official EIA average</td><td>U.S. EIA, <a href="https://www.eia.gov/electricity/monthly/">Electric Power Monthly</a> / Form EIA-861M, monthly average retail price of electricity, residential sector, October 2026, retrieved via the <a href="https://www.eia.gov/opendata/">EIA Open Data API</a> on 2026-12-23 (values read through the API, not copied from a web table)</td></tr>
+  <tr><th scope="row">Regular gasoline, week of Dec 21, 2026</th><td>Official EIA average</td><td>U.S. EIA, <a href="https://www.eia.gov/petroleum/gasdiesel/">gasoline and diesel fuel update</a>, weekly retail regular gasoline price, week of Dec 21, 2026, retrieved via the <a href="https://www.eia.gov/opendata/">EIA Open Data API</a> on 2026-12-23 (values read through the API)</td></tr>
+  <tr><th scope="row">1 gallon of gasoline = 33.705 kWh (MPGe conversion)</th><td>Official definition</td><td><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-Q/part-600/subpart-A/section-600.002">40 CFR 600.002</a>, accessed Dec 23, 2026</td></tr>
+  <tr><th scope="row">27.2 mpg, new model year 2024 vehicles</th><td>Official EPA average, biased up by EVs</td><td><a href="https://www.epa.gov/system/files/documents/2026-02/420r26001.pdf">EPA Automotive Trends Report</a>, Table 3.1 (Vehicle Attributes by Model Year, 2024), accessed Dec 23, 2026</td></tr>
+  <tr><th scope="row">kWh per 100 miles profiles (26, 32, 45; default 30)</th><td><span class="tag">Estimate</span></td><td>No official figure read: FuelEconomy.gov, where EPA labels are listed, was down for maintenance on Dec 23, 2026. Use your car's label.</td></tr>
+  <tr><th scope="row">Public Level 2 (30 c) and DC fast (45 c) prices, battery size, charging mix</th><td><span class="tag">Estimate</span></td><td>No official average exists: the Department of Energy's <a href="https://afdc.energy.gov/fuels/prices.html">Alternative Fuels Data Center fuel price report</a> does not list public EV charging prices. Placeholders you can edit.</td></tr>
+  </tbody></table></div>
+  <p class="aviso">This calculator is an orientation, not a quote. It does not include charger installation, incentives, taxes on EVs or battery degradation. For tax credits and registration fees, check the IRS and your state DMV. Pages on this site are prepared with the help of AI and checked against the official sources above (see <a href="/sobre-nosotros/">how we make these pages</a>, in Spanish).</p>
+</section>
+
+<section class="card" aria-labelledby="h-rel">
+  <h2 id="h-rel">Related calculators</h2>
+  <ul class="pasos">
+    <li><a href="/us/gas-cost-calculator/">Gas cost calculator for a trip</a>: miles, MPG and EIA pump prices by state.</li>
+    <li><a href="/us/car-loan-calculator/">Car loan calculator</a>: monthly payment and total interest on the car itself.</li>
+    <li><a href="/">costetaller.com home</a>: all calculators and guides.</li>
+  </ul>
+</section>
+<footer><p>&copy; costetaller.com · <a href="/">Home</a> · <a href="/privacidad/">Privacy</a> · <a href="/aviso-legal/">Legal notice</a> · <a href="/contacto/">Contact</a></p></footer>
+</div>
+<script>
+(function(){
+"use strict";
+var STATES={"AK":28.54,"AL":16.8,"AR":13.84,"AZ":15.46,"CA":32.78,"CO":17.04,"CT":25.26,"DC":26.66,"DE":19.9,"FL":15.38,"GA":15.11,"HI":49.68,"IA":14.45,"ID":13.25,"IL":19.95,"IN":18.14,"KS":15.45,"KY":14.17,"LA":13.5,"MA":30.94,"MD":22.2,"ME":30.44,"MI":22.84,"MN":15.8,"MO":13.46,"MS":15.34,"MT":15.12,"NC":16.77,"ND":13.42,"NE":13.73,"NH":29.24,"NJ":23.36,"NM":16.15,"NV":13.77,"NY":28.59,"OH":19.77,"OK":14.66,"OR":16.37,"PA":22.14,"RI":34.22,"SC":16.95,"SD":15.75,"TN":13.21,"TX":16.17,"UT":12.78,"VA":17.89,"VT":25.77,"WA":15.04,"WI":18.94,"WV":16.76,"WY":15.75,"US":18.64};
+var GAS={"NUS":3.324,"R10":3.281,"SWA":4.06,"STX":2.887,"SOH":2.622,"SNY":3.521,"SMN":2.978,"SMA":3.269,"SFL":3.227,"SCO":2.861,"SCA":4.988,"R50":4.439,"R40":2.975,"R30":2.92,"R20":3.028};
+var KWH_GAL=33.705;
+function num(s){if(typeof s==="number")return s;var t=String(s==null?"":s).replace(/[$,\s%]/g,"");if(t===""||!/^-?\d*\.?\d+$/.test(t))return NaN;return parseFloat(t)}
+function mpgeToKwh(m){return KWH_GAL*100/m}
+function kwhToMpge(k){return KWH_GAL*100/k}
+function scen(c,kwh100,batt,miles){var perKwh=c/100;return {cents:c,perCharge:batt*perKwh,per100:kwh100*perKwh,perMile:kwh100/100*perKwh,monthly:miles*kwh100/100*perKwh,yearly:miles*kwh100/100*perKwh*12}}
+function calc(o){
+  var v={kwh100:num(o.kwh100),batt:num(o.batt),miles:num(o.miles),home:num(o.home),l2:num(o.l2),dc:num(o.dc),gp:num(o.gp),mpg:num(o.mpg),hp:num(o.hp),dp:num(o.dp)},e=[];
+  if(!(v.kwh100>0&&v.kwh100<=200))e.push("Enter the car's kWh per 100 miles (between 0 and 200).");
+  if(!(v.batt>0&&v.batt<=300))e.push("Enter the usable battery size in kWh (between 0 and 300).");
+  if(!(v.miles>=0&&v.miles<=50000))e.push("Enter miles per month between 0 and 50,000.");
+  if(!(v.home>=0&&v.home<=500&&v.l2>=0&&v.l2<=500&&v.dc>=0&&v.dc<=500))e.push("Electricity prices must be between 0 and 500 cents per kWh.");
+  if(!(v.gp>=0&&v.gp<=30))e.push("Enter a gas price between $0 and $30 per gallon.");
+  if(!(v.mpg>0&&v.mpg<=300))e.push("Enter the gas car's MPG (above 0).");
+  if(!(v.hp>=0&&v.hp<=100&&v.dp>=0&&v.dp<=100))e.push("Charging shares must be percentages from 0 to 100.");
+  if(e.length)return {ok:false,errors:e};
+  var h=v.hp/100,d=v.dp/100,mixC=h*v.home+(1-h)*(d*v.dc+(1-d)*v.l2);
+  var r={ok:true,errors:[],v:v,home:scen(v.home,v.kwh100,v.batt,v.miles),l2:scen(v.l2,v.kwh100,v.batt,v.miles),dc:scen(v.dc,v.kwh100,v.batt,v.miles),mix:scen(mixC,v.kwh100,v.batt,v.miles)};
+  r.kwhMonth=v.miles*v.kwh100/100;r.range=v.batt/v.kwh100*100;
+  r.gas={gal:v.miles/v.mpg,per100:100/v.mpg*v.gp,perMile:v.gp/v.mpg,monthly:v.miles/v.mpg*v.gp,yearly:v.miles/v.mpg*v.gp*12};
+  r.breakeven=v.gp/v.mpg/(v.kwh100/100)*100;
+  ["home","l2","dc","mix"].forEach(function(k){r[k].saveMonth=r.gas.monthly-r[k].monthly;r[k].saveYear=r.gas.yearly-r[k].yearly});
+  return r;
+}
+
+if(typeof module!=="undefined")module.exports={calc:calc,num:num,mpgeToKwh:mpgeToKwh,kwhToMpge:kwhToMpge,KWH_GAL:KWH_GAL,STATES:STATES,GAS:GAS};
+
+if(typeof document==="undefined")return;
+var $=function(i){return document.getElementById(i)};
+var fmt=function(x,d){return x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})};
+var usd=function(x,d){return (x<0?"-":"")+"$"+fmt(Math.abs(x),d)};
+var IDS={st:"st",home:"hc",kwh100:"kw",batt:"bt",miles:"mi",l2:"l2",dc:"dc",gp:"gp",mpg:"mp",hp:"hs",dp:"ds"};
+var touchedHome=false,touchedGas=false;
+function read(){var o={};for(var k in IDS)if(k!=="st")o[k]=$(IDS[k]).value;return o}
+function setHome(){var c=STATES[$("st").value];$("hc").value=String(c);touchedHome=false;$("hn").textContent="Filled from EIA, October 2026 residential average for "+$("st").options[$("st").selectedIndex].text.replace(/ \(.*/,"")+". Editing the box overrides it."}
+function setGas(){var p=GAS[$("ga").value];$("gp").value=p.toFixed(3);touchedGas=false}
+function bar(w,c){return '<i class="'+c+'" style="width:'+Math.max(w,1)+'%"></i>'}
+function paint(){
+  var o=read(),r=calc(o);
+  $("er").textContent=r.ok?"":r.errors.join(" ");
+  if(!r.ok)return;
+  $("o-m").textContent=usd(r.mix.monthly,2);$("o-g").textContent=usd(r.gas.monthly,2);
+  $("o-s").textContent=usd(Math.abs(r.mix.saveYear),0);
+  $("l-s").textContent=r.mix.saveYear>=0?"EV saves per year":"EV costs more per year";
+  var mx=Math.max(r.home.monthly,r.l2.monthly,r.dc.monthly,r.mix.monthly,r.gas.monthly,0.01);
+  var rows=[["Home",r.home,"e"],["Public Level 2",r.l2,"l"],["DC fast",r.dc,"d"],["Your mix",r.mix,"m"]],h="";
+  rows.forEach(function(x){var s=x[1];h+='<tr><th scope="row">'+x[0]+'</th><td class="n">'+fmt(s.cents,2)+'</td><td class="n">'+usd(s.perCharge,2)+'</td><td class="n">'+usd(s.per100,2)+'</td><td class="n">'+usd(s.monthly,2)+'</td><td class="n">'+usd(s.yearly,0)+'</td><td class="n '+(s.saveYear>=0?"ok":"bad")+'">'+(s.saveYear>=0?"+":"-")+usd(Math.abs(s.saveYear),0).replace("-","")+'</td></tr>'});
+  h+='<tr><th scope="row">Gas car</th><td class="n">'+usd(num(o.gp),3)+'/gal</td><td class="n">n/a</td><td class="n">'+usd(r.gas.per100,2)+'</td><td class="n">'+usd(r.gas.monthly,2)+'</td><td class="n">'+usd(r.gas.yearly,0)+'</td><td class="n">&ndash;</td></tr>';
+  $("rt").innerHTML=h;
+  var b="";rows.forEach(function(x){b+='<div class="bar"><div>'+x[0]+'</div><div class="t">'+bar(x[1].monthly/mx*68,x[2])+usd(x[1].monthly,2)+'</div></div>'});
+  b+='<div class="bar"><div>Gas car</div><div class="t">'+bar(r.gas.monthly/mx*68,"g")+usd(r.gas.monthly,2)+'</div></div>';
+  $("bars").innerHTML=b;
+  $("be").textContent="Break-even: an electric car costs the same per mile as this gas car at about "+fmt(r.breakeven,1)+" cents per kWh. Below that, charging is cheaper than gas; above it, gas wins. "+fmt(r.kwhMonth,0)+" kWh a month, "+fmt(r.gas.gal,1)+" gallons of gas for the same miles, about "+fmt(r.range,0)+" miles of range from a full "+fmt(r.v.batt,0)+" kWh battery.";
+  var kw=r.v.kwh100,bt=r.v.batt,mm=r.v.miles;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-r]"),function(td){var c=STATES[td.getAttribute("data-r")];td.textContent=usd(kw*c/100,2)});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-f]"),function(td){var c=STATES[td.getAttribute("data-f")];td.textContent=usd(bt*c/100,2)});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-m]"),function(td){var c=STATES[td.getAttribute("data-m")];td.textContent=usd(mm*kw/100*c/100,2)});
+  $("lnk").value=location.origin+location.pathname+"?s="+$("st").value+"&k="+encodeURIComponent(o.kwh100)+"&b="+encodeURIComponent(o.batt)+"&m="+encodeURIComponent(o.miles)+"&g="+$("ga").value+"&p="+encodeURIComponent(o.mpg)+"&h="+encodeURIComponent(o.hp)+"&d="+encodeURIComponent(o.dp)+(touchedHome?"&c="+encodeURIComponent(o.home):"")+(touchedGas?"&q="+encodeURIComponent(o.gp):"");
+}
+function load(){
+  var q=new URLSearchParams(location.search),ok=/^[0-9.,]{1,8}$/;
+  var s=q.get("s");if(s&&STATES[s])$("st").value=s;var g=q.get("g");if(g&&GAS[g])$("ga").value=g;
+  setHome();setGas();
+  [["k","kw"],["b","bt"],["m","mi"],["p","mp"],["h","hs"],["d","ds"]].forEach(function(p){var v=q.get(p[0]);if(v&&ok.test(v))$(p[1]).value=v});
+  var c=q.get("c");if(c&&ok.test(c)){$("hc").value=c;touchedHome=true}
+  var u=q.get("q");if(u&&ok.test(u)){$("gp").value=u;touchedGas=true}
+  $("mg").value=String(Math.round(kwhToMpge(num($("kw").value)||30)*10)/10);
+  $("mir").value=Math.min(5000,num($("mi").value)||0);
+}
+$("st").addEventListener("change",function(){setHome();paint()});
+$("ga").addEventListener("change",function(){setGas();paint()});
+$("hc").addEventListener("input",function(){touchedHome=true;paint()});
+$("gp").addEventListener("input",function(){touchedGas=true;paint()});
+$("cl").addEventListener("change",function(){var v=$("cl").value;if(v){$("kw").value=v;$("mg").value=String(Math.round(kwhToMpge(+v)*10)/10);paint()}});
+$("kw").addEventListener("input",function(){var v=num($("kw").value);if(v>0)$("mg").value=String(Math.round(kwhToMpge(v)*10)/10);paint()});
+$("mg").addEventListener("input",function(){var v=num($("mg").value);if(v>0)$("kw").value=String(Math.round(mpgeToKwh(v)*100)/100);paint()});
+$("mi").addEventListener("input",function(){var v=num($("mi").value);if(v>=0)$("mir").value=Math.min(5000,v);paint()});
+$("mir").addEventListener("input",function(){$("mi").value=$("mir").value;paint()});
+["bt","l2","dc","mp","hs","ds"].forEach(function(i){$(i).addEventListener("input",paint)});
+$("cp").addEventListener("click",function(){var l=$("lnk");l.select();try{if(navigator.clipboard)navigator.clipboard.writeText(l.value);else document.execCommand("copy")}catch(x){}$("cp").textContent="Copied";setTimeout(function(){$("cp").textContent="Copy link"},1500)});
+load();paint();
+})();
+</script>
+<script>(function(){var h=0;function f(e){if(h||!e.target.matches||!e.target.matches("input,select,textarea"))return;h=1;if(typeof gtag==="function")gtag("event","calculadora_uso",{pagina:location.pathname});}document.addEventListener("change",f,true);document.addEventListener("input",f,true);})();</script>
+</body>
+</html>

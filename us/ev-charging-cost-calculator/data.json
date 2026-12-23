@@ -1,0 +1,416 @@
+{
+ "tema": "EV charging cost calculator (US): home electricity by state, public Level 2 and DC fast, gas vs electric",
+ "pais": "us",
+ "slug": "ev-charging-cost-calculator",
+ "tipo_pagina": "calculadora",
+ "issue": 95,
+ "fecha_consulta": "2026-12-23",
+ "investigacion": {
+  "herramienta": "curl a la API oficial api.eia.gov (clave publica de demostracion, no guardada aqui), curl a ecfr.gov, pdftotext del informe EPA-420-R-26-001, curl a afdc.energy.gov y epa.gov; WebSearch no necesario",
+  "modelo": "ninguno (GEMINI_API_KEY no usada)",
+  "consultas_gemini": 0,
+  "bloqueos": [
+   "La tabla web EPM 5.6.B no se pudo abrir (403 por curl y WebFetch) y no se sabe si es el mes o el acumulado del ano, por lo que NO se cita como fuente. Los valores se leyeron por la API oficial (Form EIA-861M, retail-sales, sector RES, periodo 2026-10, precio mensual, no acumulado). La fuente publica visible es el indice Electric Power Monthly https://www.eia.gov/electricity/monthly/ y la documentacion de la API https://www.eia.gov/opendata/.",
+   "www.fueleconomy.gov (web y servicios): 503 'Site Down for Maintenance' el 2026-12-23; no hay kWh/100 mi por modelo verificados: la pagina NO nombra modelos y usa perfiles genericos marcados Estimate.",
+   "afdc.energy.gov: lee, pero el Alternative Fuel Price Report no incluye precios de carga publica de EV; no hay fuente oficial de precio por kWh en cargadores publicos."
+  ]
+ },
+ "valores": [
+  {
+   "id": "eia_electricidad_residencial_por_estado",
+   "descripcion": "Precio medio de la electricidad residencial por estado (50 + DC) en centavos USD/kWh, mes de referencia octubre 2026 (ultimo mes publicado en la API). Incluye todos los cargos del recibo en promedio; es un promedio estatal, no la tarifa de una compania concreta.",
+   "periodo_dato": "2026-10",
+   "unidad": "cents/kWh",
+   "tipo": "tecnico_mercado",
+   "verificado": true,
+   "fuente": "U.S. EIA, Electric Power Monthly / Form EIA-861M, monthly average retail price of electricity, residential sector, October 2026, retrieved via the EIA Open Data API on 2026-12-23",
+   "fuente_url": "https://www.eia.gov/electricity/monthly/",
+   "documentacion_api_url": "https://www.eia.gov/opendata/",
+   "consulta_api": "https://api.eia.gov/v2/electricity/retail-sales/data/ (sin api_key; frequency=monthly, data[]=price, facets[sectorid][]=RES, start=2026-10, end=2026-10)",
+   "fecha_consulta": "2026-12-23",
+   "vigencia": "solo octubre 2026; EIA publica con 1-2 meses de retraso; la pagina muestra el mes y deja el precio editable",
+   "media_us": 18.64,
+   "estados": {
+    "AK": {
+     "nombre": "Alaska",
+     "cents_kwh": 28.54
+    },
+    "AL": {
+     "nombre": "Alabama",
+     "cents_kwh": 16.8
+    },
+    "AR": {
+     "nombre": "Arkansas",
+     "cents_kwh": 13.84
+    },
+    "AZ": {
+     "nombre": "Arizona",
+     "cents_kwh": 15.46
+    },
+    "CA": {
+     "nombre": "California",
+     "cents_kwh": 32.78
+    },
+    "CO": {
+     "nombre": "Colorado",
+     "cents_kwh": 17.04
+    },
+    "CT": {
+     "nombre": "Connecticut",
+     "cents_kwh": 25.26
+    },
+    "DC": {
+     "nombre": "District of Columbia",
+     "cents_kwh": 26.66
+    },
+    "DE": {
+     "nombre": "Delaware",
+     "cents_kwh": 19.9
+    },
+    "FL": {
+     "nombre": "Florida",
+     "cents_kwh": 15.38
+    },
+    "GA": {
+     "nombre": "Georgia",
+     "cents_kwh": 15.11
+    },
+    "HI": {
+     "nombre": "Hawaii",
+     "cents_kwh": 49.68
+    },
+    "IA": {
+     "nombre": "Iowa",
+     "cents_kwh": 14.45
+    },
+    "ID": {
+     "nombre": "Idaho",
+     "cents_kwh": 13.25
+    },
+    "IL": {
+     "nombre": "Illinois",
+     "cents_kwh": 19.95
+    },
+    "IN": {
+     "nombre": "Indiana",
+     "cents_kwh": 18.14
+    },
+    "KS": {
+     "nombre": "Kansas",
+     "cents_kwh": 15.45
+    },
+    "KY": {
+     "nombre": "Kentucky",
+     "cents_kwh": 14.17
+    },
+    "LA": {
+     "nombre": "Louisiana",
+     "cents_kwh": 13.5
+    },
+    "MA": {
+     "nombre": "Massachusetts",
+     "cents_kwh": 30.94
+    },
+    "MD": {
+     "nombre": "Maryland",
+     "cents_kwh": 22.2
+    },
+    "ME": {
+     "nombre": "Maine",
+     "cents_kwh": 30.44
+    },
+    "MI": {
+     "nombre": "Michigan",
+     "cents_kwh": 22.84
+    },
+    "MN": {
+     "nombre": "Minnesota",
+     "cents_kwh": 15.8
+    },
+    "MO": {
+     "nombre": "Missouri",
+     "cents_kwh": 13.46
+    },
+    "MS": {
+     "nombre": "Mississippi",
+     "cents_kwh": 15.34
+    },
+    "MT": {
+     "nombre": "Montana",
+     "cents_kwh": 15.12
+    },
+    "NC": {
+     "nombre": "North Carolina",
+     "cents_kwh": 16.77
+    },
+    "ND": {
+     "nombre": "North Dakota",
+     "cents_kwh": 13.42
+    },
+    "NE": {
+     "nombre": "Nebraska",
+     "cents_kwh": 13.73
+    },
+    "NH": {
+     "nombre": "New Hampshire",
+     "cents_kwh": 29.24
+    },
+    "NJ": {
+     "nombre": "New Jersey",
+     "cents_kwh": 23.36
+    },
+    "NM": {
+     "nombre": "New Mexico",
+     "cents_kwh": 16.15
+    },
+    "NV": {
+     "nombre": "Nevada",
+     "cents_kwh": 13.77
+    },
+    "NY": {
+     "nombre": "New York",
+     "cents_kwh": 28.59
+    },
+    "OH": {
+     "nombre": "Ohio",
+     "cents_kwh": 19.77
+    },
+    "OK": {
+     "nombre": "Oklahoma",
+     "cents_kwh": 14.66
+    },
+    "OR": {
+     "nombre": "Oregon",
+     "cents_kwh": 16.37
+    },
+    "PA": {
+     "nombre": "Pennsylvania",
+     "cents_kwh": 22.14
+    },
+    "RI": {
+     "nombre": "Rhode Island",
+     "cents_kwh": 34.22
+    },
+    "SC": {
+     "nombre": "South Carolina",
+     "cents_kwh": 16.95
+    },
+    "SD": {
+     "nombre": "South Dakota",
+     "cents_kwh": 15.75
+    },
+    "TN": {
+     "nombre": "Tennessee",
+     "cents_kwh": 13.21
+    },
+    "TX": {
+     "nombre": "Texas",
+     "cents_kwh": 16.17
+    },
+    "UT": {
+     "nombre": "Utah",
+     "cents_kwh": 12.78
+    },
+    "VA": {
+     "nombre": "Virginia",
+     "cents_kwh": 17.89
+    },
+    "VT": {
+     "nombre": "Vermont",
+     "cents_kwh": 25.77
+    },
+    "WA": {
+     "nombre": "Washington",
+     "cents_kwh": 15.04
+    },
+    "WI": {
+     "nombre": "Wisconsin",
+     "cents_kwh": 18.94
+    },
+    "WV": {
+     "nombre": "West Virginia",
+     "cents_kwh": 16.76
+    },
+    "WY": {
+     "nombre": "Wyoming",
+     "cents_kwh": 15.75
+    }
+   }
+  },
+  {
+   "id": "eia_gasolina_regular_semanal",
+   "descripcion": "Precio medio minorista semanal de la gasolina Regular (USD/galon, impuestos incluidos), semana del 2026-12-21, para EE. UU., 5 regiones PADD y 9 estados con serie EIA.",
+   "periodo_dato": "2026-12-21",
+   "unidad": "USD/gal",
+   "tipo": "tecnico_mercado",
+   "verificado": true,
+   "fuente": "U.S. EIA, Gasoline and Diesel Fuel Update, weekly retail regular gasoline price, week of 2026-12-21, retrieved via the EIA Open Data API on 2026-12-23",
+   "fuente_url": "https://www.eia.gov/petroleum/gasdiesel/",
+   "documentacion_api_url": "https://www.eia.gov/opendata/",
+   "consulta_api": "https://api.eia.gov/v2/petroleum/pri/gnd/data/ (sin api_key; serie semanal de gasolina regular)",
+   "fecha_consulta": "2026-12-23",
+   "vigencia": "solo la semana 2026-12-21; cambia cada lunes; la pagina muestra la fecha y deja el precio editable",
+   "areas": {
+    "NUS": {
+     "nombre": "U.S.",
+     "regular": 3.324
+    },
+    "R10": {
+     "nombre": "PADD 1",
+     "regular": 3.281
+    },
+    "SWA": {
+     "nombre": "WASHINGTON",
+     "regular": 4.06
+    },
+    "STX": {
+     "nombre": "TEXAS",
+     "regular": 2.887
+    },
+    "SOH": {
+     "nombre": "OHIO",
+     "regular": 2.622
+    },
+    "SNY": {
+     "nombre": "NEW YORK",
+     "regular": 3.521
+    },
+    "SMN": {
+     "nombre": "MINNESOTA",
+     "regular": 2.978
+    },
+    "SMA": {
+     "nombre": "MASSACHUSETTS",
+     "regular": 3.269
+    },
+    "SFL": {
+     "nombre": "FLORIDA",
+     "regular": 3.227
+    },
+    "SCO": {
+     "nombre": "COLORADO",
+     "regular": 2.861
+    },
+    "SCA": {
+     "nombre": "CALIFORNIA",
+     "regular": 4.988
+    },
+    "R50": {
+     "nombre": "PADD 5",
+     "regular": 4.439
+    },
+    "R40": {
+     "nombre": "PADD 4",
+     "regular": 2.975
+    },
+    "R30": {
+     "nombre": "PADD 3",
+     "regular": 2.92
+    },
+    "R20": {
+     "nombre": "PADD 2",
+     "regular": 3.028
+    }
+   }
+  },
+  {
+   "id": "epa_kwh_por_galon_equivalente",
+   "descripcion": "1 galon de gasolina = 33.705 kWh de electricidad (definicion 'gasoline gallon equivalent'). Convierte MPGe a kWh/100 mi: 3370.5 / MPGe.",
+   "valor": 33.705,
+   "unidad": "kWh/gal",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-Q/part-600/subpart-A/section-600.002 (40 CFR 600.002; leido via https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-40.xml?part=600&section=600.002)",
+   "fecha_consulta": "2026-12-23",
+   "vigencia": "permanente (reglamento vigente)"
+  },
+  {
+   "id": "epa_mpg_flota_nueva_my2024",
+   "descripcion": "Consumo real estimado medio de vehiculos nuevos modelo 2024: 27.2 mpg (incluye BEV/PHEV en mpge, lo que lo sesga al alza para un coche solo de gasolina). Valor por defecto editable del MPG de gasolina.",
+   "valor": 27.2,
+   "unidad": "mpg",
+   "periodo_dato": "MY2024",
+   "tipo": "tecnico_mercado",
+   "verificado": true,
+   "fuente": "https://www.epa.gov/system/files/documents/2026-02/420r26001.pdf (EPA-420-R-26-001, Table 3.1, Vehicle Attributes by Model Year, fila 2024)",
+   "fecha_consulta": "2026-12-23",
+   "vigencia": "modelo 2024 (2025 preliminar publicado)"
+  },
+  {
+   "id": "consumo_ev_kwh_100mi_perfiles",
+   "descripcion": "Perfiles genericos de consumo (kWh/100 mi): compacto 26, SUV mediano 32, SUV grande o pickup 45; por defecto 30. Sin modelos concretos.",
+   "valor": {
+    "compacto": 26,
+    "suv_mediano": 32,
+    "suv_grande_pickup": 45,
+    "defecto": 30
+   },
+   "unidad": "kWh/100 mi",
+   "tipo": "tecnico_mercado",
+   "verificado": false,
+   "fuente": null,
+   "motivo": "fueleconomy.gov devolvio 503; no se leyo ninguna etiqueta por modelo. EPA Trends (Fig. 4.20) solo muestra una nube de puntos sin cifra media. La pagina los muestra como Estimate y pide la cifra de la etiqueta del coche del usuario.",
+   "fecha_consulta": "2026-12-23"
+  },
+  {
+   "id": "capacidad_bateria_util_kwh",
+   "descripcion": "Bateria util por defecto para el coste de una carga completa: 60 kWh (editable).",
+   "valor": 60,
+   "unidad": "kWh",
+   "tipo": "tecnico_mercado",
+   "verificado": false,
+   "fuente": null,
+   "motivo": "Depende del modelo; sin fuente oficial leida. Estimate editable.",
+   "fecha_consulta": "2026-12-23"
+  },
+  {
+   "id": "precio_carga_publica_l2",
+   "descripcion": "Precio por kWh de un cargador publico Level 2: 30 cents/kWh por defecto, editable.",
+   "valor": 30,
+   "unidad": "cents/kWh",
+   "tipo": "tecnico_mercado",
+   "verificado": false,
+   "fuente": null,
+   "motivo": "AFDC/DOE no publica precios medios de carga publica; las redes fijan sus precios y varian por estado, red y hora. Estimate editable.",
+   "fecha_consulta": "2026-12-23"
+  },
+  {
+   "id": "precio_carga_publica_dcfc",
+   "descripcion": "Precio por kWh de un cargador publico DC fast: 45 cents/kWh por defecto, editable.",
+   "valor": 45,
+   "unidad": "cents/kWh",
+   "tipo": "tecnico_mercado",
+   "verificado": false,
+   "fuente": null,
+   "motivo": "Igual que Level 2: sin fuente oficial de precio medio. Estimate editable.",
+   "fecha_consulta": "2026-12-23"
+  },
+  {
+   "id": "reparto_carga_defecto",
+   "descripcion": "Reparto por defecto: 80 % en casa; del resto, 50 % DC fast y 50 % Level 2 publico. Editable.",
+   "valor": {
+    "casa_pct": 80,
+    "dcfc_del_publico_pct": 50
+   },
+   "tipo": "tecnico_mercado",
+   "verificado": false,
+   "fuente": null,
+   "motivo": "Hipotesis de partida de la pagina; no es dato oficial. Estimate editable.",
+   "fecha_consulta": "2026-12-23"
+  },
+  {
+   "id": "impuestos_y_creditos_ev",
+   "descripcion": "Creditos fiscales federales/estatales para EV o tasas de registro de EV",
+   "valor": null,
+   "tipo": "legal",
+   "verificado": false,
+   "motivo": "No se verifico; la pagina no los muestra y remite a IRS/DMV estatal. Fuera de alcance del coste de carga."
+  }
+ ],
+ "dudas": [
+  "La tabla web EIA 5.6.B no se cita: no se pudo abrir y puede ser el acumulado anual. La fuente visible es el indice Electric Power Monthly y los valores (mes 2026-10) se leyeron por la API; la API publica requiere clave, por eso el lector no puede abrir la consulta directamente.",
+  "fueleconomy.gov caido: sin kWh/100 mi por modelo; perfiles genericos como Estimate. Cuando vuelva, anadir ejemplos verificados.",
+  "Precio de carga publica sin fuente oficial: Estimate."
+ ],
+ "instrucciones_actualizacion": "Cada mes EIA publica un mes nuevo: volver a pedir la API retail-sales (sector RES) y actualizar la tabla y la constante; cada lunes, el precio de gasolina."
+}
