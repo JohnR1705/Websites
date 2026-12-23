@@ -1,0 +1,63 @@
+{
+  "tema": "VTV en Argentina (Provincia de Buenos Aires y CABA)",
+  "pais": "ar",
+  "fecha_consulta": "2026-12-23",
+  "investigacion": {"herramienta": "WebFetch/curl sobre fuentes oficiales; la API de datos que alimenta el sitio oficial vtv.gba.gob.ar; WebSearch solo para localizar el anexo de resolución", "modelo": "Gemini no usado (no se necesitó para localizar fuentes)", "consultas": 0},
+  "nota_lectura": "vtv.gba.gob.ar es una aplicación web (SPA): su HTML no trae el texto. Los datos se leyeron de su API pública oficial vtv-web-api.transporte.gba.gob.ar (endpoints /api/tarifas y /api/faqs, los mismos que usa la página /costos y /preguntasfrecuentes). La página buenosaires.gob.ar/gcaba_historico/.../tarifas devolvió 403 a la lectura directa: sus cifras (multas en UF) NO se usan. El anexo tarifario de la Res. 26/SECT/26 está en la separata 7306 y no se pudo leer.",
+  "pba": {
+    "tarifas": {
+      "fuente": "https://vtv-web-api.transporte.gba.gob.ar/api/tarifas (datos de https://vtv.gba.gob.ar/costos)",
+      "fecha_consulta": "2026-12-23",
+      "ultima_actualizacion_registrada_en_fuente": "2026-10-15 (campo updatedAt)",
+      "vigencia": null,
+      "vigencia_nota": "La fuente no publica una fecha de entrada en vigencia. El issue menciona 16/10/2026: NO verificado; la página dice solo 'actualizado en octubre de 2026'.",
+      "tipo": "legal",
+      "verificado": true,
+      "moneda": "ARS",
+      "valores": {
+        "vehiculos_hasta_2500kg": 114105.99,
+        "vehiculos_mas_2500kg": 205390.78,
+        "moto_50_200cc": 45642.40,
+        "moto_200_600cc": 68463.59,
+        "moto_mas_600cc": 91284.79,
+        "remolque_hasta_2500kg": 68463.59,
+        "remolque_mas_2500kg": 102695.39
+      }
+    },
+    "primera_vtv_0km": {"valor": "autos 2 años desde patentamiento; motos 1 año", "fuente": "https://vtv-web-api.transporte.gba.gob.ar/api/faqs (id 19, Turnos y fechas)", "fecha_consulta": "2026-12-23", "tipo": "legal", "verificado": true},
+    "mes_por_patente": {"valor": {"1":"noviembre","2":"febrero","3":"marzo","4":"abril","5":"mayo","6":"junio","7":"julio","8":"agosto","9":"septiembre","0":"octubre"}, "fuente": "https://vtv-web-api.transporte.gba.gob.ar/api/faqs (id 19)", "fecha_consulta": "2026-12-23", "tipo": "legal", "verificado": true},
+    "turno_anticipacion": {"valor": "dentro del mes asignado o hasta 30 días antes; hacerla antes no extiende la vigencia", "fuente": "faqs id 19", "fecha_consulta": "2026-12-23", "verificado": true},
+    "periodicidad_posterior": {"valor": null, "motivo": "La fuente no indica cada cuántos años se renueva según antigüedad; la guía NO publica un plazo y remite a vtv.gba.gob.ar", "tipo": "legal", "verificado": false},
+    "reverificacion": {"valor": "60 días, misma planta, sin pagar de nuevo; después tarifa completa", "fuente": "faqs id 20", "fecha_consulta": "2026-12-23", "verificado": true},
+    "documentacion": {"valor": "DNI, cédula verde y licencia de conducir vigente; vale la versión digital (Mi Argentina)", "fuente": "faqs id 18", "fecha_consulta": "2026-12-23", "verificado": true},
+    "que_se_verifica": {"valor": "frenos, luces, neumáticos, suspensión, emisión de gases, bocina y estado general", "fuente": "faqs id 20", "fecha_consulta": "2026-12-23", "verificado": true},
+    "beneficios": {"valor": "exención total para personas con discapacidad; 50% de descuento para jubilados/pensionados que cumplan requisitos, vehículos de más de 20 años, taxis, remises y transporte escolar; un solo vehículo por año, no acumulables, se gestionan antes del turno", "fuente": "faqs id 43", "fecha_consulta": "2026-12-23", "verificado": true},
+    "turnos": {"valor": "portal https://portal.vtv.gba.gob.ar/cpanel/login ; pago anticipado en la web en la mayoría de las plantas", "fuente": "faqs id 4 y 19", "fecha_consulta": "2026-12-23", "verificado": true},
+    "multa_circular_vencida": {"valor": null, "motivo": "La fuente dice solo que 'puede derivar en sanciones'; no da montos. No se publica monto.", "tipo": "legal", "verificado": false}
+  },
+  "caba": {
+    "tarifas": {
+      "fuente": "https://www.buenosaires.gob.ar/tramites/verificacion-tecnica-vehicular-obligatoria",
+      "fecha_consulta": "2026-12-23",
+      "vigencia": null,
+      "vigencia_nota": "La página no indica fecha de vigencia; dice 'según la Ley Tarifaria vigente'. La Res. 26/SECT/26 (Boletín Oficial CABA, 13/02/2026, https://boletinoficial.buenosaires.gob.ar/normativaba/norma/839582) aprobó un cuadro tarifario con vigencia desde el 13/02/2026, pero su anexo (separata 7306) no se leyó, y la norma figura 'complementada por' la Res. 79/SECT/26, que tampoco se leyó. No se afirma que estos montos sean los de ninguna de ellas.",
+      "tipo": "legal",
+      "verificado": true,
+      "moneda": "ARS",
+      "valores": {"vehiculos": 96968.19, "motovehiculos": 36459.72}
+    },
+    "primera_vtv": {"valor": "autos y motos de uso particular radicados en CABA: al cumplir 5 años desde el mes y año de patentamiento, en el mes que corresponde al último número de la patente; el kilometraje ya no cuenta", "fuente": "página del trámite CABA", "fecha_consulta": "2026-12-23", "tipo": "legal", "verificado": true},
+    "vigencia_certificado": {"valor": "de 5 a 10 años de antigüedad: hasta 2 años; desde 10 años: hasta 1 año", "fuente": "página del trámite CABA", "fecha_consulta": "2026-12-23", "tipo": "legal", "verificado": true},
+    "mes_por_patente": {"valor": {"1":"noviembre","2":"febrero","3":"marzo","4":"abril","5":"mayo","6":"junio","7":"julio","8":"agosto","9":"septiembre","0":"octubre"}, "nota": "La página lo enuncia para el plazo de exenciones, que es el mes de verificación según la terminación de patente; 'en diciembre y enero no hay vencimientos'. Ejemplo oficial: terminada en 9 = septiembre; terminada en 3 y realizada en septiembre, vigencia hasta marzo.", "fuente": "página del trámite CABA", "fecha_consulta": "2026-12-23", "verificado": true},
+    "turno": {"valor": "único canal oficial www.suvtv.com.ar/turnos/; planta no se puede cambiar una vez elegida; pago con BUI", "fuente": "página del trámite CABA", "fecha_consulta": "2026-12-23", "verificado": true},
+    "documentacion": {"valor": "DNI, licencia de conducir, seguro vigente, constancia de pago, título de propiedad; cédula verde o azul si va un tercero (motos: verde y/o rosa); llevar matafuegos, balizas, botiquín en el habitáculo y cinturones abrochados", "fuente": "página del trámite CABA", "fecha_consulta": "2026-12-23", "verificado": true},
+    "resultados": {"valor": "Apto; Condicional (60 días hábiles para reverificar sin cargo, se puede circular hasta cumplir el plazo); Rechazado (60 días hábiles sin cargo, no se puede circular)", "fuente": "página del trámite CABA", "fecha_consulta": "2026-12-23", "verificado": true},
+    "vencida": {"valor": "se puede pedir turno para el mes siguiente; no exime de sanciones por circular con la VTO vencida", "fuente": "página del trámite CABA", "fecha_consulta": "2026-12-23", "verificado": true},
+    "multa_monto": {"valor": null, "motivo": "El único dato (100 UF y 400 UF, Ley 451, valor UF $39) venía de la página gcaba_historico que dio 403 y de una copia no leída por mí. Se elimina; remitir a la Dirección General de Administración de Infracciones / buenosaires.gob.ar", "tipo": "legal", "verificado": false, "pista": "WebFetch copia almacenada, no verificada"},
+    "exentos": {"valor": "jubilados, pensionados y mayores de 65 titulares que cobren hasta 2 haberes mínimos; personas con discapacidad titulares o no titulares; solo uso particular; documentación en el mes que corresponde a la terminación de la patente", "fuente": "página del trámite CABA", "fecha_consulta": "2026-12-23", "verificado": true}
+  },
+  "dudas": [
+    "Fecha de entrada en vigencia de las tarifas PBA: el issue dice 16/10/2026; la fuente solo muestra actualización registrada el 15/10/2026.",
+    "Las tarifas CABA publicadas ($96.968,19 / $36.459,72) no se pudieron cruzar con la resolución tarifaria vigente (Res. 26/SECT/26 y 79/SECT/26 con anexos no legibles)."
+  ]
+}
