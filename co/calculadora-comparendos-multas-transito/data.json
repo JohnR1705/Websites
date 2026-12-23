@@ -1,0 +1,72 @@
+{
+ "tema": "Valor de los comparendos (multas de tránsito) 2026 por categoría A-E y reducción del 50 % / 25 %, Colombia",
+ "pais": "co",
+ "slug": "calculadora-comparendos-multas-transito",
+ "fecha_consulta": "2026-12-23",
+ "vigencia": "2026 (comparendos impuestos desde el 1 de enero de 2026). El valor de la UVB de 2027 debe publicarlo el Ministerio de Hacienda antes del 1 de enero de 2027; no estaba publicado el 23-12-2026, así que la página NO cubre 2027.",
+ "investigacion": {
+  "herramienta": "WebSearch + WebFetch + curl con ca-bundle (Gemini no usado: GEMINI_API_KEY no existe)",
+  "modelo": null,
+  "consultas": 24
+ },
+ "parametros": {
+  "uvb_2026_cop": {
+   "valor": 12110,
+   "fuente": "https://mintransporte.gov.co/info/mintransporte/media/anexos/MEXQ3BQm.pdf",
+   "fuente_cruzada": "https://normograma.com/keralty/compilacion/docs/resolucion_minhacienda_3488_2025.htm",
+   "nota": "Resolución 3488 del 31-12-2025 del Ministerio de Hacienda, art. 1; el oficio MT 20261340231211 la transcribe.",
+   "fecha_consulta": "2026-12-23", "verificado": true, "tipo": "legal", "vigencia": "2026"
+  }
+ },
+ "multas_2026": {
+  "fuente": "https://mintransporte.gov.co/info/mintransporte/media/anexos/MEXQ3BQm.pdf",
+  "descripcion": "Tabla de la Circular Externa MT 20264000000037 del 02-01-2026, anexa al oficio MT 20261340231211 del 20-02-2026 (leída en las páginas 6 y 7 del PDF oficial). Cuantía en SMDLV según art. 131 Ley 769/2002 (mod. Ley 1383/2010 art. 21) y art. 152 (mod. Ley 1696/2013); equivalencia en UVB base según Circular Externa MT 20244000000077 de 16-01-2024.",
+  "fuente_norma": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0769_2002_pr003.html",
+  "fecha_consulta": "2026-12-23", "verificado": true, "tipo": "legal", "vigencia": "2026",
+  "filas": [
+   {"smdlv": 4,   "uvb": 13.94,   "cop": 168813,   "categoria": "A"},
+   {"smdlv": 8,   "uvb": 27.88,   "cop": 337627,   "categoria": "B"},
+   {"smdlv": 15,  "uvb": 52.28,   "cop": 633111,   "categoria": "C"},
+   {"smdlv": 30,  "uvb": 104.56,  "cop": 1266222,  "categoria": "D"},
+   {"smdlv": 45,  "uvb": 156.83,  "cop": 1899211,  "categoria": "E"},
+   {"smdlv": 90,  "uvb": 313.67,  "cop": 3798544,  "categoria": "F (alcoholemia, art. 152)"},
+   {"smdlv": 135, "uvb": 470.50,  "cop": 5697755,  "categoria": "F (alcoholemia, art. 152)"},
+   {"smdlv": 180, "uvb": 627.34,  "cop": 7597087,  "categoria": "F (alcoholemia, art. 152)"},
+   {"smdlv": 270, "uvb": 941.01,  "cop": 11395631, "categoria": "F (alcoholemia, art. 152)"},
+   {"smdlv": 360, "uvb": 1254.67, "cop": 15194054, "categoria": "F (alcoholemia, art. 152)"},
+   {"smdlv": 540, "uvb": 1882.01, "cop": 22791141, "categoria": "F (alcoholemia, art. 152)"},
+   {"smdlv": 720, "uvb": 2509.35, "cop": 30388229, "categoria": "F (alcoholemia, art. 152)"},
+   {"smdlv": 1080,"uvb": 3764.02, "cop": 45582282, "categoria": "F (alcoholemia, art. 152)"},
+   {"smdlv": 1440,"uvb": 5018.70, "cop": 60776457, "categoria": "F (alcoholemia, art. 152)"}
+  ],
+  "cruce": "Valor de A-E coincide con la tabla 2026 del Distrito de Barranquilla: https://barranquilla.gov.co/wp-content/uploads/2026/01/multas-comparendos-2026.pdf"
+ },
+ "reduccion": {
+  "en_via": {
+   "cincuenta_por_ciento": {"dias_habiles_max": 5, "desde": "imposición de la orden de comparendo"},
+   "veinticinco_por_ciento": {"dias_habiles_min": 6, "dias_habiles_max": 20, "se_paga": "75 % del valor"},
+   "fuente": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0769_2002_pr003.html (art. 136, num. 1 y 2, mod. Decreto-ley 2106/2019 art. 118; el texto dice 'días'); 'días hábiles' según https://bogota.gov.co/mi-ciudad/movilidad/multas-de-transito-en-bogota-acceder-descuentos-del-50-o-25",
+   "fecha_consulta": "2026-12-23", "verificado": true, "tipo": "legal", "vigencia": "vigente (sin año)"
+  },
+  "electronico": {
+   "cincuenta_por_ciento": {"dias_habiles_max": 11, "desde": "notificación"},
+   "veinticinco_por_ciento": {"dias_habiles_min": 12, "dias_habiles_max": 26, "se_paga": "75 % del valor"},
+   "fuente": "Ley 1843/2017 art. 8 (11 días hábiles para presentarse) y Ley 769 art. 136 par. 2 (los plazos corren desde la notificación): http://www.secretariasenado.gov.co/senado/basedoc/ley_1843_2017.html ; plazos 11 y 12-26 días hábiles publicados por la Alcaldía de Bogotá: https://bogota.gov.co/mi-ciudad/movilidad/multas-de-transito-en-bogota-acceder-descuentos-del-50-o-25",
+   "fecha_consulta": "2026-12-23", "verificado": true,
+   "nota": "El tope de 26 días hábiles solo lo publica la Alcaldía de Bogotá (11 + 15); la ley no lo escribe con esa cifra. La página lo dice."
+  },
+  "condicion": "Pagar dentro del plazo y hacer el curso sobre normas de tránsito (art. 136). Pasado el plazo: 100 % más intereses moratorios.",
+  "fraude_curso": "Art. 136A (Ley 2251/2022): multa de hasta 100 SMLDV y suspensión de licencia hasta 3 años si el curso es fraudulento."
+ },
+ "eliminadas_no_verificadas": [
+  {"concepto": "Valor del curso pedagógico", "valor": null, "verificado": false, "tipo": "legal", "motivo": "Lo fija cada organismo de tránsito/centro; no hay tarifa oficial nacional leída."},
+  {"concepto": "Costo de grúa y patios por inmovilización", "valor": null, "verificado": false, "tipo": "legal", "motivo": "Lo fija cada autoridad territorial; no hay tarifa oficial leída."},
+  {"concepto": "Multa de la categoría G (vehículos eléctricos livianos, 6 SMLDV, Ley 2486/2025)", "valor": null, "verificado": false, "tipo": "legal", "motivo": "La tabla oficial 2026 de la circular no incluye la fila de 6 SMLDV."},
+  {"concepto": "Intereses moratorios", "valor": null, "verificado": false, "tipo": "legal", "motivo": "No se calculan; dependen de la tasa vigente y de la fecha de pago."},
+  {"concepto": "Fechas límite con festivos", "valor": null, "verificado": false, "tipo": "legal", "motivo": "No se calcula el calendario (los festivos cambian por ley); el usuario cuenta los días hábiles."}
+ ],
+ "dudas": [
+  "El art. 136 publicado por la Secretaría del Senado dice 'cinco (5) días' y 'veinte días' sin la palabra 'hábiles'; la Alcaldía de Bogotá los aplica como hábiles. La página los trata como hábiles y avisa.",
+  "La Secretaría del Senado y el oficio de MinTransporte no son vinculantes por sí solos: el oficio MT 20261340231211 dice expresamente que es una orientación sin efectos vinculantes; la obligación nace de la Ley 2294/2023 art. 313 y de la circular."
+ ]
+}
