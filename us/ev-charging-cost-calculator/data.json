@@ -332,7 +332,7 @@
    "periodo_dato": "MY2024",
    "tipo": "tecnico_mercado",
    "verificado": true,
-   "fuente": "https://www.epa.gov/system/files/documents/2026-02/420r26001.pdf (EPA-420-R-26-001, Table 3.2, All Manufacturers)",
+   "fuente": "https://www.epa.gov/system/files/documents/2026-02/420r26001.pdf (EPA-420-R-26-001, Table 3.1, Vehicle Attributes by Model Year, fila 2024)",
    "fecha_consulta": "2026-12-23",
    "vigencia": "modelo 2024 (2025 preliminar publicado)"
   },
