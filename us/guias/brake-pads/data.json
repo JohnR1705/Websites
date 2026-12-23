@@ -1,0 +1,271 @@
+{
+  "pagina": "us/guias/brake-pads",
+  "issue": 88,
+  "fecha_consulta": "2026-12-23",
+  "investigacion": {
+    "herramienta": "Gemini (grounding de Google Search) solo para localizar fuentes + WebSearch + WebFetch",
+    "modelo": "gemini-3.5-flash",
+    "consultas": 1,
+    "nota": "Gemini no es fuente. Su lista contenia URLs inutiles: la 'NHTSA TSB' resulto ser un boletin de Mack Trucks sobre colectores (sin relacion); las paginas de Ford, Brembo (company/news) y Bosch no tenian el contenido citado. Ninguna cifra procede de Gemini."
+  },
+  "resumen": {
+    "valores_con_valor_verificado": 29,
+    "valores_totales": 30
+  },
+  "valores": {
+    "coste_pastillas_eje_aaa": {
+      "valor": "$150 a $350 por eje (ambos ejes $300 a $700)",
+      "descripcion": "Solo pastillas, AAA, sin fecha en la pagina",
+      "fuente": "https://www.aaa.com/autorepair/articles/how-much-to-replace-brake-pads",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "coste_pastillas_rotores_eje_aaa": {
+      "valor": "$250 a $500 por eje",
+      "descripcion": "Pastillas y rotores, AAA",
+      "fuente": "https://www.aaa.com/autorepair/articles/how-much-to-replace-brake-pads",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "coste_pastillas_eje_jdpower": {
+      "valor": "$115 a $300 delanteras; las traseras 'aproximadamente igual'; cuatro ruedas $230 a $600",
+      "descripcion": "J.D. Power, 25-nov-2024, piezas y mano de obra",
+      "fuente": "https://www.jdpower.com/cars/shopping-guides/how-much-does-it-cost-to-replace-brake-pads",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "coste_pastillas_eje_repairpal": {
+      "valor": "$335 a $394 de media por eje",
+      "descripcion": "RepairPal citado por ConsumerAffairs (fuente secundaria; acceso 25-oct-2026 segun la pagina)",
+      "fuente": "https://www.consumeraffairs.com/automotive/cost-to-replace-brake-pads-and-rotors.html",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "coste_pastillas_rotores_eje_repairpal": {
+      "valor": "$909 a $1,092 por eje",
+      "descripcion": "RepairPal citado por ConsumerAffairs; rotores solos $574 a $698 por eje",
+      "fuente": "https://www.consumeraffairs.com/automotive/cost-to-replace-brake-pads-and-rotors.html",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "dudas_coste": {
+      "valor": null,
+      "descripcion": "AAA, J.D. Power y RepairPal difieren mucho (pastillas $115-$394 por eje; con rotores $250-$1,092). No se elige una cifra: se muestran las tres y el sello Estimate.",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "mano_obra_aaa": {
+      "valor": "Aprox. 1 hora por eje solo pastillas; 2 a 3 horas si hay rotores o latiguillos",
+      "descripcion": "AAA",
+      "fuente": "https://www.aaa.com/autorepair/articles/how-much-to-replace-brake-pads",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "vida_util_aaa": {
+      "valor": "30,000 a 80,000 millas",
+      "descripcion": "AAA",
+      "fuente": "https://www.aaa.com/autorepair/articles/how-much-to-replace-brake-pads",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "vida_util_jdpower": {
+      "valor": "25,000 a 75,000 millas, dificil de predecir",
+      "descripcion": "J.D. Power 2024",
+      "fuente": "https://www.jdpower.com/cars/shopping-guides/how-much-does-it-cost-to-replace-brake-pads",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "vida_util_delanteras_traseras_jalopnik": {
+      "valor": "Delanteras 30,000-60,000 millas; traseras 50,000-80,000 millas",
+      "descripcion": "Jalopnik (editorial, no organismo oficial)",
+      "fuente": "https://www.jalopnik.com/2335212/front-rear-brakes-wear-out-faster/",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "reparto_frenada_jalopnik": {
+      "valor": "Traseros 30-40 % de la carga; delanteros 60-70 %",
+      "descripcion": "Jalopnik; explica que el peso se traslada hacia delante al frenar",
+      "fuente": "https://www.jalopnik.com/2335212/front-rear-brakes-wear-out-faster/",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "tambor_trasero_jalopnik": {
+      "valor": "Frenos traseros de tambor en coches baratos y algunos EV; zapatas suelen cambiarse a 30,000-40,000 millas",
+      "descripcion": "Jalopnik",
+      "fuente": "https://www.jalopnik.com/2335212/front-rear-brakes-wear-out-faster/",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "grosor_nuevo_brembo": {
+      "valor": "10-12 mm",
+      "descripcion": "Brembo (sitio europeo): grosor aproximado de pastilla nueva",
+      "fuente": "https://www.bremboparts.com/europe/en/support/car/maintenance/how-can-i-tell-if-my-brake-pads-are-worn-335458",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "grosor_minimo_brembo": {
+      "valor": "Por debajo de 3 mm, cambiar",
+      "descripcion": "Brembo (sitio europeo); no es un minimo legal",
+      "fuente": "https://www.bremboparts.com/europe/en/support/car/maintenance/how-can-i-tell-if-my-brake-pads-are-worn-335458",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "grosor_tirerack": {
+      "valor": "Cambiar con 1/8 a 3/16 pulgada (3.2 a 4.8 mm) de material sobre la placa metalica, uso en calle",
+      "descripcion": "Tire Rack",
+      "fuente": "https://www.tirerack.com/upgrade-garage/how-do-i-check-brake-pads-and-rotors",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado",
+      "nota": "conversion a mm hecha por nosotros: 1 in = 25.4 mm"
+    },
+    "grosor_carscom": {
+      "valor": "Nuevas 3/8 a 1/2 in; los talleres difieren: cerca de 1/4 in, 1/8 in o cuando queda 20-25 % del original; inspeccion por la ventana del calibre; 2018-09-18",
+      "descripcion": "Cars.com",
+      "fuente": "https://www.cars.com/articles/how-do-i-check-the-pad-life-on-my-disc-brakes-1420684149413",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "grosor_jdpower_2012": {
+      "valor": "'Generalmente debe haber al menos 1/4 de pulgada de pastilla' mirando entre los radios (24-feb-2012)",
+      "descripcion": "J.D. Power",
+      "fuente": "https://www.jdpower.com/cars/shopping-guides/warning-signs-you-need-new-brakes",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "indicador_cr": {
+      "valor": "Chirrido por un indicador de desgaste de metal blando que roza el rotor; rechinar/raspar = cambio atrasado y posible dano al rotor",
+      "descripcion": "Consumer Reports (actualizado feb-2014, puede estar anticuado)",
+      "fuente": "https://www.consumerreports.org/cro/2012/12/brake-pads-what-to-look-for/index.htm",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "indicador_mazda": {
+      "valor": "Indicadores de desgaste tocan el disco y chirrian; consultar a un taller cuanto antes; circular con pastillas gastadas es peligroso; chirrido con humedad alta es normal",
+      "descripcion": "Mazda CX-5 owner's manual",
+      "fuente": "https://owners-manual.mazda.com/gen/en/cx-5/cx-5_8hy2ee19l/contents/05050105.html",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "indicador_hyundai": {
+      "valor": "Sonido agudo delantero o trasero, intermitente o al pisar; no seguir conduciendo; cambiar siempre por juegos de eje completo",
+      "descripcion": "Hyundai owner's manual 2025",
+      "fuente": "https://ownersmanual.hyundai.com/full_webhelp/NE1a/2025/en_US/idb4da7abbeff.html",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "indicador_kia": {
+      "valor": "Sonido agudo; no ignorarlo, se perderia rendimiento de frenado; la luz de freno debe apagarse al soltar el freno de mano y, si sigue encendida con el motor en marcha, parar si es posible",
+      "descripcion": "Kia owner's manual 2024",
+      "fuente": "https://ownersmanual.kia.com/full_webhelp/ON/2024/en_US/topics/t00338.html",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "sintomas_aaa": {
+      "valor": "Chirrido o rechinar, vibracion al frenar, pedal blando, freno de mano sin resistencia, luz de ABS o mantenimiento",
+      "descripcion": "AAA",
+      "fuente": "https://www.aaa.com/autorepair/articles/how-much-to-replace-brake-pads",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "sintomas_jdpower": {
+      "valor": "Vibracion/pulsacion = a menudo rotores deformados; pedal blando = fuga, aire o liquido; tirón a un lado = desgaste desigual",
+      "descripcion": "J.D. Power 2012",
+      "fuente": "https://www.jdpower.com/cars/shopping-guides/warning-signs-you-need-new-brakes",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "sintomas_brembo": {
+      "valor": "Pedal blando o vibrante: posible desgaste desigual o discos danados; luz de desgaste en el tablero; frenado menos eficaz",
+      "descripcion": "Brembo",
+      "fuente": "https://www.bremboparts.com/europe/en/support/car/maintenance/how-can-i-tell-if-my-brake-pads-are-worn-335458",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "rotor_min_th": {
+      "valor": "Marca MIN TH en mm grabada en el rotor; por debajo, sustituir; medir en al menos 4 puntos y usar el valor menor; sustituir los dos rotores del eje",
+      "descripcion": "Brembo America",
+      "fuente": "https://www.bremboparts.com/america/en/support/maintenance/minimum-brake-rotor-thickness-212337",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "rotor_cada_dos": {
+      "valor": "Como regla general, sustituir rotores cada dos cambios de pastillas",
+      "descripcion": "Brembo America",
+      "fuente": "https://www.bremboparts.com/america/en/support/maintenance/minimum-brake-rotor-thickness-212337",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "rotor_tirerack": {
+      "valor": "Sustituir antes del grosor minimo grabado; rotores lisos pueden rectificarse hasta ese minimo; perforados o ranurados pueden no poder rectificarse",
+      "descripcion": "Tire Rack",
+      "fuente": "https://www.tirerack.com/upgrade-garage/how-do-i-check-brake-pads-and-rotors",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "tipos_cr": {
+      "valor": "Semimetalicas: duraderas, buena transferencia de calor, desgastan mas el rotor, pueden hacer ruido. NAO organicas: mas blandas y silenciosas, se desgastan antes y dan mas polvo. Ceramicas: mas limpias y silenciosas, sin desgastar el rotor, mas caras",
+      "descripcion": "Consumer Reports 2014",
+      "fuente": "https://www.consumerreports.org/cro/2012/12/brake-pads-what-to-look-for/index.htm",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "tipos_aaa": {
+      "valor": "Ceramicas: casi silenciosas, polvo claro y fino, suaves con rotores, pueden perder potencia con calor extremo, mas caras, duran mas en uso diario. Semimetalicas: mas ruido, polvo oscuro, rotor mas castigado, buen calor, mas baratas, para remolque/carga. Organicas: las mas silenciosas, las que antes se gastan. Seguir lo que diga el manual",
+      "descripcion": "AAA",
+      "fuente": "https://www.aaa.com/autorepair/articles/ceramic-vs-semi-metallic-brake-pads-pros-and-cons",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    },
+    "aaa_signos_adicionales": {
+      "valor": "Dos o tres horas de mano de obra si hay rotores o latiguillos; rotores deben cambiarse al pasar de su grosor seguro",
+      "descripcion": "AAA",
+      "fuente": "https://www.aaa.com/autorepair/articles/how-much-to-replace-brake-pads",
+      "fecha_consulta": "2026-12-23",
+      "verificado": true,
+      "tipo": "tecnico_mercado"
+    }
+  },
+  "no_publicado": {
+    "minimo_legal_grosor": {
+      "tipo": "legal",
+      "valor": null,
+      "motivo": "Ninguna fuente oficial leida fija un grosor minimo legal de pastillas en EE. UU.; la pagina no da ninguna cifra legal y remite al DMV estatal y al manual del fabricante para inspecciones obligatorias."
+    },
+    "nhtsa": "No se encontro en nhtsa.gov una pagina de consumo sobre pastillas de turismo; solo boletines tecnicos de fabricante. No se usa como fuente.",
+    "ford_aaa_ceramica_original": "Ford.com devolvio solo navegacion; la URL AAA de Gemini (ceramic-vs-semi-metallic-brake-pads) fallo y se uso la variante -pros-and-cons que si se leyo.",
+    "precio_por_tipo": "Ninguna fuente leida da precio por tipo de pastilla (ceramic/semi-metallic/organic) en USD, salvo 'mas caras/baratas': no se publica cifra por tipo."
+  },
+  "dudas": [
+    "Los precios por eje de AAA, J.D. Power y RepairPal difieren mucho: se muestran juntos como Estimate.",
+    "Umbrales de grosor: Brembo 3 mm; Tire Rack 1/8-3/16 in; J.D. Power 1/4 in; Cars.com 1/4 o 1/8 in. Son criterios de la industria, no minimos legales; manda el manual del fabricante.",
+    "Consumer Reports (2014) y J.D. Power (2012) son antiguos: se usan solo para descripciones cualitativas."
+  ]
+}
