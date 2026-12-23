@@ -1,0 +1,12 @@
+# Diseño: discos de freno (guía, es)
+- Concepto: la orden de reparación del taller en papel kraft cuadriculado. El disco se dibuja de canto en SVG con cuatro puntos de medida numerados, como lo mide un mecánico con el calibre. Distinto del banco de calibre gris (pastillas), el depósito ámbar (líquido de frenos) y el plano azul (turbo).
+- Paleta: kraft #efe6d2 (fondo con cuadrícula fina), tinta #1d2a33 (texto), óxido #a8431a (acento, cinta y borde de tarjetas; el óxido del disco), verde #1b6a3d (dentro de cota), ocre #7a5200 sobre #fff1c9 (poco margen y sello "Estimación"), rojo #9a1c12 (cambiar).
+- Tipografías (Google Fonts, 2): Oswald 600 (títulos) e IBM Plex Mono 500 (sellos); texto en fuente del sistema.
+- Fondo: cuadrícula de líneas finas en CSS puro (repeating-linear-gradient); tarjetas crema con borde izquierdo óxido; cinta superior de tramos óxido y tinta.
+- Interacción principal (arriba): medidor de disco con MIN TH y cuatro puntos (coma decimal admitida); el resultado en vivo toma el valor más bajo, calcula el margen sobre MIN TH y dibuja una barra de margen.
+- Segunda: diagnóstico por síntomas del disco (casillas; resultado en vivo: sin señales / revisar / urgente).
+- Tercera: selector de precio por eje (delantero, trasero, ambos) y trabajo (solo discos o con pastillas), siempre con sello "Estimación".
+- Tablas con scroll interno para 360 px: duración, delanteros vs traseros, defectos ITV y fuentes.
+- Requisitos: contraste AA, foco visible (anillo ocre 3 px), objetivos de 44 px, 360 px sin scroll horizontal, sin animaciones (prefers-reduced-motion respetado), sin librerías, HTML < 150 KB.
+- Primer pantallazo del móvil: kicker, H1, introducción y el medidor con el dibujo del canto del disco.
+- Contenido: cero mm legales (no existen); MIN TH = valor del fabricante; ITV solo lo leído (manual v7.9 y RD 920/2017); precios solo como estimación 2026.
