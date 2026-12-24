@@ -1,0 +1,192 @@
+{
+  "tema": "Revisión Técnica en Chile (guía) - issue #109",
+  "pais": "cl",
+  "fecha_consulta": "2026-12-24",
+  "investigacion": {
+    "herramienta": "WebSearch + lectura directa de fuentes oficiales (curl/WebFetch); Gemini con grounding solo como pista",
+    "modelo": "gemini-3.5-flash",
+    "consultas_gemini": 1,
+    "nota": "WebFetch dio error en chileatiende.gob.cl y bcn.cl (BCN renderiza con JS y su API exige API-KEY). Se leyó chileatiende via PDF oficial (curl), prt.cl via curl y el Diario Oficial via PDF. El texto de la Ley 18.290 en BCN NO se pudo leer."
+  },
+  "valores": {
+    "calendario_mes_por_ultimo_digito": {
+      "valor": {"9": "enero", "0": "febrero", "1": "abril", "2": "mayo", "3": "junio", "4": "julio", "5": "agosto", "6": "septiembre", "7": "octubre", "8": "noviembre", "sin_digito_asignado": ["marzo", "diciembre"]},
+      "fuente": "https://www.chileatiende.gob.cl/fichas/23978-revision-tecnica-de-vehiculos-motorizados",
+      "fuentes_adicionales": [
+        "https://www.prt.cl/Paginas/Calendario.aspx (imagen oficial calendario_prt_anual2.png: ene 9, feb 0, abr 1, may 2, jun 3, jul 4, ago 5, sep 6, oct 7, nov 8)",
+        "https://mejoresconductores.conaset.cl/assets/data/pdf/B-ESP/Libro_para_la_conduccion_en_Chile_Clase%20B_actualizacion_6_de_agosto_2024.pdf (CONASET, pag. 140: 'mes en que corresponde practicar la revisión'; puede hacerse tambien el mes anterior)"
+      ],
+      "fecha_consulta": "2026-12-24",
+      "verificado": true,
+      "tipo": "legal",
+      "nota": "ChileAtiende (actualizado 25-03-2026) lo presenta como 'preferencia en algunas plantas' por mes; CONASET y PRT lo presentan como mes en que corresponde hacerla. Ninguna fuente leida da el calendario como plazo sancionable; la multa depende de tener la revision vigente (ver multa). Redactar como calendario de referencia/preferencia."
+    },
+    "revision_mes_anterior_permitida": {
+      "valor": "La revisión también puede hacerse en el mes que precede al señalado",
+      "fuente": "https://mejoresconductores.conaset.cl/assets/data/pdf/B-ESP/Libro_para_la_conduccion_en_Chile_Clase%20B_actualizacion_6_de_agosto_2024.pdf",
+      "fecha_consulta": "2026-12-24",
+      "verificado": true,
+      "tipo": "legal"
+    },
+    "revision_necesaria_para_permiso_circulacion": {
+      "valor": "La revisión técnica vigente es necesaria para obtener el permiso de circulación; conducir sin ella es infracción grave",
+      "fuente": "https://www.chileatiende.gob.cl/fichas/23978-revision-tecnica-de-vehiculos-motorizados",
+      "fecha_consulta": "2026-12-24",
+      "verificado": true,
+      "tipo": "legal"
+    },
+    "periodicidad": {
+      "valor": {
+        "anual": "todos los vehículos no comprendidos en los casos siguientes (incluye autos particulares)",
+        "semestral": "transporte de personas de más de 9 asientos, carga de más de 1.750 kg y remolques, taxis, vehículos escuela, transporte escolar, GLP o GNC, RM inscritos antes del 1-9-1992, camionetas/jeeps/furgones en RM inscritos después de 1-9-1992 a nombre de personas jurídicas",
+        "cuatrimestral": "transporte escolar de PBV < 3.860 kg y más de 15 años; buses urbanos de 20 años o más",
+        "cuatrienal": "tractores, cosechadoras, bulldozers, palas mecánicas, cargadores frontales, motoniveladoras, retroexcavadoras y similares"
+      },
+      "fuente": "https://www.chileatiende.gob.cl/fichas/23978-revision-tecnica-de-vehiculos-motorizados",
+      "fecha_consulta": "2026-12-24",
+      "verificado": true,
+      "tipo": "legal"
+    },
+    "exencion_autos_nuevos": {
+      "valor": "Vehículos con Certificado de Homologación Individual electrónico (C.H.I.e) vigente quedan liberados de revisión técnica y de gases para el permiso de circulación durante la validez del certificado. La primera revisión debe hacerse en un plazo no inferior a 36 ni superior a 48 meses contados desde el mes en que se expidió el C.H.I.e y según el último dígito de la placa (antes 24 a 36 meses).",
+      "fuente": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/06/18/44478/01/2824604.pdf",
+      "detalle_fuente": "Decreto 104 (MTT, 7-5-2026), Diario Oficial N° 44.478 del 18-06-2026, que modifica el DS 160/1997 (el DS 160/1997 en si no se leyó; se lee citado en los considerandos)",
+      "fecha_consulta": "2026-12-24",
+      "verificado": true,
+      "tipo": "legal",
+      "vigencia": "Vigente desde la publicación en el Diario Oficial (18-06-2026). El decreto no incluye norma transitoria visible; no se pudo confirmar a que vehículos ya inscritos aplica el nuevo plazo.",
+      "nota": "ChileAtiende (ficha del 25-03-2026) y el libro CONASET (ago-2024) no reflejan aún el cambio y solo dicen que los nuevos deben tener C.H.I."
+    },
+    "exencion_6_anos_concesionario": {
+      "valor": null,
+      "tipo": "legal",
+      "verificado": false,
+      "motivo": "Solo aparece en prensa (24horas.cl 22-06-2026: hasta 6 años con mantenciones en taller oficial) y en Gemini. El Decreto 104 leído NO contiene esa regla. No hay norma oficial leída.",
+      "fuente": null,
+      "fecha_consulta": "2026-12-24",
+      "pista_gemini": "Gemini afirma 'hasta 6 años con mantenciones en concesionarios acreditados'",
+      "accion_pagina": "No afirmar. Como mucho: 'se ha anunciado una extensión; consulta MTT/PRT'. Si no, eliminar."
+    },
+    "documentos_requeridos": {
+      "valor": [
+        "Permiso de circulación (excepto vehículos nuevos y solo si es necesario para obtener información que no está en otros documentos)",
+        "Certificado de revisión técnica anterior (si se extravió, declaración jurada simple)",
+        "Certificado de anotaciones vigentes (solo si no presentas el certificado de emisiones contaminantes)",
+        "Certificado de cumplimiento de normas de emisión",
+        "Certificado de emisiones de contaminantes anterior (excepto vehículos nuevos o primera revisión)"
+      ],
+      "fuente": "https://www.chileatiende.gob.cl/fichas/23978-revision-tecnica-de-vehiculos-motorizados",
+      "fuente_complementaria": "https://www.prt.cl/Paginas/Consideraciones.aspx (si se extravían certificados: Certificado de Identificación y Anotaciones Vigentes del Registro Civil + declaración jurada simple en la planta; la página PRT indica 'actualizado 01/05/2012')",
+      "fecha_consulta": "2026-12-24",
+      "verificado": true,
+      "tipo": "legal"
+    },
+    "que_se_revisa": {
+      "valor": "Sistemas de dirección, frenos, luces, llantas, neumáticos, estructura de chasis, suspensión y transmisión, combustión interna, escape y emisión de contaminantes; parabrisas y vidrios; carrocería, puertas, asientos y ventilación; espejos, bocina, limpiaparabrisas y elementos de seguridad; velocímetro e instrumentos.",
+      "fuente": "https://www.chileatiende.gob.cl/fichas/23978-revision-tecnica-de-vehiculos-motorizados",
+      "fecha_consulta": "2026-12-24",
+      "verificado": true,
+      "tipo": "legal"
+    },
+    "consejos_revision_expedita": {
+      "valor": "Vidrios sin trizaduras ni publicidad; cinturones; focos, faroles y luces (altas, bajas, direccionales, retroceso, tercera luz de freno); neumáticos sin cortes con telas a la vista ni redibujados y ruedas con todos los pernos; puertas; placas patentes; documentación.",
+      "fuente": "https://www.prt.cl/Paginas/Consideraciones.aspx",
+      "fecha_consulta": "2026-12-24",
+      "verificado": true,
+      "tipo": "tecnico_mercado",
+      "nota": "Página PRT marcada 'actualizado 01/05/2012'; es consejo oficial pero antiguo. Mostrar como orientativo."
+    },
+    "tarifas_autos_camionetas_TB1_agosto_2026": {
+      "valor": {
+        "plantas_listadas": 135,
+        "minimo_clp": 11400,
+        "maximo_clp": 29850,
+        "mediana_clp": 16500,
+        "region_metropolitana": {"plantas": 31, "minimo_clp": 12700, "maximo_clp": 23250},
+        "ejemplos": {"menor": "Temuco, Tüv Rheinland, Rudencindo Ortega 02351: $11.400", "mayor": "Los Ángeles, Systech Chile, Av. Las Industrias 12790: $29.850"},
+        "por_region_minimo_maximo_clp": {
+          "Arica y Parinacota": [20350, 20900], "Tarapacá": [15600, 24950], "Antofagasta": [16900, 19000], "Atacama": [14750, 23850], "Coquimbo": [13450, 16000], "Valparaíso": [12350, 26050], "O'Higgins": [11900, 13450], "Maule": [12900, 20950], "Biobío": [12600, 29850], "Ñuble": [12800, 17400], "Araucanía": [11400, 17900], "Los Ríos": [12550, 16500], "Los Lagos": [12250, 23400], "Aysén": [19150, 19150], "Magallanes": [14950, 24000], "Metropolitana": [12700, 23250]
+        }
+      },
+      "fuente": "https://www.prt.cl/Documentos/Tarifas_y_Horarios_%20Agosto_2026.xlsx",
+      "fecha_consulta": "2026-12-24",
+      "verificado": true,
+      "tipo": "legal",
+      "vigencia": "Listado de plantas y tarifas 'Agosto 2026' publicado por PRT/MTT (archivo modificado 28-09-2026). Es tarifa por planta, no una tarifa nacional única; la columna es 'Autos, camionetas TB1'. Los valores cambian por planta y año: mostrar con la fecha y remitir a prt.cl.",
+      "nota": "Calculado por mí sobre las 135 filas con tarifa numérica de la columna TB1. El PRT también mantiene un archivo antiguo (julio 2020) en la misma web; no usar."
+    },
+    "tarifa_reinspeccion_rebajada": {
+      "valor": null,
+      "tipo": "legal",
+      "verificado": false,
+      "motivo": "ChileAtiende confirma que existe 'tarifa rebajada' dentro de 15 días, pero no publica el monto ni porcentaje; el Excel PRT no lo incluye.",
+      "fuente": null,
+      "fecha_consulta": "2026-12-24",
+      "pista_gemini": "Gemini dijo que si el rechazo es solo visual la reinspección es $0: NO confirmado, no usar.",
+      "accion_pagina": "Eliminar el monto; decir solo que es 'tarifa rebajada' (verificado)."
+    },
+    "reserva_de_hora": {
+      "valor": "Se puede agendar hora solo en algunas plantas; las plantas nuevas (concesiones recientes en regiones y RM) están obligadas a tener reserva por internet y teléfono. PRT lista por comuna/concesionario el enlace de reserva (San Dámaso, Chilena Revisiones Técnicas, TÜV Rheinland, Applus, etc.).",
+      "fuente": "https://www.prt.cl/Paginas/ReservaHora.aspx",
+      "fuente_complementaria": "https://www.chileatiende.gob.cl/fichas/23978-revision-tecnica-de-vehiculos-motorizados",
+      "fecha_consulta": "2026-12-24",
+      "verificado": true,
+      "tipo": "legal",
+      "nota": "La página PRT dice 'Contenido actualizado a Abril 2026'. Su texto de filas preferenciales (dígitos 9 y 0, SGS/Tüv/Autotest) es de 2012: no usarlo."
+    },
+    "plazo_tras_rechazo": {
+      "valor": "15 días corridos para volver a la planta y acceder a tarifa rebajada; la siguiente revisión solo comprueba que se solucionaron los desperfectos.",
+      "fuente": "https://www.chileatiende.gob.cl/fichas/23978-revision-tecnica-de-vehiculos-motorizados",
+      "fecha_consulta": "2026-12-24",
+      "verificado": true,
+      "tipo": "legal",
+      "nota": "La ficha no dice qué pasa tras los 15 días (se presume tarifa completa; no verificado, no afirmarlo). Tampoco da mismo-planta como requisito."
+    },
+    "clasificacion_infraccion_sin_revision": {
+      "valor": "Conducir sin revisión técnica, certificado de homologación o de emisión de contaminantes vigentes es infracción GRAVE.",
+      "fuente": "https://mejoresconductores.conaset.cl/assets/data/pdf/B-ESP/Libro_para_la_conduccion_en_Chile_Clase%20B_actualizacion_6_de_agosto_2024.pdf",
+      "fuente_complementaria": "https://www.chileatiende.gob.cl/fichas/23978-revision-tecnica-de-vehiculos-motorizados",
+      "fecha_consulta": "2026-12-24",
+      "verificado": true,
+      "tipo": "legal"
+    },
+    "multa_circular_sin_revision_UTM": {
+      "valor": null,
+      "tipo": "legal",
+      "verificado": false,
+      "motivo": "El monto (infracción grave: 1 a 1,5 UTM, art. 200 N°18 de la Ley 18.290 / DFL 1 de 2007) solo se leyó en un afiche de la Municipalidad de Chiguayante (https://chiguayante.cl/Chgte/wp-content/uploads/2025/12/AFICHEINFORMATIVOGRAVES.pdf), fuente secundaria. El texto de la ley en bcn.cl no se pudo leer (página con JS; API exige API-KEY; leyes-cl.com bloqueado por Cloudflare). CONASET y ChileAtiende solo dicen 'grave', sin monto.",
+      "fuente": null,
+      "fecha_consulta": "2026-12-24",
+      "pista_secundaria": "1 a 1,5 UTM; art. 200 N°18 (afiche municipal Chiguayante, dic-2025; coincide con Gemini)",
+      "pista_gemini": "Gemini: art. 200 N°18 y art. 204 N°2, 1 a 1,5 UTM (las URLs BCN que citó eran incorrectas: idNorma=264259 es otra norma)",
+      "norma_a_citar": "Ley 18.290 (DFL 1 de 2007) https://www.bcn.cl/leychile/navegar?idNorma=1007469",
+      "accion_pagina": "Por regla 1: eliminar el monto en UTM y decir 'infracción grave' (verificado) remitiendo a la Ley de Tránsito en BCN. La persona puede decidir aceptar el afiche municipal como fuente y pasar a verificado."
+    },
+    "retiro_vehiculo_sin_revision": {
+      "valor": "El procedimiento de retiro de circulación se aplica a vehículos sin permiso de circulación, sin SOAP, sin certificado de revisión técnica al día, o sin certificado de homologación (texto de la ley 21.601 que modifica la Ley 18.290, publicada 11-09-2023).",
+      "fuente": "https://www.diariooficial.interior.gob.cl/publicaciones/2023/09/11/43650/01/2375331.pdf",
+      "fecha_consulta": "2026-12-24",
+      "verificado": true,
+      "tipo": "legal",
+      "nota": "Fragmento leído por mí; confirmar el número de ley y artículo exacto antes de citarlo (solo se vio el texto, no la carátula completa)."
+    },
+    "marco_legal": {
+      "valor": ["Art. 4 Ley 18.696 (bcn.cl/1qug)", "DS 156/1990 MTT (bcn.cl/107ch)", "Decreto 289/1995 MTT (bcn.cl/1wfw8)", "DS 160/1997 MTT (modificado por Decreto 104/2026)", "DFL 1/2007 (texto refundido Ley 18.290), art. 89"],
+      "fuente": "https://www.chileatiende.gob.cl/fichas/23978-revision-tecnica-de-vehiculos-motorizados",
+      "fuente_complementaria": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/06/18/44478/01/2824604.pdf",
+      "fecha_consulta": "2026-12-24",
+      "verificado": true,
+      "tipo": "legal",
+      "nota": "Se verifica que la ficha y el decreto citan estas normas; no se leyó el texto de cada una en BCN."
+    }
+  },
+  "dudas": [
+    "El calendario por dígito: ChileAtiende lo llama 'preferencia en algunas plantas'; CONASET/PRT lo llaman 'mes en que corresponde'. No hay fuente leída que lo convierta en plazo sancionable. Marzo y diciembre sin dígito.",
+    "Monto de la multa (1 a 1,5 UTM): sin fuente oficial primaria leída (BCN inaccesible).",
+    "Decreto 104/2026 (primera revisión 36-48 meses): ChileAtiende y CONASET aún muestran la regla antigua. No se leyó transitoriedad ni si aplica a autos ya inscritos.",
+    "Extensión a 6 años por mantenciones en concesionario: solo prensa/Gemini.",
+    "Gemini dio rango de tarifas 14.800-24.950 CLP; la lista oficial PRT agosto 2026 da 11.400-29.850 CLP (Gemini incorrecto; se usa PRT).",
+    "Gemini dio ID BCN 264259 para la Ley de Tránsito y es otra norma (Decreto 945 de Hacienda): no usar; el id correcto aparece en búsqueda como 1007469.",
+    "El Excel de tarifas es el listado de agosto 2026; puede existir uno más reciente en prt.cl a fecha de publicación."
+  ]
+}
