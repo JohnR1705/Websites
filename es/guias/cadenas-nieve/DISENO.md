@@ -1,0 +1,11 @@
+# Diseño: cadenas de nieve (guía, es)
+- Concepto: el panel luminoso de transitabilidad de un puerto de montaña (S-21: blanco, amarillo, naranja, rojo, negro) sobre asfalto nocturno con copos en CSS. Distinto del kraft cuadriculado (discos), ámbar (líquido de frenos) y azul plano (turbo).
+- Paleta: asfalto #14202b (fondo), nieve #f4f8fb (tarjetas), azul señal #0b4a8f (acentos y R-412), ámbar #ffc928 / naranja #f08a00 / rojo #c4271c (niveles, texto siempre en tarjeta clara para contraste AA).
+- Tipografías: Barlow Condensed 700 (títulos) y fuente del sistema para texto.
+- Fondo: degradado asfalto con puntos de copos (radial-gradient) en CSS puro.
+- Interacción 1 (arriba): selector de nivel DGT (5 botones tipo panel) + casillas "llevo cadenas" y "neumáticos 3PMSF"; resultado en vivo: puedes circular o no, velocidad máxima, aviso de tramos con cadenas prohibidas.
+- Interacción 2: tracción (delantera/trasera/4x4) y dibujo SVG del coche con las ruedas donde van las cadenas resaltadas.
+- Interacción 3: comprobador de medida del neumático (205/55 R16) que desglosa ancho, perfil y llanta y calcula la altura de flanco.
+- Tabla comparativa de tipos y tabla de fuentes con scroll interno a 360 px.
+- Requisitos: contraste AA, foco visible, objetivos 44 px, 360 px sin scroll horizontal, sin animación, sin librerías, HTML < 150 KB.
+- Primer pantallazo del móvil: H1, intro breve y el selector de nivel.
