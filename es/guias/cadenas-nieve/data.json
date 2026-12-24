@@ -1,0 +1,79 @@
+{
+  "pais": "es",
+  "slug": "guias/cadenas-nieve",
+  "tipo": "guia",
+  "fecha_consulta": "2026-12-24",
+  "investigacion": {"herramienta": "WebSearch + WebFetch + API de legislacion consolidada del BOE (el BOE web no se deja leer con WebFetch; se uso https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/<ID>/texto)", "modelo": "sin Gemini (no hay GEMINI_API_KEY en el entorno)", "consultas": 12},
+  "cifras": {
+    "senal_r412": {
+      "valor": "R-412 Cadenas para nieve: obligacion de no proseguir la marcha sin cadenas para nieve u otros dispositivos autorizados, que actuen al menos en una rueda a cada lado del mismo eje motor",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "detalle": "Real Decreto 1428/2003, Reglamento General de Circulacion, art. 155 (senales de obligacion). Leido en la API de legislacion consolidada del BOE.",
+      "fecha_consulta": "2026-12-24", "verificado": true, "tipo": "legal"
+    },
+    "panel_rojo_rgc": {
+      "valor": "30 km/h",
+      "alcance": "Senal S-21.1 (transitabilidad de puerto o tramo de montana), panel rojo: obligatorio el uso de cadenas o neumaticos especiales a una velocidad maxima de 30 km/h; prohibida la circulacion de articulados, camiones y autobuses. Amarillo: turismos a 60 km/h maximo. Negro CERRADO: intransitable.",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "fecha_consulta": "2026-12-24", "verificado": true, "tipo": "legal"
+    },
+    "neumaticos_especiales_3pmsf": {
+      "valor": "neumaticos de nieve marcados M+S (M&S o M.S) junto con el pictograma 3PMSF; para las restricciones de movilidad invernal, turismos de MMA <= 3.500 kg deben llevar neumaticos 3PMSF en todos sus ejes",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "detalle": "Real Decreto 2822/1998, Reglamento General de Vehiculos, Anexo VII, apartado 5 'Neumaticos especiales'. Texto consolidado vigente (version 30-01-2026) leido en la API del BOE.",
+      "fecha_consulta": "2026-12-24", "verificado": true, "tipo": "legal"
+    },
+    "estados_vialidad_dgt": {
+      "valor": "blanco, amarillo (100 km/h autopistas y autovias, 80 km/h resto), naranja (turismos y autobuses 60 km/h), rojo (solo turismos con cadenas o neumaticos de invierno, 30 km/h), negro (prohibicion total)",
+      "fuente": "https://dgt.es/comunicacion/notas-de-prensa/20261119-actualizacion-estados-de-vialidad-por-meteorologia-adversa/",
+      "detalle": "Nota de prensa DGT 19-11-2026. En rojo se prohibe el uso de cadenas (solo neumaticos de invierno) en tramos de A-23 (Huesca), A-67 (Cantabria), A-6 (Lugo) y AP-66 (Leon-Asturias), por tuneles sucesivos. La nota no menciona multas.",
+      "fecha_consulta": "2026-12-24", "verificado": true, "tipo": "legal"
+    },
+    "velocidad_con_cadenas_dgt": {
+      "valor": "metalicas: se recomienda no pasar de 30 km/h; de tela: maximo 50 km/h (siempre respetando la senalizacion, que en nivel rojo es 30 km/h)",
+      "fuente": "https://revista.dgt.es/Galerias/hemeroteca/revista/N268-SUP-INVIERNO.pdf",
+      "detalle": "Revista Trafico y Seguridad Vial, suplemento invierno n.268. Tambien: cadenas metalicas o de tela; siempre en el eje motriz (el delantero si es 4x4); con neumaticos de invierno 3PMSF no hace falta poner cadenas.",
+      "fecha_consulta": "2026-12-24", "verificado": true, "tipo": "tecnico_mercado_fuente_dgt"
+    },
+    "montaje_metalicas_dgt": {
+      "valor": "pasos DGT: abrir aro rigido y pasarlo por detras de la rueda; comprobar que nada queda aprisionado y cerrar aro interior centrado; cerrar anillo exterior y centrar sobre banda y flancos; apretar con el tensor y sujetar el sobrante; eje motriz; no pasar de 30 km/h",
+      "fuente": "https://revista.dgt.es/Galerias/hemeroteca/revista/N-233-SUP-INVIERNO.pdf",
+      "detalle": "Revista DGT, suplemento invierno n.233, seccion 'Peligro oculto'. Solo describe cadenas metalicas.",
+      "fecha_consulta": "2026-12-24", "verificado": true, "tipo": "tecnico_mercado_fuente_dgt"
+    },
+    "tipos_y_eje_dgt": {
+      "valor": "tipos citados: eslabones de metal, tela, bridas de nailon a la llanta, red y arana semiautomaticas; medida igual a la del neumatico; traccion delantera: delanteras, trasera: traseras, total: delanteras",
+      "fuente": "https://revista.dgt.es/Galerias/hemeroteca/revista/N-260-SUP-Invierno.pdf",
+      "fecha_consulta": "2026-12-24", "verificado": true, "tipo": "tecnico_mercado_fuente_dgt"
+    },
+    "neumaticos_invierno_dgt": {
+      "valor": "con neumaticos de invierno no hace falta poner cadenas; en Espana no es obligatorio usar neumaticos de invierno en la estacion fria",
+      "fuente": "https://revista.dgt.es/es/motor/tecnologia-seguridad/2022/1215_Neumaticos-invierno.shtml",
+      "fecha_consulta": "2026-12-24", "verificado": true, "tipo": "tecnico_mercado_fuente_dgt"
+    },
+    "escala_multas_lsv": {
+      "valor": "graves: 200 EUR; leves: hasta 100 EUR; muy graves: 500 EUR (escala general). Art. 76 j): grave no respetar las senales o las ordenes de la autoridad de trafico.",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "detalle": "RDL 6/2015 (Ley de Trafico), arts. 75, 76 y 80. La ley NO cita las cadenas ni la R-412 y ninguna fuente oficial leida dice que calificacion (leve o grave) y cuantia concreta recibe circular sin cadenas donde son obligatorias.",
+      "fecha_consulta": "2026-12-24", "verificado": true, "tipo": "legal"
+    },
+    "multa_200_por_no_llevar_cadenas": {
+      "valor": null,
+      "motivo": "Solo aparece en prensa (motor16, merca2, diariomotor). Ni la DGT (nota 19-11-2026, revista) ni el BOE la citan expresamente: ELIMINADA de la pagina. La pagina remite a la DGT y muestra solo la escala general verificada.",
+      "pista_prensa": "200 EUR, sin perdida de puntos",
+      "verificado": false, "tipo": "legal"
+    },
+    "homologacion_une_en_16662": {
+      "valor": null, "motivo": "No se leyo ninguna fuente oficial de la norma UNE-EN 16662-1; la pagina no la cita.", "verificado": false, "tipo": "tecnico_mercado"
+    },
+    "precio_cadenas": {
+      "valor": null, "motivo": "Sin fuente fiable leida; no se muestran precios.", "verificado": false, "tipo": "tecnico_mercado"
+    }
+  },
+  "verificadas_usadas_en_pagina": "9 de 9 (3 cifras/hechos adicionales sin fuente: eliminados)",
+  "dudas": [
+    "Velocidad: DGT revista (N268) dice 50 km/h maximo con cadenas de tela y 30 recomendado con metalicas, pero el panel rojo del RGC y la DGT fijan 30 km/h para el nivel rojo; la pagina da 30 km/h en nivel rojo como limite legal y los otros valores como recomendacion de la revista.",
+    "El BOE web (boe.es/buscar) no se deja leer con WebFetch (robots); se uso la API de legislacion consolidada."
+  ],
+  "criterio_editorial": {"nota": "Pasos de seguridad no cuantificados (parar en lugar seguro, balizar, probar el montaje en casa, seguir el manual de las cadenas) son criterio prudente declarado en la pagina, sin cifra."}
+}
