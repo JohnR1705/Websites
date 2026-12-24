@@ -1,0 +1,105 @@
+{
+  "tema": "Cambio de propietario de un coche usado en CDMX y Estado de México: qué fija la ley, plazos y qué no se puede afirmar",
+  "pais": "mx",
+  "slug": "cambio-de-propietario-coche",
+  "tipo_pagina": "guia",
+  "issue": 98,
+  "fecha_consulta": "2026-12-24",
+  "investigacion": {
+    "herramienta": "curl + pdftotext + WebFetch + WebSearch; Gemini solo para localizar fuentes",
+    "modelo": "gemini-3.5-flash",
+    "consultas_gemini": 1,
+    "nota": "Gemini mencionó $433 (CDMX), plazo de 15 días hábiles, rango de 600-750 pesos en Edomex y listas de requisitos; ninguna se usa como fuente. El $433 se confirmó leyendo el Código Fiscal 2026. Lo demás no se pudo confirmar y se eliminó o se marcó. Hosts oficiales que no respondieron: semovi.cdmx.gob.mx, tramites.cdmx.gob.mx, cdmx.gob.mx/public, sfpya.edomexico.gob.mx, edomex.gob.mx, legislacion.edomex.gob.mx, finanzas.edomex.gob.mx (reset de conexión / robots no legible)."
+  },
+  "vigencia_global": "Código Fiscal de la CDMX 2026 (solo 2026). Falta para 2027: Código Fiscal CDMX 2027 (Gaceta, finales de diciembre de 2026) y versión vigente 2026-2027 del Código Financiero del Estado de México.",
+  "valores": [
+    {
+      "id": "cdmx_derechos_cambio_propietario",
+      "descripcion": "Derechos por cambio de propietario (vehículo particular), incluida expedición de tarjeta de circulación. Art. 219, fracc. V, Código Fiscal de la CDMX 2026.",
+      "valor": 433,
+      "unidad": "MXN",
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://cdmxassets.s3.us-east-1.amazonaws.com/media/files-pdf/marco_normativo2026/01_CODIGO_FISCAL_2026.pdf",
+      "pagina_oficial_que_enlaza_la_fuente": "http://www.finanzas.cdmx.gob.mx/secretaria/marco-normativo",
+      "fecha_consulta": "2026-12-24",
+      "vigencia": "Solo 2026; el Código Fiscal 2027 puede cambiarlo."
+    },
+    {
+      "id": "cdmx_art_160_responsable_solidario",
+      "descripcion": "Quien adquiere la propiedad, tenencia o uso del vehículo es responsable solidario del impuesto (tenencia) que exista, y el servidor público no debe autorizar cambio de propietario sin cerciorarse del pago de contribuciones exigibles. Texto del Código Fiscal CDMX 2026, capítulo del impuesto sobre tenencia.",
+      "valor": "texto legal",
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://cdmxassets.s3.us-east-1.amazonaws.com/media/files-pdf/marco_normativo2026/01_CODIGO_FISCAL_2026.pdf",
+      "fecha_consulta": "2026-12-24"
+    },
+    {
+      "id": "edomex_plazo_cambio_propietario",
+      "descripcion": "Obligación de hacer el cambio de propietario en un término que no exceda de quince días posteriores a la adquisición (art. 47, fracc. III) y de pagar el impuesto sobre adquisición de vehículos usados dentro de los quince días siguientes, junto con los derechos por el último cambio de propietario (art. 64). El texto no dice 'hábiles'.",
+      "valor": 15,
+      "unidad": "días",
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://btem.edomex.gob.mx/sites/btem.edomex.gob.mx/files/files/docs/marco_juridico/codigos/codigo_financiero.pdf",
+      "fecha_consulta": "2026-12-24",
+      "vigencia": "Texto con última reforma POGG 8-feb-2022; no se pudo leer una versión posterior (legislacion.edomex.gob.mx no responde). Si se reformó, la página debe corregirse. Por eso la página lo presenta como 'según la versión 2022 que pudimos leer'."
+    },
+    {
+      "id": "edomex_isavu_existencia",
+      "descripcion": "Existe el Impuesto sobre Adquisición de Vehículos Automotores Usados (arts. 62-64): lo pagan quienes adquieran un usado en el Estado cuando no se cause IVA; la adquisición se considera hecha en el Estado si la compraventa fue allí o el adquirente debe hacer allí el cambio de propietario. Para automóviles de hasta diez años se parte del valor de factura sin IVA por un factor de depreciación según antigüedad.",
+      "valor": "texto legal",
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://btem.edomex.gob.mx/sites/btem.edomex.gob.mx/files/files/docs/marco_juridico/codigos/codigo_financiero.pdf",
+      "fecha_consulta": "2026-12-24",
+      "vigencia": "Versión con última reforma 8-feb-2022."
+    },
+    {
+      "id": "edomex_derechos_cambio_propietario",
+      "descripcion": "Importe de los derechos por cambio de propietario en Edomex y tarifas/factores del ISAVU. Solo se leyó la versión de 2022 ($508 y tablas), que no es 2026.",
+      "valor": null,
+      "tipo": "legal",
+      "verificado": false,
+      "fuente": null,
+      "fecha_consulta": "2026-12-24",
+      "motivo": "No se pudo leer el Código Financiero vigente en 2026 (hosts oficiales de Edomex rechazan la conexión). Cifra legal: la página la ELIMINA y remite a la Secretaría de Finanzas del Estado de México.",
+      "pista_gemini": "600 a 750 MXN (no verificado, no usado)"
+    },
+    {
+      "id": "cdmx_plazo_cambio_propietario",
+      "descripcion": "Plazo para el cambio de propietario en CDMX. Gemini dijo 15 días hábiles; no se pudo leer ninguna fuente oficial (SEMOVI no responde; el Código Fiscal no lo fija).",
+      "valor": null,
+      "tipo": "legal",
+      "verificado": false,
+      "fuente": null,
+      "fecha_consulta": "2026-12-24",
+      "motivo": "Se ELIMINA de la página.",
+      "pista_gemini": "15 días hábiles (no verificado, no usado)"
+    },
+    {
+      "id": "requisitos_documentos",
+      "descripcion": "Lista de documentos (factura endosada, identificación, comprobante de domicilio, tarjeta de circulación, no adeudos, cita en línea). No se pudo leer la ficha oficial del trámite (SEMOVI, Tesorería/SFPyA).",
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "verificado": false,
+      "fuente": null,
+      "fecha_consulta": "2026-12-24",
+      "motivo": "La página la muestra solo como lista orientativa con sello 'Orientativo' y avisa de que no es la lista oficial."
+    },
+    {
+      "id": "jalisco_nuevo_leon",
+      "descripcion": "Costos y requisitos de Jalisco y Nuevo León.",
+      "valor": null,
+      "tipo": "legal",
+      "verificado": false,
+      "fuente": null,
+      "fecha_consulta": "2026-12-24",
+      "motivo": "No investigados con fuente oficial; la página dice que no los cubre."
+    }
+  ],
+  "dudas": [
+    "El texto de Edomex no aclara si los quince días son naturales o hábiles; la herramienta cuenta días naturales y avisa.",
+    "Versión del Código Financiero del Estado de México leída: reforma del 8-feb-2022."
+  ]
+}
