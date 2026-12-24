@@ -1,0 +1,563 @@
+{
+ "calculadora": "Multas de tráfico DGT: exceso de velocidad, puntos y pronto pago - España",
+ "fecha_consulta": "2026-12-24",
+ "investigacion": {
+  "herramienta": "API de legislación consolidada del BOE (texto leído por el investigador) y WebSearch; Gemini no usado",
+  "modelo": null,
+  "consultas": 4
+ },
+ "anexo_IV_velocidad": {
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+  "fecha_consulta": "2026-12-24",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "Real Decreto Legislativo 6/2015, anexo IV (vigencia 31-01-2016, sin modificaciones posteriores)",
+  "nota": "Cada tramo es la velocidad (km/h) que se sanciona, por límite de la vía. Última fila: muy grave, desde esa velocidad.",
+  "limites": {
+   "20": [
+    {
+     "desde": 21,
+     "hasta": 40,
+     "multa": 100,
+     "puntos": 0,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 41,
+     "hasta": 50,
+     "multa": 300,
+     "puntos": 2,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 51,
+     "hasta": 60,
+     "multa": 400,
+     "puntos": 4,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 61,
+     "hasta": 70,
+     "multa": 500,
+     "puntos": 6,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 71,
+     "hasta": null,
+     "multa": 600,
+     "puntos": 6,
+     "gravedad": "muy grave"
+    }
+   ],
+   "30": [
+    {
+     "desde": 31,
+     "hasta": 50,
+     "multa": 100,
+     "puntos": 0,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 51,
+     "hasta": 60,
+     "multa": 300,
+     "puntos": 2,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 61,
+     "hasta": 70,
+     "multa": 400,
+     "puntos": 4,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 71,
+     "hasta": 80,
+     "multa": 500,
+     "puntos": 6,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 81,
+     "hasta": null,
+     "multa": 600,
+     "puntos": 6,
+     "gravedad": "muy grave"
+    }
+   ],
+   "40": [
+    {
+     "desde": 41,
+     "hasta": 60,
+     "multa": 100,
+     "puntos": 0,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 61,
+     "hasta": 70,
+     "multa": 300,
+     "puntos": 2,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 71,
+     "hasta": 80,
+     "multa": 400,
+     "puntos": 4,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 81,
+     "hasta": 90,
+     "multa": 500,
+     "puntos": 6,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 91,
+     "hasta": null,
+     "multa": 600,
+     "puntos": 6,
+     "gravedad": "muy grave"
+    }
+   ],
+   "50": [
+    {
+     "desde": 51,
+     "hasta": 70,
+     "multa": 100,
+     "puntos": 0,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 71,
+     "hasta": 80,
+     "multa": 300,
+     "puntos": 2,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 81,
+     "hasta": 90,
+     "multa": 400,
+     "puntos": 4,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 91,
+     "hasta": 100,
+     "multa": 500,
+     "puntos": 6,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 101,
+     "hasta": null,
+     "multa": 600,
+     "puntos": 6,
+     "gravedad": "muy grave"
+    }
+   ],
+   "60": [
+    {
+     "desde": 61,
+     "hasta": 90,
+     "multa": 100,
+     "puntos": 0,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 91,
+     "hasta": 110,
+     "multa": 300,
+     "puntos": 2,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 111,
+     "hasta": 120,
+     "multa": 400,
+     "puntos": 4,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 121,
+     "hasta": 130,
+     "multa": 500,
+     "puntos": 6,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 131,
+     "hasta": null,
+     "multa": 600,
+     "puntos": 6,
+     "gravedad": "muy grave"
+    }
+   ],
+   "70": [
+    {
+     "desde": 71,
+     "hasta": 100,
+     "multa": 100,
+     "puntos": 0,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 101,
+     "hasta": 120,
+     "multa": 300,
+     "puntos": 2,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 121,
+     "hasta": 130,
+     "multa": 400,
+     "puntos": 4,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 131,
+     "hasta": 140,
+     "multa": 500,
+     "puntos": 6,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 141,
+     "hasta": null,
+     "multa": 600,
+     "puntos": 6,
+     "gravedad": "muy grave"
+    }
+   ],
+   "80": [
+    {
+     "desde": 81,
+     "hasta": 110,
+     "multa": 100,
+     "puntos": 0,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 111,
+     "hasta": 130,
+     "multa": 300,
+     "puntos": 2,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 131,
+     "hasta": 140,
+     "multa": 400,
+     "puntos": 4,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 141,
+     "hasta": 150,
+     "multa": 500,
+     "puntos": 6,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 151,
+     "hasta": null,
+     "multa": 600,
+     "puntos": 6,
+     "gravedad": "muy grave"
+    }
+   ],
+   "90": [
+    {
+     "desde": 91,
+     "hasta": 120,
+     "multa": 100,
+     "puntos": 0,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 121,
+     "hasta": 140,
+     "multa": 300,
+     "puntos": 2,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 141,
+     "hasta": 150,
+     "multa": 400,
+     "puntos": 4,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 151,
+     "hasta": 160,
+     "multa": 500,
+     "puntos": 6,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 161,
+     "hasta": null,
+     "multa": 600,
+     "puntos": 6,
+     "gravedad": "muy grave"
+    }
+   ],
+   "100": [
+    {
+     "desde": 101,
+     "hasta": 130,
+     "multa": 100,
+     "puntos": 0,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 131,
+     "hasta": 150,
+     "multa": 300,
+     "puntos": 2,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 151,
+     "hasta": 160,
+     "multa": 400,
+     "puntos": 4,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 161,
+     "hasta": 170,
+     "multa": 500,
+     "puntos": 6,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 171,
+     "hasta": null,
+     "multa": 600,
+     "puntos": 6,
+     "gravedad": "muy grave"
+    }
+   ],
+   "110": [
+    {
+     "desde": 111,
+     "hasta": 140,
+     "multa": 100,
+     "puntos": 0,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 141,
+     "hasta": 160,
+     "multa": 300,
+     "puntos": 2,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 161,
+     "hasta": 170,
+     "multa": 400,
+     "puntos": 4,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 171,
+     "hasta": 180,
+     "multa": 500,
+     "puntos": 6,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 181,
+     "hasta": null,
+     "multa": 600,
+     "puntos": 6,
+     "gravedad": "muy grave"
+    }
+   ],
+   "120": [
+    {
+     "desde": 121,
+     "hasta": 150,
+     "multa": 100,
+     "puntos": 0,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 151,
+     "hasta": 170,
+     "multa": 300,
+     "puntos": 2,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 171,
+     "hasta": 180,
+     "multa": 400,
+     "puntos": 4,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 181,
+     "hasta": 190,
+     "multa": 500,
+     "puntos": 6,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 191,
+     "hasta": null,
+     "multa": 600,
+     "puntos": 6,
+     "gravedad": "muy grave"
+    }
+   ],
+   "130": [
+    {
+     "desde": 131,
+     "hasta": 150,
+     "multa": 100,
+     "puntos": 0,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 151,
+     "hasta": 170,
+     "multa": 300,
+     "puntos": 2,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 171,
+     "hasta": 180,
+     "multa": 400,
+     "puntos": 4,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 181,
+     "hasta": 190,
+     "multa": 500,
+     "puntos": 6,
+     "gravedad": "grave"
+    },
+    {
+     "desde": 191,
+     "hasta": null,
+     "multa": 600,
+     "puntos": 6,
+     "gravedad": "muy grave"
+    }
+   ]
+  },
+  "nota_autovias_acceso": "En tramos de autovías y autopistas interurbanas de acceso a ciudades con límite inferior a 100 km/h, la multa es la del cuadro, pero el resto de efectos (puntos) solo si se supera 100 km/h y en los términos de ese límite."
+ },
+ "importes_art_80": {
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+  "fecha_consulta": "2026-12-24",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "RDL 6/2015, art. 80 (texto vigente desde 21-03-2022)",
+  "leve_hasta": 100,
+  "grave": 200,
+  "muy_grave": 500,
+  "alcohol_drogas_negativa_pruebas": 1000,
+  "alcohol_condicion": "1.000 € solo si ya fue sancionado el año anterior por exceder la tasa o si supera el doble de la permitida (art. 80.2.a); si no, 500 €",
+  "inhibidores_radar": 6000,
+  "graduacion_art_81": "hasta +30 % sobre la cuantía"
+ },
+ "puntos_anexo_II": {
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+  "fecha_consulta": "2026-12-24",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "RDL 6/2015, anexo II (vigente desde 21-03-2022, Ley 18/2021)",
+  "movil_mano": 6,
+  "cinturon": 4,
+  "semaforo_stop_ceda": 4,
+  "distancia_seguridad": 4,
+  "navegador_manual_auriculares": 3,
+  "detector_radares": 3,
+  "alcohol_025_050": 4,
+  "alcohol_mas_050": 6,
+  "drogas": 6,
+  "negativa_pruebas": 6,
+  "temeraria_sentido_contrario": 6,
+  "inhibidores": 6,
+  "itv": "no figura en el anexo II: sin pérdida de puntos"
+ },
+ "pronto_pago_art_94": {
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+  "fecha_consulta": "2026-12-24",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "RDL 6/2015, art. 94",
+  "descuento_pct": 50,
+  "plazo_dias_naturales": 20,
+  "computo": "desde el día siguiente al de la notificación (o en el acto de entrega de la denuncia)",
+  "efectos": "termina el procedimiento, renuncia a alegaciones, sanción firme en vía administrativa, solo recurso contencioso-administrativo"
+ },
+ "plazos_art_95_112": {
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+  "fecha_consulta": "2026-12-24",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "RDL 6/2015, arts. 95 y 112",
+  "alegaciones_dias_naturales": 20,
+  "ejecucion_dias_naturales": 30,
+  "prescripcion_infracciones_leves_meses": 3,
+  "prescripcion_graves_muy_graves_meses": 6,
+  "caducidad_procedimiento_meses": 12
+ },
+ "puntos_saldo_art_63_64": {
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+  "fecha_consulta": "2026-12-24",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "RDL 6/2015, arts. 63-65",
+  "credito_inicial": 12,
+  "credito_inicial_novel": 8,
+  "maximo_con_bonificacion": 15,
+  "maximo_perdida_por_dia": 8,
+  "recuperacion_anos_sin_sancion": 2,
+  "curso_recuperacion_maximo": 6
+ },
+ "margenes_cinemometros": {
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-2573",
+  "fecha_consulta": "2026-12-24",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "Orden ICT/155/2020, anexo XII, apéndice, tabla 2 (verificación periódica, ensayos en carretera)",
+  "fijo_kmh": 5,
+  "fijo_pct_sobre_100": 5,
+  "movil_kmh": 7,
+  "movil_pct_sobre_100": 7,
+  "umbral_kmh": 100
+ },
+ "criterio_redondeo": {
+  "valor": "se redondea hacia abajo la velocidad corregida",
+  "fuente": null,
+  "verificado": false,
+  "tipo": "tecnico_mercado",
+  "uso_en_pagina": "marcado como criterio de la calculadora (Estimación), no oficial"
+ },
+ "dudas": [
+  "El BOE no fija el redondeo de la velocidad corregida; la calculadora lo marca como criterio propio.",
+  "Columna 130 km/h del anexo IV leída tal cual en el BOE.",
+  "Orden ICT/155/2020: margen aplicable al cinemómetro concreto depende de su verificación; el cálculo es orientativo."
+ ],
+ "eliminadas_sin_fuente": [
+  "Importes de multas municipales de estacionamiento (ordenanzas locales)",
+  "Recargo de apremio por impago",
+  "Precio del curso de recuperación de puntos"
+ ]
+}
