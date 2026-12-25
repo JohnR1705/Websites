@@ -1,0 +1,40 @@
+import fs from 'fs';
+const dir = new URL('../ar/multas-transito-caba-provincia-buenos-aires/', import.meta.url);
+const s = fs.readFileSync(new URL('index.html', dir), 'utf8');
+const data = JSON.parse(fs.readFileSync(new URL('data.json', dir), 'utf8'));
+const D = JSON.parse(s.match(/var D=(\{.*?\});\n/)[1]);
+const js = s.match(/\/\*CALC-INI\*\/[\s\S]*?\/\*CALC-FIN\*\//)[0];
+const { calcular, numAR, estadoVigencia } = new Function(js + ';return {calcular:calcular,numAR:numAR,estadoVigencia:estadoVigencia};')();
+let ok = 0, n = 0;
+const t = (d, c) => { n++; if (c) { ok++; console.log('OK', n, d); } else console.log('FALLA', n, d); };
+let r;
+t('UF embebidas = data.json', D.caba.uf === data.caba.uf_valor.valor && D.pba.uf === data.pba.uf_valor.valor);
+r = calcular(D, 'caba', 'cinturon');
+t('CABA cinturón 100 UF = 117.308; pago voluntario 58.654; 4 puntos', r.pesosMin === 117308 && r.pesosMax === 117308 && r.pv.importe === 58654 && r.puntos === 4 && !r.rango);
+r = calcular(D, 'pba', 'semaforo_rojo');
+t('PBA semáforo 300-1000 UF = 702.000 a 2.340.000; PV sobre mínimo 351.000', r.pesosMin === 702000 && r.pesosMax === 2340000 && r.pv.importe === 351000 && r.rango);
+r = calcular(D, 'caba', 'semaforo_rojo');
+t('CABA semáforo rango 300-1500: 351.924 a 1.759.620 y sin importe único de PV', r.pesosMin === 351924 && r.pesosMax === 1759620 && r.pv.aplica && r.pv.importe === null);
+r = calcular(D, 'caba', 'alcohol_negativa_control');
+t('CABA negativa a alcoholemia 1000 UF = 1.173.080 sin pago voluntario', r.pesosMax === 1173080 && !r.pv.aplica && r.puntos === 10);
+r = calcular(D, 'pba', 'alcohol_negativa_prueba');
+t('Borde: máximo PBA 1200 UF = 2.808.000', r.pesosMax === 2808000 && r.pesosMin === 1170000);
+r = calcular(D, 'caba', 'cinturon', 1000.5);
+t('UF propia 1000,5: 100 UF = 100.050', r.pesosMax === 100050 && r.pv.importe === 50025);
+t('UF 0 o negativa -> null', calcular(D, 'pba', 'cinturon', 0) === null && calcular(D, 'pba', 'cinturon', -5) === null);
+t('Infracción inexistente (velocidad CABA, alcohol positivo PBA, celular PBA) -> null',
+  calcular(D, 'caba', 'velocidad_hasta_30pct') === null && calcular(D, 'pba', 'alcohol_positivo') === null && calcular(D, 'pba', 'celular') === null);
+t('Coma decimal: "1.173,08" y "1173,08" y "2.340" -> 1173.08 / 1173.08 / 2340',
+  numAR('1.173,08') === 1173.08 && numAR('1173,08') === 1173.08 && numAR('2.340') === 2340 && isNaN(numAR('abc')) && isNaN(numAR('')));
+let e = estadoVigencia('2026-12-31');
+t('2026-12-31: UF PBA vigente', !e.pbaVencida && !e.cabaVencida && !e.ley7017);
+e = estadoVigencia('2027-01-01');
+t('2027-01-01: UF PBA vencida, CABA vigente', e.pbaVencida && !e.cabaVencida);
+e = estadoVigencia('2027-03-01');
+t('2027-03-01: CABA todavía vigente (último día)', !e.cabaVencida && e.ley7017);
+e = estadoVigencia('2027-03-02');
+t('2027-03-02: CABA vencida', e.cabaVencida);
+t('Tabla sin cifras sin verificar: toda UF embebida existe en data.json con verificado:true',
+  ['caba', 'pba'].every(j => Object.entries(D[j].inf).every(([k, o]) => { const f = data[j].infracciones[k]; return f && f.verificado === true && JSON.stringify(f.valor) === JSON.stringify(o.uf); })));
+console.log(ok + '/' + n + ' casos correctos');
+process.exit(ok === n ? 0 : 1);
