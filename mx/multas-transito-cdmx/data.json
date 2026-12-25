@@ -1,0 +1,353 @@
+{
+ "pais": "mx",
+ "slug": "multas-transito-cdmx",
+ "calculadora": "Infracciones y multas de tránsito CDMX en UMAs",
+ "fecha_consulta": "2026-12-25",
+ "uma_2026": {
+  "diario": {
+   "valor": 117.31,
+   "unidad": "MXN",
+   "vigencia": "desde el 1 de febrero de 2026 (se actualiza cada año)",
+   "fuente": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "nota": "Comunicado de prensa 1/26 de INEGI, 8-ene-2026; mensual 3566.22, anual 42794.64; variación 3.69 %."
+  }
+ },
+ "reglamento": {
+  "nombre": "Reglamento de Tránsito de la Ciudad de México",
+  "ultima_reforma": "Gaceta Oficial CDMX 10-oct-2025",
+  "fuente": "https://paot.org.mx/centro/reglamentos/df/pdf/2025/RGTO_TRANSITO_CDMX_10_10_2025.pdf",
+  "fecha_consulta": "2026-12-25",
+  "verificado": true,
+  "nota": "Texto compilado publicado por PAOT. La Gaceta Oficial original de la reforma no se leyó; se cita el texto vigente. Cada multa se da como tres valores (mínimo, medio, máximo) en UMAs, no como rango continuo."
+ },
+ "infracciones": [
+  {
+   "id": "velocidad_autopista",
+   "infraccion": "Exceder 80 km/h en carriles centrales de acceso controlado (si no hay señal)",
+   "articulo": "9 fr. I",
+   "multa_umas": [
+    10,
+    15,
+    20
+   ],
+   "puntos_licencia": 3,
+   "fuente": "https://paot.org.mx/centro/reglamentos/df/pdf/2025/RGTO_TRANSITO_CDMX_10_10_2025.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "nota": "Fotocívica: 1 a 5 puntos a la matrícula, no a la licencia."
+  },
+  {
+   "id": "velocidad_primaria",
+   "infraccion": "Exceder 50 km/h en vías primarias",
+   "articulo": "9 fr. II",
+   "multa_umas": [
+    10,
+    15,
+    20
+   ],
+   "puntos_licencia": 3,
+   "fuente": "https://paot.org.mx/centro/reglamentos/df/pdf/2025/RGTO_TRANSITO_CDMX_10_10_2025.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "velocidad_secundaria",
+   "infraccion": "Exceder 40 km/h en vías secundarias",
+   "articulo": "9 fr. III",
+   "multa_umas": [
+    10,
+    15,
+    20
+   ],
+   "puntos_licencia": 3,
+   "fuente": "https://paot.org.mx/centro/reglamentos/df/pdf/2025/RGTO_TRANSITO_CDMX_10_10_2025.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "velocidad_calmado",
+   "infraccion": "Exceder 30 km/h en zonas de tránsito calmado",
+   "articulo": "9 fr. IV",
+   "multa_umas": [
+    10,
+    15,
+    20
+   ],
+   "puntos_licencia": 6,
+   "fuente": "https://paot.org.mx/centro/reglamentos/df/pdf/2025/RGTO_TRANSITO_CDMX_10_10_2025.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "velocidad_escolar",
+   "infraccion": "Exceder 20 km/h en zonas escolares, hospitales, asilos",
+   "articulo": "9 fr. V",
+   "multa_umas": [
+    10,
+    15,
+    20
+   ],
+   "puntos_licencia": 6,
+   "fuente": "https://paot.org.mx/centro/reglamentos/df/pdf/2025/RGTO_TRANSITO_CDMX_10_10_2025.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "obedecer_senales",
+   "infraccion": "No obedecer agentes o señalización vial",
+   "articulo": "8 fr. I",
+   "multa_umas": [
+    10,
+    15,
+    20
+   ],
+   "puntos_licencia": 3,
+   "fuente": "https://paot.org.mx/centro/reglamentos/df/pdf/2025/RGTO_TRANSITO_CDMX_10_10_2025.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "estacionar_banqueta",
+   "infraccion": "Estacionarse sobre banqueta, cruce peatonal o vía ciclista exclusiva",
+   "articulo": "30 fr. I",
+   "multa_umas": [
+    10,
+    15,
+    20
+   ],
+   "puntos_licencia": 3,
+   "fuente": "https://paot.org.mx/centro/reglamentos/df/pdf/2025/RGTO_TRANSITO_CDMX_10_10_2025.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "estacionar_via_primaria",
+   "infraccion": "Estacionarse en vía primaria",
+   "articulo": "30 fr. II",
+   "multa_umas": [
+    10,
+    15,
+    20
+   ],
+   "puntos_licencia": 1,
+   "fuente": "https://paot.org.mx/centro/reglamentos/df/pdf/2025/RGTO_TRANSITO_CDMX_10_10_2025.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "estacionar_carril_exclusivo",
+   "infraccion": "Estacionarse en carril exclusivo, confinado o prioritario de transporte público",
+   "articulo": "30 fr. VI",
+   "multa_umas": [
+    20,
+    25,
+    30
+   ],
+   "puntos_licencia": 6,
+   "fuente": "https://paot.org.mx/centro/reglamentos/df/pdf/2025/RGTO_TRANSITO_CDMX_10_10_2025.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "estacionar_discapacidad",
+   "infraccion": "Estacionarse en cajón exclusivo azul (discapacidad) sin derecho",
+   "articulo": "30 fr. XVIII",
+   "multa_umas": [
+    15,
+    17,
+    20
+   ],
+   "puntos_licencia": 3,
+   "fuente": "https://paot.org.mx/centro/reglamentos/df/pdf/2025/RGTO_TRANSITO_CDMX_10_10_2025.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "invadir_cruce_peatonal",
+   "infraccion": "Detenerse invadiendo cruce peatonal o intersección",
+   "articulo": "11 fr. I",
+   "multa_umas": [
+    20,
+    25,
+    30
+   ],
+   "puntos_licencia": 3,
+   "fuente": "https://paot.org.mx/centro/reglamentos/df/pdf/2025/RGTO_TRANSITO_CDMX_10_10_2025.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "circular_carril_confinado",
+   "infraccion": "Circular en carril exclusivo de transporte público (en sentido o contraflujo) o interferirlo al dar vuelta",
+   "articulo": "11 fr. X incisos a) y d)",
+   "multa_umas": [
+    40,
+    50,
+    60
+   ],
+   "puntos_licencia": 6,
+   "fuente": "https://paot.org.mx/centro/reglamentos/df/pdf/2025/RGTO_TRANSITO_CDMX_10_10_2025.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "celular_conduciendo",
+   "infraccion": "Usar teléfono celular o dispositivo de comunicación con el vehículo en movimiento",
+   "articulo": "38 fr. II inciso e)",
+   "multa_umas": [
+    30,
+    32,
+    35
+   ],
+   "puntos_licencia": 3,
+   "fuente": "https://paot.org.mx/centro/reglamentos/df/pdf/2025/RGTO_TRANSITO_CDMX_10_10_2025.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "nota": "Más 1 punto a la matrícula."
+  },
+  {
+   "id": "documentos_vehiculo",
+   "infraccion": "Falta de placas, calcomanía, holograma/constancia de verificación o tarjeta de circulación vigentes",
+   "articulo": "45",
+   "multa_umas": [
+    20,
+    25,
+    30
+   ],
+   "puntos_licencia": null,
+   "fuente": "https://paot.org.mx/centro/reglamentos/df/pdf/2025/RGTO_TRANSITO_CDMX_10_10_2025.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "nota": "Puntos de licencia: el artículo no los señala; no se muestran. Si las placas no coinciden con tarjeta/registros: retención de placas y remisión al depósito (art. 45 fr. I c))."
+  },
+  {
+   "id": "sin_licencia",
+   "infraccion": "No portar licencia vigente (mayor de edad) o permiso (menor)",
+   "articulo": "44 fr. I",
+   "multa_umas": [
+    10,
+    15,
+    20
+   ],
+   "puntos_licencia": null,
+   "fuente": "https://paot.org.mx/centro/reglamentos/df/pdf/2025/RGTO_TRANSITO_CDMX_10_10_2025.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "alcohol",
+   "infraccion": "Conducir con más de 0.8 g/l alcohol en sangre (0.4 mg/l aire espirado) o bajo narcóticos",
+   "articulo": "50",
+   "multa_umas": null,
+   "puntos_licencia": 6,
+   "fuente": "https://paot.org.mx/centro/reglamentos/df/pdf/2025/RGTO_TRANSITO_CDMX_10_10_2025.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "nota": "No es multa en UMAs: arresto administrativo inconmutable de 20 a 36 horas, 6 puntos y remisión del vehículo al depósito."
+  }
+ ],
+ "descuentos_pronto_pago": {
+  "descuento_50": {
+   "porcentaje": 50,
+   "plazo": "30 días naturales desde la notificación de la boleta",
+   "articulo": "62 párrafo segundo",
+   "excepciones": [
+    "art. 30 fr. XXI (parquímetros, placas CDMX)",
+    "art. 33 fr. II (inmovilización por 'araña' con placas foráneas en zonas de parquímetro)"
+   ],
+   "fuente": "https://paot.org.mx/centro/reglamentos/df/pdf/2025/RGTO_TRANSITO_CDMX_10_10_2025.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "nota": "Pasado el plazo se paga el 100 % más créditos fiscales del Código Fiscal CDMX."
+  },
+  "descuento_80_10_dias": {
+   "porcentaje": 80,
+   "valor": null,
+   "tipo": "legal",
+   "verificado": false,
+   "fuente": null,
+   "fecha_consulta": "2026-12-25",
+   "motivo": "El art. 62 vigente (reforma 10-ago-2023) solo prevé 50 % en 30 días naturales; no hay 80 % en 10 días en el Reglamento. No se encontró otra norma oficial leída que lo establezca. La página debe ELIMINAR el 80 %.",
+   "pista": "El issue y prensa antigua (Expansión 2016) mencionan 80 %."
+  },
+  "fotocivicas": {
+   "valor": null,
+   "tipo": "legal",
+   "verificado": false,
+   "nota": "Art. 64: en general las infracciones por sistemas tecnológicos no son monetarias (amonestación, curso, taller, trabajo comunitario según puntos a la matrícula), pero siempre son monetarias las de carriles confinados y las de matrículas de personas morales, transporte público, carga, taxis y otra entidad o país (art. 64, párr. 2). La excepción 'fotocívicas' del issue no figura en el art. 62 leído."
+  }
+ },
+ "nota_general": "Transporte público y de carga: 20, 25 y 30 UMAs y 6 puntos (art. 9 fr. IV a VI). La convención de redondear hacia arriba al centavo es de esta calculadora, no del Reglamento.",
+ "puntos_licencia": {
+  "cancelacion": "12 puntos",
+  "vigencia_puntos": "1 año desde la expedición de la boleta",
+  "reexpedicion": "solo tras 3 años",
+  "multa_conducir_con_licencia_cancelada": {
+   "umas": 180,
+   "remision_deposito": true
+  },
+  "articulo": "66",
+  "fuente": "https://paot.org.mx/centro/reglamentos/df/pdf/2025/RGTO_TRANSITO_CDMX_10_10_2025.pdf",
+  "fecha_consulta": "2026-12-25",
+  "verificado": true
+ },
+ "remision_deposito": {
+  "articulo": "67",
+  "casos_principales": [
+   "adeudos de multas con más de 30 días registrados (fr. I)",
+   "estacionarse en prohibido sin conductor a bordo o que no retira el vehículo (art. 30 fr. I,II,III,V,VI,VIII,IX,X,XI,XII,XIV b)c),XV,XVI,XIX y art. 34 fr. II,XI) (fr. II)",
+   "vehículos abandonados (fr. III)",
+   "sin placas/documentos y art. 44 fr. I a), b), II a), IV a), V a) y art. 45 completo (fr. IV)",
+   "alcohol/narcóticos, arts. 50, 51, 52 (fr. VI)"
+  ],
+  "costo_arrastre_almacenaje": null,
+  "costo_tipo": "legal",
+  "costo_motivo": "Lo fija el Código Fiscal CDMX; no leído, se elimina.",
+  "fuente": "https://paot.org.mx/centro/reglamentos/df/pdf/2025/RGTO_TRANSITO_CDMX_10_10_2025.pdf",
+  "fecha_consulta": "2026-12-25",
+  "verificado": true
+ },
+ "eliminados_o_null": [
+  {
+   "dato": "Descuento 80 % primeros 10 días",
+   "tipo": "legal",
+   "valor": null,
+   "motivo": "No figura en el Reglamento vigente."
+  },
+  {
+   "dato": "Multa por incumplir Hoy No Circula",
+   "tipo": "legal",
+   "valor": null,
+   "motivo": "El Reglamento solo define el Programa (art. 4 fr. XXXI, definiciones); no se encontró la sanción en UMAs en fuente oficial leída (la regula el Programa Hoy No Circula/ SEDEMA)."
+  },
+  {
+   "dato": "Multa por falta de verificación vehicular como infracción separada",
+   "tipo": "legal",
+   "valor": null,
+   "motivo": "Solo cubierta en art. 45 fr. III (20,25,30 UMA, incluida en documentos_vehiculo)."
+  },
+  {
+   "dato": "Costo de grúa/depósito",
+   "tipo": "legal",
+   "valor": null,
+   "motivo": "Código Fiscal no leído."
+  },
+  {
+   "dato": "Multa de parquímetro (art. 30 fr. XXI)",
+   "tipo": "legal",
+   "valor": null,
+   "motivo": "No extraída/verificada su cuantía."
+  }
+ ],
+ "dudas": [
+  "El issue habla de 80 % (10 días) y 50 % (11-30 días); el Reglamento vigente solo trae 50 % en 30 días. No elijo: se publica solo lo leído.",
+  "Programa de regularización 2026 (hasta 90 % en multas no graves 2019-2025, fecha límite 31-dic-2026) reportado por prensa (Jornada), sin norma oficial leída: no verificado, vigencia solo 2026."
+ ],
+ "investigacion": {
+  "herramienta": "WebSearch + WebFetch + lectura de PDFs con pdftotext",
+  "modelo": "Gemini no usado (sin GEMINI_API_KEY comprobada)",
+  "consultas": 6
+ }
+}
