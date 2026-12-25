@@ -1,0 +1,383 @@
+{
+ "tema": "Valvula EGR: que es, sintomas, limpieza o cambio, costes, ilegalidad de anularla y ITV",
+ "pais": "es",
+ "slug": "valvula-egr",
+ "tipo_pagina": "articulo",
+ "issue": 110,
+ "fecha_consulta": "2026-12-25",
+ "investigacion": {
+  "herramienta": "WebSearch + WebFetch + curl/pdftotext sobre BOE (API de legislacion consolidada) + Gemini con grounding",
+  "modelo": "gemini-3.5-flash",
+  "consultas_gemini": 1,
+  "nota": "Gemini dio 3 URLs (RD 920/2017, RDL 6/2015, BOE-A-2025-20343): las tres existen y se leyeron. Su afirmacion de que anular la EGR es 'defecto grave y rechazo automatico' no se confirmo: es pista_gemini sin verificar. boe.es WebFetch fallo por robots.txt; curl directo y la API /datosabiertos funcionaron. EUR-Lex devuelve 202 (WAF): el Reglamento 715/2007 se leyo en el PDF del DOUE alojado en boe.es."
+ },
+ "pista_gemini": "Anular la EGR es defecto grave y rechazo automatico en la ITV y multa por reforma no homologada (no confirmado literalmente en ninguna norma leida).",
+ "valores": [
+  {
+   "id": "reg715_art3_10",
+   "descripcion": "Art. 3.10 Reglamento (CE) 715/2007: definicion de 'dispositivo de desactivacion' (elemento de diseno que detecta temperatura, velocidad, rpm, marcha, depresion de admision u otro parametro para activar, modular, retrasar o desactivar el funcionamiento de cualquier parte del sistema de control de emisiones). ",
+   "valor": "definicion",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/doue/2007/171/L00001-00016.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": false,
+   "nota": "Texto del DOUE L 171 alojado en boe.es leido por pdftotext; la definicion aparece truncada en la extraccion (columnas): no se cita literal completa. Verificar en EUR-Lex (bloqueado por WAF/202) antes de citar entera."
+  },
+  {
+   "id": "reg715_art5_2",
+   "descripcion": "Art. 5.2 Reglamento (CE) 715/2007: prohibido el uso de dispositivos de desactivacion que reduzcan la eficacia de los sistemas de control de emisiones; excepciones: proteccion del motor contra averias/accidentes y manejo seguro, solo arranque, o ensayos que incluyan esas condiciones.",
+   "valor": "prohibicion con excepciones",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/doue/2007/171/L00001-00016.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "nota": "Dirigido a fabricantes y homologacion; no fija sancion al conductor. Art. 13.2 obliga a los Estados a sancionar a fabricantes por el uso de dispositivos de desactivacion."
+  },
+  {
+   "id": "reg715_euro5_euro6",
+   "descripcion": "Reglamento 715/2007 establece los limites Euro 5 y Euro 6 para turismos y comerciales ligeros (considerandos y titulo). Las fechas exactas de aplicacion no se citan porque el Reglamento fue modificado posteriormente.",
+   "valor": "Euro 5 y Euro 6",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/doue/2007/171/L00001-00016.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "rd920_art9",
+   "descripcion": "Art. 9 RD 920/2017: defecto leve = favorable; grave = desfavorable; muy grave = negativo.",
+   "valor": "leve/grave/muy grave",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "rd920_art11",
+   "descripcion": "Art. 11 RD 920/2017: defecto grave inhabilita para circular salvo traslado al taller o vuelta a ITV en max. 2 meses desde la primera inspeccion desfavorable; si se presenta fuera de plazo, inspeccion completa.",
+   "valor": "2 meses",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "rd920_anexo1_8_2_1_1",
+   "descripcion": "Anexo I 8.2.1.1 (gasolina): equipo de control de emisiones montado por el fabricante ausente, modificado o claramente defectuoso = defecto grave (DG; X en la columna central, comprobado en el XML del BOE).",
+   "valor": "grave",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "rd920_anexo1_8_2_2_1",
+   "descripcion": "Anexo I 8.2.2.1 (diesel): ausencia o funcionamiento claramente defectuoso del equipo de control de emisiones instalado por el fabricante = defecto grave (DG).",
+   "valor": "grave",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "nota": "Que la valvula EGR cuente como 'equipo de control de emisiones' es interpretacion; el texto no la nombra. No afirmar que el anexo cita la EGR."
+  },
+  {
+   "id": "rd920_anexo1_8_2_2_2",
+   "descripcion": "Anexo I 8.2.2.2: diesel, opacidad o lectura DAB. Limites si no hay valor en placa: 2,5 m-1 aspiracion natural, 3,0 m-1 turbo, 1,5 m-1 o 0,7 m-1 segun requisitos (notas 10 y 11); superar el valor de placa = defecto grave.",
+   "valor": "2,5 / 3,0 / 1,5 / 0,7 m-1",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "manual_itv_v79_vigencia",
+   "descripcion": "Manual de Procedimiento de Inspeccion de las Estaciones ITV, version 7.9, aprobada por Resolucion de 1-10-2025 (BOE-A-2025-20343), aplicable desde 01-01-2026.",
+   "valor": "v7.9, 01/01/2026",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2025-20343",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "nota": "Resolucion leida via boe.es; el anexo (manual) se publica en industria.gob.es."
+  },
+  {
+   "id": "manual_itv_obd_euro5_6",
+   "descripcion": "Manual v7.9 apartados 5.2 (gasolina) y 5.3 (diesel): en vehiculos Euro 5 (solo M1 y N1) y Euro 6 se usa la lectura del diagnostico a bordo (OBD) para evaluar emisiones.",
+   "valor": "lectura OBD",
+   "tipo": "legal",
+   "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "nota": "Paginas 134 y 138 del manual."
+  },
+  {
+   "id": "manual_itv_mil_dtc",
+   "descripcion": "Manual v7.9 5.2 y 5.3 d: indicador MIL encendido (1.1 y 6.2), conexion OBD no accesible o no operativa (5), DTC confirmados y/o permanentes (6.4) = defecto grave. Si se detectan, no se hace la medida fisica de emisiones.",
+   "valor": "grave",
+   "tipo": "legal",
+   "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "nota": "Columna DG comprobada por posicion de la X en el PDF. Base firme para 'testigo de motor/averia EGR con DTC = desfavorable en ITV'. No existe en el manual una prueba especifica de EGR (la palabra EGR no aparece)."
+  },
+  {
+   "id": "manual_itv_egr_no_citada",
+   "descripcion": "El texto del Manual v7.9 no contiene las palabras 'EGR' ni 'recirculacion'.",
+   "valor": "no mencionada",
+   "tipo": "legal",
+   "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "nota": "Busqueda de texto en el PDF completo. La pagina no debe decir que el manual cite la EGR."
+  },
+  {
+   "id": "rdl6_2015_art12_7",
+   "descripcion": "Art. 12.7 RDL 6/2015 (Ley de Trafico): no pueden circular vehiculos que emitan gases o humos por encima de los limites ni los que hayan sido objeto de una reforma de importancia no autorizada.",
+   "valor": "prohibicion",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "rdl6_2015_art76_o",
+   "descripcion": "Art. 76.o RDL 6/2015: infraccion grave circular con un vehiculo que incumpla las condiciones tecnicas reglamentarias (salvo que sea muy grave), y las infracciones sobre las normas de la ITV.",
+   "valor": "infraccion grave",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "nota": "Aplicacion a una EGR anulada es interpretacion: ninguna norma leida la nombra."
+  },
+  {
+   "id": "rdl6_2015_art80_1",
+   "descripcion": "Art. 80.1 RDL 6/2015: infraccion grave = multa de 200 euros (leve hasta 100; muy grave 500).",
+   "valor": "200 EUR",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "nota": "Cifra de la infraccion tipo 76.o, no una multa especifica por anular la EGR. Recomendado: no presentarla como 'multa por anular la EGR'; decir 'una infraccion grave se sanciona con 200 EUR y la aplicacion al caso concreto depende del agente'. Sin puntos: el art. 76.o no figura en el baremo de puntos leido."
+  },
+  {
+   "id": "sancion_egr_especifica",
+   "descripcion": "Multa especifica por anular la EGR.",
+   "valor": null,
+   "tipo": "legal",
+   "fuente": null,
+   "fecha_consulta": "2026-12-25",
+   "verificado": false,
+   "nota": "No existe fuente oficial leida que la fije. Motor16 afirma 'multas considerables' de la DGT sin cifra; RACE habla de sancion economica e inmovilizacion sin cifra. Se ELIMINA."
+  },
+  {
+   "id": "industria_ley21_1992",
+   "descripcion": "Ley 21/1992 de Industria art. 31-34: sanciones en pesetas, normativa de seguridad industrial general; no se aplica a conductores por la EGR.",
+   "valor": null,
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-17363",
+   "fecha_consulta": "2026-12-25",
+   "verificado": false,
+   "nota": "Leida; no aporta cifra util (importes en pesetas). Se descarta."
+  },
+  {
+   "id": "funcion_egr",
+   "descripcion": "La EGR devuelve parte de los gases de escape a la admision; baja la temperatura de combustion y reduce los NOx. Se usa en diesel y gasolina. La ECU la regula segun rpm, temperatura del refrigerante y carga.",
+   "valor": "cualitativo",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.hella.com/partnerworld/assets/documents/2167_KI_EGR_HELLA_ES.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "nota": "Fabricante Hella (folleto 07.23)."
+  },
+  {
+   "id": "egr_reduccion_nox_50",
+   "descripcion": "Pierburg (Motorservice): la EGR permite reducir hasta un 50 % los NOx; en gasolina baja tambien el CO2 y el consumo. Gases hasta 700 C y 3 bar en sus valvulas.",
+   "valor": "hasta 50 %",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.ms-motorservice.com/MediaAssets/2098683_pg_50003956-04_web.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "nota": "Cifra de fabricante, 'hasta'."
+  },
+  {
+   "id": "egr_tipos",
+   "descripcion": "Tipos: por vacio (primeras), electronica, y electronica con refrigeracion; EGR de alta y baja presion; EGR interna y externa.",
+   "valor": "cualitativo",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.hella.com/partnerworld/assets/documents/2167_KI_EGR_HELLA_ES.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "nota": "Hella para tipos de accionamiento; Pierburg para alta/baja presion."
+  },
+  {
+   "id": "egr_sintomas_hella",
+   "descripcion": "Sintomas segun Hella: golpeteo, ralenti inestable o calado, olor a combustible sin quemar, perdida de rendimiento y testigo de motor. Solo un taller puede diagnosticar completamente un problema de EGR.",
+   "valor": "cualitativo",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.hella.com/partnerworld/assets/documents/2167_KI_EGR_HELLA_ES.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "egr_sintomas_race",
+   "descripcion": "Sintomas segun RACE (19-06-2026): perdida de potencia y tirones, mas consumo, humo negro, testigo, ralenti inestable y dificil arranque si queda abierta; mas NOx y mayor temperatura si queda cerrada; modo de emergencia.",
+   "valor": "cualitativo",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.race.es/que-pasa-si-falla-la-valvula-egr",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "egr_consecuencias",
+   "descripcion": "Una EGR atascada (abierta o cerrada) puede afectar a turbo y filtro de particulas y, en algunos casos, danar el motor (Hella); RACE indica lo mismo (turbo, FAP, catalizador).",
+   "valor": "cualitativo",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.hella.com/partnerworld/assets/documents/2167_KI_EGR_HELLA_ES.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "egr_modo_emergencia",
+   "descripcion": "Con la EGR averiada el coche puede entrar en modo de emergencia con perdida de potencia (RACE, 20-07-2026).",
+   "valor": "cualitativo",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.race.es/se-puede-circular-con-la-valvula-egr-averiada",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "limpiar_vs_cambiar",
+   "descripcion": "Limpiar basta si la valvula esta solo sucia; si esta gripada o rota o es electronica y la limpieza no basta, se cambia. Si hay mucha carbonilla conviene limpiar tambien el colector de admision (Mapfre, Motor16).",
+   "valor": "cualitativo",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.motor16.com/mantenimiento/valvula-egr-averiada-sintomas-reparacion/",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "nota": "Mapfre sin fecha: https://www.motor.mapfre.es/accesorios/noticias-accesorios/como-limpiar-la-valvula-egr/"
+  },
+  {
+   "id": "pasos_limpieza",
+   "descripcion": "Pasos de limpieza desmontada (Mapfre): desconectar, quitar tornillos, retirar junta, sumergir en limpiador de carbonilla sin mojar terminales electricos, cepillar, secar, montar con junta nueva.",
+   "valor": "7 pasos",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.motor.mapfre.es/accesorios/noticias-accesorios/como-limpiar-la-valvula-egr/",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "nota": "Pagina sin fecha de publicacion. La pagina debe avisar de hacerlo en taller o con manual de taller."
+  },
+  {
+   "id": "habito_rpm",
+   "descripcion": "Habito para evitar obstruccion: subir de vez en cuando el motor a unas 3.000 rpm en diesel con marchas mas cortas, con el motor caliente (RACE 17-04-2024, mod. 21-12-2026).",
+   "valor": "~3.000 rpm",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.race.es/que-es-la-valvula-egr",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "nota": "Orientativo; manda el manual del coche."
+  },
+  {
+   "id": "habito_trayectos",
+   "descripcion": "Habito: trayectos largos de vez en cuando y combustible de calidad (Motor16, 24-07-2026).",
+   "valor": "cualitativo",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.motor16.com/mantenimiento/valvula-egr-averiada-sintomas-reparacion/",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true
+  },
+  {
+   "id": "coste_limpieza",
+   "descripcion": "Limpieza en taller: Motor16 80-150 EUR (07-2026); Diariomotor 100-300 EUR (31-10-2020); RACE ~70 EUR de materiales mas 0,5-1,5 h de mano de obra. Rango combinado orientativo 80-300 EUR.",
+   "valor": {
+    "min_eur": 80,
+    "max_eur": 300
+   },
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.motor16.com/mantenimiento/valvula-egr-averiada-sintomas-reparacion/",
+   "fecha_consulta": "2026-12-25",
+   "verificado": false,
+   "nota": "Sin fuente oficial: estimacion con sello. Fuentes en conflicto en el extremo alto; el rango abarca ambas. Otras: https://www.diariomotor.com/como/averias/cuanto-cuesta-egr/ y https://www.race.es/que-es-la-valvula-egr",
+   "estimacion": true,
+   "vigencia": "Precios 2020-2026 de prensa; no son tarifa oficial."
+  },
+  {
+   "id": "coste_sustitucion_total",
+   "descripcion": "Sustitucion de valvula + mano de obra: RACE 130-800 EUR (act. 30-10-2025); Motor16 250-600 EUR; Diariomotor ~300 EUR (2020). Rango combinado orientativo 130-800 EUR; tipico 250-600.",
+   "valor": {
+    "min_eur": 130,
+    "max_eur": 800,
+    "tipico_min_eur": 250,
+    "tipico_max_eur": 600
+   },
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.race.es/cambiar-valvula-egr-precio",
+   "fecha_consulta": "2026-12-25",
+   "verificado": false,
+   "nota": "Estimacion. Otras: https://www.motor16.com/mantenimiento/valvula-egr-averiada-sintomas-reparacion/ y https://www.diariomotor.com/como/averias/cuanto-cuesta-egr/",
+   "estimacion": true
+  },
+  {
+   "id": "coste_pieza",
+   "descripcion": "Solo pieza: RACE 100-650 EUR; ejemplo BMW Serie 3: 320 EUR sin enfriador (+120 EUR). RACE (que-es) electronica 300-1.000 EUR (inconsistente con la otra pagina).",
+   "valor": {
+    "min_eur": 100,
+    "max_eur": 650
+   },
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.race.es/cambiar-valvula-egr-precio",
+   "fecha_consulta": "2026-12-25",
+   "verificado": false,
+   "nota": "Estimacion; RACE se contradice en el maximo (650 vs 1.000).",
+   "estimacion": true
+  },
+  {
+   "id": "coste_mano_obra",
+   "descripcion": "Mano de obra RACE: multimarca 30-50 EUR/h; taller oficial >100 EUR/h; sustitucion 30 min a 2 h.",
+   "valor": {
+    "multimarca_eur_h": [
+     30,
+     50
+    ],
+    "oficial_eur_h": ">100",
+    "horas": [
+     0.5,
+     2
+    ]
+   },
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.race.es/cambiar-valvula-egr-precio",
+   "fecha_consulta": "2026-12-25",
+   "verificado": false,
+   "nota": "Estimacion.",
+   "estimacion": true
+  },
+  {
+   "id": "coste_danos_colaterales",
+   "descripcion": "Motor16: si se ignora, turbo >1.500 EUR, FAP >1.000 EUR, peor caso >2.500 EUR.",
+   "valor": {
+    "turbo_eur": ">1500",
+    "fap_eur": ">1000"
+   },
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.motor16.com/mantenimiento/valvula-egr-averiada-sintomas-reparacion/",
+   "fecha_consulta": "2026-12-25",
+   "verificado": false,
+   "nota": "Estimacion de una sola fuente: mostrar con sello o eliminar.",
+   "estimacion": true
+  },
+  {
+   "id": "anulacion_ilegal_race",
+   "descripcion": "RACE afirma que no es legal circular con la EGR anulada; Motor16 que se rechaza en la ITV. Ninguna fuente oficial leida lo dice con esas palabras para la EGR; la base legal es art. 12.7 RDL 6/2015, 5.2 Reg. 715/2007 y la lectura OBD/DTC del Manual.",
+   "valor": "cualitativo",
+   "tipo": "legal",
+   "fuente": "https://www.race.es/se-puede-circular-con-la-valvula-egr-averiada",
+   "fecha_consulta": "2026-12-25",
+   "verificado": false,
+   "nota": "Usar la base legal verificada, no la afirmacion de prensa."
+  }
+ ],
+ "dudas": [
+  "No hay multa oficial especifica por anular la EGR; el art. 76.o/80.1 (200 EUR) es la infraccion generica y su aplicacion a la EGR es interpretacion.",
+  "El RD 920/2017 y el Manual v7.9 no nombran la EGR: el rechazo en ITV de una EGR anulada se apoya en 'equipo de control de emisiones modificado/ausente' (gasolina) y en MIL/DTC por OBD, no en un punto especifico.",
+  "Costes: RACE (130-800), Diariomotor (limpieza 100-300, 2020) y Motor16 (limpieza 80-150) no coinciden; todos son estimaciones de prensa.",
+  "Definicion exacta del art. 3.10 del Reg. 715/2007 no leida entera (EUR-Lex bloqueado).",
+  "Sin Search Console/Keyword Planner (issue)."
+ ]
+}
