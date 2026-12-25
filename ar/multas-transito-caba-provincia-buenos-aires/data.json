@@ -1,0 +1,748 @@
+{
+ "pais": "ar",
+ "slug": "multas-transito-caba-provincia-buenos-aires",
+ "issue": "JohnR1705/Websites#120",
+ "fecha_consulta": "2026-12-25",
+ "investigacion": {
+  "herramienta": "WebSearch + WebFetch/curl sobre fuentes oficiales; Gemini (grounding) usado en 1 consulta solo como pista",
+  "modelo": "gemini-3.5-flash",
+  "consultas_gemini": 1
+ },
+ "caba": {
+  "uf_valor": {
+   "valor": 1173.08,
+   "fuente": "https://www.estadisticaciudad.gob.ar/eyc/unidad-fija-uf/",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "tipo": "legal",
+   "vigencia": "2 sep 2026 a 1 mar 2027 (semestral)",
+   "unidad": "ARS por UF",
+   "base_legal": "Ley 451 art. 20 (1/2 litro de nafta de mayor octanaje, IDECBA); Decreto 64/22",
+   "historial": [
+    {
+     "valor": 949.99,
+     "desde": "2026-03-03",
+     "hasta": "2026-09-01"
+    },
+    {
+     "valor": 798.51,
+     "desde": "2025-09-02",
+     "hasta": "2026-03-02"
+    }
+   ]
+  },
+  "uf_proximo_valor": {
+   "valor": null,
+   "fuente": "https://www.estadisticaciudad.gob.ar/eyc/unidad-fija-uf/",
+   "fecha_consulta": "2026-12-25",
+   "verificado": false,
+   "tipo": "legal",
+   "vigencia": "desde 2 mar 2027",
+   "nota": "No publicado a 25-12-2026; el IDECBA lo fija cada semestre. La calculadora debe mostrar aviso de caducidad el 1-3-2027."
+  },
+  "pago_voluntario_vigente": {
+   "valor": {
+    "descuento_pct": 50,
+    "plazo_dias_corridos": 40,
+    "desde": "notificacion",
+    "alternativa": "si pide UACF dentro de 40 dias y es condenado: 25 % de bonificacion",
+    "limite": "no accede quien en los 365 dias previos haya sido sancionado (sede administrativa o judicial) o se haya acogido al pago voluntario, indistintamente, en tres oportunidades (art. 18 Ley 451)",
+    "aplica_solo_si": "la sancion es exclusivamente multa"
+   },
+   "fuente": "https://mpfciudad.gob.ar/storage/archivos/1bb3b89c4e07ca7b1885575ab570603d.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "tipo": "legal",
+   "vigencia": "Ley 451 art. 18 (Ley 3390/09) hasta que entre en vigor Ley 7.017",
+   "nota": "Dentro del beneficio se consiente el descuento de puntos."
+  },
+  "pago_voluntario_ley_7017": {
+   "valor": {
+    "descuento_pct": 50,
+    "plazo_dias_corridos": 40,
+    "alternativa_UACF_condenado_pct": 25
+   },
+   "fuente": "https://boletinoficial.buenosaires.gob.ar/normativaba/norma/888088",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "tipo": "legal",
+   "vigencia": "Ley 7.017 (BOCBA 20/11/2026) entra en vigor a los 60 dias habiles de su publicacion (aprox. febrero de 2027; fecha exacta no calculada oficialmente)",
+   "nota": "Mantiene 50 % y 40 dias; elimina la referencia al consentimiento de descuento de puntos y excluye del pago voluntario las conductas de 10 y 20 puntos."
+  },
+  "scoring": {
+   "puntos_iniciales": {
+    "valor": 20,
+    "fuente": "https://juristeca.jusbaires.gob.ar/compilacion-normativa-juristeca/ley-2148/h-tit-11/",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "Ley 2148 pto. 11.1.2"
+   },
+   "escala_vigente": {
+    "valor": {
+     "2": [
+      "6.1.57 Indicaciones de la autoridad"
+     ],
+     "4": [
+      "6.1.2 licencia vencida",
+      "6.1.3",
+      "6.1.4",
+      "6.1.14 cinturon",
+      "6.1.14.1",
+      "6.1.27",
+      "6.1.32 giro prohibido",
+      "6.1.34",
+      "6.1.37",
+      "6.1.38",
+      "6.1.40"
+     ],
+     "5": [
+      "6.1.26 celular",
+      "6.1.28 exceso 10-30 %",
+      "6.1.29",
+      "6.1.30",
+      "6.1.33",
+      "6.1.39",
+      "6.1.42 ult. parr.",
+      "6.1.58 casco/moto",
+      "6.1.58.1",
+      "6.1.63 semaforo"
+     ],
+     "10": [
+      "6.1.9 placas",
+      "6.1.11",
+      "6.1.31 conduccion peligrosa",
+      "6.1.49",
+      "6.1.65 alcohol/negativa",
+      "6.1.72",
+      "6.1.94"
+     ]
+    },
+    "fuente": "https://juristeca.jusbaires.gob.ar/compilacion-normativa-juristeca/ley-2148/h-tit-11/",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "Ley 2148 pto. 11.1.4 vigente hasta entrada en vigor de Ley 7.017"
+   },
+   "escala_ley_7017": {
+    "valor": {
+     "2": "igual",
+     "4": "igual",
+     "5": "igual (6.1.28 exceso 10-30 % incl.)",
+     "10": "igual mas 6.1.28 exceso >30 %",
+     "20": "Ley 1472 art. 132 (picadas)"
+    },
+    "fuente": "https://boletinoficial.buenosaires.gob.ar/normativaba/norma/888088",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "desde su entrada en vigor (aprox. feb 2027)",
+    "nota": "El descuento solo se aplica con resolucion firme (no por pago voluntario)."
+   },
+   "nota_scoring": "Con la escala vigente el pago voluntario implica quita de puntos; con Ley 7.017 la quita requiere resolucion/sentencia firme."
+  },
+  "infracciones": {
+   "sin_portar_licencia": {
+    "valor": 50,
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.1",
+    "descripcion": "Conducir sin portar licencia",
+    "pago_voluntario_aplica": true
+   },
+   "sin_licencia": {
+    "valor": 400,
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.1.1",
+    "descripcion": "Conducir sin poseer licencia",
+    "pago_voluntario_aplica": true
+   },
+   "licencia_vencida": {
+    "valor": 150,
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.2",
+    "descripcion": "Licencia vencida (particular)",
+    "pago_voluntario_aplica": true
+   },
+   "patente_tapada_o_adulterada": {
+    "valor": 1000,
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.9",
+    "descripcion": "Placas de dominio ausentes/ilegibles/adulteradas",
+    "pago_voluntario_aplica": true
+   },
+   "sin_vtv_certificado_no_portado": {
+    "valor": 100,
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.12",
+    "descripcion": "No portar certificado de verificacion tecnica",
+    "pago_voluntario_aplica": true
+   },
+   "vtv_vencida_o_no_realizada": {
+    "valor": 400,
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.12",
+    "descripcion": "No haber hecho la VTV cuando corresponde o certificado vencido",
+    "pago_voluntario_aplica": true,
+    "nota": "Prensa (Infobae 7-9-2026) cita 100 UF para VTV vencida; la norma consolidada dice 400 UF. Ver dudas."
+   },
+   "cinturon": {
+    "valor": 100,
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.14",
+    "descripcion": "Cinturon de seguridad mal colocado",
+    "pago_voluntario_aplica": true
+   },
+   "celular_manipular": {
+    "valor": 100,
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.26",
+    "descripcion": "Manipular celular/auriculares en ambos oidos",
+    "pago_voluntario_aplica": true
+   },
+   "celular_mensajes": {
+    "valor": 200,
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.26",
+    "descripcion": "Redactar o enviar mensajes de texto",
+    "pago_voluntario_aplica": true
+   },
+   "velocidad_hasta_30pct": {
+    "valor": 150,
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.28",
+    "descripcion": "Exceso de hasta 30 % sobre el maximo de la arteria",
+    "pago_voluntario_aplica": true
+   },
+   "velocidad_mas_30pct_hasta_140": {
+    "valor": 250,
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.28",
+    "descripcion": "Exceso de mas de 30 % hasta 140 km/h",
+    "pago_voluntario_aplica": true
+   },
+   "velocidad_mas_140": {
+    "valor": {
+     "min": 400,
+     "max": 4000
+    },
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.28",
+    "descripcion": "Mas de 140 km/h",
+    "pago_voluntario_aplica": true,
+    "nota": "Servicios de taxi/transporte: el doble y sin pago voluntario."
+   },
+   "conduccion_peligrosa": {
+    "valor": 150,
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.31",
+    "descripcion": "Conduccion peligrosa/sin respetar carriles",
+    "pago_voluntario_aplica": true
+   },
+   "carril_exclusivo_metrobus": {
+    "valor": 150,
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.41",
+    "descripcion": "Carriles exclusivos/Metrobus/ciclovia (moto)",
+    "pago_voluntario_aplica": true
+   },
+   "estacionar_prohibido": {
+    "valor": 100,
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.52",
+    "descripcion": "Estacionar o detenerse en lugar prohibido (particular)",
+    "pago_voluntario_aplica": true,
+    "nota": "El doble (200) en parada de transporte, entradas de vehiculos, ciclovias, carriles exclusivos, Metrobus, Microcentro y Macrocentro. 300 UF en lugar reservado a discapacidad o rampas."
+   },
+   "estacionar_discapacidad_rampa": {
+    "valor": 300,
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.52",
+    "descripcion": "Lugar reservado a personas con discapacidad o rampa",
+    "pago_voluntario_aplica": true
+   },
+   "estacionamiento_medido": {
+    "valor": 100,
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.53",
+    "descripcion": "Exceso de hasta 1 h en estacionamiento medido",
+    "pago_voluntario_aplica": true
+   },
+   "estacionar_vereda": {
+    "valor": 300,
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.54",
+    "descripcion": "Estacionar sobre acera/arteria peatonal",
+    "pago_voluntario_aplica": true
+   },
+   "semaforo_rojo": {
+    "valor": {
+     "min": 300,
+     "max": 1500
+    },
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.63",
+    "descripcion": "Cruzar bocacalle con semaforo en rojo",
+    "pago_voluntario_aplica": true,
+    "nota": "Rango; la UF concreta la fija el controlador. Taxis/transporte: el doble."
+   },
+   "luces": {
+    "valor": 70,
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.64",
+    "descripcion": "Circular sin luces reglamentarias encendidas o luces altas indebidas",
+    "pago_voluntario_aplica": true
+   },
+   "casco_moto": {
+    "valor": 100,
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.58",
+    "descripcion": "Moto sin casco reglamentario u otras conductas del articulo",
+    "pago_voluntario_aplica": true
+   },
+   "alcohol_0_5_a_1_g": {
+    "valor": {
+     "min": 150,
+     "max": 1000
+    },
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.65",
+    "descripcion": "Alcohol entre 0,5 y 1 g/l (particular; moto >0,2; profesional/principiante >0,0)",
+    "pago_voluntario_aplica": false,
+    "nota": "Ademas inhabilitacion de 60 a 120 dias y curso obligatorio; con inhabilitacion no hay pago voluntario."
+   },
+   "alcohol_negativa_control": {
+    "valor": 1000,
+    "fuente": "https://mpfciudad.gob.ar/storage/archivos/b49c18aea618f3a2145dab3e23ddb5a0.pdf",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "texto consolidado Ley 451 (Cuarto Digesto, ult. modif. 12/12/2022); sin cambios posteriores confirmados",
+    "articulo": "6.1.65",
+    "descripcion": "Negativa a someterse a alcoholemia/estupefacientes",
+    "pago_voluntario_aplica": false
+   }
+  },
+  "ejemplo_calculo": {
+   "descripcion": "100 UF x 1173,08 = 117308 ARS; con pago voluntario 50 % = 58654 ARS",
+   "verificado": true,
+   "tipo": "calculo",
+   "fuente": "formula de la pagina; UF y % de fuentes citadas"
+  }
+ },
+ "pba": {
+  "uf_valor": {
+   "valor": 2340.0,
+   "fuente": "https://normas.gba.gob.ar/documentos/xqGWdEuj.pdf",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "tipo": "legal",
+   "vigencia": "1 nov 2026 a 31 dic 2026 (bimestral)",
+   "unidad": "ARS por UF",
+   "base_legal": "Ley 13.927; Decreto 532/09 Anexo I art. 33 b): 1 UF = 1 litro de nafta de mayor octanaje ACA La Plata",
+   "resolucion": "RESO-2026-6-GDEBA-SSPYSVMTRAGP del 30-10-2026",
+   "confirmacion_web_oficial": "https://infraccionesba.gba.gob.ar/unidad-fija-detalle"
+  },
+  "uf_proximo_valor": {
+   "valor": null,
+   "fuente": "https://infraccionesba.gba.gob.ar/unidad-fija-detalle",
+   "fecha_consulta": "2026-12-25",
+   "verificado": false,
+   "tipo": "legal",
+   "vigencia": "desde 1 ene 2027 (bimestre ene-feb)",
+   "nota": "La resolucion se firma a fines de diciembre y se publica en enero; no disponible a 25-12-2026. Aviso de caducidad el 31-12-2026."
+  },
+  "historial": [
+   {
+    "valor": null,
+    "periodo": "ene-feb 2026",
+    "fuente": "https://normas.gba.gob.ar/documentos/xajEePt3.pdf",
+    "verificado": false,
+    "nota": "resolucion RESO-2025-11 leida solo en cabecera; importe no extraido"
+   }
+  ],
+  "pago_voluntario": {
+   "valor": {
+    "descuento_pct": 50,
+    "base": "se aplica sobre el MINIMO de UF de la infraccion notificada",
+    "plazo_dias_corridos": 30,
+    "desde": "notificacion de la infraccion",
+    "despues": "15 dias para descargo"
+   },
+   "fuente": "https://normas.gba.gob.ar/documentos/bZvmKsvb.html",
+   "fecha_consulta": "2026-12-25",
+   "verificado": true,
+   "tipo": "legal",
+   "vigencia": "Decreto 1350/18 (Anexo I art. 33 b y G); texto vigente 532/09",
+   "nota": "Segun el decreto el plazo es 30 dias desde la notificacion (no 'plazo de citacion')."
+  },
+  "infracciones": {
+   "sin_portar_licencia": {
+    "valor": {
+     "min": 50,
+     "max": 100
+    },
+    "fuente": "https://normas.gba.gob.ar/documentos/6RALZtnb.html",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "Decreto 532/09 texto actualizado (Dec. 1552/10, 2036/11, 164/17, 1350/18, 751/23)",
+    "articulo": "Anexo V art. 18 a.6",
+    "descripcion": "Sin portar licencia, estando habilitado"
+   },
+   "licencia_vencida_6_meses": {
+    "valor": {
+     "min": 50,
+     "max": 100
+    },
+    "fuente": "https://normas.gba.gob.ar/documentos/6RALZtnb.html",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "Decreto 532/09 texto actualizado (Dec. 1552/10, 2036/11, 164/17, 1350/18, 751/23)",
+    "articulo": "Anexo V art. 18 a.5",
+    "descripcion": "Habilitacion vencida dentro de 6 meses"
+   },
+   "sin_licencia": {
+    "valor": {
+     "min": 300,
+     "max": 1000
+    },
+    "fuente": "https://normas.gba.gob.ar/documentos/6RALZtnb.html",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "Decreto 532/09 texto actualizado (Dec. 1552/10, 2036/11, 164/17, 1350/18, 751/23)",
+    "articulo": "Anexo V art. 18 a.2",
+    "descripcion": "Sin haber sido habilitado"
+   },
+   "sin_seguro_vigente": {
+    "valor": {
+     "min": 300,
+     "max": 1000
+    },
+    "fuente": "https://normas.gba.gob.ar/documentos/6RALZtnb.html",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "Decreto 532/09 texto actualizado (Dec. 1552/10, 2036/11, 164/17, 1350/18, 751/23)",
+    "articulo": "Anexo V art. 18 c.2",
+    "descripcion": "Sin cobertura de seguro vigente"
+   },
+   "sin_comprobante_seguro": {
+    "valor": {
+     "min": 50,
+     "max": 100
+    },
+    "fuente": "https://normas.gba.gob.ar/documentos/6RALZtnb.html",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "Decreto 532/09 texto actualizado (Dec. 1552/10, 2036/11, 164/17, 1350/18, 751/23)",
+    "articulo": "Anexo V art. 18 c.1",
+    "descripcion": "Sin portar comprobante de seguro"
+   },
+   "sin_placas": {
+    "valor": {
+     "min": 300,
+     "max": 1000
+    },
+    "fuente": "https://normas.gba.gob.ar/documentos/6RALZtnb.html",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "Decreto 532/09 texto actualizado (Dec. 1552/10, 2036/11, 164/17, 1350/18, 751/23)",
+    "articulo": "Anexo V art. 18 d.1/d.2",
+    "descripcion": "Sin placas o placas no correspondientes"
+   },
+   "sin_placa_delantera_o_trasera": {
+    "valor": {
+     "min": 50,
+     "max": 100
+    },
+    "fuente": "https://normas.gba.gob.ar/documentos/6RALZtnb.html",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "Decreto 532/09 texto actualizado (Dec. 1552/10, 2036/11, 164/17, 1350/18, 751/23)",
+    "articulo": "Anexo V art. 18 d.3/d.4",
+    "descripcion": "Falta una placa o mal ubicada"
+   },
+   "cinturon": {
+    "valor": {
+     "min": 50,
+     "max": 100
+    },
+    "fuente": "https://normas.gba.gob.ar/documentos/6RALZtnb.html",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "Decreto 532/09 texto actualizado (Dec. 1552/10, 2036/11, 164/17, 1350/18, 751/23)",
+    "articulo": "Anexo V art. 18 k",
+    "descripcion": "No usar correajes de seguridad"
+   },
+   "casco_moto": {
+    "valor": {
+     "min": 50,
+     "max": 100
+    },
+    "fuente": "https://normas.gba.gob.ar/documentos/6RALZtnb.html",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "Decreto 532/09 texto actualizado (Dec. 1552/10, 2036/11, 164/17, 1350/18, 751/23)",
+    "articulo": "Anexo V art. 18 j.1",
+    "descripcion": "Moto sin casco normalizado"
+   },
+   "velocidad": {
+    "valor": {
+     "min": 150,
+     "max": 1000
+    },
+    "fuente": "https://normas.gba.gob.ar/documentos/6RALZtnb.html",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "Decreto 532/09 texto actualizado (Dec. 1552/10, 2036/11, 164/17, 1350/18, 751/23)",
+    "articulo": "Anexo V art. 28",
+    "descripcion": "Exceder limites de velocidad"
+   },
+   "semaforo_rojo": {
+    "valor": {
+     "min": 300,
+     "max": 1000
+    },
+    "fuente": "https://normas.gba.gob.ar/documentos/6RALZtnb.html",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "Decreto 532/09 texto actualizado (Dec. 1552/10, 2036/11, 164/17, 1350/18, 751/23)",
+    "articulo": "Anexo V art. 22 a)",
+    "descripcion": "No respetar luces del semaforo o barrera de paso a nivel"
+   },
+   "luces": {
+    "valor": {
+     "min": 300,
+     "max": 1000
+    },
+    "fuente": "https://normas.gba.gob.ar/documentos/6RALZtnb.html",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "Decreto 532/09 texto actualizado (Dec. 1552/10, 2036/11, 164/17, 1350/18, 751/23)",
+    "articulo": "Anexo V art. 25",
+    "descripcion": "No observar reglas de uso de luces"
+   },
+   "estacionar_prohibido_general": {
+    "valor": {
+     "min": 50,
+     "max": 100
+    },
+    "fuente": "https://normas.gba.gob.ar/documentos/6RALZtnb.html",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "Decreto 532/09 texto actualizado (Dec. 1552/10, 2036/11, 164/17, 1350/18, 751/23)",
+    "articulo": "Anexo V art. 27",
+    "descripcion": "Reglas de estacionamiento (general)"
+   },
+   "estacionar_prohibido_art48": {
+    "valor": {
+     "min": 300,
+     "max": 1000
+    },
+    "fuente": "https://normas.gba.gob.ar/documentos/6RALZtnb.html",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "Decreto 532/09 texto actualizado (Dec. 1552/10, 2036/11, 164/17, 1350/18, 751/23)",
+    "articulo": "Anexo V art. 26",
+    "descripcion": "Circular/detenerse/estacionar en infraccion a prohibiciones del art. 48 Ley 24.449 (excepto inc. v)"
+   },
+   "sin_vtv_realizada": {
+    "valor": {
+     "min": 300,
+     "max": 1000
+    },
+    "fuente": "https://normas.gba.gob.ar/documentos/6RALZtnb.html",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "Decreto 532/09 texto actualizado (Dec. 1552/10, 2036/11, 164/17, 1350/18, 751/23)",
+    "articulo": "Anexo V art. 39",
+    "descripcion": "Circular sin haber realizado la revision tecnica obligatoria"
+   },
+   "vtv_sin_documentacion": {
+    "valor": {
+     "min": 50,
+     "max": 100
+    },
+    "fuente": "https://normas.gba.gob.ar/documentos/6RALZtnb.html",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "Decreto 532/09 texto actualizado (Dec. 1552/10, 2036/11, 164/17, 1350/18, 751/23)",
+    "articulo": "Anexo V art. 39",
+    "descripcion": "Circular sin la documentacion que acredite la VTV"
+   },
+   "alcohol_negativa_prueba": {
+    "valor": {
+     "min": 500,
+     "max": 1200
+    },
+    "fuente": "https://normas.gba.gob.ar/documentos/6RALZtnb.html",
+    "fecha_consulta": "2026-12-25",
+    "verificado": true,
+    "tipo": "legal",
+    "vigencia": "Decreto 532/09 texto actualizado (Dec. 1552/10, 2036/11, 164/17, 1350/18, 751/23)",
+    "articulo": "Anexo V art. 36",
+    "descripcion": "Negarse a la prueba de alcoholemia"
+   },
+   "alcohol_positivo": {
+    "valor": null,
+    "fuente": "https://normas.gba.gob.ar/documentos/6RALZtnb.html",
+    "fecha_consulta": "2026-12-25",
+    "verificado": false,
+    "tipo": "legal",
+    "vigencia": null,
+    "descripcion": "Conducir con alcohol sobre el limite",
+    "nota": "El Anexo V del Decreto 532/09 no fija una multa especifica para alcoholemia positiva; Ley 13.927 (Alcohol Cero) no leida. Eliminar de la pagina.",
+    "pista_gemini": "300-1000 UF (no confirmado; Gemini no es fuente)"
+   },
+   "celular": {
+    "valor": null,
+    "fuente": "https://normas.gba.gob.ar/documentos/6RALZtnb.html",
+    "fecha_consulta": "2026-12-25",
+    "verificado": false,
+    "tipo": "legal",
+    "vigencia": null,
+    "descripcion": "Uso de celular al volante",
+    "nota": "No hay articulo especifico en el Anexo V leido (encuadraria en art. 17, 50-100 UF, o art. 38 A); no se afirma. Eliminar de la pagina.",
+    "pista_gemini": null
+   }
+  },
+  "nota_rango": "En PBA cada infraccion es un rango min-max; la multa final la fija el juez de faltas. El pago voluntario usa el minimo menos 50 %.",
+  "scoring": {
+   "valor": null,
+   "fuente": "https://normas.gba.gob.ar/documentos/6RALZtnb.html",
+   "fecha_consulta": "2026-12-25",
+   "verificado": false,
+   "tipo": "legal",
+   "vigencia": null,
+   "nota": "El scoring de puntos pedido es solo de CABA; PBA no se calcula aqui."
+  }
+ },
+ "dudas": [
+  "CABA VTV vencida: Ley 451 consolidada (dic 2022) = 400 UF; Infobae (7-9-2026) = 100 UF ($94.999). No se elige: la pagina usa 400 UF verificado en norma pero marca que el texto consolidado puede estar desactualizado.",
+  "CABA velocidad: la norma consolidada da 150/250/400-4000 UF; Infobae da 70 UF para excesos leves. Sin reforma posterior confirmada en fuente oficial.",
+  "CABA: el texto de Ley 451 usado es el consolidado de dic 2022 (mpfciudad.gob.ar); no se pudo leer un consolidado oficial posterior de la Legislatura. Ley 7.017 (2026) modifica art. 18 y scoring.",
+  "CABA rangos (semaforo 300-1500, >140 km/h 400-4000, alcohol 150-1000): la norma no dice sobre que UF se aplica el 50 % de pago voluntario; la pagina debe mostrar rango y no afirmar un importe unico.",
+  "PBA plazo de pago voluntario: el issue habla de 'plazo de citacion'; el Decreto 1350/18 dice 30 dias desde la notificacion.",
+  "buenosaires.gob.ar/consulta-de-infracciones se leyo (200) pero no publica el valor de la UF; el valor oficial CABA sale del IDECBA."
+ ],
+ "eliminar_de_la_pagina": [
+  "pba.infracciones.alcohol_positivo",
+  "pba.infracciones.celular",
+  "pba.scoring",
+  "caba.uf_proximo_valor",
+  "pba.uf_proximo_valor",
+  "pba.historial (ene-feb 2026)"
+ ],
+ "valen_solo_un_periodo": [
+  "caba.uf_valor (2-9-2026 a 1-3-2027)",
+  "pba.uf_valor (1-11-2026 a 31-12-2026)",
+  "caba.pago_voluntario_vigente (hasta Ley 7.017, aprox. feb 2027)",
+  "caba.scoring.escala_vigente (idem)"
+ ],
+ "resumen": {
+  "valores_totales": 55,
+  "verificados": 48
+ }
+}
