@@ -1,0 +1,352 @@
+{
+ "tema": "Catalizador del coche: qué es, síntomas, ITV (prueba de gases), robo y coste de sustitución",
+ "pais": "es",
+ "slug": "catalizador-coche",
+ "tipo_pagina": "articulo",
+ "issue": 123,
+ "fecha_consulta": "2026-12-26",
+ "investigacion": {
+  "herramienta": "WebSearch + curl/pdftotext sobre Manual ITV v7.9, Reglamento 715/2007 (DOUE alojado en boe.es) y API de legislación consolidada del BOE",
+  "modelo": null,
+  "consultas_gemini": 0,
+  "nota": "GEMINI_API_KEY no disponible en esta ejecución; no se usó Gemini. EUR-Lex devuelve 202 y UNECE 403: el Reglamento CEPE/ONU 103 no se pudo leer. Autodoc y Sensor Automotriz devuelven 403."
+ },
+ "pista_gemini": null,
+ "valores": [
+  {
+   "id": "itv_co_ralenti",
+   "descripcion": "Manual ITV v7.9 (vigente desde 01-01-2026), apartado 5.2 b: CO máximo al ralentí en gasolina con sistema avanzado de control de emisiones, si el fabricante no declara otro: 0,5 % vol.; 0,3 % vol. para matriculados por primera vez desde el 01-07-2002.",
+   "valor": "0,5 % / 0,3 % vol.",
+   "tipo": "legal",
+   "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "vigencia": "Manual v7.9, desde 01-01-2026"
+  },
+  {
+   "id": "itv_co_acelerado",
+   "descripcion": "Mismo apartado: CO máximo al ralentí acelerado: 0,3 % vol.; 0,2 % vol. desde 01-07-2002.",
+   "valor": "0,3 % / 0,2 % vol.",
+   "tipo": "legal",
+   "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true
+  },
+  {
+   "id": "itv_lambda",
+   "descripcion": "Mismo apartado: lambda (Brettschneider) según el fabricante; si no se conoce, 1 ± 0,03.",
+   "valor": "1 ± 0,03",
+   "tipo": "legal",
+   "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true
+  },
+  {
+   "id": "itv_segunda_serie_50",
+   "descripcion": "Mismo apartado: si no se cumple una condición, segunda serie de medidas; si no cumple, rechazado; se pueden rechazar sin repetir los vehículos con valores superiores en un 50 % a los límite.",
+   "valor": "segunda medida; 50 %",
+   "tipo": "legal",
+   "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true
+  },
+  {
+   "id": "itv_ralenti_acelerado_condiciones",
+   "descripcion": "Mismo apartado: motor a 2.500-3.000 rpm durante aprox. un minuto antes de medir, para temperatura óptima del catalizador; ralentí acelerado: más de 2.000 rpm al menos 30 s.",
+   "valor": "2.500-3.000 rpm; 1 min",
+   "tipo": "legal",
+   "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true
+  },
+  {
+   "id": "itv_obd_euro5_6",
+   "descripcion": "Manual 5.2 y 5.3: en Euro 5 (solo M1 y N1) y Euro 6/VI se usa la lectura OBD; defectos 5 y 6.2-6.5 (OBD no accesible, MIL encendido, DTC confirmados o permanentes) son defecto grave y evitan la medida física.",
+   "valor": "defecto grave",
+   "tipo": "legal",
+   "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true
+  },
+  {
+   "id": "itv_mil_1_1",
+   "descripcion": "Manual 5.2 d: 1.1 indicador MIL encendido = defecto grave (DG).",
+   "valor": "defecto grave",
+   "tipo": "legal",
+   "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true
+  },
+  {
+   "id": "itv_co_lambda_defecto",
+   "descripcion": "Manual 5.2 d: CO superior a lo permitido (defecto 2) o lambda fuera de intervalo (3) en primera y segunda prueba = defecto grave.",
+   "valor": "defecto grave",
+   "tipo": "legal",
+   "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true
+  },
+  {
+   "id": "itv_diesel_opacidad",
+   "descripcion": "Manual 5.3: en diésel el defecto 2 es el coeficiente de absorción (opacidad); no se cita su cifra en la página.",
+   "valor": "cualitativo",
+   "tipo": "legal",
+   "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "nota": "La página solo dice que en diésel se mide opacidad; no usa cifras."
+  },
+  {
+   "id": "rd920_anexo_8_2_1_1",
+   "descripcion": "RD 920/2017 anexo I 8.2.1.1.a (gasolina): equipo de control de emisiones montado por el fabricante ausente, modificado o claramente defectuoso = defecto grave (columna DG).",
+   "valor": "defecto grave",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true
+  },
+  {
+   "id": "rd920_anexo_8_2_2_1",
+   "descripcion": "RD 920/2017 anexo I 8.2.2.1.a (diésel): ausencia o funcionamiento claramente defectuoso del equipo de control de emisiones instalado por el fabricante = defecto grave.",
+   "valor": "defecto grave",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true
+  },
+  {
+   "id": "rd920_art9_11",
+   "descripcion": "RD 920/2017 art. 9 (grave=desfavorable) y art. 11.2 (grave: no circular salvo taller o vuelta a ITV en máx. 2 meses desde la primera inspección desfavorable).",
+   "valor": "2 meses",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true
+  },
+  {
+   "id": "rdl6_art12_7",
+   "descripcion": "RDL 6/2015 art. 12.7: no pueden circular vehículos que emitan gases o humos por encima de los límites ni con reforma de importancia no autorizada.",
+   "valor": "prohibición",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true
+  },
+  {
+   "id": "rdl6_art76o_80",
+   "descripcion": "RDL 6/2015 art. 76.o: infracción grave circular con un vehículo que incumpla las condiciones técnicas reglamentarias; art. 80.1: grave = 200 euros.",
+   "valor": "200 euros",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "nota": "Si se aplica a un catalizador concreto lo decide la autoridad; no hay cifra específica para el catalizador."
+  },
+  {
+   "id": "reg715_art11",
+   "descripcion": "Reglamento (CE) 715/2007 art. 11.1-11.2: las autoridades nacionales prohíben la venta o instalación de dispositivos de control de la contaminación de recambio que no sean de un tipo homologado (con excepciones de transición). Art. 3.13 define el dispositivo de recambio.",
+   "valor": "homologación de tipo exigida",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/doue/2007/171/L00001-00016.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true
+  },
+  {
+   "id": "reg_ece103",
+   "descripcion": "Reglamento CEPE/ONU n.º 103 (catalizadores de recambio) y marcado E: citado en el issue; no se pudo leer (EUR-Lex devuelve 202, UNECE 403).",
+   "valor": "no leído",
+   "tipo": "legal",
+   "fuente": null,
+   "fecha_consulta": "2026-12-26",
+   "verificado": false,
+   "nota": "La página no lo cita como dato; remite al art. 11 del Reg. 715/2007, leído."
+  },
+  {
+   "id": "dgt_sancion_sin_cat",
+   "descripcion": "Sanción específica de la DGT por circular sin catalizador: no se encontró fuente oficial con cifra propia.",
+   "valor": null,
+   "tipo": "legal",
+   "fuente": null,
+   "fecha_consulta": "2026-12-26",
+   "verificado": false,
+   "nota": "ELIMINADA: la página no da ninguna multa propia del catalizador; solo el marco general (art. 76.o y 80.1)."
+  },
+  {
+   "id": "func_conversion",
+   "descripcion": "Función: convierte CO, hidrocarburos y NOx en CO2, vapor de agua y nitrógeno; metales preciosos (platino, paladio, rodio) sobre soporte cerámico en panal; necesita temperatura alta.",
+   "valor": "cualitativo",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.race.es/como-funciona-catalizador-coche",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "nota": "Fuente de prensa especializada leída (RACE) y Autonoción (https://www.autonocion.com/catalizador-coche/, 25-02-2026). No es dato oficial."
+  },
+  {
+   "id": "temp_400_800",
+   "descripcion": "Temperatura de trabajo aprox. 400-800 °C (Autonoción); contamina más en frío.",
+   "valor": "400-800 °C",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.autonocion.com/catalizador-coche/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "estimacion": true
+  },
+  {
+   "id": "vida_util",
+   "descripcion": "Duración 120.000-200.000 km, menos en ciudad, fallos de combustión, combustible de mala calidad o trayectos cortos (Autonoción). RACE: si no hay avería, dura toda la vida útil.",
+   "valor": "120.000-200.000 km",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.autonocion.com/catalizador-coche/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "estimacion": true,
+   "nota": "Se publica con sello Estimación y sin cifra única."
+  },
+  {
+   "id": "sintomas",
+   "descripcion": "Síntomas: pérdida de potencia, ruido metálico (celdas rotas), mayor consumo, testigo, humo/mal olor (RACE, Mapfre, Rmotion); todos pueden venir de otras averías.",
+   "valor": "cualitativo",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.motor.mapfre.es/consejos-practicos/consejos-de-mantenimiento/catalizador-coche/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true
+  },
+  {
+   "id": "p0420",
+   "descripcion": "P0420 = eficiencia del catalizador por debajo del umbral, banco 1 (Samarin's, leído). Puede cursar sin otros síntomas; causas: contaminación, fallos de encendido/inyectores.",
+   "valor": "P0420",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.samarins.com/diagnose/p0420.html",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "nota": "Fuente en inglés, página técnica no oficial."
+  },
+  {
+   "id": "olor_azufre",
+   "descripcion": "Olor a huevo podrido/azufre: citado en el issue; ninguna fuente leída lo confirma.",
+   "valor": null,
+   "tipo": "tecnico_mercado",
+   "fuente": null,
+   "fecha_consulta": "2026-12-26",
+   "verificado": false,
+   "nota": "NO se afirma en la página; se declara no confirmado."
+  },
+  {
+   "id": "precio_universal",
+   "descripcion": "Catalizador universal 120-300 euros (pieza).",
+   "valor": "120-300 EUR",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.autonocion.com/catalizador-coche/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "estimacion": true,
+   "vigencia": "Autonoción 25-02-2026"
+  },
+  {
+   "id": "precio_aftermarket",
+   "descripcion": "Específico aftermarket 250-700 euros.",
+   "valor": "250-700 EUR",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.autonocion.com/catalizador-coche/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "estimacion": true
+  },
+  {
+   "id": "precio_oem",
+   "descripcion": "Original (OEM) 600-1.500 euros o más; premium puede superar 2.000.",
+   "valor": "600-1.500 EUR",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.autonocion.com/catalizador-coche/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "estimacion": true
+  },
+  {
+   "id": "mano_obra",
+   "descripcion": "Mano de obra 80-200 euros aprox.",
+   "valor": "80-200 EUR",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.autonocion.com/catalizador-coche/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "estimacion": true,
+   "nota": "No consta si las cifras llevan IVA."
+  },
+  {
+   "id": "precio_race",
+   "descripcion": "RACE: cambio completo entre 500 y 1.500 euros según tamaño y modelo.",
+   "valor": "500-1.500 EUR",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.race.es/como-funciona-catalizador-coche",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "estimacion": true
+  },
+  {
+   "id": "precio_mapfre",
+   "descripcion": "Mapfre (18-12-2025): precio medio de unos 500 euros según presupuestos del sector.",
+   "valor": "~500 EUR",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.motor.mapfre.es/consejos-practicos/consejos-de-mantenimiento/catalizador-coche/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "estimacion": true
+  },
+  {
+   "id": "precio_carwow",
+   "descripcion": "Carwow (28-07-2026): reponer entre 400 y más de 2.000 euros.",
+   "valor": "400-2.000+ EUR",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.carwow.es/noticias/3205/motivos-aumento-robos-catalizadores-espana",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "estimacion": true
+  },
+  {
+   "id": "precio_desguace",
+   "descripcion": "Precio de catalizador de desguace/segunda mano: sin fuente leída con cifra.",
+   "valor": null,
+   "tipo": "tecnico_mercado",
+   "fuente": null,
+   "fecha_consulta": "2026-12-26",
+   "verificado": false,
+   "nota": "ELIMINADO: la página no da cifra de desguace."
+  },
+  {
+   "id": "seguro_robo",
+   "descripcion": "Mapfre: a todo riesgo puede cubrirse, no está garantizado; algunas aseguradoras cubren hasta el 80 % del valor, otras lo excluyen; la mayoría de pólizas estándar no cubren el robo si es la única pieza sustraída; hay que denunciar.",
+   "valor": "cobertura variable",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.mapfre.es/particulares/seguros-de-coche/articulos/robo-catalizador-seguro/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "nota": "Fuente de una aseguradora; no es dato oficial ni vale para todas."
+  },
+  {
+   "id": "robo_modelos",
+   "descripcion": "Modelos y provincias más afectadas: solo Carwow (28-07-2026, una fuente de prensa con afirmaciones no contrastadas). Sin estadística oficial leída.",
+   "valor": null,
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.carwow.es/noticias/3205/motivos-aumento-robos-catalizadores-espana",
+   "fecha_consulta": "2026-12-26",
+   "verificado": false,
+   "nota": "No se publican modelos ni provincias; la página dice que no hay dato oficial."
+  },
+  {
+   "id": "fap_def",
+   "descripcion": "Filtro de partículas: retiene el hollín de la combustión (RACE).",
+   "valor": "cualitativo",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.race.es/filtro-de-particulas",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true
+  }
+ ],
+ "dudas": [
+  "RACE da 500-1.500 euros, Mapfre ~500 de media, Autonoción separa pieza (120-2.000) y mano de obra (80-200) y Carwow 400-2.000+: no coinciden; se publican rangos con sello Estimación.",
+  "RACE dice que el catalizador filtra más del 90 % de las emisiones: no se usa (sin verificar).",
+  "RACE afirma que dentro del catalizador hay un filtro de partículas regenerable a 3.000-3.500 rpm: no se usa (contradice la separación catalizador/FAP y es consejo dudoso).",
+  "El rechazo directo por falta de catalizador no figura con esas palabras en el Manual: se explica por 'equipo ausente/modificado' (RD 920/2017) y CO/lambda/OBD."
+ ]
+}
