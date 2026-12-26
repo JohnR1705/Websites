@@ -1,0 +1,251 @@
+{
+ "pagina": "us/guias/check-engine-light",
+ "issue": 121,
+ "fecha_consulta": "2026-12-26",
+ "investigacion": {
+  "herramienta": "WebSearch + WebFetch/curl; Gemini (1 consulta con grounding) solo para localizar la ficha de CARB; ninguna cifra procede de Gemini",
+  "modelo": "gemini-3.5-flash",
+  "consultas": 1
+ },
+ "valores": {
+  "mil_definicion": {
+   "valor": "Check Engine / MIL: se enciende cuando hay condiciones que probablemente llevan las emisiones a 1,5 veces el limite o mas; alternativas 'Service Engine Soon' o un dibujo de motor",
+   "fuente": "https://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=P1002KRN.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado",
+   "nota": "EPA420-R-01-015, junio 2001, glosario. Guia de EPA para programas estatales."
+  },
+  "obd2_anio": {
+   "valor": "OBD II estandarizado desde MY1994; en todos los turismos/camionetas ligeros nuevos desde MY1996. CARB: todos los gasolina MY1996+ y diesel MY1997+",
+   "fuente": "https://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=P1002KRN.pdf",
+   "fuente_2": "https://ww2.arb.ca.gov/resources/fact-sheets/board-diagnostic-ii-obd-ii-systems-fact-sheet",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado"
+  },
+  "mil_solo_emisiones": {
+   "valor": "La regulacion federal exige que el MIL solo se ilumine por fallos relacionados con emisiones; otros testigos indican otros sistemas",
+   "fuente": "https://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=P1002KRN.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado",
+   "nota": "CARB matiza: los fallos afectan a emisiones o a la capacidad del OBD, y muchos afectan consumo y conduccion"
+  },
+  "tapon_detectable": {
+   "valor": "Un sistema OBD puede detectar de forma fiable un tapon de combustible suelto o ausente",
+   "fuente": "https://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=P1002KRN.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado"
+  },
+  "borrar_codigos_readiness": {
+   "valor": "Borrar la memoria de averias o desconectar/cambiar la bateria pone los monitores en 'not ready'; con demasiados 'not ready' un vehiculo es rechazado en la inspeccion OBD; CARB: conducir normal ~1 semana",
+   "fuente": "https://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=P1002KRN.pdf",
+   "fuente_2": "https://ww2.arb.ca.gov/resources/fact-sheets/board-diagnostic-ii-obd-ii-systems-fact-sheet",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado",
+   "nota": "No se da el numero maximo de monitores: lo fija cada programa"
+  },
+  "luz_al_dar_contacto": {
+   "valor": "El MIL debe iluminarse al dar contacto (en algunos coches solo un instante); Kia: unos 3 segundos / 3-6 s; Honda 2026: puede parpadear 5 veces si los 'readiness codes' aun no estan listos",
+   "fuente": "https://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=P1002KRN.pdf",
+   "fuente_2": "https://ownersmanual.kia.com/full_webhelp/CL4/2026/en_US/topics/t00219.html",
+   "fuente_3": "https://techinfo.honda.com/rjanisis/pubs/om/ah/at902626iom/enu/details/131293047-553798.html",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado"
+  },
+  "parpadeo_catalizador_carb": {
+   "valor": "Ciertos fallos hacen parpadear el testigo: indica un fallo que podria danar el catalizador; muchos fabricantes recomiendan servicio cuanto antes",
+   "fuente": "https://ww2.arb.ca.gov/resources/fact-sheets/board-diagnostic-ii-obd-ii-systems-fact-sheet",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado",
+   "nota": "Ficha CARB fechada 19-09-2019 (organismo oficial de California)"
+  },
+  "parpadeo_honda_2026": {
+   "valor": "Honda Pilot 2026: fijo = problema del control de emisiones, evitar altas velocidades y revisar; parpadea = fallo de encendido detectado; aparcar en lugar seguro sin objetos inflamables, esperar >=10 min con motor parado; si vuelve a parpadear al reiniciar, ir al concesionario mas cercano a 31 mph (50 km/h) o menos",
+   "fuente": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902626IOM/enu/details/131293047-15984.html",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado",
+   "nota": "Manual de un modelo concreto; la pagina lo cita como ejemplo y remite al manual del usuario. No se generaliza la regla de 31 mph."
+  },
+  "mil_kia_2026": {
+   "valor": "Kia 2026: conducir con el MIL encendido puede danar el control de emisiones, afectar conduccion y consumo; si aparece, posible dano del catalizador con perdida de potencia",
+   "fuente": "https://ownersmanual.kia.com/full_webhelp/CL4/2026/en_US/topics/t00219.html",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado"
+  },
+  "aaa_fijo_vs_parpadeo": {
+   "valor": "Fijo: problema en un sistema del motor, citar al taller pronto, sin amenaza inmediata salvo que algo vaya notablemente mal. Parpadeo: fallo de encendido (probable misfire); si pierde potencia, vibra, huele raro: parar en cuanto sea seguro o llamar a asistencia en carretera",
+   "fuente": "https://www.aaa.com/autorepair/articles/the-check-engine-light-common-causes-and-how-to-fix-it",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado"
+  },
+  "aaa_conducir": {
+   "valor": "OK conducir distancias cortas si nada va notablemente mal; si parpadea, conduce raro, hay humo u olores extranos: parar de inmediato y apagar el motor",
+   "fuente": "https://www.aaa.com/autorepair/articles/the-check-engine-light-common-causes-and-how-to-fix-it",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado",
+   "nota": "Seccion FAQ de la pagina AAA 'The Check Engine Light: Common Causes and How To Fix It' (leida 26-12-2026)."
+  },
+  "aaa_causas": {
+   "valor": [
+    "tapon de combustible",
+    "sensor de oxigeno",
+    "catalizador (si falla suele haber otro problema en otro sitio)",
+    "sensor MAF (a veces basta limpiarlo)",
+    "bujias/cables/bobinas",
+    "bateria"
+   ],
+   "fuente": "https://www.aaa.com/autorepair/articles/the-check-engine-light-common-causes-and-how-to-fix-it",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado"
+  },
+  "escaner_obd2": {
+   "valor": "Un escaner OBD2 se enchufa a un puerto bajo el salpicadero, lado del conductor, y funciona en la mayoria de coches posteriores a 1996; se vende en tiendas de autopartes",
+   "fuente": "https://www.aaa.com/autorepair/articles/the-check-engine-light-common-causes-and-how-to-fix-it",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado",
+   "nota": "Sin precio de escaner: el de 20 USD del issue no tiene fuente leida y se elimino."
+  },
+  "advance_escaner_gratis": {
+   "valor": "Advance Auto Parts: lectura gratis de la luz de motor en la mayoria de tiendas, sin cita ni compra, unos 2 minutos, ReliaScan; vale para gasolina 1996+ y diesel 1997+; solo dice que sistema fallo, un diagnostico completo dice que pieza",
+   "fuente": "https://shop.advanceautoparts.com/r/advice/diagnostic-trouble-codes",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado",
+   "nota": "Fuente comercial (minorista), actualizada 20-11-2026. AutoZone y O'Reilly dieron 403: no verificados y no se afirma nada de ellos."
+  },
+  "codigos_catalizador": {
+   "valor": "Codigos de catalizador P0420-P0439",
+   "fuente": "https://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=P1002KRN.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado"
+  },
+  "codigos_evap": {
+   "valor": "Ejemplos EVAP: P0441, P0442, P0446, P0455, P0456, P0496",
+   "fuente": "https://shop.advanceautoparts.com/r/advice/diagnostic-trouble-codes",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado"
+  },
+  "coste_catalizador_usd": {
+   "valor": 1313,
+   "unidad": "USD",
+   "descripcion": "Coste medio de reparacion citado por AAA Northeast con datos CarMD Vehicle Health Index",
+   "fuente": "https://magazine.northeast.aaa.com/daily/life/cars-trucks/top-5-reasons-check-engine-lights/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado",
+   "marcar_estimacion": true,
+   "vigencia": "Articulo de 9-jun-2023 (actualizado 25-jul-2023); precios probablemente superiores hoy. No dice si incluye mano de obra.",
+   "nota": "Fuente regional de club (no organismo oficial). Mostrar con sello Estimate."
+  },
+  "coste_sensor_o2_usd": {
+   "valor": 242,
+   "unidad": "USD",
+   "fuente": "https://magazine.northeast.aaa.com/daily/life/cars-trucks/top-5-reasons-check-engine-lights/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado",
+   "marcar_estimacion": true,
+   "vigencia": "2023"
+  },
+  "coste_bobinas_bujias_usd": {
+   "valor": 393,
+   "unidad": "USD",
+   "fuente": "https://magazine.northeast.aaa.com/daily/life/cars-trucks/top-5-reasons-check-engine-lights/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado",
+   "marcar_estimacion": true,
+   "vigencia": "2023"
+  },
+  "coste_maf_usd": {
+   "valor": 304,
+   "unidad": "USD",
+   "fuente": "https://magazine.northeast.aaa.com/daily/life/cars-trucks/top-5-reasons-check-engine-lights/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado",
+   "marcar_estimacion": true,
+   "vigencia": "2023"
+  },
+  "coste_tapon_usd": {
+   "valor": 25,
+   "unidad": "USD",
+   "nota": "Tapon nuevo, menos de 15 USD segun el mismo articulo",
+   "fuente": "https://magazine.northeast.aaa.com/daily/life/cars-trucks/top-5-reasons-check-engine-lights/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado",
+   "marcar_estimacion": true,
+   "vigencia": "2023"
+  },
+  "coste_diagnostico_taller_usd": {
+   "valor": "alrededor de 100",
+   "unidad": "USD",
+   "fuente": "https://shop.advanceautoparts.com/r/advice/diagnostic-trouble-codes",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "tipo": "tecnico_mercado",
+   "marcar_estimacion": true,
+   "vigencia": "Pagina de 20-nov-2026; cifra de un minorista, no un precio oficial ni de taller concreto; 'depende de las pruebas necesarias'"
+  },
+  "coste_evap": {
+   "valor": null,
+   "verificado": false,
+   "tipo": "tecnico_mercado",
+   "motivo": "No se leyo ninguna fuente con coste medio de reparacion EVAP: se elimina la cifra."
+  },
+  "coste_escaner_20_usd": {
+   "valor": null,
+   "verificado": false,
+   "tipo": "tecnico_mercado",
+   "motivo": "El issue cita un escaner de 20 USD; no hay fuente leida: se elimina el precio.",
+   "pista_gemini": null
+  },
+  "cifras_legales": {
+   "valor": null,
+   "verificado": false,
+   "tipo": "legal",
+   "motivo": "Ninguna cifra legal (multas, tasas de inspeccion, limites de garantia de emisiones) se publica. La garantia de emisiones de California (plazos y millas) figura en la ficha CARB de 2019, pero es de 2019 y solo de California: no se usa. La pagina remite a cada programa estatal y al manual/garantia."
+  },
+  "nhtsa_home": {
+   "valor": null,
+   "verificado": false,
+   "motivo": "https://www.nhtsa.gov/ devolvio 403; no se usa."
+  },
+  "epa_obd_motorists": {
+   "valor": null,
+   "verificado": false,
+   "motivo": "La URL del issue (epa.gov .../im-on-board-diagnostics) devuelve 404; la pagina /vehicle-emissions-inspection-and-maintenance-im solo es un menu. Se uso el PDF EPA420-R-01-015."
+  },
+  "autozone_oreilly": {
+   "valor": null,
+   "verificado": false,
+   "motivo": "autozone.com y oreillyauto.com devolvieron 403: servicio de lectura gratis NO verificado; la pagina solo afirma lo de Advance."
+  },
+  "fueleconomy_gov": {
+   "valor": null,
+   "verificado": false,
+   "motivo": "fueleconomy.gov devolvio 503; no se usa ninguna cifra de consumo."
+  }
+ },
+ "dudas": [
+  "EPA420-R-01-015 es de 2001 y es guia para programas estatales de I/M; solo se usa para definiciones y para el efecto de borrar codigos.",
+  "La ficha de CARB es de 2019 y describe California; se usa lo general.",
+  "Los costes proceden de un solo articulo regional de AAA de 2023 (CarMD) y de una pagina comercial; todos van con sello Estimate.",
+  "El comportamiento ante parpadeo varia por fabricante (Honda permite conducir a baja velocidad tras esperar; la pagina recomienda parar y pedir ayuda, como AAA y Advance)."
+ ]
+}
