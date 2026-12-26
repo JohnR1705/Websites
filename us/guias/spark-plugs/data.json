@@ -1,0 +1,29 @@
+{
+  "tema": "Spark plugs: symptoms, replacement interval by type, how many plugs, US replacement cost",
+  "issue": 122,
+  "pais": "us",
+  "fecha_consulta": "2026-12-26",
+  "investigacion": {"herramienta": "WebSearch + WebFetch (sin GEMINI_API_KEY usada)", "modelo": null, "consultas": 8},
+  "valores": [
+    {"id": "intervalo_cobre", "valor": "about 20,000 mi (Firestone) / 25,000-30,000 mi (KBB)", "unidad": "miles", "fuente": "https://www.firestonecompleteautocare.com/blog/maintenance/spark-plug-replacement-guide/ ; https://www.kbb.com/car-advice/how-do-i-know-if-my-spark-plugs-need-replacing", "fecha_consulta": "2026-12-26", "verificado": false, "tipo": "tecnico_mercado", "nota": "Dos fuentes comerciales discrepan; ninguna es fabricante. Mostrar como rango orientativo con sello Estimación."},
+    {"id": "intervalo_platino", "valor": "about 60,000 mi (Firestone); 60,000-100,000+ mi (KBB, junto a iridio)", "unidad": "miles", "fuente": "https://www.firestonecompleteautocare.com/blog/maintenance/spark-plug-replacement-guide/ ; https://www.kbb.com/car-advice/how-do-i-know-if-my-spark-plugs-need-replacing", "fecha_consulta": "2026-12-26", "verificado": false, "tipo": "tecnico_mercado"},
+    {"id": "intervalo_iridio", "valor": "about 100,000 mi (Firestone); up to 100,000 mi (KBB)", "unidad": "miles", "fuente": "https://www.firestonecompleteautocare.com/blog/maintenance/spark-plug-replacement-guide/ ; https://www.kbb.com/car-advice/how-do-i-know-if-my-spark-plugs-need-replacing", "fecha_consulta": "2026-12-26", "verificado": false, "tipo": "tecnico_mercado"},
+    {"id": "intervalo_fabricante", "valor": "Sin cifra universal: seguir el manual del vehículo", "fuente": "https://ngksparkplugs.com/en/resources/how-often-should-i-replace-my-spark-plugs", "fecha_consulta": "2026-12-26", "verificado": true, "tipo": "tecnico_mercado", "nota": "NGK (fabricante) lee: 'no single answer'; guía = recomendación del fabricante del vehículo. NGK no da millas por material en esa página."},
+    {"id": "toyota_instruccion", "valor": "Replace at specified intervals. Install new plugs of the same type as originally equipped.", "fuente": "https://www.toyota.com/content/dam/toyota/brochures/pdf/2025/T-MMS-25Camry.pdf", "fecha_consulta": "2026-12-26", "verificado": true, "tipo": "tecnico_mercado", "nota": "Solo la instrucción textual. La extracción no permitió ver en qué columna de millas cae (tabla 105-150k mi 'Spark Plugs R'), así que NO se usa ningún intervalo de Toyota."},
+    {"id": "numero_bujias", "valor": "Normalmente una por cilindro (4 cil = 4; 6 = 6; 8 = 8); hay excepciones (p. ej. motores de doble encendido)", "fuente": "https://www.firestonecompleteautocare.com/blog/maintenance/spark-plug-replacement-guide/", "fecha_consulta": "2026-12-26", "verificado": false, "tipo": "tecnico_mercado", "nota": "Firestone: 'Most engines have one spark plug per cylinder.' Fuente comercial; no se confirmó en manual. Las excepciones no están respaldadas por fuente leída: no publicarlas."},
+    {"id": "sintomas", "valor": ["check engine light por fallos de encendido", "arranque más largo", "ralentí irregular", "aceleración floja", "fallos de encendido (misfires)", "consumo de combustible creciente"], "fuente": "https://www.firestonecompleteautocare.com/blog/maintenance/spark-plug-replacement-guide/ ; https://www.kbb.com/car-advice/how-do-i-know-if-my-spark-plugs-need-replacing", "fecha_consulta": "2026-12-26", "verificado": false, "tipo": "tecnico_mercado", "nota": "Coinciden dos fuentes comerciales. NGK confirma en general misfires, potencia y economía mejoran al cambiar."},
+    {"id": "coste_4_cil", "valor": "$100-$250", "fuente": "https://www.firestonecompleteautocare.com/blog/maintenance/spark-plug-replacement-guide/", "fecha_consulta": "2026-12-26", "verificado": false, "tipo": "tecnico_mercado", "nota": "Estimación de una cadena de talleres."},
+    {"id": "coste_6_cil", "valor": "$150-$350", "fuente": "https://www.firestonecompleteautocare.com/blog/maintenance/spark-plug-replacement-guide/", "fecha_consulta": "2026-12-26", "verificado": false, "tipo": "tecnico_mercado"},
+    {"id": "coste_8_cil", "valor": "$200-$500+", "fuente": "https://www.firestonecompleteautocare.com/blog/maintenance/spark-plug-replacement-guide/", "fecha_consulta": "2026-12-26", "verificado": false, "tipo": "tecnico_mercado"},
+    {"id": "precio_pieza", "valor": "de pocos dólares a más de $25 por bujía", "fuente": "https://www.kbb.com/car-advice/how-do-i-know-if-my-spark-plugs-need-replacing", "fecha_consulta": "2026-12-26", "verificado": false, "tipo": "tecnico_mercado"},
+    {"id": "coste_media_kbb", "valor": "unos $400 de media nacional", "fuente": "https://www.kbb.com/car-advice/how-do-i-know-if-my-spark-plugs-need-replacing", "fecha_consulta": "2026-12-26", "verificado": false, "tipo": "tecnico_mercado", "nota": "Contradice los rangos de Firestone (muy por encima de 4 y 6 cil). Posible inclusión de bobinas u otras reparaciones: no elegir; no publicar como cifra única."},
+    {"id": "bobinas_coste", "valor": null, "verificado": false, "tipo": "tecnico_mercado", "nota": "No se encontró ninguna fuente leída sobre coste de bobinas (coils). Eliminar de la página o no dar cifra."}
+  ],
+  "dudas": [
+    "Cobre: Firestone 20,000 mi vs KBB 25,000-30,000 mi.",
+    "Coste: KBB ~$400 de media vs Firestone $100-$500+ por cilindrada.",
+    "fueleconomy.gov/feg/maintain.jsp se leyó (200) pero no menciona bujías ni costes de reparación: no sirve como fuente.",
+    "Ford (ford.com how-to) cargó sin contenido útil; NGK no da millas por material; Toyota no legible por columnas. Sin fuente de fabricante con intervalos por material."
+  ],
+  "no_leidas": ["Manuales Honda y GM no consultados (sin resultados directos en esta pasada)."]
+}
