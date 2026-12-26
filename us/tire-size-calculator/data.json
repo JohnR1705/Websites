@@ -1,0 +1,372 @@
+{
+  "tema": "Tire size calculator: tire comparison, overall diameter, sidewall height, revolutions per mile and speedometer error (US, imperial and metric)",
+  "pais": "us",
+  "slug": "tire-size-calculator",
+  "tipo_pagina": "calculadora",
+  "issue": 130,
+  "fecha_consulta": "2026-12-26",
+  "investigacion": {
+    "herramienta": "curl a la API de versiones de eCFR (texto oficial de 49 CFR), WebFetch/WebSearch de paginas de fabricantes y NHTSA, Gemini con grounding de Google Search como pista",
+    "modelo": "gemini-3.5-flash",
+    "consultas_gemini": 2,
+    "nota": "Una consulta a Gemini respondio; sus URLs y cifras (regla del 3 %, SAE J678/J966, 'Continental fija +-3 %') NO se usaron como fuente: no se pudieron confirmar. Se guardan solo como pista_gemini.",
+    "bloqueos": [
+      "tireandrim.org: WebFetch devolvio ROBOTS_UNREACHABLE; no se leyo. El Year Book de la Tire and Rim Association es de pago y no se pudo verificar ninguna tabla suya."
+    ]
+  },
+  "formulas": {
+    "nota": "Formulas geometricas propias (calculo, no dato oficial). Designacion metrica P/LT ww/aa Rdd: ww = ancho de seccion nominal en mm, aa = relacion de aspecto en %, dd = diametro de llanta en pulgadas.",
+    "altura_flanco_mm": "sidewall_mm = ancho_mm * relacion_aspecto / 100",
+    "altura_flanco_in": "sidewall_in = sidewall_mm / 25.4",
+    "diametro_total_in": "OD_in = 2 * sidewall_in + rim_in",
+    "diametro_total_mm": "OD_mm = OD_in * 25.4",
+    "circunferencia_in": "C_in = pi * OD_in",
+    "revoluciones_por_milla_geometricas": "rev_mile = 63360 / (pi * OD_in)  (63360 in = 1 milla). Teorico, sin deflexion; la cifra publicada por fabricantes se mide con carga y es menor/distinta.",
+    "revoluciones_por_km_geometricas": "rev_km = 1000000 / (pi * OD_mm)",
+    "variacion_diametro_pct": "delta_% = (OD_nuevo / OD_original - 1) * 100",
+    "velocimetro": "velocidad_real = velocidad_indicada * OD_nuevo / OD_original (supone velocimetro calibrado para el neumatico original y sin error propio). Neumatico mas grande: real > indicada.",
+    "ancho_llanta": "Regla de Tire Rack: el ancho de seccion cambia ~0.2 in por cada 0.5 in de ancho de llanta (no se usa en el calculo base; solo aviso)."
+  },
+  "valores": [
+    {
+      "id": "def_overall_width_section_width",
+      "descripcion": "FMVSS 139 define section width (ancho entre exteriores de flancos del neumatico inflado, sin relieves de marcado/decoracion), overall width (con ellos), sidewall (parte entre banda de rodadura y talon) y outer diameter ('overall diameter of an inflated new tire').",
+      "valor": null,
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-49.xml?part=571&section=571.139",
+      "fecha_consulta": "2026-12-26",
+      "extracto": "S3: 'Section width means the linear distance between the exteriors of the sidewalls of an inflated tire, excluding elevations due to labeling, decoration, or protective bands.' 'Outer diameter means the overall diameter of an inflated new tire.' S6.1.1.2.2: 'Determine the outer diameter by measuring the maximum circumference of the tire and dividing the figure so obtained by Pi (3.14).'",
+      "url_legible": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.139"
+    },
+    {
+      "id": "fmvss_139_aplicacion",
+      "descripcion": "FMVSS No. 139 aplica a neumaticos radiales nuevos para vehiculos ligeros (GVWR <= 10,000 lb) fabricados despues de 1975; la FMVSS 109 queda para bias-ply y T-type spare. Las tallas modernas se rigen por la 139, no por la 109 (el enunciado del tema cita 571.109/138).",
+      "valor": null,
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-49.xml?part=571&section=571.139",
+      "fecha_consulta": "2026-12-26",
+      "extracto": "S2: 'applies to new pneumatic radial tires for use on motor vehicles ... that have a gross vehicle weight rating (GVWR) of 10,000 pounds or less and that were manufactured after 1975.'"
+    },
+    {
+      "id": "fmvss_139_marcado_talla",
+      "descripcion": "Cada neumatico debe llevar en ambos flancos el simbolo DOT, la designacion de talla (tire size designation), presion maxima y carga maxima; en un flanco, 'radial' y 'tubeless'. Letras >= 0.078 in de alto.",
+      "valor": null,
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-49.xml?part=571&section=571.139",
+      "fecha_consulta": "2026-12-26",
+      "extracto": "S5.5 (a)-(d),(g),(h)"
+    },
+    {
+      "id": "fmvss_139_indicadores_desgaste",
+      "descripcion": "Indicadores de desgaste visibles al llegar a 1/16 in (1.6 mm) de profundidad de banda; minimo 6 equiespaciados (3 si llanta <= 12 in).",
+      "valor": "1/16 in (1.6 mm)",
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-49.xml?part=571&section=571.139",
+      "fecha_consulta": "2026-12-26",
+      "extracto": "S5.4"
+    },
+    {
+      "id": "fmvss_109_alcance",
+      "descripcion": "FMVSS No. 109: aplica a neumaticos bias-ply, T-type spare y radiales de turismos 1949-1975; define dimensiones fisicas (ancho real no debe exceder el publicado).",
+      "valor": null,
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-49.xml?part=571&section=571.109",
+      "fecha_consulta": "2026-12-26",
+      "extracto": "S2 Application; S4.2.2.2 Physical dimensions"
+    },
+    {
+      "id": "fmvss_138_tpms",
+      "descripcion": "FMVSS No. 138: vehiculos <= 10,000 lb GVWR deben llevar TPMS que detecte baja presion significativa y encienda el testigo. Relevante como aviso al cambiar de talla (presion segun placa del vehiculo, no la del neumatico). No aporta formulas de talla.",
+      "valor": null,
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-49.xml?part=571&section=571.138",
+      "fecha_consulta": "2026-12-26",
+      "extracto": "S1: 'This standard specifies performance requirements for tire pressure monitoring systems (TPMSs) to warn drivers of significant under-inflation of tires.'"
+    },
+    {
+      "id": "velocimetro_turismos_federal",
+      "descripcion": "No se encontro en 49 CFR 571.101 (FMVSS 101, leido completo por busqueda de 'speedometer') ninguna tolerancia de precision del velocimetro para turismos. NO se publica ninguna tolerancia legal de turismos.",
+      "valor": null,
+      "tipo": "legal",
+      "verificado": false,
+      "fuente": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-49.xml?part=571&section=571.101",
+      "fecha_consulta": "2026-12-26",
+      "motivo_null": "Busqueda de 'peedometer' en el texto de 571.101 no dio requisito de precision; ausencia de regla federal no probada en otras normas. Consultar NHTSA/estado. La afirmacion de Gemini sobre SAE J678/J966 no se verifico.",
+      "pista_gemini": "Gemini afirmo que no hay tolerancia federal para turismos y que los fabricantes siguen SAE J678/J966; sin confirmar."
+    },
+    {
+      "id": "velocimetro_vehiculos_comerciales",
+      "descripcion": "49 CFR 393.82 (FMCSA): buses, camiones y tractocamiones deben llevar velocimetro preciso a +-5 mph (+-8 km/h) a 50 mph (80 km/h). Aplica solo a vehiculos comerciales sujetos a la parte 393, NO a turismos.",
+      "valor": {
+        "tolerancia_mph": 5,
+        "a_velocidad_mph": 50,
+        "tolerancia_kmh": 8,
+        "a_velocidad_kmh": 80
+      },
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-393/subpart-G/section-393.82",
+      "fecha_consulta": "2026-12-26",
+      "extracto": "'The speedometer must be accurate to within plus or minus 8 km/hr (5 mph) at a speed of 80 km/hr (50 mph).' [70 FR 48054, Aug. 15, 2005]",
+      "texto_leido_en": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-49.xml?part=393&section=393.82"
+    },
+    {
+      "id": "nhtsa_talla_original",
+      "descripcion": "NHTSA: comprar neumaticos de la talla original o la recomendada por el fabricante; la talla y la presion estan en el manual y en la placa Tire and Loading Information (marco de la puerta del conductor); la presion correcta es la del fabricante, no la impresa en el neumatico.",
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "verificado": true,
+      "fuente": "https://www.nhtsa.gov/vehicle-safety/tires",
+      "fecha_consulta": "2026-12-26",
+      "extracto": "Parafrasis de la pagina leida; no habla de tolerancias de diametro."
+    },
+    {
+      "id": "michelin_lectura_flanco",
+      "descripcion": "Michelin: 205 = ancho de seccion nominal en mm; 55 = relacion de aspecto, altura del flanco como % del ancho; R = radial; 17 = diametro de llanta en pulgadas; carga/velocidad (91 V). Ejemplo FAQ 225/65R17 102H.",
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "verificado": true,
+      "fuente": "https://www.michelinman.com/auto/auto-tips-and-advice/tires-101/tire-markings-explained",
+      "fecha_consulta": "2026-12-26"
+    },
+    {
+      "id": "continental_lectura_flanco",
+      "descripcion": "Continental, ejemplo P215/65R15 95H: ancho 215 mm (~8.5 in); flanco = 65 % de 215 = 139.75 mm (~5.5 in); R radial; 15 in llanta; indice de carga 95 = 1,521 lb por neumatico; H = hasta 130 mph. Prefijos P, LT, sin prefijo (Euro-metric), T (repuesto temporal).",
+      "valor": {
+        "indice_carga_95_lb": 1521,
+        "H_mph": 130
+      },
+      "tipo": "tecnico_mercado",
+      "verificado": true,
+      "fuente": "https://continentaltire.com/learn/how-read-your-tire-sidewall",
+      "fecha_consulta": "2026-12-26",
+      "nota": "Confirma la formula de altura de flanco: 215*0.65 = 139.75 mm."
+    },
+    {
+      "id": "tia_lectura_flanco",
+      "descripcion": "Tire Industry Association: ancho = ancho de seccion aproximado; aspecto = altura nominal del flanco como % del ancho (ej. 225/60 -> ~135 mm); 16 = diametro del talon/llanta en pulgadas.",
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "verificado": true,
+      "fuente": "https://tireindustry.org/resources/consumer-education/consumer-safety-overview/reading-a-tire-sidewall",
+      "fecha_consulta": "2026-12-26"
+    },
+    {
+      "id": "tirerack_diametro_total_rev_milla",
+      "descripcion": "Tire Rack: 'A tire's overall diameter is the outer diameter of the tire measured in the center of the tread' (sin carga, montado en llanta de medida, 24 h). 'Revolutions per mile indicates the number of times a tire revolves while it covers the distance of one mile' y 'cannot be calculated by simple math' (la deflexion bajo carga lo cambia). Regla: el ancho de seccion cambia ~2/10 in por cada 1/2 in de ancho de llanta.",
+      "valor": {
+        "ancho_seccion_por_media_pulgada_de_llanta_in": 0.2
+      },
+      "tipo": "tecnico_mercado",
+      "verificado": true,
+      "fuente": "https://www.tirerack.com/tires/tiretech/techpage.jsp?techid=194",
+      "fecha_consulta": "2026-12-26",
+      "implicacion": "La calculadora debe etiquetar rev/milla como valor geometrico (aprox.), no el dato de catalogo del fabricante."
+    },
+    {
+      "id": "tirerack_llanta_de_medida",
+      "descripcion": "Tire Rack: 'measuring rim width' = ancho de llanta estandar con el que se verifica que el neumatico cumple sus dimensiones; sube en pasos de 1/2 in con el ancho de seccion. Dimensiones reales del fabricante pueden variar frente a la formula.",
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "verificado": true,
+      "fuente": "https://www.tirerack.com/upgrade-garage/what-is-the-measuring-rim-width-for-a-tire",
+      "fecha_consulta": "2026-12-26"
+    },
+    {
+      "id": "toyo_definicion_diametro",
+      "descripcion": "Toyo: overall diameter = 'The diameter of a new tire mounted on the rim and inflated under no load'; measuring rim = ancho de llanta asignado a cada talla para determinar dimensiones.",
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "verificado": true,
+      "fuente": "https://www.toyotires.com/media/zg2e1ext/tire-size-and-dimensional-definitions-pg-77.pdf",
+      "fecha_consulta": "2026-12-26"
+    },
+    {
+      "id": "tirerack_plus_sizing_velocimetro",
+      "descripcion": "Tire Rack (plus sizing): al igualar el diametro total dentro de unas decimas de pulgada, la variacion del velocimetro es 'negligible +/- four tenths of a mph' (ejemplo concreto de la pagina). No da tolerancia porcentual.",
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "verificado": true,
+      "fuente": "https://www.tirerack.com/upgrade-garage/what-are-plus-size-wheels-tires",
+      "fecha_consulta": "2026-12-26"
+    },
+    {
+      "id": "regla_3_por_ciento",
+      "descripcion": "Regla practica 'el diametro nuevo no debe diferir mas de +-3 % del original'. Jalopnik la llama 'industry standard' sin citar fuente oficial; Gemini la atribuyo a Continental sin enlace verificable. Los manuales Kia leidos solo piden la misma talla que de fabrica y avisan de que ABS/ESC comparan velocidades de rueda.",
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "verificado": false,
+      "fuente": "https://www.jalopnik.com/2153604/what-three-percent-rule-means-for-tires/",
+      "fecha_consulta": "2026-12-26",
+      "motivo_null": "Sin fuente oficial ni de fabricante leida que fije un umbral numerico. Mostrar, si acaso, como 'regla practica ampliamente citada (Estimacion)' y mandar al manual del vehiculo/fabricante.",
+      "pista_gemini": "Gemini: 'Continental fija +-3 %' (https://www.continental-tires.com/ generico); no verificado.",
+      "fuente_apoyo_abc_esc": "https://ownersmanual.kia.com/full_webhelp/SK3/2024/en_US/topics/t00557.html"
+    },
+    {
+      "id": "tra_year_book",
+      "descripcion": "Tabla de dimensiones de la Tire and Rim Association (diametro total/ancho por talla y llanta de medida): no leida; el Year Book es publicacion de pago y tireandrim.org no se pudo abrir. La calculadora usa formula geometrica, no tablas TRA.",
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "verificado": false,
+      "fuente": "https://www.tireandrim.org/",
+      "fecha_consulta": "2026-12-26",
+      "motivo_null": "Fuente no accesible (ROBOTS_UNREACHABLE) y de pago."
+    }
+  ],
+  "ejemplos_calculo_propio": {
+    "nota": "Calculados con las formulas de arriba (tamano nominal, sin carga). Verificado = no aplica: son calculo propio, no dato oficial. Los diametros reales del fabricante pueden diferir ~1 %.",
+    "tallas": [
+      {
+        "talla": "P215/65R15",
+        "flanco_mm": 139.8,
+        "flanco_in": 5.5,
+        "diametro_in": 26.0,
+        "diametro_mm": 660,
+        "rev_milla_geometrico": 775.6,
+        "tipo": "tecnico_mercado",
+        "fuente": "calculo propio (formulas)"
+      },
+      {
+        "talla": "P225/60R16",
+        "flanco_mm": 135.0,
+        "flanco_in": 5.31,
+        "diametro_in": 26.63,
+        "diametro_mm": 676,
+        "rev_milla_geometrico": 757.3,
+        "tipo": "tecnico_mercado",
+        "fuente": "calculo propio (formulas)"
+      },
+      {
+        "talla": "225/65R17",
+        "flanco_mm": 146.2,
+        "flanco_in": 5.76,
+        "diametro_in": 28.52,
+        "diametro_mm": 724,
+        "rev_milla_geometrico": 707.3,
+        "tipo": "tecnico_mercado",
+        "fuente": "calculo propio (formulas)"
+      },
+      {
+        "talla": "235/55R19",
+        "flanco_mm": 129.2,
+        "flanco_in": 5.09,
+        "diametro_in": 29.18,
+        "diametro_mm": 741,
+        "rev_milla_geometrico": 691.2,
+        "tipo": "tecnico_mercado",
+        "fuente": "calculo propio (formulas)"
+      },
+      {
+        "talla": "245/45R18",
+        "flanco_mm": 110.2,
+        "flanco_in": 4.34,
+        "diametro_in": 26.68,
+        "diametro_mm": 678,
+        "rev_milla_geometrico": 755.9,
+        "tipo": "tecnico_mercado",
+        "fuente": "calculo propio (formulas)"
+      },
+      {
+        "talla": "265/70R17",
+        "flanco_mm": 185.5,
+        "flanco_in": 7.3,
+        "diametro_in": 31.61,
+        "diametro_mm": 803,
+        "rev_milla_geometrico": 638.1,
+        "tipo": "tecnico_mercado",
+        "fuente": "calculo propio (formulas)"
+      },
+      {
+        "talla": "285/70R17",
+        "flanco_mm": 199.5,
+        "flanco_in": 7.85,
+        "diametro_in": 32.71,
+        "diametro_mm": 831,
+        "rev_milla_geometrico": 616.6,
+        "tipo": "tecnico_mercado",
+        "fuente": "calculo propio (formulas)"
+      },
+      {
+        "talla": "205/55R16",
+        "flanco_mm": 112.8,
+        "flanco_in": 4.44,
+        "diametro_in": 24.88,
+        "diametro_mm": 632,
+        "rev_milla_geometrico": 810.7,
+        "tipo": "tecnico_mercado",
+        "fuente": "calculo propio (formulas)"
+      },
+      {
+        "talla": "215/60R17",
+        "flanco_mm": 129.0,
+        "flanco_in": 5.08,
+        "diametro_in": 27.16,
+        "diametro_mm": 690,
+        "rev_milla_geometrico": 742.6,
+        "tipo": "tecnico_mercado",
+        "fuente": "calculo propio (formulas)"
+      },
+      {
+        "talla": "255/55R19",
+        "flanco_mm": 140.2,
+        "flanco_in": 5.52,
+        "diametro_in": 30.04,
+        "diametro_mm": 763,
+        "rev_milla_geometrico": 671.3,
+        "tipo": "tecnico_mercado",
+        "fuente": "calculo propio (formulas)"
+      }
+    ]
+  },
+  "comparaciones_ejemplo": [
+    {
+      "original": "225/65R17",
+      "nueva": "235/60R17",
+      "diametro_original_in": 28.52,
+      "diametro_nuevo_in": 28.1,
+      "variacion_pct": -1.45,
+      "indicada_60_mph_real": 59.13,
+      "fuente": "calculo propio (formulas)"
+    },
+    {
+      "original": "215/60R16",
+      "nueva": "225/50R17",
+      "diametro_original_in": 26.16,
+      "diametro_nuevo_in": 25.86,
+      "variacion_pct": -1.14,
+      "indicada_60_mph_real": 59.31,
+      "fuente": "calculo propio (formulas)"
+    },
+    {
+      "original": "265/70R17",
+      "nueva": "285/70R17",
+      "diametro_original_in": 31.61,
+      "diametro_nuevo_in": 32.71,
+      "variacion_pct": 3.49,
+      "indicada_60_mph_real": 62.09,
+      "fuente": "calculo propio (formulas)"
+    },
+    {
+      "original": "235/65R17",
+      "nueva": "245/45R20",
+      "diametro_original_in": 29.03,
+      "diametro_nuevo_in": 28.68,
+      "variacion_pct": -1.19,
+      "indicada_60_mph_real": 59.28,
+      "fuente": "calculo propio (formulas)"
+    }
+  ],
+  "dudas": [
+    "El tema cita 49 CFR 571.109; para radiales modernos de turismo/SUV/pickup ligera la norma vigente es 571.139 (109 = bias-ply/T-type). Se cita ambas.",
+    "No hay fuente oficial leida con tolerancia del velocimetro de turismos: no mostrar ninguna. 393.82 vale solo para vehiculos comerciales.",
+    "Regla del 3 %: sin fuente oficial; mostrar solo como regla practica marcada Estimacion, o quitarla.",
+    "rev/milla geometrica no coincide con el valor de catalogo (medido con carga); etiquetarlo asi.",
+    "Gemini no es fuente; su respuesta no se uso para ninguna cifra verificada."
+  ]
+}

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tire Size Calculator: Compare Sizes & Speedometer Error</title>
+<meta name="description" content="Compare two tire sizes: overall diameter, sidewall height, revolutions per mile and km, and how far your speedometer will read off. Imperial and metric.">
+<link rel="canonical" href="https://costetaller.com/us/tire-size-calculator/">
+<link rel="alternate" hreflang="en-US" href="https://costetaller.com/us/tire-size-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://costetaller.com/us/tire-size-calculator/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="costetaller.com">
+<meta property="og:title" content="Tire Size Calculator: Compare Sizes & Speedometer Error">
+<meta property="og:description" content="Compare two tire sizes: overall diameter, sidewall height, revolutions per mile and km, and how far your speedometer will read off. Imperial and metric.">
+<meta property="og:url" content="https://costetaller.com/us/tire-size-calculator/">
+<meta property="og:image" content="https://costetaller.com/og-imagen.png">
+<meta property="og:image:alt" content="CifraTaller car cost calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tire Size Calculator: Compare Sizes & Speedometer Error">
+<meta name="twitter:description" content="Compare two tire sizes: overall diameter, sidewall height, revolutions per mile and km, and how far your speedometer will read off. Imperial and metric.">
+<meta name="theme-color" content="#121416">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tire Size Calculator","description":"Compare two tire sizes: overall diameter, sidewall height, revolutions per mile and km, and how far your speedometer will read off. Imperial and metric.","url":"https://costetaller.com/us/tire-size-calculator/","inLanguage":"en-US","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-26","publisher":{"@type":"Organization","name":"CifraTaller","url":"https://costetaller.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I read a tire size like 225/65R17?","acceptedAnswer":{"@type":"Answer","text":"The first number, 225, is the nominal section width in millimeters. The second, 65, is the aspect ratio: the sidewall height as a percentage of the width, so here 65% of 225 mm, about 146 mm or 5.8 inches. The letter R means radial construction, and 17 is the rim diameter in inches. A letter before the size, such as P for passenger or LT for light truck, names the tire type, and the load index and speed rating follow the size. Michelin, Continental and the Tire Industry Association describe the markings the same way."}},{"@type":"Question","name":"How much can I change tire size before the speedometer is wrong?","acceptedAnswer":{"@type":"Answer","text":"Any change in overall diameter changes the speedometer by the same percentage, so a tire 1.5% taller makes you go 1.5% faster than the dial says. We did not find an official limit for how much a passenger car's tire diameter may change, and 49 CFR 393.82, with its plus or minus 5 mph at 50 mph, covers only buses, trucks and truck-tractors. Many tire shops quote a rule of thumb of about 3% (Estimate, not an official limit). Your owner's manual and a tire shop decide what is right for your car."}},{"@type":"Question","name":"If I fit bigger tires, will my speedometer read too fast or too slow?","acceptedAnswer":{"@type":"Answer","text":"Too slow. A taller tire covers more road with each turn, but the speedometer still counts turns as if the tire were the original size, so the real speed is higher than the dial shows. With a 3.5% taller tire, 60 mph on the dial is about 62.1 mph on the road. A shorter tire does the opposite, and the speedometer reads high. The odometer drifts the same way."}},{"@type":"Question","name":"How do I calculate revolutions per mile?","acceptedAnswer":{"@type":"Answer","text":"Divide 63,360, the number of inches in a mile, by the tire's circumference in inches. The circumference is pi times the overall diameter. For a 225/65R17 the diameter is 28.52 in, the circumference is 89.6 in and the result is about 707 revolutions per mile. That is a geometric figure for an unloaded tire. A real tire flattens under the weight of the car, and tire makers publish a measured number that can differ, so use this one to compare sizes."}},{"@type":"Question","name":"Does changing tire size affect ABS, stability control or the tire pressure light?","acceptedAnswer":{"@type":"Answer","text":"It can. ABS and stability control compare wheel speeds, which depend on tire size, so check your owner's manual before leaving the original size. For tire pressure, the federal rule in 49 CFR 571.138 requires a monitoring system on light vehicles, and NHTSA says to use the pressure on the vehicle placard, not the one printed on the tire. Check your manual, and see the TPMS guide linked below for the reset steps."}},{"@type":"Question","name":"Why does the diameter in the catalog differ from this calculator?","acceptedAnswer":{"@type":"Answer","text":"The calculator uses the nominal size and plain geometry: two sidewalls plus the rim. Manufacturers measure real tires, and a given model can come out about 1% away from the nominal figure, depending on brand, tread design and the rim it was measured on. Wider rims also widen the tire. Use the calculator to compare, and use the brand's own specification sheet when you need the exact diameter."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://costetaller.com/","name":"Maintenance cost calculator"}},{"@type":"ListItem","position":2,"item":{"@id":"https://costetaller.com/us/tire-size-calculator/","name":"Tire size calculator"}}]}</script>
+<style>
+:root{--rub:#121416;--rub2:#1b1e22;--chalk:#f4f2ea;--ink:#14161a;--mut:#3f454d;--org:#ff7a1a;--orgd:#a33f00;--blu:#7cc4ff;--blud:#0b4f8a;--red:#b3261e;--grn:#176a3a;--line:#c8c4b6;--r:8px}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background-color:var(--rub);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 10px,transparent 10px 22px),linear-gradient(180deg,var(--rub2),var(--rub) 320px)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 14px 40px}
+.hero{padding:14px 0 4px;color:#eceae2}
+.crumb{font-size:.86rem;margin:0;color:#c9ccd0}
+.crumb a,.hero a{color:var(--org)}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.15;letter-spacing:.01em}
+h1{font-size:clamp(1.75rem,7.4vw,2.7rem);margin:10px 0 8px;font-weight:900;color:#fff;text-shadow:0 1px 0 #000,0 -1px 0 rgba(255,255,255,.25)}
+h2{font-size:1.4rem;margin:0 0 10px;font-weight:850}
+h3{font-size:1.05rem;margin:14px 0 4px}
+p{margin:0 0 10px}
+.lead{max-width:68ch;color:#eceae2}
+.fecha{font-size:.86rem;color:#c9ccd0}
+a{color:var(--blud)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--org);outline-offset:2px;box-shadow:0 0 0 2px #000}
+.card{background:var(--chalk);border:3px solid #000;border-radius:var(--r);padding:16px;margin-top:16px}
+.card>h2:first-child{border-bottom:3px solid #000;padding-bottom:6px}
+.side{background:#0c0d0f;color:#f4f2ea;border:3px solid #34383e;border-radius:var(--r);padding:14px;margin-top:14px}
+.side h2{color:#fff;text-shadow:0 1px 0 #000,0 -1px 0 rgba(255,255,255,.3);margin-bottom:6px}
+.strip{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:#0c0d0f;border:3px solid var(--org);border-radius:var(--r);padding:8px 10px;margin-top:14px;color:#fff}
+.strip div{min-width:0}
+.strip small{display:block;font-size:.76rem;color:#c9ccd0;text-transform:uppercase;letter-spacing:.06em}
+.strip b{display:block;font:800 1.35rem/1.15 ui-monospace,Menlo,Consolas,monospace;color:var(--org);overflow-wrap:anywhere}
+.strip span.sub{font-size:.8rem;color:#e6e4dc}
+.tool{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.tool{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}}
+.tool>*{min-width:0}
+fieldset{border:0;margin:0 0 10px;padding:0;min-width:0}
+legend{font-weight:800;padding:0;margin:0 0 4px;font-size:1rem}
+.o legend{color:var(--blu)}.n legend{color:var(--org)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+label{display:block;font-weight:700;font-size:.9rem;margin:0 0 2px}
+input[type=text]{width:100%;min-height:44px;font:800 1.15rem ui-monospace,Menlo,Consolas,monospace;padding:6px 8px;border:2px solid #000;border-radius:6px;background:#fff;color:#111}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--org)}
+.msg{color:#ff9c92;font-weight:700;min-height:1.3em;margin:2px 0;font-size:.9rem}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.seg label{position:relative;margin:0}
+.seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;border:2px solid #555;border-radius:6px;background:#1b1e22;font-weight:800;color:#f4f2ea}
+.seg input:checked+span{background:var(--org);color:#111;border-color:#000}
+.seg input:focus-visible+span{outline:3px solid var(--org);outline-offset:2px;box-shadow:0 0 0 2px #000}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip,.btn{min-height:44px;padding:6px 10px;border:2px solid #555;border-radius:6px;background:#1b1e22;color:#f4f2ea;font:700 .88rem system-ui,sans-serif;cursor:pointer}
+.chip:hover,.btn:hover{border-color:var(--org)}
+.btn.lt{background:#fff;color:#111;border-color:#000}
+.hint{font-size:.86rem;color:#c9ccd0;margin:2px 0 0}
+.card .hint{color:var(--mut)}
+.tw{overflow-x:auto;margin:8px 0;border:2px solid #000;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#14161a;color:#fff;font-weight:700}
+td.n,.side td.n{font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+.side .tw{background:#14161a;border-color:#34383e}
+.side th{background:#26292e}.side td,.side th{border-color:#34383e;color:#f4f2ea}
+.co{color:var(--blu);font-weight:800}.cn{color:var(--org);font-weight:800}
+.stamp{display:inline-block;vertical-align:middle;padding:0 6px;margin-left:4px;border:2px solid var(--red);color:var(--red);font-weight:800;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;border-radius:3px;background:#fff}
+.side .stamp{background:#0c0d0f;color:#ff9c92;border-color:#ff9c92}
+.verd{font-weight:700;margin:8px 0}
+.diag{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:560px){.diag{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.bars{margin:0;padding:0;list-style:none}
+.bars li{margin:0 0 10px}
+.bars .t{font-size:.84rem;color:#e6e4dc}
+.bar{height:12px;border-radius:3px;margin-top:3px;min-width:2px}
+.bar.o{background:var(--blu)}.bar.n{background:var(--org)}
+.legend{font-size:.84rem;margin:6px 0 0;color:#e6e4dc}
+.legend i{display:inline-block;width:14px;height:10px;vertical-align:middle;margin:0 4px 0 8px;border-radius:2px}
+section p,section li{max-width:72ch}
+ol.steps,ul.pl{padding-left:1.3em}ol.steps li,ul.pl li{margin:0 0 7px}
+.note{background:#fff3cf;border-left:6px solid var(--org);padding:9px 12px;margin:10px 0;font-size:.93rem}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:#fff;border:2px solid #000;border-left:8px solid var(--org);padding:10px 12px;overflow-x:auto;margin:10px 0;font-size:.9rem;white-space:pre}
+details{border-top:2px solid #000;padding:2px 0}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.rel{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.rel{grid-template-columns:minmax(0,1fr)}}
+.rel a{display:block;border:2px solid #000;border-radius:6px;padding:10px;background:#fff;font-weight:700;min-height:44px}
+footer{text-align:center;font-size:.9rem;color:#c9ccd0;padding:16px 8px}
+footer a{color:var(--org)}
+footer p{margin:4px 0}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2830642800156066" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-230DP62TQ4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-230DP62TQ4");</script>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <nav aria-label="Breadcrumb" class="crumb"><a href="/">Home</a> › United States › Tire size calculator</nav>
+  <h1>Tire Size Calculator</h1>
+  <p class="lead">Type the size printed on your tire and the size you are thinking of buying. You get the overall diameter, sidewall height, revolutions per mile and per kilometer, and how far your speedometer will be off, side by side.</p>
+  <p class="fecha">Reviewed <time datetime="2026-12-26">December 26, 2026</time> · <a href="/sobre-nosotros/">How we make these pages (in Spanish)</a></p>
+</header>
+<main>
+
+<section aria-labelledby="t-tool" class="side">
+  <h2 id="t-tool">Compare two tire sizes</h2>
+  <div class="strip" aria-live="polite" aria-atomic="true">
+    <div><small>Diameter change</small><b id="sDiam">&ndash;</b><span class="sub" id="sDiamSub">&nbsp;</span></div>
+    <div><small>Real speed</small><b id="sReal">&ndash;</b><span class="sub" id="sRealSub">&nbsp;</span></div>
+  </div>
+  <div class="tool">
+    <form id="f" novalidate onsubmit="return false">
+      <div class="seg" role="radiogroup" aria-label="Units">
+        <label><input type="radio" name="u" value="imp" checked><span>Imperial (in, mph)</span></label>
+        <label><input type="radio" name="u" value="met"><span>Metric (mm, km/h)</span></label>
+      </div>
+      <fieldset class="o"><legend>Original tire (on the car now)</legend>
+        <div class="tri">
+          <div><label for="ow">Width, mm</label><input type="text" id="ow" inputmode="numeric" autocomplete="off" value="225"></div>
+          <div><label for="oa">Aspect, %</label><input type="text" id="oa" inputmode="numeric" autocomplete="off" value="65"></div>
+          <div><label for="or">Rim, in</label><input type="text" id="or" inputmode="decimal" autocomplete="off" value="17"></div>
+        </div>
+        <p class="msg" id="eo"></p>
+      </fieldset>
+      <fieldset class="n"><legend>New tire (the one you are checking)</legend>
+        <div class="tri">
+          <div><label for="nw">Width, mm</label><input type="text" id="nw" inputmode="numeric" autocomplete="off" value="235"></div>
+          <div><label for="na">Aspect, %</label><input type="text" id="na" inputmode="numeric" autocomplete="off" value="60"></div>
+          <div><label for="nr">Rim, in</label><input type="text" id="nr" inputmode="decimal" autocomplete="off" value="17"></div>
+        </div>
+        <p class="msg" id="en"></p>
+      </fieldset>
+      <p class="hint">Read the three numbers off the sidewall: in 225/65R17, 225 is the width, 65 the aspect ratio and 17 the rim diameter.</p>
+      <div class="chips" role="group" aria-label="Example comparisons">
+        <button type="button" class="chip" data-o="225-65-17" data-n="235-60-17">225/65R17 → 235/60R17</button>
+        <button type="button" class="chip" data-o="215-60-16" data-n="225-50-17">215/60R16 → 225/50R17</button>
+        <button type="button" class="chip" data-o="265-70-17" data-n="285-70-17">265/70R17 → 285/70R17</button>
+        <button type="button" class="chip" data-o="235-65-17" data-n="245-45-20">235/65R17 → 245/45R20</button>
+      </div>
+      <label for="spd" id="spdL">Speedometer reads, mph</label>
+      <input type="text" id="spd" inputmode="decimal" autocomplete="off" value="60">
+      <input type="range" id="spdR" min="10" max="120" step="1" value="60" aria-labelledby="spdL">
+      <p class="msg" id="es"></p>
+      <button type="button" class="btn" id="copy">Copy link to this comparison</button>
+      <span class="hint" id="copied" role="status"></span>
+    </form>
+
+    <div>
+      <div class="tw"><table>
+        <caption class="hint" style="text-align:left;padding:4px 8px;caption-side:top">Nominal size, new tire, no load</caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col"><span class="co">Original</span></th><th scope="col"><span class="cn">New</span></th><th scope="col">Change</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" id="lSide">Sidewall height</th><td class="n" id="osd">&ndash;</td><td class="n" id="nsd">&ndash;</td><td class="n" id="dsd">&ndash;</td></tr>
+          <tr><th scope="row" id="lDiam">Overall diameter</th><td class="n" id="odm">&ndash;</td><td class="n" id="ndm">&ndash;</td><td class="n" id="ddm">&ndash;</td></tr>
+          <tr><th scope="row" id="lCirc">Circumference</th><td class="n" id="oci">&ndash;</td><td class="n" id="nci">&ndash;</td><td class="n" id="dci">&ndash;</td></tr>
+          <tr><th scope="row" id="lRev">Revs per mile <span class="stamp">Theoretical</span></th><td class="n" id="orv">&ndash;</td><td class="n" id="nrv">&ndash;</td><td class="n" id="drv">&ndash;</td></tr>
+          <tr><th scope="row" id="lRev2">Revs per km <span class="stamp">Theoretical</span></th><td class="n" id="orw">&ndash;</td><td class="n" id="nrw">&ndash;</td><td class="n" id="drw">&ndash;</td></tr>
+        </tbody>
+      </table></div>
+      <p class="verd" id="verd">&nbsp;</p>
+      <p class="hint" id="odo">&nbsp;</p>
+    </div>
+  </div>
+</section>
+
+<section class="side" aria-labelledby="t-diag">
+  <h2 id="t-diag">Sidewall diagram and speedometer table</h2>
+  <div class="diag">
+    <div>
+      <svg id="svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-labelledby="svgT svgD">
+        <title id="svgT">Side view of the original and new tire</title>
+        <desc id="svgD">Concentric circles drawn to scale.</desc>
+        <circle id="cnT" cx="160" cy="160" r="150" fill="#2a2d33" stroke="#ff7a1a" stroke-width="3"/>
+        <circle id="cnR" cx="160" cy="160" r="90" fill="#8d9199" stroke="#ff7a1a" stroke-width="2"/>
+        <circle id="coT" cx="160" cy="160" r="150" fill="none" stroke="#7cc4ff" stroke-width="3" stroke-dasharray="8 6"/>
+        <circle id="coR" cx="160" cy="160" r="90" fill="none" stroke="#7cc4ff" stroke-width="3" stroke-dasharray="8 6"/>
+        <circle cx="160" cy="160" r="8" fill="#14161a"/>
+      </svg>
+      <p class="legend"><i style="background:#7cc4ff"></i>Original (dashed)<i style="background:#ff7a1a"></i>New (solid)</p>
+      <p class="hint" id="svgCap">&nbsp;</p>
+    </div>
+    <ul class="bars" id="bars">
+      <li><div class="t" id="b1t">Overall diameter</div><div class="bar o" id="b1o"></div><div class="bar n" id="b1n"></div></li>
+      <li><div class="t" id="b2t">Sidewall height</div><div class="bar o" id="b2o"></div><div class="bar n" id="b2n"></div></li>
+      <li><div class="t" id="b3t">Revolutions</div><div class="bar o" id="b3o"></div><div class="bar n" id="b3n"></div></li>
+    </ul>
+  </div>
+  <h3>What the speedometer shows against your real speed</h3>
+  <div class="tw"><table>
+    <thead><tr><th scope="col" id="spH1">Speedometer shows</th><th scope="col" id="spH2">You are really doing</th><th scope="col">Difference</th></tr></thead>
+    <tbody id="spB"></tbody>
+  </table></div>
+  <p class="hint">Assumes the speedometer was accurate with the original tire. A real speedometer has its own error on top of this.</p>
+</section>
+
+<section class="card" aria-labelledby="t-use">
+  <h2 id="t-use">How to use it and read the result</h2>
+  <ol class="steps">
+    <li>Find the size on the sidewall of your current tire, or on the Tire and Loading Information placard in the driver's door jamb, and type the width, aspect ratio and rim diameter in the Original box.</li>
+    <li>Type the size you are considering in the New box, or tap one of the example buttons to see a typical comparison.</li>
+    <li>Look at the orange strip first. The percentage is how much taller or shorter the new tire stands compared with the old one. The real speed is what the car is doing when the speedometer shows the number in the speed box.</li>
+    <li>Use the table for the details: a taller sidewall means a taller tire for the same rim, and fewer revolutions per mile means the wheel turns less to cover the same road.</li>
+    <li>Switch to metric if you think in millimeters and km/h. The numbers behind the page do not change, only the units shown.</li>
+  </ol>
+  <p>Read the speedometer result like this: if the new tire is taller, the car covers more road per wheel turn, so the speedometer reads low and you are going faster than it says. If the new tire is shorter, the speedometer reads high. The odometer drifts the same way, so mileage logged for a taller tire is a little less than the real distance.</p>
+  <div class="note"><strong>About the 3% figure.</strong> Many tire shops and articles quote "keep the new overall diameter within about 3% of the original" as a rule of thumb <span class="stamp">Estimate</span>. We did not find an official or manufacturer source that sets that number, so treat it as a rough screen and not as a safety limit. Your owner's manual and a tire shop have the last word.</div>
+</section>
+
+<section class="card" aria-labelledby="t-how">
+  <h2 id="t-how">How the numbers are calculated</h2>
+  <p>A metric tire size such as P225/65R17 packs three numbers. The first, 225, is the nominal section width in millimeters. The second, 65, is the aspect ratio: the sidewall height as a percentage of that width. The third, 17, is the rim diameter in inches (Michelin and Continental explain the markings the same way; sources below). The page turns them into dimensions with plain geometry. This is our own calculation, not a table published by a standards body.</p>
+  <div class="formula">sidewall (mm)   = width x aspect / 100
+sidewall (in)   = sidewall (mm) / 25.4
+overall diameter (in) = 2 x sidewall (in) + rim (in)
+circumference   = pi x overall diameter
+revs per mile   = 63,360 / (pi x diameter in inches)
+revs per km     = 1,000,000 / (pi x diameter in mm)
+diameter change = (new diameter / old diameter - 1) x 100
+real speed      = shown speed x new diameter / old diameter</div>
+  <h3>Worked example: 225/65R17 to 235/60R17</h3>
+  <p>The original sidewall is 225 x 0.65 = 146.25 mm, or 5.76 in. The overall diameter is 2 x 5.76 + 17 = 28.52 in (724 mm). The new tire has a sidewall of 235 x 0.60 = 141 mm, or 5.55 in, so its diameter is 2 x 5.55 + 17 = 28.10 in (714 mm). The change is 28.10 / 28.52 - 1 = -1.45%. With the speedometer at 60 mph the real speed is 60 x 28.10 / 28.52 = 59.13 mph, so the car is about 0.9 mph slower than the dial says. Revolutions per mile go from 707.3 to 717.7.</p>
+  <h3>Why revolutions per mile is only theoretical</h3>
+  <p>The formula treats the tire as a rigid circle. A real tire carries the weight of the car and flattens where it meets the road, so the distance rolled per turn is a little shorter than the geometric circumference. Tire Rack notes that revolutions per mile "cannot be calculated by simple math" for that reason, and tire makers publish the figure they measure. Use the figure here to compare two sizes, and use the manufacturer's number if you need the real one for gearing or a speed sensor.</p>
+  <h3>What the formula leaves out</h3>
+  <ul class="pl">
+    <li>Real tires differ from their nominal size by brand and model, often by around 1%. Overall diameter is also defined for a new, inflated tire with no load, mounted on a standard measuring rim.</li>
+    <li>A wider rim makes the section width grow: Tire Rack gives about 0.2 in per half inch of rim width. The calculator does not change the diameter for it.</li>
+    <li>Flotation sizes such as 35x12.50R17 use inches instead of a metric width and aspect ratio, so they are not accepted here.</li>
+    <li>It checks size only. Load index, speed rating, rim fit, brake and fender clearance are separate checks.</li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="t-tab">
+  <h2 id="t-tab">Reference tables</h2>
+  <h3>Example size changes</h3>
+  <div class="tw"><table>
+    <thead><tr><th scope="col">Original</th><th scope="col">New</th><th scope="col">Diameter (in)</th><th scope="col">Change</th><th scope="col">Shown 60 mph = real</th></tr></thead>
+    <tbody><tr><td>225/65R17</td><td>235/60R17</td><td class="n">28.52 → 28.10</td><td class="n">-1.45%</td><td class="n">59.13 mph</td></tr><tr><td>215/60R16</td><td>225/50R17</td><td class="n">26.16 → 25.86</td><td class="n">-1.14%</td><td class="n">59.31 mph</td></tr><tr><td>265/70R17</td><td>285/70R17</td><td class="n">31.61 → 32.71</td><td class="n">+3.49%</td><td class="n">62.09 mph</td></tr><tr><td>235/65R17</td><td>245/45R20</td><td class="n">29.03 → 28.68</td><td class="n">-1.19%</td><td class="n">59.28 mph</td></tr></tbody>
+  </table></div>
+  <p class="hint">Our own calculation from the formulas above, nominal sizes, no load. The third pair goes beyond the 3% rule of thumb and the other three stay within it.</p>
+  <h3>Common passenger and light-truck sizes</h3>
+  <div class="tw"><table>
+    <thead><tr><th scope="col">Size</th><th scope="col">Sidewall (mm / in)</th><th scope="col">Diameter (in / mm)</th><th scope="col">Revs per mile <span class="stamp">Theoretical</span></th><th scope="col">Revs per km <span class="stamp">Theoretical</span></th></tr></thead>
+    <tbody><tr><td>215/65R15</td><td class="n">139.8 / 5.50</td><td class="n">26.00 / 660</td><td class="n">775.6</td><td class="n">481.9</td></tr><tr><td>205/55R16</td><td class="n">112.8 / 4.44</td><td class="n">24.88 / 632</td><td class="n">810.7</td><td class="n">503.7</td></tr><tr><td>225/60R16</td><td class="n">135.0 / 5.31</td><td class="n">26.63 / 676</td><td class="n">757.3</td><td class="n">470.6</td></tr><tr><td>215/60R17</td><td class="n">129.0 / 5.08</td><td class="n">27.16 / 690</td><td class="n">742.6</td><td class="n">461.5</td></tr><tr><td>225/65R17</td><td class="n">146.3 / 5.76</td><td class="n">28.52 / 724</td><td class="n">707.3</td><td class="n">439.5</td></tr><tr><td>245/45R18</td><td class="n">110.3 / 4.34</td><td class="n">26.68 / 678</td><td class="n">755.9</td><td class="n">469.7</td></tr><tr><td>235/55R19</td><td class="n">129.3 / 5.09</td><td class="n">29.18 / 741</td><td class="n">691.2</td><td class="n">429.5</td></tr><tr><td>255/55R19</td><td class="n">140.3 / 5.52</td><td class="n">30.04 / 763</td><td class="n">671.3</td><td class="n">417.1</td></tr><tr><td>265/70R17</td><td class="n">185.5 / 7.30</td><td class="n">31.61 / 803</td><td class="n">638.1</td><td class="n">396.5</td></tr><tr><td>285/70R17</td><td class="n">199.5 / 7.85</td><td class="n">32.71 / 831</td><td class="n">616.6</td><td class="n">383.1</td></tr></tbody>
+  </table></div>
+  <p class="hint">Own calculation, nominal sizes, December 26, 2026. Manufacturer catalogs list measured values that can differ.</p>
+</section>
+
+<section class="card" aria-labelledby="t-warn">
+  <h2 id="t-warn">What else changes when you change tire size</h2>
+  <ul class="pl">
+    <li><strong>Speedometer and odometer.</strong> Both are calibrated for the original rolling circumference. We did not find a federal speedometer accuracy tolerance for passenger cars in 49 CFR 571.101 (FMVSS 101), so this page shows no legal limit for cars. The well-known figure of plus or minus 5 mph at 50 mph in 49 CFR 393.82 applies to buses, trucks and truck-tractors under the FMCSA rules, not to cars.</li>
+    <li><strong>ABS and stability control.</strong> These systems compare the speed of each wheel. Because tire size changes wheel speed, going outside the original size can confuse them. Check your own owner's manual (and a tire shop) before going outside the original size.</li>
+    <li><strong>Tire pressure.</strong> Federal rule 49 CFR 571.138 requires a tire pressure monitoring system on light vehicles. Fill to the pressure on the door placard, not the maximum printed on the new tire. See the <a href="/us/guias/tire-pressure-tpms-light/">tire pressure and TPMS light guide</a>.</li>
+    <li><strong>Size marking.</strong> Under FMVSS 139, passenger-car radial tires sold in the US carry the size designation on both sidewalls, together with the DOT symbol, maximum load and maximum pressure. FMVSS 139 is the marking standard for modern radials; FMVSS 109 covers bias-ply and older tires.</li>
+    <li><strong>Wear.</strong> The wear bars that show at 1/16 in (1.6 mm) of tread depth are required by FMVSS 139, whatever the size.</li>
+    <li><strong>Brakes, clearance and load.</strong> A bigger rim or wider tire can rub the fender or caliper. This page cannot check that. If you are also pricing new brake parts, see the <a href="/us/guias/brake-pads/">brake pads guide</a>.</li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="t-faq">
+  <h2 id="t-faq">Frequently asked questions</h2>
+  <details><summary>How do I read a tire size like 225/65R17?</summary><p>The first number, 225, is the nominal section width in millimeters. The second, 65, is the aspect ratio: the sidewall height as a percentage of the width, so here 65% of 225 mm, about 146 mm or 5.8 inches. The letter R means radial construction, and 17 is the rim diameter in inches. A letter before the size, such as P for passenger or LT for light truck, names the tire type, and the load index and speed rating follow the size. Michelin, Continental and the Tire Industry Association describe the markings the same way.</p></details>
+  <details><summary>How much can I change tire size before the speedometer is wrong?</summary><p>Any change in overall diameter changes the speedometer by the same percentage, so a tire 1.5% taller makes you go 1.5% faster than the dial says. We did not find an official limit for how much a passenger car's tire diameter may change, and 49 CFR 393.82, with its plus or minus 5 mph at 50 mph, covers only buses, trucks and truck-tractors. Many tire shops quote a rule of thumb of about 3% (Estimate, not an official limit). Your owner's manual and a tire shop decide what is right for your car.</p></details>
+  <details><summary>If I fit bigger tires, will my speedometer read too fast or too slow?</summary><p>Too slow. A taller tire covers more road with each turn, but the speedometer still counts turns as if the tire were the original size, so the real speed is higher than the dial shows. With a 3.5% taller tire, 60 mph on the dial is about 62.1 mph on the road. A shorter tire does the opposite, and the speedometer reads high. The odometer drifts the same way.</p></details>
+  <details><summary>How do I calculate revolutions per mile?</summary><p>Divide 63,360, the number of inches in a mile, by the tire's circumference in inches. The circumference is pi times the overall diameter. For a 225/65R17 the diameter is 28.52 in, the circumference is 89.6 in and the result is about 707 revolutions per mile. That is a geometric figure for an unloaded tire. A real tire flattens under the weight of the car, and tire makers publish a measured number that can differ, so use this one to compare sizes.</p></details>
+  <details><summary>Does changing tire size affect ABS, stability control or the tire pressure light?</summary><p>It can. ABS and stability control compare wheel speeds, which depend on tire size, so check your owner's manual before leaving the original size. For tire pressure, the federal rule in 49 CFR 571.138 requires a monitoring system on light vehicles, and NHTSA says to use the pressure on the vehicle placard, not the one printed on the tire. Check your manual, and see the TPMS guide linked below for the reset steps.</p></details>
+  <details><summary>Why does the diameter in the catalog differ from this calculator?</summary><p>The calculator uses the nominal size and plain geometry: two sidewalls plus the rim. Manufacturers measure real tires, and a given model can come out about 1% away from the nominal figure, depending on brand, tread design and the rim it was measured on. Wider rims also widen the tire. Use the calculator to compare, and use the brand's own specification sheet when you need the exact diameter.</p></details>
+</section>
+
+<section class="card" aria-labelledby="t-src">
+  <h2 id="t-src">Sources, limits and method</h2>
+  <p>The sizing formulas are our own geometry, checked against the examples in the sources. Dimensions and standards were consulted on December 26, 2026:</p>
+  <ul class="pl">
+    <li><a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.139">49 CFR 571.139 (FMVSS No. 139)</a>: definitions of section width, sidewall and outer diameter, marking and wear indicators.</li>
+    <li><a href="https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-49.xml?part=571&amp;section=571.109">49 CFR 571.109 (FMVSS No. 109)</a> and <a href="https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-49.xml?part=571&amp;section=571.138">49 CFR 571.138 (FMVSS No. 138)</a>: scope of the older tire standard and the TPMS rule.</li>
+    <li><a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-393/subpart-G/section-393.82">49 CFR 393.82</a>: speedometer accuracy for commercial vehicles only.</li>
+    <li><a href="https://www.nhtsa.gov/vehicle-safety/tires">NHTSA tire safety</a>: fit the original or manufacturer-recommended size and read pressure from the placard.</li>
+    <li><a href="https://www.michelinman.com/auto/auto-tips-and-advice/tires-101/tire-markings-explained">Michelin</a>, <a href="https://continentaltire.com/learn/how-read-your-tire-sidewall">Continental</a> and <a href="https://tireindustry.org/resources/consumer-education/consumer-safety-overview/reading-a-tire-sidewall">Tire Industry Association</a>: how to read a sidewall.</li>
+    <li><a href="https://www.tirerack.com/tires/tiretech/techpage.jsp?techid=194">Tire Rack on overall diameter and revolutions per mile</a>, <a href="https://www.tirerack.com/upgrade-garage/what-is-the-measuring-rim-width-for-a-tire">measuring rim width</a> and <a href="https://www.tirerack.com/upgrade-garage/what-are-plus-size-wheels-tires">plus sizing</a>; <a href="https://www.toyotires.com/media/zg2e1ext/tire-size-and-dimensional-definitions-pg-77.pdf">Toyo definitions</a>.</li>
+  </ul>
+  <p><strong>What we could not read:</strong> the Tire and Rim Association Year Book, the industry's size and rim-fit tables. It is a paid publication and its website could not be opened, so nothing here comes from it. The calculator uses geometry, not TRA tables. We also found no official source for the 3% rule, which is why it carries an Estimate stamp.</p>
+  <p>This tool is orientative. Always confirm a new size with your owner's manual and a tire shop before you buy.</p>
+</section>
+
+<section class="card" aria-labelledby="t-rel">
+  <h2 id="t-rel">Related pages</h2>
+  <div class="rel">
+    <a href="/us/guias/tire-pressure-tpms-light/">Tire pressure light (TPMS): the right PSI and how to reset</a>
+    <a href="/us/guias/brake-pads/">Brake pads: when to replace them and what it costs</a>
+    <a href="/us/gas-cost-calculator/">Gas cost calculator: what a trip costs at your MPG</a>
+  </div>
+</section>
+</main>
+<footer>
+  <p><a href="/">Home: car maintenance calculator</a> · <a href="/us/car-loan-calculator/">Car loan calculator</a> · <a href="/us/car-sales-tax-calculator/">Car sales tax calculator by state</a></p>
+  <p><a href="/sobre-nosotros/">Sobre CifraTaller</a> · <a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad y cookies</a> · <a href="/contacto/">Contacto</a></p>
+  <p>© costetaller.com</p>
+</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var IN=25.4;
+function parseNum(s){if(typeof s==="number")return s;var t=String(s==null?"":s).trim().replace(",",".");if(!/^\d+(\.\d+)?$/.test(t))return NaN;return parseFloat(t);}
+function geo(w,a,r){var sm=w*a/100,si=sm/IN,od=2*si+r,odmm=od*IN,c=Math.PI*od;return{w:w,a:a,r:r,sideMm:sm,sideIn:si,odIn:od,odMm:odmm,circIn:c,circMm:c*IN,revMi:63360/c,revKm:1e6/(Math.PI*odmm)};}
+function validate(w,a,r){
+  if(!(w>=100&&w<=450))return"Width must be between 100 and 450 mm (for example 225).";
+  if(Math.round(w)!==w)return"Width is a whole number of millimeters.";
+  if(!(a>=20&&a<=90))return"Aspect ratio must be between 20 and 90 (for example 65).";
+  if(Math.round(a)!==a)return"Aspect ratio is a whole number.";
+  if(!(r>=10&&r<=30))return"Rim diameter must be between 10 and 30 inches (for example 17).";
+  return"";
+}
+function compare(o,n,shown){
+  var ratio=n.odIn/o.odIn,real=shown*ratio;
+  return{ratio:ratio,pct:(ratio-1)*100,diffIn:n.odIn-o.odIn,diffMm:n.odMm-o.odMm,sideDiffMm:n.sideMm-o.sideMm,sideDiffIn:n.sideIn-o.sideIn,real:real,diff:real-shown,circPct:(n.circIn/o.circIn-1)*100,revMiDiff:n.revMi-o.revMi,revKmDiff:n.revKm-o.revKm,revPct:(n.revMi/o.revMi-1)*100};
+}
+function parseSize(s){var m=/^(\d{3})-(\d{2})-(\d{2}(?:\.\d)?)$/.exec(String(s||""));return m?{w:+m[1],a:+m[2],r:+m[3]}:null;}
+if(typeof module!=="undefined"&&module.exports){module.exports={parseNum:parseNum,geo:geo,validate:validate,compare:compare,parseSize:parseSize};}
+if(typeof document==="undefined")return;
+var $=function(i){return document.getElementById(i);};
+function fmt(x,d){return x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function sgn(x,d,u){var s=fmt(Math.abs(x),d);var z=parseFloat(s)===0;return(z?"":(x<0?"-":"+"))+s+(u?" "+u:"");}
+var unit="imp";
+function val(id){return parseNum($(id).value);}
+function setT(id,t){$(id).textContent=t;}
+function readTire(p){var w=val(p+"w"),a=val(p+"a"),r=val(p+"r");var e=isNaN(w)||isNaN(a)||isNaN(r)?"Fill in all three numbers.":validate(w,a,r);return{w:w,a:a,r:r,err:e};}
+function clearOut(){["osd","nsd","dsd","odm","ndm","ddm","oci","nci","dci","orv","nrv","drv","orw","nrw","drw"].forEach(function(i){setT(i,"–");});setT("sDiam","–");setT("sReal","–");setT("sDiamSub","\u00a0");setT("sRealSub","\u00a0");setT("verd","\u00a0");setT("odo","\u00a0");setT("svgCap","\u00a0");$("spB").textContent="";}
+function setBar(id,v,max){$(id).style.width=Math.max(2,Math.round(v/max*100))+"%";}
+function labels(){
+  var m=unit==="met";
+  setT("lSide",m?"Sidewall height (mm)":"Sidewall height (in)");
+  setT("lDiam",m?"Overall diameter (mm)":"Overall diameter (in)");
+  setT("lCirc",m?"Circumference (mm)":"Circumference (in)");
+  $("spdL").textContent=m?"Speedometer reads, km/h":"Speedometer reads, mph";
+  setT("spH1",m?"Speedometer shows (km/h)":"Speedometer shows (mph)");
+  setT("spH2",m?"You are really doing (km/h)":"You are really doing (mph)");
+  var rg=$("spdR");rg.max=m?"200":"120";
+}
+function render(){
+  var m=unit==="met";
+  var o=readTire("o"),n=readTire("n");
+  setT("eo",o.err);setT("en",n.err);
+  var shown=val("spd"),se="";
+  if(isNaN(shown)||shown<1||shown>250)se="Enter a speed between 1 and 250.";
+  setT("es",se);
+  if(o.err||n.err||se){clearOut();return;}
+  var go=geo(o.w,o.a,o.r),gn=geo(n.w,n.a,n.r),c=compare(go,gn,shown);
+  $("spdR").value=Math.min(shown,+$("spdR").max);
+  var sp=m?"km/h":"mph";
+  setT("sDiam",sgn(c.pct,2,"%"));
+  setT("sDiamSub",Math.abs(c.pct)<0.005?"Same overall diameter":(c.pct>0?"New tire is taller":"New tire is shorter"));
+  setT("sReal",fmt(c.real,1)+" "+sp);
+  setT("sRealSub","when the dial shows "+fmt(shown,0)+" "+sp);
+  if(m){
+    setT("osd",fmt(go.sideMm,1));setT("nsd",fmt(gn.sideMm,1));setT("dsd",sgn(c.sideDiffMm,1));
+    setT("odm",fmt(go.odMm,0));setT("ndm",fmt(gn.odMm,0));setT("ddm",sgn(c.diffMm,0));
+    setT("oci",fmt(go.circMm,0));setT("nci",fmt(gn.circMm,0));setT("dci",sgn(gn.circMm-go.circMm,0));
+  }else{
+    setT("osd",fmt(go.sideIn,2));setT("nsd",fmt(gn.sideIn,2));setT("dsd",sgn(c.sideDiffIn,2));
+    setT("odm",fmt(go.odIn,2));setT("ndm",fmt(gn.odIn,2));setT("ddm",sgn(c.diffIn,2));
+    setT("oci",fmt(go.circIn,1));setT("nci",fmt(gn.circIn,1));setT("dci",sgn(gn.circIn-go.circIn,1));
+  }
+  setT("orv",fmt(go.revMi,1));setT("nrv",fmt(gn.revMi,1));setT("drv",sgn(c.revMiDiff,1));
+  setT("orw",fmt(go.revKm,1));setT("nrw",fmt(gn.revKm,1));setT("drw",sgn(c.revKmDiff,1));
+  var ap=Math.abs(c.pct),v;
+  if(ap<0.05)v="The overall diameter is practically identical, so the speedometer should not move.";
+  else v="The new tire is "+fmt(ap,2)+"% "+(c.pct>0?"taller":"shorter")+", so the speedometer will read "+(c.pct>0?"low: you go faster than it says":"high: you go slower than it says")+" ("+sgn(c.pct,1,"%")+" speed error). "+(ap<=3?"That is inside the commonly quoted 3% rule of thumb":"That is outside the commonly quoted 3% rule of thumb")+" (Estimate, not an official limit).";
+  setT("verd",v);
+  var od=1000;var odoU=m?"km":"mi";
+  setT("odo","Odometer: when it logs "+fmt(od,0)+" "+odoU+", the car has really covered "+fmt(od*c.ratio,1)+" "+odoU+".");
+  var sc=150/(Math.max(go.odIn,gn.odIn)/2);
+  function rr(id,rad){$(id).setAttribute("r",(rad*sc).toFixed(1));}
+  rr("cnT",gn.odIn/2);rr("cnR",gn.r/2);rr("coT",go.odIn/2);rr("coR",go.r/2);
+  setT("svgCap","Sidewall: original "+(m?fmt(go.sideMm,0)+" mm":fmt(go.sideIn,2)+" in")+", new "+(m?fmt(gn.sideMm,0)+" mm":fmt(gn.sideIn,2)+" in")+". Rim: "+fmt(go.r,go.r%1?1:0)+" in and "+fmt(gn.r,gn.r%1?1:0)+" in.");
+  $("svg").setAttribute("aria-label","Original tire "+o.w+"/"+o.a+" R"+o.r+" against new tire "+n.w+"/"+n.a+" R"+n.r);
+  var mx=Math.max(go.odIn,gn.odIn);setBar("b1o",go.odIn,mx);setBar("b1n",gn.odIn,mx);
+  mx=Math.max(go.sideMm,gn.sideMm);setBar("b2o",go.sideMm,mx);setBar("b2n",gn.sideMm,mx);
+  mx=Math.max(go.revMi,gn.revMi);setBar("b3o",go.revMi,mx);setBar("b3n",gn.revMi,mx);
+  setT("b1t","Overall diameter: "+(m?fmt(go.odMm,0)+" mm to "+fmt(gn.odMm,0)+" mm":fmt(go.odIn,2)+" in to "+fmt(gn.odIn,2)+" in"));
+  setT("b2t","Sidewall height: "+(m?fmt(go.sideMm,0)+" mm to "+fmt(gn.sideMm,0)+" mm":fmt(go.sideIn,2)+" in to "+fmt(gn.sideIn,2)+" in"));
+  setT("b3t",m?"Revolutions per km (theoretical): "+fmt(go.revKm,0)+" to "+fmt(gn.revKm,0):"Revolutions per mile (theoretical): "+fmt(go.revMi,0)+" to "+fmt(gn.revMi,0));
+  var list=m?[50,80,100,120,130]:[30,45,60,70,80],b=$("spB");b.textContent="";
+  list.forEach(function(s){var tr=document.createElement("tr");[fmt(s,0),fmt(s*c.ratio,1),sgn(s*c.ratio-s,1)].forEach(function(t){var td=document.createElement("td");td.className="n";td.textContent=t;tr.appendChild(td);});b.appendChild(tr);});
+}
+function unitChange(newU){
+  if(newU===unit)return;
+  var s=val("spd");
+  if(!isNaN(s)){s=newU==="met"?s*1.609344:s/1.609344;$("spd").value=String(Math.round(s));}
+  unit=newU;labels();render();
+}
+function setSize(p,s){$(p+"w").value=s.w;$(p+"a").value=s.a;$(p+"r").value=s.r;}
+Array.prototype.forEach.call(document.querySelectorAll('input[name="u"]'),function(r){r.addEventListener("change",function(){if(r.checked)unitChange(r.value);});});
+Array.prototype.forEach.call(document.querySelectorAll("#f input[type=text]"),function(i){i.addEventListener("input",render);});
+$("spdR").addEventListener("input",function(){$("spd").value=$("spdR").value;render();});
+Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(b){b.addEventListener("click",function(){setSize("o",parseSize(b.getAttribute("data-o")));setSize("n",parseSize(b.getAttribute("data-n")));render();});});
+$("copy").addEventListener("click",function(){
+  var o=readTire("o"),n=readTire("n");
+  var q="?o="+o.w+"-"+o.a+"-"+o.r+"&n="+n.w+"-"+n.a+"-"+n.r+"&s="+encodeURIComponent($("spd").value)+"&u="+unit;
+  var url=location.origin+location.pathname+q;
+  var done=function(){setT("copied","Link copied.");};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){setT("copied",url);});}else{setT("copied",url);}
+});
+(function(){
+  var p=new URLSearchParams(location.search),o=parseSize(p.get("o")),n=parseSize(p.get("n"));
+  if(o&&!validate(o.w,o.a,o.r))setSize("o",o);
+  if(n&&!validate(n.w,n.a,n.r))setSize("n",n);
+  var s=parseNum(p.get("s"));if(!isNaN(s)&&s>=1&&s<=250)$("spd").value=String(s);
+  if(p.get("u")==="met"){unit="met";document.querySelector('input[name="u"][value="met"]').checked=true;}
+  labels();render();
+})();
+})();
+</script>
+<script>(function(){var h=0;function f(e){if(h||!e.target.matches||!e.target.matches("input,select,textarea"))return;h=1;if(typeof gtag==="function")gtag("event","calculadora_uso",{pagina:location.pathname});}document.addEventListener("change",f,true);document.addEventListener("input",f,true);})();</script>
+</body>
+</html>
