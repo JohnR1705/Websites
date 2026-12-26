@@ -1,0 +1,247 @@
+{
+ "tema": "Sonda lambda del coche: qué es, síntomas de avería, cómo comprobarla, ITV y cuánto cuesta cambiarla",
+ "pais": "es",
+ "slug": "sonda-lambda-coche",
+ "tipo_pagina": "articulo",
+ "issue": 129,
+ "fecha_consulta": "2026-12-26",
+ "investigacion": {
+  "herramienta": "WebSearch + WebFetch + curl/pdftotext sobre Manual ITV v7.9 y API de legislación consolidada del BOE",
+  "modelo": null,
+  "consultas_gemini": 0,
+  "nota": "GEMINI_API_KEY presente en el entorno pero no se usó Gemini; la investigación se hizo con WebSearch/WebFetch. No se leyeron páginas oficiales de Bosch ni NGK (solo prensa del sector), ni DGT."
+ },
+ "pista_gemini": null,
+ "dudas": [
+  "El lambda de la ITV (1 ± 0,03) es el intervalo por defecto si el fabricante no declara otro; no usar '0,97-1,03' como límite universal.",
+  "Precios de prensa/blogs difieren (80-400 EUR vs 80-150/150-300 EUR): publicar rango amplio y como estimación."
+ ],
+ "valores": [
+  {
+   "id": "itv_sace",
+   "descripcion": "Manual ITV v7.9 (ap. 5.2, d): un vehículo tiene sistema avanzado de control de emisiones (SACE) si incorpora al menos inyección electrónica, catalizador y sonda lambda; 5.2 b.2 cita el catalizador de circuito cerrado de tres vías controlado por sonda lambda.",
+   "valor": "inyección + catalizador + sonda lambda",
+   "tipo": "legal",
+   "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "vigencia": "Manual v7.9, desde 01-01-2026"
+  },
+  {
+   "id": "itv_lambda",
+   "descripcion": "Manual ITV v7.9 5.2 b.2: lambda (Brettschneider) solo en ralentí acelerado; debe ajustarse al fabricante y, si no se conoce, estar en λ = 1 ± 0,03.",
+   "valor": "1 ± 0,03",
+   "tipo": "legal",
+   "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "vigencia": "Manual v7.9, desde 01-01-2026"
+  },
+  {
+   "id": "itv_co_ralenti",
+   "descripcion": "Manual ITV v7.9 5.2 b.2: CO máx. al ralentí, si el fabricante no declara otro: 0,5 % vol.; 0,3 % vol. si matriculado por primera vez desde 01-07-2002.",
+   "valor": "0,5 % / 0,3 % vol.",
+   "tipo": "legal",
+   "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "vigencia": "Manual v7.9, desde 01-01-2026"
+  },
+  {
+   "id": "itv_co_acelerado",
+   "descripcion": "Manual ITV v7.9 5.2 b.2: CO máx. al ralentí acelerado: 0,3 % vol.; 0,2 % vol. desde 01-07-2002.",
+   "valor": "0,3 % / 0,2 % vol.",
+   "tipo": "legal",
+   "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "vigencia": "Manual v7.9, desde 01-01-2026"
+  },
+  {
+   "id": "itv_condiciones",
+   "descripcion": "Manual ITV v7.9: motor caliente, 2.500-3.000 rpm aprox. 1 min antes de medir; ralentí acelerado >2.000 rpm al menos 30 s.",
+   "valor": "2.500-3.000 rpm; 1 min; >2.000 rpm 30 s",
+   "tipo": "legal",
+   "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "vigencia": "Manual v7.9, desde 01-01-2026"
+  },
+  {
+   "id": "itv_segunda_serie",
+   "descripcion": "Manual ITV v7.9: si no cumple, segunda serie de medidas; si no cumple, rechazado; se puede rechazar sin repetir si supera un 50 % los límites.",
+   "valor": "segunda medida; 50 %",
+   "tipo": "legal",
+   "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "vigencia": "Manual v7.9, desde 01-01-2026"
+  },
+  {
+   "id": "itv_obd_euro5_6",
+   "descripcion": "Manual ITV v7.9 5.2 a/b.2: en Euro 5 (solo M1 y N1), Euro 6 y VI se usa lectura OBD; defectos 5 y 6.2-6.5 (OBD no accesible, MIL ON, DTC confirmados/permanentes) son defecto grave (DG) y evitan la medida física.",
+   "valor": "defecto grave",
+   "tipo": "legal",
+   "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "vigencia": "Manual v7.9, desde 01-01-2026"
+  },
+  {
+   "id": "itv_defectos_graves",
+   "descripcion": "Manual ITV v7.9 5.2 d: 1.1 MIL encendido, 2 CO excesivo y 3 lambda fuera de intervalo (en 1.ª y 2.ª prueba) = defecto grave. Por tanto, una sonda defectuosa que encienda el MIL o desvíe lambda/CO puede dar ITV desfavorable.",
+   "valor": "defecto grave",
+   "tipo": "legal",
+   "fuente": "https://industria.gob.es/Calidad-Industrial/vehiculos/itv1/Manual%20de%20procedimiento%20de%20inspecci%C3%B3n/Manual%20de%20procedimiento%20de%20inspeccion%20de%20estaciones%20ITV-V%207.9_final2.pdf",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "vigencia": "Manual v7.9, desde 01-01-2026"
+  },
+  {
+   "id": "rd920_anexo_8_2_1_1",
+   "descripcion": "RD 920/2017 anexo I 8.2.1.1 a (gasolina): equipo de control de emisiones montado por el fabricante ausente, modificado o claramente defectuoso = defecto grave.",
+   "valor": "defecto grave",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true
+  },
+  {
+   "id": "rd920_art9_11",
+   "descripcion": "RD 920/2017 art. 9 (calificación de defectos) y art. 11 (seguimiento): defectos graves inhabilitan para circular salvo ir al taller o a la ITV; plazo de 2 meses para repetir.",
+   "valor": "2 meses",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12841",
+   "fecha_consulta": "2026-12-26",
+   "verificado": true,
+   "nota": "Art. 11.2 leído en el BOE consolidado: grave = no circular salvo traslado al taller o vuelta a ITV en plazo no superior a dos meses desde la primera inspección desfavorable."
+  },
+  {
+   "id": "coste_recambio_sonda",
+   "descripcion": "Precio del recambio de una sonda lambda: banda estrecha 30-120 EUR; banda ancha 80-250 EUR. Autonocion (14-06-2026): desde 30 EUR en coche sencillo hasta 150 EUR o más en gama alta; Bosch en generalistas 45-100 EUR.",
+   "valor": "30-250 EUR según tipo y marca",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://obdcodigos.com/mantenimiento-guias/guia-sonda-lambda/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": false,
+   "sello": "Estimación",
+   "nota": "Fuentes secundarias (obdcodigos.com act. 11-12-2026; autonocion.com 14-06-2026 https://www.autonocion.com/sonda-lambda-sensor-oxigeno/). Sin tarifa oficial."
+  },
+  {
+   "id": "coste_mano_obra",
+   "descripcion": "Mano de obra de sustitución: 30-100 EUR (obdcodigos); taller 50-80 EUR/hora y menos de una hora (autonocion).",
+   "valor": "30-100 EUR",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://obdcodigos.com/mantenimiento-guias/guia-sonda-lambda/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": false,
+   "sello": "Estimación"
+  },
+  {
+   "id": "coste_total_taller",
+   "descripcion": "Coste total en taller por sonda, recambio y mano de obra: 80-400 EUR (obdcodigos); 80-150 EUR coche generalista y 150-300 EUR gama alta o dos sondas (autonocion).",
+   "valor": "80-400 EUR por sonda",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://obdcodigos.com/mantenimiento-guias/guia-sonda-lambda/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": false,
+   "sello": "Estimación",
+   "nota": "Mostrar como rango orientativo con sello Estimación, nunca como presupuesto."
+  },
+  {
+   "id": "coste_diagnostico",
+   "descripcion": "Diagnóstico con escáner: 20-60 EUR; reparación de cableado o conector 40-120 EUR.",
+   "valor": "20-60 EUR / 40-120 EUR",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://obdcodigos.com/mantenimiento-guias/guia-sonda-lambda/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": false,
+   "sello": "Estimación"
+  },
+  {
+   "id": "intervalo_revision_km",
+   "descripcion": "Revisión orientativa de sonda de banda estrecha tras 100.000-160.000 km; banda ancha 'algo más'. No hay intervalo fijado por fabricante leído (Bosch/NGK no publican cifra en las páginas leídas).",
+   "valor": "100.000-160.000 km",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://obdcodigos.com/mantenimiento-guias/guia-sonda-lambda/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": false,
+   "sello": "Estimación",
+   "nota": "Decir que no es intervalo de mantenimiento oficial; consultar el manual del vehículo."
+  },
+  {
+   "id": "tension_sonda_estrecha",
+   "descripcion": "Sonda de banda estrecha sana: oscila 0,1-0,9 V varias veces por segundo al ralentí; a fondo sube a 0,8-0,9 V y al soltar baja de 0,2 V; lectura fija cerca de 0,45 V = circuito abierto o sonda inactiva.",
+   "valor": "0,1-0,9 V",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://obdcodigos.com/mantenimiento-guias/guia-sonda-lambda/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": false,
+   "sello": "Estimación",
+   "nota": "Valor técnico orientativo; el valor exacto depende del modelo."
+  },
+  {
+   "id": "dtc_asociados",
+   "descripcion": "Códigos citados: P0130, P0133, P0135, P0136, P0141 (circuito, respuesta lenta, calentador), P0171 (mezcla pobre), P0420 (eficiencia del catalizador). Autonocion añade P0131 y P0134.",
+   "valor": "P0130-P0141, P0171, P0420",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://obdcodigos.com/mantenimiento-guias/guia-sonda-lambda/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": false,
+   "sello": null,
+   "nota": "Definiciones SAE J2012 genéricas; no es cifra de mercado. Sin sello de precio pero indicar que cada marca puede variar."
+  },
+  {
+   "id": "ngk_sintomas_dos_sondas",
+   "descripcion": "NGK/NTK (vía Autopos): cada catalizador lleva dos sondas, una antes (regulación) y otra después (diagnosis); síntomas: testigo de motor, ralentí brusco, calados/tirones, mayor consumo; puede fallar antes por aditivos de combustible, silicio y depósitos de carbonilla. Tipos: circonio, titanio y lineales (banda ancha). Sin intervalos en km.",
+   "valor": "2 sondas por catalizador",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://autopos.es/talleres-de-reparacion/ngk-responde-a-las-preguntas-mas-frecuentes-en-google-sobre-las-sondas-lambda/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": false,
+   "sello": null,
+   "nota": "Fuente de fabricante (NGK) vía prensa del sector, no leída en el sitio del fabricante: queda verified=false."
+  },
+  {
+   "id": "aumento_consumo",
+   "descripcion": "Autonocion: aumento de consumo 'que puede llegar al 40 %' con sonda averiada.",
+   "valor": "hasta 40 %",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.autonocion.com/sonda-lambda-sensor-oxigeno/",
+   "fecha_consulta": "2026-12-26",
+   "verificado": false,
+   "sello": "Estimación",
+   "nota": "Cifra de prensa sin ensayo; recomendado NO cifrar o citar como 'puede aumentar'."
+  },
+  {
+   "id": "intervalo_fabricante",
+   "descripcion": "Intervalo oficial de sustitución del fabricante (Bosch/NGK/marca del coche)",
+   "valor": null,
+   "tipo": "tecnico_mercado",
+   "fuente": null,
+   "fecha_consulta": "2026-12-26",
+   "verificado": false,
+   "nota": "No se encontró cifra en página de fabricante legible. Remitir al manual del vehículo."
+  },
+  {
+   "id": "multa_o_sancion_emisiones",
+   "descripcion": "Multa por circular con ITV desfavorable o por manipular el escape",
+   "valor": null,
+   "tipo": "legal",
+   "fuente": null,
+   "fecha_consulta": "2026-12-26",
+   "verificado": false,
+   "nota": "No se leyó fuente oficial (DGT/BOE art. de multas); eliminar de la página y remitir a la DGT."
+  },
+  {
+   "id": "precio_itv_tarifa",
+   "descripcion": "Tarifa de la ITV y de la reinspección",
+   "valor": null,
+   "tipo": "legal",
+   "fuente": null,
+   "fecha_consulta": "2026-12-26",
+   "verificado": false,
+   "nota": "Depende de la comunidad autónoma; no leída. Eliminar y remitir a la estación ITV / calculadora-precio-itv."
+  }
+ ]
+}
