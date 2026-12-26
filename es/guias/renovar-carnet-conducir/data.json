@@ -1,0 +1,121 @@
+{
+ "guia": "Renovar el carnet de conducir en España (issue #128)",
+ "fecha_consulta": "2026-12-26",
+ "investigacion": {
+  "herramienta": "Texto consolidado del BOE vía ELI (https://www.boe.es/eli/...), leído por el investigador; WebFetch y curl a sede.dgt.gob.es sin respuesta; Gemini no usado (sin GEMINI_API_KEY)",
+  "modelo": null,
+  "consultas": 9
+ },
+ "vigencia_grupo_1_carnet_B": {
+  "valor": {"hasta_64_anios": 10, "desde_65_anios": 5, "unidad": "años", "clases": "A, A1, A2, AM, B, B+E"},
+  "fuente": "https://www.boe.es/eli/es/rd/2009/05/08/818/con",
+  "fecha_consulta": "2026-12-26",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "Real Decreto 818/2009 (BOE-A-2009-9481), art. 12.2",
+  "nota": "Aplica a A, A1, A2, AM, B, B+E y a la licencia. El BTP no se nombra en el art. 12 y la exposición de motivos del RD 818/2009 le asigna 5 años: no incluirlo en esta fila y remitir a la DGT. Ojo: el artículo es el 12, no el 18 (el 18 es el canje). El ID BOE-A-2009-10912 indicado no corresponde al Reglamento General de Conductores."
+ },
+ "vigencia_grupo_2_profesionales": {
+  "valor": {"hasta_64_anios": 5, "desde_65_anios": 3, "unidad": "años", "clases": "C1, C1+E, C, C+E, D1, D1+E, D, D+E"},
+  "fuente": "https://www.boe.es/eli/es/rd/2009/05/08/818/con",
+  "fecha_consulta": "2026-12-26",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "Real Decreto 818/2009, art. 12.1"
+ },
+ "vigencia_reducible_por_salud": {
+  "valor": "El período puede reducirse si el titular padece una enfermedad o deficiencia susceptible de agravarse",
+  "fuente": "https://www.boe.es/eli/es/rd/2009/05/08/818/con",
+  "fecha_consulta": "2026-12-26",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "Real Decreto 818/2009, art. 12.3"
+ },
+ "plazo_solicitud_prorroga": {
+  "valor": {"antelacion_maxima_meses": 3, "se_puede_pedir_caducado": true},
+  "fuente": "https://www.boe.es/eli/es/rd/2009/05/08/818/con",
+  "fecha_consulta": "2026-12-26",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "Real Decreto 818/2009, art. 13.1 y 13.3",
+  "nota": "El nuevo período cuenta desde la fecha de caducidad si se pide con hasta 3 meses de antelación. En casos excepcionales justificados se admite más antelación, y entonces cuenta desde la fecha de la solicitud. El art. 13.3 permite solicitar la prórroga con el carnet ya caducado. El texto legal habla de antelación máxima, no de un plazo mínimo."
+ },
+ "carnet_caducado_no_habilita": {
+  "valor": "Un permiso cuya vigencia ha vencido no autoriza a conducir y su uso da lugar a su intervención inmediata por los agentes",
+  "fuente": "https://www.boe.es/eli/es/rd/2009/05/08/818/con",
+  "fecha_consulta": "2026-12-26",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "Real Decreto 818/2009, art. 12.4"
+ },
+ "reconocimiento_medico": {
+  "valor": "Obligatorio para prorrogar cualquier permiso o licencia; lo practican centros de reconocimiento de conductores autorizados, que emiten el informe de aptitud psicofísica",
+  "fuente": "https://www.boe.es/eli/es/rd/2009/05/08/818/con",
+  "fecha_consulta": "2026-12-26",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "Real Decreto 818/2009, art. 44.1 y anexo III B)"
+ },
+ "documentacion_prorroga": {
+  "valor": ["Solicitud en modelo oficial", "Número de DNI/NIE y consentimiento de consulta (o fotocopia del documento)", "Fotografía reciente del rostro de 32 x 26 mm, en color, fondo claro y liso", "Informe de aptitud psicofísica de un centro de reconocimiento autorizado (con la fotografía incorporada)"],
+  "fuente": "https://www.boe.es/eli/es/rd/2009/05/08/818/con",
+  "fecha_consulta": "2026-12-26",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "Real Decreto 818/2009, art. 13.2 y anexo III B)1 (remite a A.1 letras a, b y f)",
+  "nota": "Lista tomada del texto del reglamento. La sede de la DGT puede permitir hoy otras vías (por ejemplo, foto en el propio centro); no leída."
+ },
+ "tasa_prorroga_tarifa_IV_3": {
+  "valor": 24.10,
+  "unidad": "EUR",
+  "fuente": "https://www.boe.es/eli/es/l/1979/10/02/16/con",
+  "fecha_consulta": "2026-12-26",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "Ley 16/1979 (BOE-A-1979-23768), art. 6, Grupo IV, tarifa 3 (la 'tarifa 4.3' de la DGT)",
+  "vigencia": "Texto consolidado con última actualización publicada el 04/07/2018. La sede de la DGT no pudo leerse para confirmar que el importe no ha cambiado por una ley posterior; confirmar en sede.dgt.gob.es antes de presentarlo como importe de 2027."
+ },
+ "tasa_bonificada_por_vigencia_corta": {
+  "valor": {"hasta_1_anio": {"descuento_pct": 80, "importe": 4.90}, "hasta_2_anios": {"descuento_pct": 60, "importe": 9.70}, "hasta_3_anios": {"descuento_pct": 40, "importe": 14.50}, "hasta_4_anios": {"descuento_pct": 20, "importe": 19.30}},
+  "unidad": "EUR",
+  "fuente": "https://www.boe.es/eli/es/l/1979/10/02/16/con",
+  "fecha_consulta": "2026-12-26",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "Ley 16/1979, Grupo IV, tarifas 3.1 a 3.4",
+  "nota": "Para quien por aptitudes psicofísicas debe prorrogar con más frecuencia que la que le correspondería por edad. Es una bonificación por vigencia concedida inferior a lo normal, no por vigencia 'inferior a 4 años' en general.",
+  "vigencia": "Igual que la tarifa IV.3: texto consolidado de 04/07/2018."
+ },
+ "exencion_tasa_mayores_70": {
+  "valor": "Exentos de la tasa los mayores de 70 años que soliciten la prórroga de vigencia de su permiso",
+  "fuente": "https://www.boe.es/eli/es/l/1979/10/02/16/con",
+  "fecha_consulta": "2026-12-26",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "Ley 16/1979, art. 5.1.b"
+ },
+ "multa_carnet_caducado": {
+  "valor": null,
+  "fuente": null,
+  "fecha_consulta": "2026-12-26",
+  "verificado": false,
+  "tipo": "legal",
+  "motivo": "No se encontró en el RDL 6/2015 (texto leído) ni en el RD 818/2009 un importe específico para conducir con el permiso caducado; solo la consecuencia del art. 12.4 (no autoriza a conducir e intervención del permiso). Cualquier cifra circulante sale de gestorías o prensa, no de fuente oficial leída.",
+  "accion": "ELIMINAR la cifra. La página dice que conducir caducado no está permitido (art. 12.4) y remite a la DGT para la sanción aplicable."
+ },
+ "precio_reconocimiento_medico": {
+  "valor": null,
+  "unidad": "EUR",
+  "fuente": null,
+  "fecha_consulta": "2026-12-26",
+  "verificado": false,
+  "tipo": "tecnico_mercado",
+  "motivo": "Precio libre fijado por cada centro; no hay tarifa oficial leída. No se ha buscado ni propuesto ningún rango para no inventarlo.",
+  "accion": "Mostrar solo si se aporta un rango con fuente fiable, marcado 'Estimación / orientativo'. Si no, indicar que varía por centro y recomendar pedir presupuesto."
+ },
+ "dudas": [
+  "La sede electrónica de la DGT (sede.dgt.gob.es) no respondió desde el entorno (proxy cerrado; WebFetch por robots.txt inaccesible), así que no se contrastaron importes ni procedimiento actual con la DGT.",
+  "Los IDs del encargo no coinciden: el Reglamento General de Conductores es BOE-A-2009-9481 (no BOE-A-2009-10912) y la API de legislación consolidada devolvió 400/404; se leyó el texto consolidado por ELI. Las vigencias están en el art. 12, no en el 18.",
+  "La Ley 8/1989 (BOE-A-1989-8508) es la ley general de tasas; el importe de la prórroga está en la Ley 16/1979, que es la fuente usada."
+ ]
+}
