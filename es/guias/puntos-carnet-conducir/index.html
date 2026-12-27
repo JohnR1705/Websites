@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puntos del carnet de conducir: simulador de saldo</title>
+<meta name="description" content="Simulador de puntos del carnet de conducir: elige la infracción, mira cuántos puntos pierdes y cuántos te quedan, con saldo inicial y bonificación del BOE.">
+<link rel="canonical" href="https://costetaller.com/es/guias/puntos-carnet-conducir/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="costetaller.com">
+<meta property="og:title" content="Puntos del carnet de conducir: simulador de saldo">
+<meta property="og:description" content="Simulador de puntos del carnet de conducir: elige la infracción, mira cuántos puntos pierdes y cuántos te quedan, con saldo inicial y bonificación del BOE.">
+<meta property="og:url" content="https://costetaller.com/es/guias/puntos-carnet-conducir/">
+<meta property="og:image" content="https://costetaller.com/og-imagen.png">
+<meta property="og:image:alt" content="CifraTaller, calculadoras del coche">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#23282c">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Puntos del carnet de conducir: simulador de saldo","inLanguage":"es-ES","url":"https://costetaller.com/es/guias/puntos-carnet-conducir/","description":"Simulador de puntos del carnet de conducir: elige la infracción, mira cuántos puntos pierdes y cuántos te quedan, con saldo inicial y bonificación del BOE.","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Organization","name":"CifraTaller","url":"https://costetaller.com/"},"publisher":{"@type":"Organization","name":"CifraTaller","url":"https://costetaller.com/"},"image":"https://costetaller.com/og-imagen.png","mainEntityOfPage":"https://costetaller.com/es/guias/puntos-carnet-conducir/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuántos puntos tiene el carnet de conducir en España?","acceptedAnswer":{"@type":"Answer","text":"El crédito general es de 12 puntos. Si tu permiso tiene una antigüedad de hasta 3 años (salvo que ya tuvieras otro con esa antigüedad), o lo has obtenido de nuevo tras perder todos los puntos, empiezas con 8. El crédito es único para todos tus permisos y licencias. Con 3 años sin sanción firme sube a 14 y, con otros 3, a 15, que es el máximo (art. 63 del RDL 6/2015)."}},{"@type":"Question","name":"¿Cuándo se descuentan los puntos de una multa?","acceptedAnswer":{"@type":"Answer","text":"Solo cuando la sanción por una infracción grave o muy grave con pérdida de puntos es firme en vía administrativa. El descuento es automático al anotarse en el registro de conductores e infractores. Además, la pérdida solo se produce si el hecho ocurre conduciendo un vehículo para el que se exige permiso o licencia (arts. 64 y 65.3)."}},{"@type":"Question","name":"¿Cuántos puntos se pierden por usar el móvil al volante?","acceptedAnswer":{"@type":"Answer","text":"Sujetar el móvil con la mano mientras conduces resta 6 puntos. Llevar auriculares conectados, el teléfono ajustado entre casco y cabeza, usar el navegador de forma manual u otros usos del móvil distintos de sostenerlo con la mano resta 3 (anexo II del RDL 6/2015)."}},{"@type":"Question","name":"¿Se pueden perder más de 8 puntos de golpe?","acceptedAnswer":{"@type":"Answer","text":"Como regla general, no: la pérdida máxima es de 8 puntos por día. La excepción son las infracciones muy graves del art. 77 que enumera el art. 64.4, en las que se pierden todos los puntos que correspondan. Según el art. 64.4, el tope no se aplica si concurre alguna de las infracciones muy graves de los párrafos a), c), d), e), f), g), h) e i) del art. 77: exceso de velocidad muy grave (a), tasas de alcohol superiores a las reglamentarias o drogas (c), negativa a las pruebas (d), conducción temeraria (e), sentido contrario (f), carreras no autorizadas (g), inhibidores de radares (h) y exceso de más del 50 % en tiempos de conducción (i). El párrafo c) incluye también el tramo de alcohol de más de 0,25 hasta 0,50 mg/l (4 puntos), que el simulador trata como excepción."}},{"@type":"Question","name":"¿Cómo se recuperan los puntos perdidos?","acceptedAnswer":{"@type":"Answer","text":"Hay dos vías. La primera es el tiempo: dos años sin ser sancionado en firme por infracciones con pérdida de puntos devuelven el crédito inicial de 12 (quien partía de 8 pasa a 12). La segunda es un curso de recuperación parcial, pero la cifra de puntos y de horas depende de la norma: el BOE y la DGT no coinciden, así que no damos una cifra y te remitimos a la página de la DGT para el dato vigente."}},{"@type":"Question","name":"¿Cómo consulto mi saldo de puntos?","acceptedAnswer":{"@type":"Answer","text":"La DGT permite consultar el saldo y el historial mientras el permiso esté en vigor, en línea desde la sede electrónica y desde la app miDGT. Puedes pedir un justificante de puntos (el saldo en ese momento) o uno detallado (el histórico de pérdidas y recuperaciones con fecha, puntos y tipo de infracción o curso). Los requisitos de acceso y cualquier importe se consultan en la sede de la DGT."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://costetaller.com/","name":"Calculadora de mantenimiento"}},{"@type":"ListItem","position":2,"item":{"@id":"https://costetaller.com/es/guias/puntos-carnet-conducir/","name":"Puntos del carnet de conducir"}}]}</script>
+<style>
+:root{--bg:#23282c;--card:#fbfbf8;--tx:#1b1f23;--mut:#4a545b;--am:#f2c200;--lk:#0b5cad;--ok:#17613a;--mal:#a3261e;--amb:#7a4a00;--ambbg:#fff1c2;--line:#c9cdc8;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background-color:var(--bg);background-image:repeating-linear-gradient(180deg,var(--am) 0 34px,transparent 34px 78px);background-size:5px 100%;background-repeat:repeat-y;background-position:50% 0}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px 40px}
+.hero{padding:20px 0 6px;color:#f4f4ef}
+.hero a{color:#9cc9ff}
+.kicker,.sello,.mono{font:600 12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
+.kicker{color:var(--am);margin:0}
+h1,h2{line-height:1.2;margin:0;font-weight:800}
+h1{font-size:clamp(1.6rem,6.4vw,2.4rem);margin:6px 0 8px}
+h2{font-size:1.35rem;margin:0 0 10px}
+h3{font-size:1.05rem;margin:12px 0 4px}
+p{margin:0 0 10px}.lead{max-width:64ch}
+.fecha{font-size:.9rem;color:#d3d6d0}
+.aviso{font-size:.88rem;color:var(--mut)}
+a{color:var(--lk)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--am);outline-offset:2px;box-shadow:0 0 0 5px #000}
+.card{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--am);border-radius:var(--r);padding:16px;margin-top:16px}
+.main{border-left-color:var(--ok)}
+.sello{display:inline-block;padding:2px 7px;border:2px solid var(--ok);background:#e3f3e9;color:var(--ok);border-radius:4px;vertical-align:middle}
+.sello.o{border-style:dashed;border-color:var(--amb);background:var(--ambbg);color:var(--amb)}
+.f{display:grid;gap:10px;margin:10px 0}
+label,legend{font-weight:600;display:block;margin-bottom:2px}
+input,select,button{font:inherit;min-height:48px;border-radius:8px}
+input[type=number],select{width:100%;padding:8px 10px;border:2px solid #6b767d;background:#fff;color:var(--tx)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;min-height:48px;padding:6px 0}
+.chk input{width:24px;min-height:24px;height:24px;margin:2px 0 0;flex:none}
+.btn{padding:8px 16px;border:2px solid var(--tx);background:var(--tx);color:#fff;font-weight:700;cursor:pointer}
+.btn.s{background:#fff;color:var(--tx)}
+.fila{display:grid;gap:8px}
+.lista{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+.lista li{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:6px 6px 6px 10px;background:#fff;font-size:.93rem}
+.lista .q{min-height:44px;padding:4px 12px;font-size:.85rem}
+.lista .vacio{color:var(--mut);justify-content:flex-start;border-style:dashed}
+.p{font:700 .85rem ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+.casillas{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;margin:12px 0 4px}
+.casillas i{aspect-ratio:1/1.25;border-radius:4px;border:2px solid var(--ok);background:var(--ok);transition:background .3s,border-color .3s}
+.casillas i.l{background:repeating-linear-gradient(45deg,#f6d9d6 0 4px,#fff 4px 8px);border-color:var(--mal)}
+.casillas i.b{background:var(--am);border-color:#8a6d00}
+.casillas i.e{background:transparent;border:2px dashed #9aa2a8}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--mut);margin:0 0 8px}
+.cuenta{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.num{font:800 3rem/1 ui-monospace,Menlo,Consolas,monospace}
+.res{border:2px solid var(--line);border-left-width:8px;border-radius:var(--r);padding:10px 12px;background:#fff;margin-top:10px}
+.res.ok{border-color:var(--ok)}.res.mal{border-color:var(--mal)}.res.amb{border-color:var(--amb)}
+.res h3{margin:0 0 4px}.res p{margin:0 0 6px}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:var(--tx)}
+ol.pasos{padding-left:22px}ol.pasos li{margin-bottom:8px}
+details{border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:#fff}
+summary{cursor:pointer;padding:12px 14px;font-weight:700;min-height:44px}
+details p{padding:0 14px 6px}
+ul.rel{padding-left:20px}ul.rel li{margin-bottom:6px}
+footer{margin-top:26px;padding:12px;font-size:.9rem;color:#e4e6e0;background:#2f353a;border-radius:var(--r)}
+footer a{color:#9cc9ff}
+.aviso-e{background:var(--ambbg);border-left:5px solid var(--amb);padding:8px 12px;border-radius:0 8px 8px 0;font-size:.92rem}
+#url{display:none;width:100%;margin-top:6px;padding:8px;border:2px solid #6b767d;font:.8rem ui-monospace,Menlo,Consolas,monospace}
+@media (min-width:700px){.f{grid-template-columns:repeat(2,1fr)}.fila{grid-template-columns:1fr auto;align-items:end}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2830642800156066" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-230DP62TQ4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-230DP62TQ4");</script>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <p class="kicker">Guía · Permiso por puntos</p>
+  <h1>Puntos del carnet de conducir: cuántos pierdes y cuántos te quedan</h1>
+  <p class="lead">Los puntos del carnet no se pierden al recibir la multa, sino cuando la sanción es firme, y no todas las infracciones restan lo mismo. Prueba abajo el simulador: elige tu saldo de partida, añade infracciones del anexo II de la ley y mira cuántos puntos te quedarían.</p>
+  <p class="fecha">Datos consultados el <time datetime="2026-12-27">27-12-2026</time> en el BOE y la DGT · <a href="/">Portada</a></p>
+</header>
+
+<main>
+<section class="card main" aria-labelledby="h-sim">
+  <h2 id="h-sim">Simulador de puntos del carnet</h2>
+  <p>Elige tu situación y añade las infracciones una a una. El cálculo se hace en tu navegador y no guardamos nada.</p>
+  <div class="f">
+    <div><label for="ini">Saldo de partida</label>
+      <select id="ini"><option value="12">12 puntos: crédito general</option><option value="8">8 puntos: permiso de hasta 3 años o recuperado</option><option value="14">14 puntos: 3 años sin sanción firme</option><option value="15">15 puntos: 6 años sin sanción firme</option></select></div>
+    <div><label for="inf">Infracción (anexo II y exceso de velocidad)</label>
+      <select id="inf"><option value="0">Alcohol: más de 0,50 mg/l en aire espirado (profesionales y titulares con menos de 2 años de permiso: más de 0,30) (6 puntos)</option><option value="1">Alcohol: de 0,25 a 0,50 mg/l (profesionales y noveles de menos de 2 años: de 0,15 a 0,30) (4 puntos)</option><option value="2">Conducir con presencia de drogas en el organismo (6 puntos)</option><option value="3">Negarse a las pruebas de alcohol o drogas (6 puntos)</option><option value="4">Conducción temeraria, sentido contrario o carreras no autorizadas (6 puntos)</option><option value="5">Conducir con inhibidor de radares o cinemómetros (6 puntos)</option><option value="6">Exceso de más del 50 % en tiempos de conducción o de descanso (transporte terrestre) (6 puntos)</option><option value="7">Alterar o colaborar en alterar el tacógrafo o el limitador de velocidad (6 puntos)</option><option value="8">Usar el móvil sujetándolo con la mano (6 puntos)</option><option value="9">Arrojar a la vía objetos que puedan causar incendios o accidentes (6 puntos)</option><option value="10">Adelantar poniendo en peligro a ciclistas o sin dejar 1,5 m de separación (6 puntos)</option><option value="11">Saltarse un stop, un ceda el paso o un semáforo en rojo (preferencia de paso) (4 puntos)</option><option value="12">Adelantamiento peligroso con tráfico en sentido contrario o con poca visibilidad (4 puntos)</option><option value="13">No respetar señales u órdenes de la autoridad o sus agentes (4 puntos)</option><option value="14">No mantener la distancia de seguridad (4 puntos)</option><option value="15">No usar cinturón, sistema de retención infantil, casco u otros elementos de protección (4 puntos)</option><option value="16">Conducir con un permiso que no habilita para ese vehículo (4 puntos)</option><option value="17">Conducir con la autorización suspendida o con prohibición de uso del vehículo (4 puntos)</option><option value="18">Marcha atrás en autopistas y autovías (4 puntos)</option><option value="19">Cambio de sentido incumpliendo la ley o su reglamento (3 puntos)</option><option value="20">Auriculares conectados, teléfono entre casco y cabeza, o uso manual del navegador u otros sistemas (3 puntos)</option><option value="21">Llevar mecanismos de detección de radares o cinemómetros (3 puntos)</option><option value="22">Exceso de velocidad con multa de 100 euros (anexo IV) (0 puntos)</option><option value="23">Exceso de velocidad con multa de 300 euros (anexo IV) (2 puntos)</option><option value="24">Exceso de velocidad con multa de 400 euros (anexo IV) (4 puntos)</option><option value="25">Exceso de velocidad con multa de 500 euros (anexo IV) (6 puntos)</option><option value="26">Exceso de velocidad muy grave, multa de 600 euros (anexo IV) (6 puntos)</option></select></div>
+  </div>
+  <div class="fila">
+    <label class="chk" for="dia"><input type="checkbox" id="dia" checked><span>Todas las infracciones son del mismo día (aplica el tope de 8 puntos y sus excepciones)</span></label>
+    <button type="button" class="btn" id="add">Añadir infracción</button>
+  </div>
+  <label class="chk" for="cur"><input type="checkbox" id="cur"><span>Sumar la bonificación de un curso de conducción segura y eficiente (+2, máximo 15; solo con saldo positivo)</span></label>
+
+  <h3>Infracciones sumadas</h3>
+  <ul class="lista" id="lis" aria-label="Infracciones sumadas"></ul>
+
+  <div class="casillas" id="cas" aria-hidden="true"></div>
+  <p class="leyenda" aria-hidden="true"><span>Verde: te quedan</span><span>Rayado rojo: perdidos</span><span>Amarillo: bonificación</span><span>Discontinuo: por encima de tu saldo</span></p>
+  <div class="res" id="res" aria-live="polite">
+    <div class="cuenta"><span class="num" id="num">12</span><span id="sub">puntos de 15 posibles</span></div>
+    <p id="txt">Añade una infracción para ver cuántos puntos perderías.</p>
+  </div>
+  <div class="fila">
+    <button type="button" class="btn s" id="lim">Vaciar la lista</button>
+    <button type="button" class="btn s" id="cop">Copiar enlace de este cálculo</button>
+  </div>
+  <input id="url" type="text" readonly aria-label="Enlace del cálculo">
+  <p class="aviso-e"><span class="sello o">Aproximado</span> Es un simulador orientativo: los puntos que se anotan los decide la sanción firme y el registro de la DGT. Según el art. 64.4 de la ley, no se pierden más de 8 puntos por acumulación de infracciones en un solo día, salvo que concurra alguna de las infracciones muy graves de los párrafos a), c), d), e), f), g), h) e i) del art. 77. El simulador las trata como excepción: exceso de velocidad muy grave (77.a, multa de 600 euros), tasas de alcohol superiores a las reglamentarias, en cualquier tramo, o presencia de drogas (77.c), negativa a las pruebas (77.d), conducción temeraria (77.e), sentido contrario (77.f), carreras no autorizadas (77.g), inhibidores (77.h) y exceso de más del 50 % en tiempos de conducción (77.i).</p>
+</section>
+
+<section class="card" aria-labelledby="h-como">
+  <h2 id="h-como">Cómo funciona el permiso por puntos</h2>
+  <p>El permiso por puntos funciona como una cuenta con saldo. Empiezas con un crédito, cada infracción grave o muy grave con pérdida de puntos resta una cantidad fija y, si llegas a cero, pierdes la vigencia del permiso. Hay cuatro reglas que conviene tener claras:</p>
+  <ul>
+    <li><strong>El crédito es único.</strong> Es el mismo para todos tus permisos y licencias: si pierdes puntos conduciendo un coche, también los pierdes para la moto (arts. 63.3 y 64.3).</li>
+    <li><strong>Solo cuenta la sanción firme.</strong> El descuento llega cuando la sanción es firme en vía administrativa y se anota en el registro de conductores e infractores. Si pasa un año desde la firmeza sin anotarse, ya no procede detraer los puntos (art. 64.1 y 64.5).</li>
+    <li><strong>Hay que ir al volante.</strong> La pérdida solo se produce si la infracción se comete conduciendo un vehículo para el que se exige permiso o licencia (art. 65.3).</li>
+    <li><strong>Tope diario.</strong> No se pierden más de 8 puntos por día, salvo que concurra alguna de las infracciones muy graves de los párrafos a), c), d), e), f), g), h) e i) del art. 77 (art. 64.4): entonces se pierden todos los que correspondan.</li>
+  </ul>
+  <p class="aviso">Fuente: <a href="https://www.boe.es/eli/es/rdlg/2015/10/30/6/con" rel="noopener">BOE, Real Decreto Legislativo 6/2015, arts. 63 a 65</a>, texto consolidado con última actualización de 26-06-2026. Consultado el 27-12-2026. <a href="https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/como-funciona-el-permiso-por-puntos/" rel="noopener">Resumen de la DGT</a>.</p>
+</section>
+
+<section class="card" aria-labelledby="h-ej">
+  <h2 id="h-ej">Ejemplo resuelto</h2>
+  <p>Andrea lleva 4 años con el carnet y, como no ha tenido sanciones firmes, parte de 14 puntos. En la misma tarde recibe dos denuncias que acaban siendo firmes: una por saltarse un semáforo en rojo (4 puntos) y otra por ir con el móvil en la mano (6 puntos). La suma es 10, pero el tope por día es 8, así que pierde 8 y le quedan 6. Si hubieran ocurrido en días distintos, la pérdida sería de 10 y le quedarían 4.</p>
+  <p>Después hace un curso de conducción segura y eficiente, que suma 2 puntos porque su saldo sigue siendo positivo: pasa a 8. Si pasan dos años sin una sola sanción firme con pérdida de puntos, recupera el crédito inicial de 12. Puedes reproducir este caso en el simulador de arriba: elige 14 de saldo, añade las dos infracciones y marca o desmarca "mismo día".</p>
+</section>
+
+<section class="card" aria-labelledby="h-ini">
+  <h2 id="h-ini">Saldo inicial y bonificaciones</h2>
+  <div class="tbl"><table>
+    <thead><tr><th scope="col">Situación</th><th scope="col" class="n">Puntos</th></tr></thead>
+    <tbody>
+    <tr><td>Crédito general</td><th scope="row" class="n">12</th></tr>
+    <tr><td>Permiso con antigüedad de hasta 3 años (salvo quien ya tenía otro con esa antigüedad) o permiso obtenido de nuevo tras perder todos los puntos</td><th scope="row" class="n">8</th></tr>
+    <tr><td>3 años sin sanción firme manteniendo todos los puntos</td><th scope="row" class="n">14</th></tr>
+    <tr><td>Otros 3 años seguidos en esas condiciones (máximo posible)</td><th scope="row" class="n">15</th></tr>
+    <tr><td>Curso de conducción segura y eficiente (uno de cada tipo cada dos años, con saldo positivo, sin pasar de 15)</td><th scope="row" class="n">+2</th></tr>
+    </tbody></table></div>
+  <p>Los cursos voluntarios de conducción segura y eficiente son de motocicletas y turismos, según la DGT. Para la duración y los centros que los imparten consulta la <a href="https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/recupera-tus-puntos/" rel="noopener">página de la DGT sobre recuperar puntos</a>.</p>
+  <p class="aviso">Fuente: <a href="https://www.boe.es/eli/es/rdlg/2015/10/30/6/con" rel="noopener">BOE, RDL 6/2015, art. 63</a>. Consultado el 27-12-2026.</p>
+</section>
+
+<section class="card" aria-labelledby="h-an">
+  <h2 id="h-an">Cuántos puntos resta cada infracción</h2>
+  <p>El anexo II de la ley enumera las infracciones que restan puntos. Esta es la lista completa, con la cifra del texto consolidado del BOE. Los puntos aparecen en la columna de la derecha.</p>
+  <div class="tbl"><table>
+    <thead><tr><th scope="col">Infracción</th><th scope="col" class="n">Puntos</th></tr></thead>
+    <tbody>
+<tr><td>Alcohol: más de 0,50 mg/l en aire espirado (profesionales y titulares con menos de 2 años de permiso: más de 0,30)</td><th scope="row" class="n">6</th></tr>
+<tr><td>Alcohol: de 0,25 a 0,50 mg/l (profesionales y noveles de menos de 2 años: de 0,15 a 0,30)</td><th scope="row" class="n">4</th></tr>
+<tr><td>Conducir con presencia de drogas en el organismo</td><th scope="row" class="n">6</th></tr>
+<tr><td>Negarse a las pruebas de alcohol o drogas</td><th scope="row" class="n">6</th></tr>
+<tr><td>Conducción temeraria, sentido contrario o carreras no autorizadas</td><th scope="row" class="n">6</th></tr>
+<tr><td>Conducir con inhibidor de radares o cinemómetros</td><th scope="row" class="n">6</th></tr>
+<tr><td>Exceso de más del 50 % en tiempos de conducción o de descanso (transporte terrestre)</td><th scope="row" class="n">6</th></tr>
+<tr><td>Alterar o colaborar en alterar el tacógrafo o el limitador de velocidad</td><th scope="row" class="n">6</th></tr>
+<tr><td>Usar el móvil sujetándolo con la mano</td><th scope="row" class="n">6</th></tr>
+<tr><td>Arrojar a la vía objetos que puedan causar incendios o accidentes</td><th scope="row" class="n">6</th></tr>
+<tr><td>Adelantar poniendo en peligro a ciclistas o sin dejar 1,5 m de separación</td><th scope="row" class="n">6</th></tr>
+<tr><td>Saltarse un stop, un ceda el paso o un semáforo en rojo (preferencia de paso)</td><th scope="row" class="n">4</th></tr>
+<tr><td>Adelantamiento peligroso con tráfico en sentido contrario o con poca visibilidad</td><th scope="row" class="n">4</th></tr>
+<tr><td>No respetar señales u órdenes de la autoridad o sus agentes</td><th scope="row" class="n">4</th></tr>
+<tr><td>No mantener la distancia de seguridad</td><th scope="row" class="n">4</th></tr>
+<tr><td>No usar cinturón, sistema de retención infantil, casco u otros elementos de protección</td><th scope="row" class="n">4</th></tr>
+<tr><td>Conducir con un permiso que no habilita para ese vehículo</td><th scope="row" class="n">4</th></tr>
+<tr><td>Conducir con la autorización suspendida o con prohibición de uso del vehículo</td><th scope="row" class="n">4</th></tr>
+<tr><td>Marcha atrás en autopistas y autovías</td><th scope="row" class="n">4</th></tr>
+<tr><td>Cambio de sentido incumpliendo la ley o su reglamento</td><th scope="row" class="n">3</th></tr>
+<tr><td>Auriculares conectados, teléfono entre casco y cabeza, o uso manual del navegador u otros sistemas</td><th scope="row" class="n">3</th></tr>
+<tr><td>Llevar mecanismos de detección de radares o cinemómetros</td><th scope="row" class="n">3</th></tr>
+    </tbody></table></div>
+  <h3>Exceso de velocidad</h3>
+  <p>El anexo II remite al anexo IV para la velocidad. Allí los puntos dependen de la multa: 0 puntos con una multa de 100 euros, 2 con una de 300, 4 con una de 400, 6 con una de 500 y 6 con la de 600 euros, que es la muy grave. No copiamos los tramos de kilómetros por hora de cada límite porque es una tabla extensa que cambia según la vía: consúltala en el <a href="https://www.boe.es/eli/es/rdlg/2015/10/30/6/con" rel="noopener">anexo IV del BOE</a>. Para los importes de las multas mira nuestra guía de <a href="/es/multas-trafico-dgt/">multas de tráfico de la DGT</a>.</p>
+  <p class="aviso">Fuente: <a href="https://www.boe.es/eli/es/rdlg/2015/10/30/6/con" rel="noopener">BOE, RDL 6/2015, anexos II y IV</a>. Consultado el 27-12-2026.</p>
+</section>
+
+<section class="card" aria-labelledby="h-rec">
+  <h2 id="h-rec">Cómo recuperar los puntos</h2>
+  <p>Hay una vía automática y otra voluntaria:</p>
+  <ol class="pasos">
+    <li><strong>Esperar dos años.</strong> Si no te sancionan en firme por infracciones con pérdida de puntos durante dos años, recuperas el crédito inicial de 12 puntos; quien había empezado con 8 pasa a 12 (art. 65.1 y 65.2). La DGT lo confirma.</li>
+    <li><strong>Hacer un curso de recuperación parcial.</strong> Permite recuperar una parte de los puntos perdidos, con un intervalo mínimo entre cursos y sin pasar nunca del saldo inicial. La cifra concreta de puntos y de horas depende de la norma que se consulte, porque el BOE y la DGT no coinciden, y por eso no damos aquí ninguna: consulta la cifra vigente en la <a href="https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/recupera-tus-puntos/" rel="noopener">página de la DGT para recuperar puntos</a> antes de apuntarte.</li>
+  </ol>
+  <p class="aviso">Fuentes: <a href="https://www.boe.es/eli/es/rdlg/2015/10/30/6/con" rel="noopener">BOE, RDL 6/2015, art. 65</a> y <a href="https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/recupera-tus-puntos/" rel="noopener">DGT</a>. Consultadas el 27-12-2026.</p>
+</section>
+
+<section class="card" aria-labelledby="h-cero">
+  <h2 id="h-cero">Qué pasa si llegas a cero puntos</h2>
+  <p>Al perder todos los puntos, la Jefatura Provincial de Tráfico declara la pérdida de vigencia del permiso y lo notifica en un plazo de 15 días. Para volver a conducir hay que esperar un tiempo, hacer un curso de sensibilización y reeducación vial y superar las pruebas reglamentarias. Según el art. 71, la espera es de 6 meses en general y de 3 para conductores profesionales, que suben a 12 y 6 si vuelves a perder todos los puntos en los 3 años siguientes. El permiso nuevo parte con 8 puntos.</p>
+  <p>La página de la DGT no menciona esos plazos de espera ni coincide con el BOE en la duración del curso, así que confirma los pasos y las fechas con la DGT antes de planificar nada. Mientras tanto, un permiso sin vigencia no autoriza a conducir; las consecuencias de hacerlo, consúltalas en la DGT.</p>
+  <p class="aviso">Fuente: <a href="https://www.boe.es/eli/es/rdlg/2015/10/30/6/con" rel="noopener">BOE, RDL 6/2015, arts. 63.2 y 71</a>. Consultado el 27-12-2026.</p>
+</section>
+
+<section class="card" aria-labelledby="h-con">
+  <h2 id="h-con">Cómo consultar tus puntos</h2>
+  <p>Mientras tu permiso esté en vigor, la DGT te permite consultar el saldo y el historial. Los canales son la sede electrónica en línea y la app miDGT. Hay dos justificantes:</p>
+  <ul>
+    <li><strong>Justificante de puntos:</strong> el saldo actualizado en el momento en que lo pides.</li>
+    <li><strong>Justificante de puntos detallado:</strong> el histórico de movimientos, con fecha, puntos y tipo de infracción o curso.</li>
+  </ul>
+  <p>La DGT ofrece además el informe de conductor, con los datos actuales o de los últimos 10 años. Qué hace falta para acceder y si el trámite tiene algún importe lo indica la sede, así que míralo allí: no damos cifras que no hemos podido contrastar. Enlace: <a href="https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/consulta-y-certificado-de-puntos/" rel="noopener">consulta y justificante de puntos en la DGT</a>.</p>
+  <p>Si tu carnet está cerca de caducar, mira cuándo y cómo se renueva en nuestra guía para <a href="/es/guias/renovar-carnet-conducir/">renovar el carnet de conducir</a>.</p>
+</section>
+
+<section class="card" aria-labelledby="h-faq">
+  <h2 id="h-faq">Preguntas frecuentes</h2>
+<details><summary>¿Cuántos puntos tiene el carnet de conducir en España?</summary><p>El crédito general es de 12 puntos. Si tu permiso tiene una antigüedad de hasta 3 años (salvo que ya tuvieras otro con esa antigüedad), o lo has obtenido de nuevo tras perder todos los puntos, empiezas con 8. El crédito es único para todos tus permisos y licencias. Con 3 años sin sanción firme sube a 14 y, con otros 3, a 15, que es el máximo (art. 63 del RDL 6/2015).</p></details>
+<details><summary>¿Cuándo se descuentan los puntos de una multa?</summary><p>Solo cuando la sanción por una infracción grave o muy grave con pérdida de puntos es firme en vía administrativa. El descuento es automático al anotarse en el registro de conductores e infractores. Además, la pérdida solo se produce si el hecho ocurre conduciendo un vehículo para el que se exige permiso o licencia (arts. 64 y 65.3).</p></details>
+<details><summary>¿Cuántos puntos se pierden por usar el móvil al volante?</summary><p>Sujetar el móvil con la mano mientras conduces resta 6 puntos. Llevar auriculares conectados, el teléfono ajustado entre casco y cabeza, usar el navegador de forma manual u otros usos del móvil distintos de sostenerlo con la mano resta 3 (anexo II del RDL 6/2015).</p></details>
+<details><summary>¿Se pueden perder más de 8 puntos de golpe?</summary><p>Como regla general, no: la pérdida máxima es de 8 puntos por día. La excepción son las infracciones muy graves del art. 77 que enumera el art. 64.4, en las que se pierden todos los puntos que correspondan. Según el art. 64.4, el tope no se aplica si concurre alguna de las infracciones muy graves de los párrafos a), c), d), e), f), g), h) e i) del art. 77: exceso de velocidad muy grave (a), tasas de alcohol superiores a las reglamentarias o drogas (c), negativa a las pruebas (d), conducción temeraria (e), sentido contrario (f), carreras no autorizadas (g), inhibidores de radares (h) y exceso de más del 50 % en tiempos de conducción (i). El párrafo c) incluye también el tramo de alcohol de más de 0,25 hasta 0,50 mg/l (4 puntos), que el simulador trata como excepción.</p></details>
+<details><summary>¿Cómo se recuperan los puntos perdidos?</summary><p>Hay dos vías. La primera es el tiempo: dos años sin ser sancionado en firme por infracciones con pérdida de puntos devuelven el crédito inicial de 12 (quien partía de 8 pasa a 12). La segunda es un curso de recuperación parcial, pero la cifra de puntos y de horas depende de la norma: el BOE y la DGT no coinciden, así que no damos una cifra y te remitimos a la página de la DGT para el dato vigente.</p></details>
+<details><summary>¿Cómo consulto mi saldo de puntos?</summary><p>La DGT permite consultar el saldo y el historial mientras el permiso esté en vigor, en línea desde la sede electrónica y desde la app miDGT. Puedes pedir un justificante de puntos (el saldo en ese momento) o uno detallado (el histórico de pérdidas y recuperaciones con fecha, puntos y tipo de infracción o curso). Los requisitos de acceso y cualquier importe se consultan en la sede de la DGT.</p></details>
+</section>
+
+<section class="card" aria-labelledby="h-rel">
+  <h2 id="h-rel">Enlaces relacionados</h2>
+  <ul class="rel">
+    <li><a href="/es/multas-trafico-dgt/">Multas de tráfico de la DGT: importes y puntos</a></li>
+    <li><a href="/es/guias/renovar-carnet-conducir/">Renovar el carnet de conducir: plazo, tasa y requisitos</a></li>
+    <li><a href="/es/guias/tipos-seguro-coche/">Tipos de seguro de coche: qué cubre cada uno</a></li>
+    <li><a href="/">Portada: calculadora de mantenimiento</a></li>
+  </ul>
+</section>
+</main>
+<footer>
+  <p><a href="/sobre-nosotros/">Sobre nosotros y metodología</a>. Contenido informativo preparado con ayuda de IA y contrastado con el texto consolidado del BOE y las páginas de la DGT, consultados el 27-12-2026; no sustituye a la DGT, que manda en caso de diferencia.</p>
+</footer>
+</div>
+<script>
+/*FN*/
+var INF=[{"t": "Alcohol: más de 0,50 mg/l en aire espirado (profesionales y titulares con menos de 2 años de permiso: más de 0,30)", "p": 6, "x": 1}, {"t": "Alcohol: de 0,25 a 0,50 mg/l (profesionales y noveles de menos de 2 años: de 0,15 a 0,30)", "p": 4, "x": 1}, {"t": "Conducir con presencia de drogas en el organismo", "p": 6, "x": 1}, {"t": "Negarse a las pruebas de alcohol o drogas", "p": 6, "x": 1}, {"t": "Conducción temeraria, sentido contrario o carreras no autorizadas", "p": 6, "x": 1}, {"t": "Conducir con inhibidor de radares o cinemómetros", "p": 6, "x": 1}, {"t": "Exceso de más del 50 % en tiempos de conducción o de descanso (transporte terrestre)", "p": 6, "x": 1}, {"t": "Alterar o colaborar en alterar el tacógrafo o el limitador de velocidad", "p": 6, "x": 0}, {"t": "Usar el móvil sujetándolo con la mano", "p": 6, "x": 0}, {"t": "Arrojar a la vía objetos que puedan causar incendios o accidentes", "p": 6, "x": 0}, {"t": "Adelantar poniendo en peligro a ciclistas o sin dejar 1,5 m de separación", "p": 6, "x": 0}, {"t": "Saltarse un stop, un ceda el paso o un semáforo en rojo (preferencia de paso)", "p": 4, "x": 0}, {"t": "Adelantamiento peligroso con tráfico en sentido contrario o con poca visibilidad", "p": 4, "x": 0}, {"t": "No respetar señales u órdenes de la autoridad o sus agentes", "p": 4, "x": 0}, {"t": "No mantener la distancia de seguridad", "p": 4, "x": 0}, {"t": "No usar cinturón, sistema de retención infantil, casco u otros elementos de protección", "p": 4, "x": 0}, {"t": "Conducir con un permiso que no habilita para ese vehículo", "p": 4, "x": 0}, {"t": "Conducir con la autorización suspendida o con prohibición de uso del vehículo", "p": 4, "x": 0}, {"t": "Marcha atrás en autopistas y autovías", "p": 4, "x": 0}, {"t": "Cambio de sentido incumpliendo la ley o su reglamento", "p": 3, "x": 0}, {"t": "Auriculares conectados, teléfono entre casco y cabeza, o uso manual del navegador u otros sistemas", "p": 3, "x": 0}, {"t": "Llevar mecanismos de detección de radares o cinemómetros", "p": 3, "x": 0}, {"t": "Exceso de velocidad con multa de 100 euros (anexo IV)", "p": 0, "x": 0}, {"t": "Exceso de velocidad con multa de 300 euros (anexo IV)", "p": 2, "x": 0}, {"t": "Exceso de velocidad con multa de 400 euros (anexo IV)", "p": 4, "x": 0}, {"t": "Exceso de velocidad con multa de 500 euros (anexo IV)", "p": 6, "x": 0}, {"t": "Exceso de velocidad muy grave, multa de 600 euros (anexo IV)", "p": 6, "x": 1}];
+var TOPE_DIA=8,MAX=15;
+function simularSaldo(inicial,idx,mismoDia,bonusCurso){
+  if([8,12,14,15].indexOf(inicial)<0)return null;
+  var suma=0,exc=false,i;
+  for(i=0;i<idx.length;i++){var it=INF[idx[i]];if(!it)return null;suma+=it.p;if(it.x)exc=true}
+  var perdida=suma,tope=false;
+  if(mismoDia&&!exc&&suma>TOPE_DIA){perdida=TOPE_DIA;tope=true}
+  if(perdida>inicial)perdida=inicial;
+  var saldo=inicial-perdida,bonus=0;
+  if(bonusCurso&&saldo>0){bonus=Math.min(2,MAX-saldo);saldo+=bonus}
+  return {suma:suma,perdida:perdida,tope:tope,excepcion:exc,saldo:saldo,bonus:bonus,sinVigencia:saldo===0};
+}
+/*FN-END*/
+(function(){
+var $=function(i){return document.getElementById(i)},usado=false,lista=[];
+function uso(){if(!usado&&typeof gtag==="function"){usado=true;gtag("event","calculadora_uso",{pagina:"puntos-carnet-conducir"})}}
+var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,mostrado=12,anim=0;
+function pts(n){return n+(n===1?" punto":" puntos")}
+function contar(a){
+  cancelAnimationFrame(anim);
+  var d=mostrado,t0=null;
+  if(rm||d===a){mostrado=a;$("num").textContent=a;return}
+  function paso(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/450);mostrado=Math.round(d+(a-d)*k);$("num").textContent=mostrado;if(k<1)anim=requestAnimationFrame(paso)}
+  anim=requestAnimationFrame(paso);
+}
+function pintaLista(){
+  var ul=$("lis");ul.textContent="";
+  if(!lista.length){var v=document.createElement("li");v.className="vacio";v.textContent="Todavía no has añadido ninguna infracción.";ul.appendChild(v);return}
+  lista.forEach(function(ix,n){
+    var li=document.createElement("li"),s=document.createElement("span"),p=document.createElement("span"),b=document.createElement("button");
+    s.textContent=INF[ix].t;p.className="p";p.textContent="-"+INF[ix].p;
+    b.type="button";b.className="btn s q";b.textContent="Quitar";b.setAttribute("aria-label","Quitar: "+INF[ix].t);
+    b.addEventListener("click",function(){lista.splice(n,1);act()});
+    var d=document.createElement("span");d.style.display="flex";d.style.gap="8px";d.style.alignItems="center";d.appendChild(p);d.appendChild(b);
+    li.appendChild(s);li.appendChild(d);ul.appendChild(li);
+  });
+}
+function act(){
+  var ini=parseInt($("ini").value,10),r=simularSaldo(ini,lista,$("dia").checked,$("cur").checked);
+  pintaLista();
+  var cas=$("cas");cas.textContent="";
+  var base=r.saldo-r.bonus;
+  for(var i=0;i<MAX;i++){
+    var c=document.createElement("i");
+    c.className=i<base?"":(i<r.saldo?"b":(i<ini?"l":"e"));
+    cas.appendChild(c);
+  }
+  contar(r.saldo);
+  $("sub").textContent=(r.saldo===1?"punto":"puntos")+" de 15 posibles";
+  var res=$("res"),t=$("txt"),m=[];
+  if(!lista.length&&!r.bonus){res.className="res";t.textContent="Añade una infracción para ver cuántos puntos perderías. Saldo de partida: "+pts(ini)+".";return}
+  m.push("Las infracciones suman "+pts(r.suma)+" y pierdes "+pts(r.perdida)+".");
+  if(r.tope)m.push("Se aplica el tope de 8 puntos por día, porque ninguna es de las excepciones.");
+  if(r.excepcion&&r.suma>TOPE_DIA)m.push("Como hay una infracción de las excepciones, no se aplica el tope de 8 y se pierden todos los puntos que correspondan.");
+  if(r.suma>ini&&r.perdida===ini)m.push("No puedes bajar de cero.");
+  if(r.bonus)m.push("El curso de conducción segura suma "+pts(r.bonus)+".");
+  if(r.sinVigencia){res.className="res mal";m.push("Con cero puntos se declara la pérdida de vigencia del permiso: mira abajo qué implica.")}
+  else{res.className="res "+(r.saldo>=ini?"ok":(r.saldo<=4?"mal":"amb"));m.push("Te quedan "+pts(r.saldo)+".")}
+  t.textContent=m.join(" ");
+}
+function enlace(){
+  var q=new URLSearchParams();q.set("s",$("ini").value);
+  if(lista.length)q.set("i",lista.join("."));
+  if(!$("dia").checked)q.set("d","0");
+  if($("cur").checked)q.set("c","1");
+  return location.origin+location.pathname+"?"+q.toString();
+}
+$("add").addEventListener("click",function(){uso();if(lista.length<20)lista.push(parseInt($("inf").value,10));act()});
+$("lim").addEventListener("click",function(){lista=[];act()});
+["ini","dia","cur"].forEach(function(i){$(i).addEventListener("input",function(){uso();act()})});
+$("cop").addEventListener("click",function(){
+  var u=enlace(),f=$("url");f.value=u;f.style.display="block";f.focus();f.select();
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).catch(function(){});
+});
+try{
+  var q=new URLSearchParams(location.search),s=q.get("s");
+  if(s&&["8","12","14","15"].indexOf(s)>=0)$("ini").value=s;
+  var iq=q.get("i");
+  if(iq)iq.split(".").forEach(function(x){var n=parseInt(x,10);if(n>=0&&n<INF.length&&lista.length<20)lista.push(n)});
+  if(q.get("d")==="0")$("dia").checked=false;
+  if(q.get("c")==="1")$("cur").checked=true;
+}catch(e){}
+act();
+})();
+</script>
+</body>
+</html>
