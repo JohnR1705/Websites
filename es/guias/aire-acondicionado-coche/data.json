@@ -1,0 +1,397 @@
+{
+ "tema": "Aire acondicionado del coche: como funciona, sintomas (no enfria, olor, ruidos), gases R134a y R1234yf, quien puede manipularlos, por que recargar no arregla una fuga, compresor, mantenimiento y costes",
+ "pais": "es",
+ "slug": "aire-acondicionado-coche",
+ "tipo_pagina": "articulo",
+ "issue": 140,
+ "fecha_consulta": "2026-12-27",
+ "investigacion": {
+  "herramienta": "WebSearch + WebFetch + curl/pdftotext sobre Cellar (Oficina de Publicaciones UE), BOE y MITECO",
+  "modelo": null,
+  "consultas_gemini": 0,
+  "nota": "GEMINI_API_KEY presente pero no se uso Gemini. EUR-Lex devuelve HTTP 202 (reto anti-bot) por curl y WebFetch bloquea por robots.txt; los textos oficiales de la Directiva 2006/40/CE y del Reglamento (UE) 2024/573 se leyeron completos desde publications.europa.eu/resource/cellar (mismo texto del DOUE). El API de legislacion consolidada del BOE no respondio a mi consulta (400/404), pero boe.es respondio 200 y se leyeron los PDF del BOE."
+ },
+ "pista_gemini": null,
+ "dudas": [
+  "IMPORTANTE: el RD 115/2017 queda derogado por el RD 1066/2026 (BOE 27-11-2026), que entra en vigor el 2-1-2027, es decir, en 6 dias desde la fecha de consulta. La pagina debe citar el RD 1066/2026 como norma vigente a partir de esa fecha y explicar la transicion (certificados antiguos validos, renovacion antes del 12-3-2029).",
+  "PCA del R134a: la Directiva 2006/40/CE dice 1 300 (considerando) y el Reglamento 2024/573 anexo I da 1 430. Son bases de calculo distintas; usar 1 430 (norma vigente) y citar la fuente. No elegido por mi.",
+  "Rotulo de columnas del anexo I/II del Reglamento 2024/573: el texto extraido no conserva si 1 430 / 0,501 son a 100 años; verificar visualmente en EUR-Lex antes de escribir el horizonte temporal.",
+  "R1234yf: PCA 0,501 consta en el anexo II (hidro(cloro)fluorocarburos insaturados). Autofacil dice que se generaliza desde 2018; la Directiva fija 1-1-2017 para vehiculos nuevos. Usar la Directiva.",
+  "La nota informativa del MITECO (28-9-2017) no es vinculante y contiene anotaciones de borrador; la restriccion de venta de gas a empresas con personal certificado se toma de ella y conviene confirmar el articulo concreto antes de citarlo literalmente.",
+  "Precios: prensa y listas de cadenas (Norauto, Feu Vert, Aurgi, Midas) citadas por Motor1/Carwow, no leidas en las webs de las cadenas; difieren entre fuentes. Publicar solo como estimacion con rango.",
+  "Funcionamiento del circuito, perdida del 10 % anual, intervalo de 2 años y sintomas: fuentes de prensa; no hay manual de fabricante leido que los respalde (solo Volvo para inflamabilidad y taller autorizado). Ruidos: sin fuente."
+ ],
+ "valores": [
+  {
+   "id": "dir_pca_limite",
+   "descripcion": "Directiva 2006/40/CE, arts. 4-6: limite de potencial de calentamiento atmosferico (PCA) de 150 para los gases del aire acondicionado de turismos (M1) y furgonetas (N1).",
+   "valor": 150,
+   "tipo": "legal",
+   "fuente": "https://publications.europa.eu/resource/cellar/45507cda-e4f6-436c-a6d4-0d43e37fea2f",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "vigencia": "Vigente; ambito: vehiculos M1 y N1 (art. 2)"
+  },
+  {
+   "id": "dir_fechas",
+   "descripcion": "Directiva 2006/40/CE art. 5: desde el 1-1-2011 no se homologan tipos nuevos con gases PCA>150; desde el 1-1-2017 se deniega matriculacion y se prohibe la venta y puesta en servicio de vehiculos nuevos con esos sistemas.",
+   "valor": "2011-01-01 (tipos nuevos); 2017-01-01 (todos los vehiculos nuevos)",
+   "tipo": "legal",
+   "fuente": "https://publications.europa.eu/resource/cellar/45507cda-e4f6-436c-a6d4-0d43e37fea2f",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true
+  },
+  {
+   "id": "dir_recarga_antiguos",
+   "descripcion": "Directiva 2006/40/CE art. 6: desde 1-1-2017 ningun sistema se recargara con gases PCA>150, salvo recarga de sistemas con esos gases instalados en vehiculos antes de esa fecha (el R134a sigue permitido para recargar coches antiguos). Los sistemas diseñados para PCA>150 no se retroadaptan.",
+   "valor": "Recarga con PCA>150 permitida solo en vehiculos con sistema instalado antes de 1-1-2017",
+   "tipo": "legal",
+   "fuente": "https://publications.europa.eu/resource/cellar/45507cda-e4f6-436c-a6d4-0d43e37fea2f",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true
+  },
+  {
+   "id": "dir_fuga_anual",
+   "descripcion": "Directiva 2006/40/CE art. 5: indice de fuga maximo en homologacion para sistemas con gases PCA>150: 40 g/año (evaporador unico) o 60 g/año (doble evaporador).",
+   "valor": "40 g/año (un evaporador); 60 g/año (dos evaporadores)",
+   "tipo": "legal",
+   "fuente": "https://publications.europa.eu/resource/cellar/45507cda-e4f6-436c-a6d4-0d43e37fea2f",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "vigencia": "Requisito de homologacion del fabricante, no limite para el coche en uso"
+  },
+  {
+   "id": "dir_no_recargar_con_fuga",
+   "descripcion": "Directiva 2006/40/CE art. 6.3: los prestadores de servicios de mantenimiento y reparacion no recargaran el sistema si se ha fugado una cantidad anormal de refrigerante hasta que se haya efectuado la reparacion necesaria.",
+   "valor": "Prohibido recargar sin reparar antes la fuga anormal",
+   "tipo": "legal",
+   "fuente": "https://publications.europa.eu/resource/cellar/45507cda-e4f6-436c-a6d4-0d43e37fea2f",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true
+  },
+  {
+   "id": "dir_pca_r134a_considerando",
+   "descripcion": "Directiva 2006/40/CE, considerando 3: PCA del HFC-134a.",
+   "valor": 1300,
+   "tipo": "legal",
+   "fuente": "https://publications.europa.eu/resource/cellar/45507cda-e4f6-436c-a6d4-0d43e37fea2f",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "nota": "El Reglamento (UE) 2024/573 da 1 430 (ver dudas); en la pagina citar 2024/573 como valor vigente."
+  },
+  {
+   "id": "reg_pca_r134a",
+   "descripcion": "Reglamento (UE) 2024/573, anexo I, seccion 1: PCG del HFC-134a (R134a) (1,1,1,2-tetrafluoroetano), valor tal como figura en la primera columna numerica (basado en el 4.º informe del IPCC).",
+   "valor": 1430,
+   "tipo": "legal",
+   "fuente": "https://publications.europa.eu/resource/cellar/996afe20-cf90-11ee-b9d9-01aa75ed71a1",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "nota": "Segunda columna (informativa, 20 años): 4 140. La extraccion de texto no conserva el rotulo de la columna; comprobar visualmente en EUR-Lex antes de escribir 'a 100 años'."
+  },
+  {
+   "id": "reg_pca_r1234yf",
+   "descripcion": "Reglamento (UE) 2024/573, anexo II, seccion 1: PCG del HFC-1234yf (R1234yf).",
+   "valor": 0.501,
+   "tipo": "legal",
+   "fuente": "https://publications.europa.eu/resource/cellar/996afe20-cf90-11ee-b9d9-01aa75ed71a1",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "nota": "Segunda columna (informativa, 20 años): 1,81. Mismo aviso sobre rotulos de columna que el R134a. Muy inferior al limite de 150."
+  },
+  {
+   "id": "reg_certificacion_mac",
+   "descripcion": "Reglamento (UE) 2024/573 art. 10.1 (parrafo segundo, letra a) y art. 4.7: el personal que haga mantenimiento, revision y reparacion del aire acondicionado de vehiculos de motor de la Directiva 2006/40/CE y la recuperacion de sus gases debe tener, como minimo, una acreditacion de formacion; art. 4 de recuperacion exige personas debidamente cualificadas.",
+   "valor": "Acreditacion de formacion obligatoria",
+   "tipo": "legal",
+   "fuente": "https://publications.europa.eu/resource/cellar/996afe20-cf90-11ee-b9d9-01aa75ed71a1",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true
+  },
+  {
+   "id": "reg_emision_intencionada",
+   "descripcion": "Reglamento (UE) 2024/573 art. 4.1 y 4.5: prohibida la liberacion intencionada de gases fluorados cuando no sea tecnicamente necesaria; si se detecta fuga, se repara sin demora indebida.",
+   "valor": "Prohibido ventear el gas; reparar fugas sin demora",
+   "tipo": "legal",
+   "fuente": "https://publications.europa.eu/resource/cellar/996afe20-cf90-11ee-b9d9-01aa75ed71a1",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true
+  },
+  {
+   "id": "reg_aplicacion",
+   "descripcion": "Reglamento (UE) 2024/573 art. 38: en vigor a los 20 dias de su publicacion (DOUE 20-2-2024); art. 12 y 17.5 aplicables desde 1-1-2025.",
+   "valor": "DOUE L 2024/573 de 20-2-2024",
+   "tipo": "legal",
+   "fuente": "https://publications.europa.eu/resource/cellar/996afe20-cf90-11ee-b9d9-01aa75ed71a1",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true
+  },
+  {
+   "id": "es_rd1066_2026",
+   "descripcion": "Real Decreto 1066/2026, de 26 de noviembre (BOE 27-11-2026): regula comercializacion y uso de gases fluorados y la formacion de profesionales; deroga el RD 115/2017 al entrar en vigor.",
+   "valor": "Entra en vigor el 2-1-2027; deroga RD 115/2017 (salvo disp. transitoria quinta)",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/boe/dias/2026/11/27/pdfs/BOE-A-2026-24928.pdf",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "vigencia": "Hasta el 1-1-2027 sigue vigente el RD 115/2017"
+  },
+  {
+   "id": "es_acreditacion_M1",
+   "descripcion": "RD 1066/2026 art. 4.1.j y art. 5.8: acreditacion de formacion M1 para sistemas de confort termico de personas en vehiculos de motor de la Directiva 2006/40/CE; habilita mantenimiento, control de fugas y recuperacion del gas.",
+   "valor": "Acreditacion M1",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/boe/dias/2026/11/27/pdfs/BOE-A-2026-24928.pdf",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "vigencia": "Desde 2-1-2027"
+  },
+  {
+   "id": "es_M1_horas",
+   "descripcion": "RD 1066/2026 anexo I: duracion minima del curso M1 (y M2).",
+   "valor": "44 horas",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/boe/dias/2026/11/27/pdfs/BOE-A-2026-24928.pdf",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "vigencia": "Desde 2-1-2027"
+  },
+  {
+   "id": "es_M2_M3_M4",
+   "descripcion": "RD 1066/2026 art. 4.1 y 5.9-5.10: M2 = uso de estacion automatizada de recuperacion y carga (44 h); M3 = vehiculos con CO2 (20 h); M4 = solo recuperacion del gas (20 h).",
+   "valor": "M2 44 h; M3 20 h; M4 20 h",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/boe/dias/2026/11/27/pdfs/BOE-A-2026-24928.pdf",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "vigencia": "Desde 2-1-2027"
+  },
+  {
+   "id": "es_empresa_habilitada",
+   "descripcion": "RD 1066/2026 art. 5.11 y art. 2: la acreditacion no habilita por si sola; las actividades se ejercen en el seno de una empresa habilitada (los talleres de vehiculos del RD 1457/1986 figuran entre las empresas facultadas).",
+   "valor": "Taller habilitado con personal acreditado",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/boe/dias/2026/11/27/pdfs/BOE-A-2026-24928.pdf",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "vigencia": "Desde 2-1-2027"
+  },
+  {
+   "id": "es_transitoria_certificados",
+   "descripcion": "RD 1066/2026 disp. transitoria primera: los certificados del RD 115/2017 siguen siendo validos; actualizacion/renovacion por primera vez antes del 12-3-2029. Disp. final cuarta: exigencia de acreditacion para control de fugas en vehiculos pesados, furgonetas, etc. desde 12-3-2027.",
+   "valor": "Validos; renovar antes de 12-3-2029",
+   "tipo": "legal",
+   "fuente": "https://www.boe.es/boe/dias/2026/11/27/pdfs/BOE-A-2026-24928.pdf",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true
+  },
+  {
+   "id": "es_rd115_certificado_vehiculos",
+   "descripcion": "RD 115/2017 (vigente hasta el 1-1-2027) segun nota informativa del MITECO: el personal que instale, mantenga, revise (incluido control de fugas), cargue o recupere refrigerantes fluorados en climatizacion de vehiculos debe tener el certificado 3 (curso 44 h, programa formativo 5). No se exige certificacion al taller como empresa, pero si al personal.",
+   "valor": "Certificado del personal (44 h)",
+   "tipo": "legal",
+   "fuente": "https://www.miteco.gob.es/es/cambio-climatico/temas/mitigacion-politicas-y-medidas/5_nota_informativa_sobre_climatizacion_vehiculos_tcm30-432097.pdf",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "nota": "Nota informativa MITECO ultima modificacion 28-9-2017, no vinculante, con anotaciones de borrador en el texto; el articulado se leyo en el BOE consolidado: https://boe.es/buscar/pdf/2017/BOE-A-2017-1679-consolidado.pdf",
+   "vigencia": "Hasta 1-1-2027"
+  },
+  {
+   "id": "es_venta_gas_restringida",
+   "descripcion": "MITECO nota informativa (apartado 2.1): solo los talleres y empresas con personal certificado pueden adquirir refrigerantes fluorados (el RD 115/2017 restringe la venta). Por tanto un particular no puede comprar legalmente recargas de R134a/R1234yf para uso en vehiculos.",
+   "valor": "Venta solo a empresas con personal certificado",
+   "tipo": "legal",
+   "fuente": "https://www.miteco.gob.es/es/cambio-climatico/temas/mitigacion-politicas-y-medidas/5_nota_informativa_sobre_climatizacion_vehiculos_tcm30-432097.pdf",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "nota": "Hecho tomado de la nota no vinculante del MITECO; confirmar en articulo concreto del RD 115/2017 / RD 1066/2026 antes de afirmarlo como cita literal."
+  },
+  {
+   "id": "es_recipientes_no_recargables",
+   "descripcion": "MITECO nota informativa apartado 4: prohibida la comercializacion de recipientes no recargables con fluidos de PCA>150 (cargas individuales de R134a, determinados tapafugas), salvo los fabricados antes del 4-7-2007.",
+   "valor": "Prohibidos los botes de recarga no recargables",
+   "tipo": "legal",
+   "fuente": "https://www.miteco.gob.es/es/cambio-climatico/temas/mitigacion-politicas-y-medidas/5_nota_informativa_sobre_climatizacion_vehiculos_tcm30-432097.pdf",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "nota": "Nota no vinculante; base: normativa europea de gases fluorados."
+  },
+  {
+   "id": "es_comprobar_fuga_antes_cargar",
+   "descripcion": "MITECO nota informativa apartado 2.3: talleres y personal deben comprobar que el sistema no tiene fugas y repararlas antes de realizar la carga del gas.",
+   "valor": "Comprobar y reparar fugas antes de cargar",
+   "tipo": "legal",
+   "fuente": "https://www.miteco.gob.es/es/cambio-climatico/temas/mitigacion-politicas-y-medidas/5_nota_informativa_sobre_climatizacion_vehiculos_tcm30-432097.pdf",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true
+  },
+  {
+   "id": "es_gas_a_gestor",
+   "descripcion": "MITECO nota informativa apartado 2.2: en mantenimiento y reparacion se debe recuperar el gas y evitar su emision; el refrigerante contaminado no reutilizable se entrega a gestor de residuos peligrosos.",
+   "valor": "Recuperar siempre el gas",
+   "tipo": "legal",
+   "fuente": "https://www.miteco.gob.es/es/cambio-climatico/temas/mitigacion-politicas-y-medidas/5_nota_informativa_sobre_climatizacion_vehiculos_tcm30-432097.pdf",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true
+  },
+  {
+   "id": "fab_r1234yf_inflamable",
+   "descripcion": "Manual Volvo (S60 Twin Engine): el R1234yf se señala como 'fluido refrigerante inflamable'; la etiqueta bajo el capo indica el refrigerante (R1234yf o R134a segun mercado); servicio solo por taller autorizado/tecnico certificado; para R1234yf, tecnicos certificados segun SAE J2845.",
+   "valor": "R1234yf inflamable; servicio por taller autorizado",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.volvocars.com/es/support/car/s60-twin-engine/article/0a793aa87fe975edc0a801510ffc6cfb/",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "nota": "Fuente de un fabricante concreto; no generaliza a todas las marcas."
+  },
+  {
+   "id": "fab_etiqueta_capo",
+   "descripcion": "Manual Volvo: tipo y cantidad de refrigerante figuran en la etiqueta bajo el capo.",
+   "valor": "Etiqueta bajo el capo",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.volvocars.com/es/support/car/s60-twin-engine/article/0a793aa87fe975edc0a801510ffc6cfb/",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true
+  },
+  {
+   "id": "circuito_funcionamiento",
+   "descripcion": "Funcionamiento del circuito: compresor, condensador (delante del radiador), filtro deshidratador, valvula de expansion, evaporador; presostatos y termostato.",
+   "valor": "descripcion cualitativa",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.autofacil.es/aire-acondicionado-del-coche-que/",
+   "fecha_consulta": "2026-12-27",
+   "verificado": false,
+   "nota": "Fuente de prensa (Autofacil); sirve como pista. Pendiente de contrastar con manual de fabricante. Se puede describir de forma general como estimacion/explicacion divulgativa."
+  },
+  {
+   "id": "circuito_presiones_temperaturas",
+   "descripcion": "Autofacil: gas a la salida del compresor 80-100 C y 10-20 bar; liquido del condensador 50-60 C; evaporador 2-3 bar.",
+   "valor": "80-100 C / 10-20 bar; 50-60 C; 2-3 bar",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.autofacil.es/aire-acondicionado-del-coche-que/",
+   "fecha_consulta": "2026-12-27",
+   "verificado": false,
+   "nota": "Solo prensa. Orientativo con sello 'Estimacion' o eliminar."
+  },
+  {
+   "id": "perdida_gas_anual",
+   "descripcion": "Perdida natural de gas del sistema: 10 % al año (Carwow atribuye a Kwik Fit).",
+   "valor": 10,
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/cada-cuanto-recargar-aire-acondicionado-coche",
+   "fecha_consulta": "2026-12-27",
+   "verificado": false,
+   "nota": "Fuente secundaria. No contrasta con el limite de 40 g/año de la Directiva (homologacion). Publicar como orientativo o eliminar."
+  },
+  {
+   "id": "intervalo_revision",
+   "descripcion": "Revision del sistema cada ~2 años (Carwow).",
+   "valor": "2 años",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/cada-cuanto-recargar-aire-acondicionado-coche",
+   "fecha_consulta": "2026-12-27",
+   "verificado": false,
+   "nota": "Sin fuente de fabricante; remitir al manual del vehiculo. Orientativo."
+  },
+  {
+   "id": "precio_recarga_r134a",
+   "descripcion": "Recarga basica R134a en cadenas (Motor1/Carwow): 53,72-96 EUR segun cadena y pack; rango Carwow 60-90 EUR.",
+   "valor": "50-100 EUR",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://es.motor1.com/news/663541/recargar-aire-acondicionado-taller-precio/",
+   "fecha_consulta": "2026-12-27",
+   "verificado": false,
+   "nota": "Precios de cadenas de talleres citados por prensa, no leidos en sus webs. Estimacion; segunda fuente: https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/cada-cuanto-recargar-aire-acondicionado-coche"
+  },
+  {
+   "id": "precio_recarga_r1234yf",
+   "descripcion": "Recarga R1234yf: 114,88-171,95 EUR segun cadena y pack (Motor1); Carwow 90-150 EUR, hasta 170 EUR con packs.",
+   "valor": "90-170 EUR",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://es.motor1.com/news/663541/recargar-aire-acondicionado-taller-precio/",
+   "fecha_consulta": "2026-12-27",
+   "verificado": false,
+   "nota": "Estimacion; ver precio_recarga_r134a. Segunda fuente: https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/cada-cuanto-recargar-aire-acondicionado-coche"
+  },
+  {
+   "id": "precio_reparacion_fuga_manguera",
+   "descripcion": "Reparar fuga en manguera flexible: 80-200 EUR (Carwow).",
+   "valor": "80-200 EUR",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/cada-cuanto-recargar-aire-acondicionado-coche",
+   "fecha_consulta": "2026-12-27",
+   "verificado": false,
+   "nota": "Estimacion."
+  },
+  {
+   "id": "precio_compresor",
+   "descripcion": "Averia del compresor: la factura 'puede superar facilmente los 600 EUR' (Carwow).",
+   "valor": "> 600 EUR",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/cada-cuanto-recargar-aire-acondicionado-coche",
+   "fecha_consulta": "2026-12-27",
+   "verificado": false,
+   "nota": "Estimacion con un solo origen; sin rango superior. Dar como 'desde unos 600 EUR' con sello o eliminar."
+  },
+  {
+   "id": "sintomas",
+   "descripcion": "Sintomas citados (Carwow/Motor1): aire poco frio o a temperatura ambiente aunque el compresor arranque, tarda mas en enfriar, frio intermitente, malos olores (suelen ser bacterias, moho o filtro de habitaculo sucio, no el gas).",
+   "valor": "descripcion cualitativa",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/cada-cuanto-recargar-aire-acondicionado-coche",
+   "fecha_consulta": "2026-12-27",
+   "verificado": false,
+   "nota": "Fuente de prensa; contenido divulgativo, sin cifras. Ruidos del compresor: no hay fuente leida, no afirmar causas concretas."
+  },
+  {
+   "id": "itv_no_revisa_ac",
+   "descripcion": "Carwow afirma que el aire acondicionado/recarga no se comprueba en la ITV.",
+   "valor": "no comprobado en ITV",
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/cada-cuanto-recargar-aire-acondicionado-coche",
+   "fecha_consulta": "2026-12-27",
+   "verificado": false,
+   "nota": "No verificado en el Manual de procedimiento de la ITV; no afirmarlo en la pagina o consultarlo antes."
+  },
+  {
+   "id": "multa_sancion_gases",
+   "descripcion": "Multa por manipular gases fluorados sin acreditacion o ventear gas",
+   "valor": null,
+   "tipo": "legal",
+   "fuente": null,
+   "fecha_consulta": "2026-12-27",
+   "verificado": false,
+   "nota": "Regimen sancionador de RD 1066/2026 titulo VI / Ley 34/2007 no leido en detalle; eliminar de la pagina y remitir a la comunidad autonoma/MITECO."
+  },
+  {
+   "id": "precio_certificacion_curso",
+   "descripcion": "Coste del curso M1 de 44 h",
+   "valor": null,
+   "tipo": "tecnico_mercado",
+   "fuente": null,
+   "fecha_consulta": "2026-12-27",
+   "verificado": false,
+   "nota": "Sin fuente; no incluir cifra."
+  },
+  {
+   "id": "precio_coche_r1234yf_gas_kg",
+   "descripcion": "Precio del gas R1234yf por kg",
+   "valor": null,
+   "tipo": "tecnico_mercado",
+   "fuente": null,
+   "fecha_consulta": "2026-12-27",
+   "verificado": false,
+   "nota": "No se encontro fuente fiable leida; no incluir."
+  },
+  {
+   "id": "anio_r1234yf_generalizado",
+   "descripcion": "Año en que el R1234yf se generaliza (Autofacil dice 2018)",
+   "valor": null,
+   "tipo": "tecnico_mercado",
+   "fuente": "https://www.autofacil.es/aire-acondicionado-del-coche-que/",
+   "fecha_consulta": "2026-12-27",
+   "verificado": false,
+   "nota": "Contradice la Directiva (1-1-2017); usar solo la fecha de la Directiva."
+  }
+ ]
+}
