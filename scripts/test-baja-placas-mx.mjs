@@ -1,0 +1,24 @@
+import fs from 'fs';
+const s=fs.readFileSync(new URL('../mx/guias/baja-de-placas/index.html',import.meta.url),'utf8');
+const pure=s.split('/*PURE*/')[1].split('/*FIN*/')[0];
+const {sumarDias,difDias,mesDe,factorMes}=new Function(pure+';return {sumarDias,difDias,mesDe,factorMes}')();
+let fallos=0;
+function eq(a,b,m){if(a!==b){fallos++;console.error('FALLO',m,a,b);}else console.log('ok',m);}
+eq(sumarDias('2026-03-10',15),'2026-03-25','pérdida 10-mar +15');
+eq(sumarDias('2026-12-20',15),'2027-01-04','cruza de año');
+eq(sumarDias('2028-02-20',15),'2028-03-06','año bisiesto');
+eq(sumarDias('basura',15),null,'entrada inválida');
+eq(difDias('2026-03-28','2026-03-25'),-3,'3 días de retraso');
+eq(difDias('2026-03-10','2026-03-25'),15,'15 días restantes');
+eq(mesDe('2026-08-14'),8,'mes de agosto');
+eq(mesDe('2026-13-01'),null,'mes inválido');
+eq(factorMes(1),0.08,'factor enero');
+eq(factorMes(8),0.67,'factor agosto');
+eq(factorMes(12),1,'factor diciembre');
+eq(Math.round(3000*factorMes(8)),2010,'ejemplo 3000 x 0,67');
+const d=JSON.parse(fs.readFileSync(new URL('../mx/guias/baja-de-placas/data.json',import.meta.url),'utf8'));
+eq(d.valores.find(x=>x.id==='cdmx_derecho_baja_vehiculo').valor,590,'derecho CDMX en data.json');
+const f=d.valores.find(x=>x.id==='cdmx_tenencia_proporcional_robo_perdida_total').valor;
+eq([1,2,3,4,5,6,7,8,9,10,11,12].every(m=>f[m]===factorMes(m)),true,'factores coinciden con data.json');
+eq(s.includes('590 pesos'),true,'página muestra 590');
+process.exit(fallos?1:0);
