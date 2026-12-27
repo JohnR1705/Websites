@@ -1,0 +1,307 @@
+{
+ "tema": "SOAP 2026 en Chile (guía) - issue #143",
+ "pais": "cl",
+ "fecha_consulta": "2026-12-27",
+ "vigencia_datos": "Coberturas: contratos desde el 9-2-2026 (período 2026-2027) y, aparte, los anteriores. Precios: planilla CMF al 9-9-2026. Para el siguiente período falta una fuente oficial leída.",
+ "investigacion": {
+  "herramienta": "Lectura directa con curl y WebFetch de fuentes oficiales; sin Gemini (GEMINI_API_KEY no usada)",
+  "modelo": null,
+  "consultas_gemini": 0,
+  "nota": "CMF Educa (página y redirección w3-propertyvalue-565), planilla xlsx de la CMF leída celda a celda. bcn.cl/leychile devuelve pantalla de carga o 401 y conaset.cl no responde por curl (WebFetch lo resumió con coberturas de 300/300/200/300 UF, que son las anteriores al 9-2-2026): no se usan como fuente."
+ },
+ "valores": {
+  "ley": {
+   "valor": "Ley 18.490 (1986), modificada por la Ley 21.797 (Ley Jacinta)",
+   "fuente": "https://www.cmfchile.cl/educa/621/w3-propertyvalue-565.html",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "legal",
+   "nota": "La CMF Educa cita ambas. El texto en bcn.cl no se pudo leer (la página carga con JavaScript y la API responde 401); no se citan artículos de la ley salvo el art. 24 que menciona la CMF."
+  },
+  "obligatoriedad": {
+   "valor": "Todo propietario de vehículo motorizado, remolque, acoplado, casa rodante u otros similares debe contratarlo y presentarlo al obtener el permiso de circulación",
+   "fuente": "https://www.cmfchile.cl/educa/621/w3-propertyvalue-565.html",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  "contratacion_anual": {
+   "valor": "Debe contratarse anualmente y presentarse en la municipalidad al pagar el permiso de circulación",
+   "fuente": "https://www.cmfchile.cl/educa/621/w3-propertyvalue-565.html",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  "poliza_unica": {
+   "valor": "La póliza es única y la elabora la CMF; se contrata con certificado preimpreso, por internet o por POS",
+   "fuente": "https://www.cmfchile.cl/educa/621/w3-propertyvalue-565.html",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  "cobertura_contratos_desde_2026_02_09": {
+   "valor": {
+    "muerte_UF": 600,
+    "incapacidad_permanente_total_UF": 600,
+    "incapacidad_permanente_parcial_hasta_UF": 400,
+    "gastos_medicos_hospitalarios_hasta_UF": 600,
+    "gastos_medicos_referencia": "nivel 03 M.L.E. FONASA"
+   },
+   "fuente": "https://www.cmfchile.cl/educa/621/w3-propertyvalue-565.html",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "legal",
+   "vigencia": "Contratos suscritos desde el 9-2-2026 (período 2026-2027). No hay fuente leída sobre el período siguiente."
+  },
+  "cobertura_contratos_antes_2026_02_09": {
+   "valor": {
+    "muerte_UF": 300,
+    "incapacidad_permanente_total_UF": 300,
+    "incapacidad_permanente_parcial_hasta_UF": 200,
+    "gastos_medicos_hospitalarios_hasta_UF": 300
+   },
+   "fuente": "https://www.cmfchile.cl/educa/621/w3-propertyvalue-565.html",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "legal",
+   "vigencia": "Contratos anteriores al 9-2-2026; siguen válidos con esas coberturas."
+  },
+  "coexistencia": {
+   "valor": "Hasta marzo de 2027 coexisten pólizas con las coberturas antiguas y las nuevas",
+   "fuente": "https://www.cmfchile.cl/educa/621/w3-propertyvalue-565.html",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  "no_acumulables": {
+   "valor": "Las indemnizaciones por muerte, incapacidad permanente total e incapacidad permanente parcial no son acumulables",
+   "fuente": "https://www.cmfchile.cl/educa/621/w3-propertyvalue-565.html",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  "no_cubre_danos_vehiculo": {
+   "valor": "No cubre los daños al vehículo; solo muerte, lesiones y gastos médicos de personas",
+   "fuente": "https://www.cmfchile.cl/educa/621/w3-propertyvalue-565.html",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  "personas_cubiertas": {
+   "valor": "El conductor, los pasajeros y cualquier tercero afectado en un accidente en que intervenga un vehículo con SOAP",
+   "fuente": "https://www.cmfchile.cl/educa/621/w3-propertyvalue-565.html",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  "exclusiones": {
+   "valor": "No opera en carreras de automóviles, fuera del territorio nacional, casos fortuitos enteramente extraños a la circulación del vehículo, suicidio o lesión autoinfligida",
+   "fuente": "https://www.cmfchile.cl/educa/621/w3-propertyvalue-565.html",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  "preferencia": {
+   "valor": "El SOAP tiene preferencia frente a cualquier otra prestación cubierta por Isapre, Fonasa u otro seguro complementario de salud o accidente",
+   "fuente": "https://www.cmfchile.cl/educa/621/w3-propertyvalue-565.html",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  "beneficiarios_muerte": {
+   "valor": [
+    "cónyuge sobreviviente",
+    "hijos menores de edad",
+    "hijos mayores de edad",
+    "padres",
+    "madre de los hijos de filiación no matrimonial",
+    "a falta de ellos, quien acredite ser heredero"
+   ],
+   "fuente": "https://www.cmfchile.cl/educa/621/w3-propertyvalue-565.html",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  "plazo_pago_dias": {
+   "valor": {
+    "general": 10,
+    "muerte_contratos_desde_2026_02_09": 7,
+    "muerte_contratos_anteriores": 10
+   },
+   "fuente": "https://www.cmfchile.cl/educa/621/w3-propertyvalue-565.html",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "legal",
+   "nota": "Se cuenta desde la presentación de los documentos."
+  },
+  "aviso_siniestro_dias": {
+   "valor": 30,
+   "fuente": "https://www.cmfchile.cl/educa/621/w3-propertyvalue-565.html",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "legal",
+   "nota": "Aviso escrito a la aseguradora desde que se tiene noticia del accidente, salvo impedimento justificado."
+  },
+  "prescripcion": {
+   "valor": "1 año desde el accidente (o desde la muerte, si ocurre dentro del año siguiente); en incapacidad permanente, 1 año desde el certificado médico, que no puede presentarse pasados 2 años del accidente",
+   "fuente": "https://www.cmfchile.cl/educa/621/w3-propertyvalue-565.html",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  "sin_soap": {
+   "valor": "Es infracción a la Ley de Tránsito; Carabineros puede retirar el vehículo de circulación y ponerlo a disposición del Juzgado de Policía Local; en un accidente el propietario no asegurado no tiene derecho a las coberturas (art. 24 de la Ley 18.490)",
+   "fuente": "https://www.cmfchile.cl/educa/621/w3-propertyvalue-565.html",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  "como_comprobar_si_tiene_soap": {
+   "valor": "Con el Certificado de Anotaciones del vehículo del Registro Civil o en la Dirección de Tránsito municipal",
+   "fuente": "https://www.cmfchile.cl/educa/621/w3-propertyvalue-565.html",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  "codigos_poliza_cmf": {
+   "valor": {
+    "desde_2026_02_09": "POL320260028",
+    "antes": "POL320130487"
+   },
+   "fuente": "https://www.cmfchile.cl/educa/621/w3-propertyvalue-565.html",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "legal",
+   "nota": "Consultables en el depósito de pólizas de la CMF."
+  },
+  "frecuencia_actualizacion_precios_cmf": {
+   "valor": "La CMF actualiza los precios semanalmente en marzo y mensualmente el resto del año",
+   "fuente": "https://www.cmfchile.cl/educa/621/w3-propertyvalue-565.html",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  "precios_referencia_internet_clp": {
+   "valor": {
+    "fecha_planilla": "2026-09-09 13:00",
+    "canal": "Internet (el canal Presencial figura en 0 en la planilla: no informado, no se usa)",
+    "companias": [
+     {
+      "sociedad": "Aseguradora Porvenir S.A.",
+      "automovil": 8500,
+      "motocicleta": 61600
+     },
+     {
+      "sociedad": "Bci Seguros S.A.",
+      "automovil": 7990,
+      "motocicleta": 66000
+     },
+     {
+      "sociedad": "Consorcio",
+      "automovil": 7690,
+      "motocicleta": 68990
+     },
+     {
+      "sociedad": "HDI Seguros S.A.",
+      "automovil": 5990,
+      "motocicleta": 56790
+     },
+     {
+      "sociedad": "Mapfre Seguros Generales S.A.",
+      "automovil": 13990,
+      "motocicleta": 120000
+     },
+     {
+      "sociedad": "Mutual de Seguros de Chile",
+      "automovil": 7900,
+      "motocicleta": 67000
+     },
+     {
+      "sociedad": "Seguros Generales Suramericana (SURA)",
+      "automovil": 7490,
+      "motocicleta": 59990
+     },
+     {
+      "sociedad": "Zenit Seguros Generales S.A.",
+      "automovil": 7490,
+      "motocicleta": 66000
+     },
+     {
+      "sociedad": "Zurich Chile Seguros Generales S.A.",
+      "automovil": 7980,
+      "motocicleta": 69990
+     },
+     {
+      "sociedad": "Zurich Santander Seguros Generales S.A.",
+      "automovil": 8790,
+      "motocicleta": 65490
+     },
+     {
+      "sociedad": "Southbridge Compañía de Seguros Generales S.A.",
+      "automovil": 8320,
+      "motocicleta": 68550
+     }
+    ]
+   },
+   "fuente": "https://www.cmfchile.cl/portal/principal/623/articles-20321_doc_xls.xlsx",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "mercado",
+   "nota": "Planilla 'Precios SOAP 2026' de la CMF (enlazada desde https://www.cmfchile.cl/portal/principal/623/w4-article-20321.html): 'precios referenciales informados en sitios web de las compañías (en pesos), vigentes al 09/09/2026 13:00 hrs'. Columnas leídas por referencia de celda: C = Automóvil, H = Motocicletas. La planilla también trae otros tipos de vehículo; no se usan (la fila de HDI tiene celdas vacías y el orden de columnas es ambiguo)."
+  },
+  "precios_derivados_calculo_propio": {
+   "automovil": {
+    "minimo": 5990,
+    "mediana": 7980,
+    "maximo": 13990
+   },
+   "motocicleta": {
+    "minimo": 56790,
+    "mediana": 66000,
+    "maximo": 120000
+   },
+   "fuente": "Cálculo propio sobre la planilla de la CMF (11 compañías)",
+   "fecha_consulta": "2026-12-27",
+   "verificado": true,
+   "tipo": "calculo_propio"
+  }
+ },
+ "eliminadas": {
+  "monto_multa_sin_soap": {
+   "valor": null,
+   "tipo": "legal",
+   "motivo": "La CMF no da el monto y no se pudo leer el texto de la ley/Ley de Tránsito en bcn.cl; cifra eliminada de la página."
+  },
+  "fechas_exactas_vigencia_poliza": {
+   "valor": null,
+   "tipo": "legal",
+   "motivo": "Ninguna fuente oficial leída fija las fechas de inicio y término de la póliza (la CMF solo dice que se contrata anualmente); eliminada."
+  },
+  "coberturas_periodo_2027": {
+   "valor": null,
+   "tipo": "legal",
+   "motivo": "La CMF solo detalla las coberturas de contratos hasta el período 2026-2027; no hay fuente leída sobre si cambian para el siguiente."
+  },
+  "precios_otros_vehiculos": {
+   "valor": null,
+   "tipo": "tecnico_mercado",
+   "motivo": "La planilla de la CMF trae camionetas, furgones, etc., pero la columna es ambigua en una fila; se publican solo automóvil y motocicleta."
+  },
+  "precios_actuales_post_septiembre_2026": {
+   "valor": null,
+   "tipo": "tecnico_mercado",
+   "motivo": "La planilla leída es del 09-09-2026; la CMF la actualiza cada mes y debe consultarse la vigente."
+  }
+ },
+ "dudas": [
+  "CONASET (resumen leído con WebFetch) muestra 300 UF en muerte y no menciona la Ley Jacinta; la CMF (actualizada, con el detalle por fecha de contratación) manda: 600 UF desde el 9-2-2026.",
+  "La planilla de precios leída es del 9-9-2026; la CMF puede haber publicado una más reciente.",
+  "La Ley 18.490 no se pudo leer en bcn.cl; los datos legales vienen de la ficha de la CMF."
+ ],
+ "resumen": {
+  "valores_verificados": 22,
+  "valores_totales": 27,
+  "eliminados": 5,
+  "estimaciones": 0
+ }
+}

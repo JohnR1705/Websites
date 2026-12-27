@@ -1,0 +1,20 @@
+// Prueba la lógica pura de cl/guias/soap/index.html (/*LOGIC*/.../*FIN*/), la coherencia con data.json y FAQ visible = JSON-LD.
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+const html = readFileSync(new URL("../cl/guias/soap/index.html", import.meta.url), "utf8");
+const data = JSON.parse(readFileSync(new URL("../cl/guias/soap/data.json", import.meta.url), "utf8")).valores;
+const { coberturas, precios, mediana, clp } = new Function(html.split("/*LOGIC*/")[1].split("/*FIN*/")[0] + "; return {coberturas,precios,mediana,clp};")();
+let fallo = 0;
+const t = (n, f) => { try { f(); console.log("OK   " + n); } catch (e) { fallo = 1; console.log("FALLO " + n + " -> " + e.message); } };
+t("1. cobertura nueva = data.json (600/600/400/600)", () => { const d = data.cobertura_contratos_desde_2026_02_09.valor, r = coberturas("nuevo").filas; assert.deepEqual(r.map(f => f.uf), [d.muerte_UF, d.incapacidad_permanente_total_UF, d.incapacidad_permanente_parcial_hasta_UF, d.gastos_medicos_hospitalarios_hasta_UF]); });
+t("2. cobertura anterior = data.json (300/300/200/300)", () => { const d = data.cobertura_contratos_antes_2026_02_09.valor, r = coberturas("antes").filas; assert.deepEqual(r.map(f => f.uf), [d.muerte_UF, d.incapacidad_permanente_total_UF, d.incapacidad_permanente_parcial_hasta_UF, d.gastos_medicos_hospitalarios_hasta_UF]); });
+t("3. porcentaje de barra: 600 -> 100, 400 -> 66.7, 200 -> 33.3", () => { assert.equal(coberturas("nuevo").filas[0].pct, 100); assert.equal(coberturas("nuevo").filas[2].pct, 66.7); assert.equal(coberturas("antes").filas[2].pct, 33.3); });
+t("4. contrato desconocido -> null", () => assert.equal(coberturas("x"), null));
+t("5. precios auto: min 5990, max 13990, mediana 7980 (data.json derivados)", () => { const r = precios("auto"), d = data.precios_derivados_calculo_propio.automovil; assert.equal(r.min, d.minimo); assert.equal(r.max, d.maximo); assert.equal(r.mediana, d.mediana); });
+t("6. precios moto: min 56790, max 120000, mediana 66000", () => { const r = precios("moto"), d = data.precios_derivados_calculo_propio.motocicleta; assert.equal(r.min, d.minimo); assert.equal(r.max, d.maximo); assert.equal(r.mediana, d.mediana); });
+t("7. 11 compañías ordenadas de menor a mayor y coinciden con data.json", () => { for (const k of ["auto", "moto"]) { const l = precios(k).lista; assert.equal(l.length, 11); for (let i = 1; i < l.length; i++) assert.ok(l[i].clp >= l[i - 1].clp); } const hdi = data.precios_referencia_internet_clp.valor.companias.find(c => c.sociedad.startsWith("HDI")); assert.equal(precios("auto").lista[0].clp, hdi.automovil); });
+t("8. tipo inválido -> null; mediana de lista par e impar", () => { assert.equal(precios("camion"), null); assert.equal(mediana([1, 2, 3, 4]), 2.5); assert.equal(mediana([5]), 5); assert.equal(mediana([]), null); });
+t("9. formato CLP: 5990 -> $5.990, 120000 -> $120.000, 7980.4 -> $7.980", () => { assert.equal(clp(5990), "$5.990"); assert.equal(clp(120000), "$120.000"); assert.equal(clp(7980.4), "$7.980"); });
+t("10. FAQ visible idéntico al JSON-LD", () => { const lds = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m => JSON.parse(m[1])); const f = lds.find(x => x["@type"] === "FAQPage").mainEntity; assert.ok(f.length >= 4 && f.length <= 6); const dec = s => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">"); for (const q of f) { assert.ok(html.includes("<h3>" + q.name.replace(/&/g, "&amp;") + "</h3>")); assert.ok(html.includes("<p>" + q.acceptedAnswer.text.replace(/&/g, "&amp;") + "</p>")); } });
+t("11. data.json: ninguna cifra verificada:false usada; eliminadas con valor null", () => { for (const v of Object.values(data)) assert.equal(v.verificado, true); });
+process.exit(fallo);
