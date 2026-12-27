@@ -1,0 +1,356 @@
+{
+ "guia": "Puntos del carnet de conducir en España (issue #139)",
+ "fecha_consulta": "2026-12-27",
+ "investigacion": {
+  "herramienta": "Texto consolidado del BOE vía ELI (https://www.boe.es/eli/...) y páginas de www.dgt.es leídas con curl; sede.dgt.gob.es y revista-org.dgt.es bloqueadas por el proxy (WebFetch: ROBOTS_UNREACHABLE; curl código 000); Gemini no usado (sin GEMINI_API_KEY)",
+  "modelo": null,
+  "consultas": 14
+ },
+ "saldo_inicial_general": {
+  "valor": 12,
+  "fuente": "https://www.boe.es/eli/es/rdlg/2015/10/30/6/con",
+  "fecha_consulta": "2026-12-27",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "RDL 6/2015 (BOE-A-2015-11722), texto consolidado, última actualización publicada el 26/06/2026, art. 63.1",
+  "unidad": "puntos"
+ },
+ "saldo_inicial_novel_o_recuperacion": {
+  "valor": 8,
+  "fuente": "https://www.boe.es/eli/es/rdlg/2015/10/30/6/con",
+  "fecha_consulta": "2026-12-27",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "RDL 6/2015 (BOE-A-2015-11722), texto consolidado, última actualización publicada el 26/06/2026, art. 63.2",
+  "unidad": "puntos",
+  "nota": "Aplica a: (a) titular con permiso de antigüedad no superior a 3 años, salvo que ya fuera titular de otro permiso con esa antigüedad; (b) quien obtiene de nuevo el permiso tras perder todos los puntos. Confirmado en DGT.",
+  "fuente_secundaria": "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/como-funciona-el-permiso-por-puntos/"
+ },
+ "credito_unico_por_conductor": {
+  "valor": "El crédito es único para todos los permisos y licencias del conductor; perder puntos afecta a todas las clases",
+  "fuente": "https://www.boe.es/eli/es/rdlg/2015/10/30/6/con",
+  "fecha_consulta": "2026-12-27",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "RDL 6/2015 (BOE-A-2015-11722), texto consolidado, última actualización publicada el 26/06/2026, arts. 63.3 y 64.3"
+ },
+ "maximo_perdida_por_dia": {
+  "valor": {
+   "puntos": 8,
+   "excepcion": "No se aplica el tope si concurre alguna de las infracciones muy graves de los párrafos a), c), d), e), f), g), h) e i) del art. 77: entonces se pierden todos los puntos que correspondan",
+   "parrafos_art_77": {
+    "a": "límites de velocidad (anexo IV): en el simulador, la de multa de 600 euros",
+    "c": "tasas de alcohol superiores a las reglamentarias (incluye el tramo de más de 0,25 hasta 0,50 mg/l, 4 puntos) o presencia de drogas",
+    "d": "negativa a las pruebas de alcohol o drogas",
+    "e": "conducción temeraria",
+    "f": "circular en sentido contrario",
+    "g": "carreras o competiciones no autorizadas",
+    "h": "inhibidores de radares o cinemómetros",
+    "i": "más del 50 % en tiempos de conducción o menos en descanso"
+   }
+  },
+  "fuente": "https://www.boe.es/eli/es/rdlg/2015/10/30/6/con",
+  "fecha_consulta": "2026-12-27",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "RDL 6/2015 (BOE-A-2015-11722), texto consolidado, última actualización publicada el 26/06/2026, art. 64.4",
+  "nota": "Formulación del art. 64.4 y del art. 77 del texto consolidado. Los párrafos b), j) a x) del art. 77 (p. ej. tacógrafo 77.m, arrojar objetos 77.x, conducir sin permiso 77.k) no figuran en la excepción y quedan sujetos al tope de 8. En el simulador, x=1 marca los supuestos de 77.a (600 euros), c), d), e), f), g), h) e i)."
+ },
+ "cuando_se_descuentan_puntos": {
+  "valor": "Solo con sanción firme en vía administrativa por infracción grave o muy grave con pérdida de puntos; el descuento es automático al anotarse en el registro de conductores e infractores. Si pasa un año desde la firmeza sin anotarse, no procede detraer puntos",
+  "fuente": "https://www.boe.es/eli/es/rdlg/2015/10/30/6/con",
+  "fecha_consulta": "2026-12-27",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "RDL 6/2015 (BOE-A-2015-11722), texto consolidado, última actualización publicada el 26/06/2026, art. 64.1 y 64.5"
+ },
+ "puntos_solo_conduciendo_vehiculo_con_permiso": {
+  "valor": "La pérdida solo se produce cuando el hecho ocurre conduciendo un vehículo para el que se exige permiso o licencia",
+  "fuente": "https://www.boe.es/eli/es/rdlg/2015/10/30/6/con",
+  "fecha_consulta": "2026-12-27",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "RDL 6/2015 (BOE-A-2015-11722), texto consolidado, última actualización publicada el 26/06/2026, art. 65.3"
+ },
+ "bonificacion_hasta_15": {
+  "valor": {
+   "tras_3_anios_sin_sancion_firme": "+2 puntos (14)",
+   "tres_anios_siguientes": "+1 punto (15)",
+   "maximo": 15
+  },
+  "fuente": "https://www.boe.es/eli/es/rdlg/2015/10/30/6/con",
+  "fecha_consulta": "2026-12-27",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "RDL 6/2015 (BOE-A-2015-11722), texto consolidado, última actualización publicada el 26/06/2026, art. 63.4",
+  "unidad": "puntos",
+  "nota": "Requiere mantener la totalidad de los puntos sin sanciones firmes. Mismo criterio en DGT.",
+  "fuente_secundaria": "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/como-funciona-el-permiso-por-puntos/"
+ },
+ "bonificacion_curso_conduccion_segura_eficiente": {
+  "valor": {
+   "puntos": 2,
+   "maximo": 15,
+   "frecuencia": "un curso de cada tipo cada dos años",
+   "requisito": "saldo positivo"
+  },
+  "fuente": "https://www.boe.es/eli/es/rdlg/2015/10/30/6/con",
+  "fecha_consulta": "2026-12-27",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "RDL 6/2015 (BOE-A-2015-11722), texto consolidado, última actualización publicada el 26/06/2026, art. 63.5 y anexo VIII (duración mínima 6 horas)",
+  "nota": "DGT: cursos voluntarios, de motocicletas y turismos.",
+  "fuente_secundaria": "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/recupera-tus-puntos/"
+ },
+ "anexo_II_infracciones_y_puntos": {
+  "valor": [
+   {
+    "infraccion": "Conducir con tasa de alcohol superior a la reglamentaria: más de 0,50 mg/l aire espirado (profesionales y titulares con menos de 2 años de antigüedad: más de 0,30 mg/l)",
+    "puntos": 6
+   },
+   {
+    "infraccion": "Alcohol: superior a 0,25 hasta 0,50 mg/l (profesionales y noveles de menos de 2 años: más de 0,15 hasta 0,30 mg/l)",
+    "puntos": 4
+   },
+   {
+    "infraccion": "Conducir con presencia de drogas en el organismo",
+    "puntos": 6
+   },
+   {
+    "infraccion": "Incumplir la obligación de someterse a las pruebas de alcohol o drogas",
+    "puntos": 6
+   },
+   {
+    "infraccion": "Conducción temeraria, circular en sentido contrario o participar en carreras o competiciones no autorizadas",
+    "puntos": 6
+   },
+   {
+    "infraccion": "Conducir con inhibidores de radares o cinemómetros u otros mecanismos que interfieran en la vigilancia del tráfico",
+    "puntos": 6
+   },
+   {
+    "infraccion": "Exceso de más del 50 % en tiempos de conducción o minoración de más del 50 % en tiempos de descanso (legislación de transporte terrestre)",
+    "puntos": 6
+   },
+   {
+    "infraccion": "Participar o colaborar en la colocación o puesta en funcionamiento de elementos que alteren el tacógrafo o el limitador de velocidad",
+    "puntos": 6
+   },
+   {
+    "infraccion": "Utilizar, sujetando con la mano, dispositivos de telefonía móvil mientras se conduce",
+    "puntos": 6
+   },
+   {
+    "infraccion": "Arrojar a la vía o inmediaciones objetos que puedan producir incendios o accidentes",
+    "puntos": 6
+   },
+   {
+    "infraccion": "Incumplir preferencia de paso, y la obligación de detenerse en stop, ceda el paso o semáforo en rojo",
+    "puntos": 4
+   },
+   {
+    "infraccion": "Incumplir las normas de adelantamiento poniendo en peligro o entorpeciendo a quienes circulan en sentido contrario, y adelantar en lugares o circunstancias de visibilidad reducida",
+    "puntos": 4
+   },
+   {
+    "infraccion": "Adelantar poniendo en peligro o entorpeciendo a ciclistas o sin dejar la separación mínima de 1,5 metros",
+    "puntos": 6
+   },
+   {
+    "infraccion": "No respetar las señales o las órdenes de la autoridad o sus agentes",
+    "puntos": 4
+   },
+   {
+    "infraccion": "No mantener la distancia de seguridad con el vehículo que precede",
+    "puntos": 4
+   },
+   {
+    "infraccion": "No usar, o no usar adecuadamente, cinturón, sistemas de retención infantil, casco y demás elementos de protección obligatorios",
+    "puntos": 4
+   },
+   {
+    "infraccion": "Conducir con un permiso o licencia que no habilite para ello",
+    "puntos": 4
+   },
+   {
+    "infraccion": "Conducir con la autorización suspendida o con prohibición de uso del vehículo",
+    "puntos": 4
+   },
+   {
+    "infraccion": "Marcha atrás en autopistas y autovías",
+    "puntos": 4
+   },
+   {
+    "infraccion": "Cambio de sentido incumpliendo la ley y su reglamento",
+    "puntos": 3
+   },
+   {
+    "infraccion": "Conducir con cascos de audio o auriculares conectados, teléfono ajustado entre casco y cabeza, uso manual de navegadores u otros sistemas de comunicación, o móvil en condiciones distintas a las del ordinal 8",
+    "puntos": 3
+   },
+   {
+    "infraccion": "Conducir vehículos que lleven mecanismos de detección de radares o cinemómetros",
+    "puntos": 3
+   }
+  ],
+  "fuente": "https://www.boe.es/eli/es/rdlg/2015/10/30/6/con",
+  "fecha_consulta": "2026-12-27",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "RDL 6/2015 (BOE-A-2015-11722), texto consolidado, última actualización publicada el 26/06/2026, anexo II (22 supuestos, numerados 1 a 21 con el 1 en dos tramos de alcohol)",
+  "nota": "El anexo II remite al anexo IV para el exceso de velocidad. Copiado del texto consolidado; la página puede resumir pero no cambiar cifras."
+ },
+ "exceso_velocidad_anexo_IV": {
+  "valor": {
+   "multa_100_eur": {
+    "puntos": 0
+   },
+   "multa_300_eur": {
+    "puntos": 2
+   },
+   "multa_400_eur": {
+    "puntos": 4
+   },
+   "multa_500_eur": {
+    "puntos": 6
+   },
+   "multa_600_eur_muy_grave": {
+    "puntos": 6
+   }
+  },
+  "fuente": "https://www.boe.es/eli/es/rdlg/2015/10/30/6/con",
+  "fecha_consulta": "2026-12-27",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "RDL 6/2015 (BOE-A-2015-11722), texto consolidado, última actualización publicada el 26/06/2026, anexo IV (exceso captado por cinemómetro)",
+  "nota": "Los tramos de exceso de km/h por límite de velocidad figuran en una tabla del anexo IV cuya maquetación en texto no permite asignar con seguridad cada rango a cada multa; no se copian: remitir al BOE. En tramos de autovía de acceso a ciudades con límite inferior a 100 km/h, los efectos distintos de la multa solo se producen si se superan 100 km/h. DGT: se pierden 2, 3, 4 o 6 puntos por infracción según gravedad.",
+  "fuente_secundaria": "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/como-funciona-el-permiso-por-puntos/"
+ },
+ "recuperacion_por_tiempo_sin_infracciones": {
+  "valor": {
+   "anios": 2,
+   "resultado": "recupera el crédito inicial de 12 puntos (quien partió de 8 pasa a 12)"
+  },
+  "fuente": "https://www.boe.es/eli/es/rdlg/2015/10/30/6/con",
+  "fecha_consulta": "2026-12-27",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "RDL 6/2015 (BOE-A-2015-11722), texto consolidado, última actualización publicada el 26/06/2026, art. 65.1 y 65.2",
+  "nota": "Se exige no ser sancionado en firme por infracciones con pérdida de puntos durante 2 años. Confirmado en DGT.",
+  "fuente_secundaria": "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/recupera-tus-puntos/"
+ },
+ "curso_recuperacion_parcial_BOE": {
+  "valor": {
+   "puntos_maximo": 6,
+   "frecuencia": "una vez cada 2 años (conductores profesionales: anual)",
+   "duracion_maxima_horas": 15
+  },
+  "fuente": "https://www.boe.es/eli/es/rdlg/2015/10/30/6/con",
+  "fecha_consulta": "2026-12-27",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "RDL 6/2015 (BOE-A-2015-11722), texto consolidado, última actualización publicada el 26/06/2026, art. 65.4 y anexo III (2.a)",
+  "contradiccion_con_dgt": true,
+  "nota": "CONTRADICCIÓN: la DGT (recupera-tus-puntos, actualizada 30/10/2025) dice hasta 4 puntos y cursos de 10 horas. No se elige: ver dudas."
+ },
+ "curso_recuperacion_parcial_DGT": {
+  "valor": {
+   "puntos_maximo": 4,
+   "duracion_horas": 10,
+   "frecuencia": "una vez cada 2 años (profesionales: anual)",
+   "tope": "nunca superando el saldo inicial",
+   "coste": "se paga en el centro; importe no indicado en la página"
+  },
+  "fuente": "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/recupera-tus-puntos/",
+  "fecha_consulta": "2026-12-27",
+  "verificado": true,
+  "tipo": "legal",
+  "contradiccion_con_boe": true,
+  "nota": "Página oficial de la DGT leída por curl. Discrepa del BOE en puntos y horas."
+ },
+ "perdida_total_de_puntos": {
+  "valor": {
+   "efecto": "JCT declara la pérdida de vigencia del permiso (notificación en 15 días)",
+   "espera_para_nuevo_permiso": {
+    "general_meses": 6,
+    "profesionales_meses": 3,
+    "si_pierde_todo_de_nuevo_en_3_anios": {
+     "general_meses": 12,
+     "profesionales_meses": 6
+    }
+   },
+   "requisitos_nuevo_permiso": "curso de sensibilización y reeducación vial (máx. 30 h según BOE) y superar las pruebas reglamentarias",
+   "saldo_tras_recuperar": "8 puntos"
+  },
+  "fuente": "https://www.boe.es/eli/es/rdlg/2015/10/30/6/con",
+  "fecha_consulta": "2026-12-27",
+  "verificado": true,
+  "tipo": "legal",
+  "norma": "RDL 6/2015 (BOE-A-2015-11722), texto consolidado, última actualización publicada el 26/06/2026, arts. 63.2.b y 71 y anexo III (2.b)",
+  "nota": "DGT: curso de recuperación del permiso de unas 20 horas más prueba teórica en Jefatura u Oficina Local de Tráfico; alegaciones en 10 días; hay que entregar el permiso. DGT no menciona los plazos de espera de 6/3/12/6 meses en la página leída.",
+  "fuente_secundaria": "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/recupera-tus-puntos/"
+ },
+ "delito_conducir_sin_puntos": {
+  "eliminado": true,
+  "motivo": "valor no verificado en fuente legal; no se usa"
+ },
+ "consulta_saldo_canales": {
+  "valor": [
+   "En línea (sede electrónica de la DGT)",
+   "App miDGT"
+  ],
+  "fuente": "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/consulta-y-certificado-de-puntos/",
+  "fecha_consulta": "2026-12-27",
+  "verificado": true,
+  "tipo": "legal",
+  "nota": "La página dice que se puede consultar saldo e histórico mientras el permiso esté en vigor. No se cita el teléfono por no tener número fuente. Requisitos de identificación y URL de la sede no leídos (sede bloqueada)."
+ },
+ "justificantes": {
+  "valor": {
+   "justificante_de_puntos": "saldo actualizado en el momento de la solicitud",
+   "justificante_de_puntos_detallado": "histórico de movimientos de pérdida y recuperación, con fecha, puntos y tipo de infracción o curso"
+  },
+  "fuente": "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/consulta-y-certificado-de-puntos/",
+  "fecha_consulta": "2026-12-27",
+  "verificado": true,
+  "tipo": "legal",
+  "nota": "Además, informe de conductor (datos actuales o de los últimos 10 años) y certificado a medida en 'Informe y datos de tus permisos'."
+ },
+ "coste_justificante": {
+  "eliminado": true
+ },
+ "telefono_dgt": {
+  "eliminado": true
+ },
+ "enlaces_oficiales": {
+  "valor": {
+   "consulta_y_justificante_dgt": "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/consulta-y-certificado-de-puntos/",
+   "recupera_tus_puntos_dgt": "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/recupera-tus-puntos/",
+   "como_funciona_dgt": "https://www.dgt.es/nuestros-servicios/permisos-de-conducir/tus-puntos-y-tus-permisos/como-funciona-el-permiso-por-puntos/",
+   "ley_trafico_boe": "https://www.boe.es/eli/es/rdlg/2015/10/30/6/con",
+   "sede_consulta_puntos": "https://sede.dgt.gob.es/es/permisos-de-conducir/permiso-por-puntos/consulta-de-puntos/"
+  },
+  "fuente": "URLs leídas, salvo sede_consulta_puntos (solo vista en resultados de búsqueda; no se pudo abrir)",
+  "fecha_consulta": "2026-12-27",
+  "verificado": true,
+  "tipo": "legal"
+ },
+ "ley_17_2005": {
+  "valor": "Origen del permiso por puntos (BOE-A-2005-12458); su contenido hoy está incorporado en el RDL 6/2015, que es lo citado",
+  "fuente": "https://www.boe.es/eli/es/l/2005/07/19/17",
+  "fecha_consulta": "2026-12-27",
+  "verificado": false,
+  "tipo": "legal",
+  "nota": "Solo comprobado el título/ID en la cabecera de BOE; texto no usado."
+ },
+ "dudas": [
+  "CONTRADICCIÓN BOE vs DGT en el curso de recuperación parcial: BOE (art. 65.4 y anexo III) dice hasta 6 puntos y máximo 15 horas; DGT (recupera-tus-puntos, 30/10/2025) dice hasta 4 puntos y 10 horas. Por la regla, no se elige: la guía debe omitir el máximo de puntos/horas o citarlo como 'según la norma / según la DGT' y remitir a la DGT.",
+  "Curso de recuperación del permiso tras perder todos los puntos: BOE anexo III dice máx. 30 horas, DGT dice unas 20 horas.",
+  "La DGT dice que el nuevo permiso tendrá 8 puntos y no menciona los plazos de espera de 6/3 meses (12/6 si reincide en 3 años), que sí están en el art. 71 BOE.",
+  "Anexo IV: no se copian los tramos de km/h por límite (tabla ilegible en texto); solo la relación multa-puntos.",
+  "Sede DGT y revista-org.dgt.es bloqueadas: requisitos de identificación y coste de la consulta no confirmados."
+ ],
+ "a_eliminar": [
+  "máximo de puntos y horas del curso de recuperación (hasta resolver la contradicción)"
+ ]
+}
