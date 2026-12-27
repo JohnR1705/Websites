@@ -1,0 +1,35 @@
+{
+ "tema": "Filtro de habitaculo (antipolen): que es, sintomas de filtro sucio, cada cuanto cambiarlo, tipos (particulas y carbon activo), como cambiarlo y coste orientativo",
+ "pais": "es",
+ "slug": "filtro-habitaculo",
+ "tipo_pagina": "guia",
+ "issue": 141,
+ "fecha_consulta": "2026-12-27",
+ "investigacion": {
+  "herramienta": "WebSearch + WebFetch",
+  "modelo": null,
+  "consultas_gemini": 0,
+  "nota": "Sin GEMINI_API_KEY usada. No hay norma oficial sobre el intervalo (Diariomotor lo dice expresamente). La unica cifra de intervalo de fabricante leida es la de Tesla Model 3."
+ },
+ "pista_gemini": null,
+ "dudas": [
+  "Los intervalos de 15.000 km / 1 año, 15.000-20.000 km y 5.000-10.000 km (revision) proceden de prensa (Mapfre, Motor16) y difieren de lo que dice un fabricante concreto (Tesla Model 3: 2 anos). Se publican como Estimacion.",
+  "Motor16 da 10-30 EUR y en otro punto 10-50 EUR para el filtro; Diariomotor cita unos 10 EUR para un modelo de carbon activo. Se publican como rango Estimacion.",
+  "Ubicacion: Hella (Volvo V60/S60) la situa detras del revestimiento bajo la guantera, junto a la caja de fusibles; Mapfre la situa en el lado del copiloto sobre el motor cerca del parabrisas; Tesla Model 3 detras del lado derecho de la consola central. No hay ubicacion unica: manda el manual."
+ ],
+ "valores": [
+  {"id":"tesla_intervalo","descripcion":"Intervalo de sustitucion del filtro de cabina del Tesla Model 3 segun Tesla (cada 2 anos; cada ano en China). Solo vale para ese modelo.","valor":"2 anos","tipo":"tecnico_mercado","fuente":"https://service.tesla.com/docs/Public/diy/model3/es_es/GUID-DB0A1E3C-926E-498C-A2FD-A27B8421A471.html","fecha_consulta":"2026-12-27","verificado":true,"vigencia":"Solo Tesla Model 3"},
+  {"id":"tesla_ubicacion_aviso","descripcion":"Tesla Model 3: filtro tras el lado derecho de la consola central; cables de alta tension naranjas unidos a la tapa del filtro, no estirarlos ni danarlos; tirar de la carcasa del conector, no del cable; apagar la climatizacion antes.","valor":"cualitativo","tipo":"tecnico_mercado","fuente":"https://service.tesla.com/docs/Public/diy/model3/es_es/GUID-DB0A1E3C-926E-498C-A2FD-A27B8421A471.html","fecha_consulta":"2026-12-27","verificado":true},
+  {"id":"polestar_intervalo","descripcion":"Polestar 2: sustituir con regularidad segun el Programa de Mantenimiento; con ambientes muy contaminados puede hacer falta mas a menudo; hay distintos tipos de filtro, montar el correcto. Sin cifra.","valor":"cualitativo","tipo":"tecnico_mercado","fuente":"https://www.polestar.com/pt/manual/polestar-2/2024/article/ab596ff653a91b18c0a801516e21ce59/","fecha_consulta":"2026-12-27","verificado":true},
+  {"id":"hella_volvo_pasos","descripcion":"Volvo V60/S60 (Hella): filtro bajo el revestimiento de la guantera junto a la caja de fusibles; desconectar el enchufe de luz antes de desmontar; atencion al sentido de montaje; esquemas orientativos, consultar manual.","valor":"cualitativo","tipo":"tecnico_mercado","fuente":"https://www.hella.com/techworld/es/bi/pdf/Volvo-V60-S60-Sustitucion-del-filtro-del-habitaculo/Volvo-V60-S60-Sustitucion-del-filtro-del-habitaculo.pdf","fecha_consulta":"2026-12-27","verificado":true},
+  {"id":"intervalo_km_ano","descripcion":"Intervalo orientativo de prensa: cada 15.000 km o cada ano (Mapfre); 15.000-20.000 km o una vez al ano, lo que antes ocurra (Motor16).","valor":"15000 km / 12 meses (hasta 20000 km)","tipo":"tecnico_mercado","fuente":"https://www.motor.mapfre.es/consejos-practicos/consejos-de-mantenimiento/filtros-habitaculo/","fuente2":"https://www.motor16.com/las-ultimas-noticias/filtro-aire-acondicionado-coche-cambio/","fecha_consulta":"2026-12-27","verificado":false,"sello":"Estimacion"},
+  {"id":"intervalo_entorno","descripcion":"Revisar al menos una vez al ano o cada seis meses si se circula por zonas con polvo, polen o contaminacion (Motor16).","valor":"6 meses","tipo":"tecnico_mercado","fuente":"https://www.motor16.com/las-ultimas-noticias/filtro-aire-acondicionado-coche-cambio/","fecha_consulta":"2026-12-27","verificado":false,"sello":"Estimacion"},
+  {"id":"revision_km","descripcion":"Revisar el filtro cada 5.000 a 10.000 km (Mapfre, articulo sobre como cambiar el filtro del aire acondicionado).","valor":"5000-10000 km","tipo":"tecnico_mercado","fuente":"https://www.motor.mapfre.es/consejos-practicos/consejos-de-mantenimiento/mantenimiento-de-tu-vehiculo-como-cambiar-el-filtro-del-aire-acondicionado","fecha_consulta":"2026-12-27","verificado":false,"sello":"Estimacion"},
+  {"id":"no_norma_oficial","descripcion":"No existe una norma oficial sobre cada cuanto cambiarlo; se recomienda cada ano antes de primavera si hay alergias (Diariomotor).","valor":"cualitativo","tipo":"tecnico_mercado","fuente":"https://www.diariomotor.com/que-es/filtro-habitaculo/","fecha_consulta":"2026-12-27","verificado":false,"sello":"Estimacion"},
+  {"id":"coste_filtro","descripcion":"Filtro nuevo: 10-30 EUR (Motor16); unos 10 EUR para un modelo de carbon activo (Diariomotor).","valor":"10-30 EUR estandar; carbon activo algo mas caro (unos 10 EUR en un modelo, Diariomotor)","tipo":"tecnico_mercado","fuente":"https://www.motor16.com/las-ultimas-noticias/filtro-aire-acondicionado-coche-cambio/","fuente2":"https://www.diariomotor.com/que-es/filtro-habitaculo/","fecha_consulta":"2026-12-27","verificado":false,"sello":"Estimacion"},
+  {"id":"coste_mano_obra","descripcion":"Mano de obra en taller: 20-50 EUR (Motor16).","valor":"20-50 EUR","tipo":"tecnico_mercado","fuente":"https://www.motor16.com/las-ultimas-noticias/filtro-aire-acondicionado-coche-cambio/","fecha_consulta":"2026-12-27","verificado":false,"sello":"Estimacion"},
+  {"id":"tipos","descripcion":"Tipos: estandar de particulas (papel/fibras con capa electrostatica de polipropileno; no retiene gases ni olores) y carbon activo (retiene ademas hidrocarburos, oxidos de nitrogeno y azufre, mejor con olores, mas caro) (Mapfre); carbon activado reduce olores de combustion (Diariomotor).","valor":"cualitativo","tipo":"tecnico_mercado","fuente":"https://www.motor.mapfre.es/consejos-practicos/consejos-de-mantenimiento/filtros-habitaculo/","fecha_consulta":"2026-12-27","verificado":false,"sello":"Estimacion"},
+  {"id":"sintomas","descripcion":"Sintomas: olor a humedad o rancio, menor caudal de aire, vaho que tarda en desaparecer (Motor16); desempanado mas lento y suciedad en el salpicadero (Diariomotor).","valor":"cualitativo","tipo":"tecnico_mercado","fuente":"https://www.motor16.com/las-ultimas-noticias/filtro-aire-acondicionado-coche-cambio/","fuente2":"https://www.diariomotor.com/que-es/filtro-habitaculo/","fecha_consulta":"2026-12-27","verificado":false,"sello":"Estimacion"}
+ ],
+ "eliminado": ["Retencion del 99 % de particulas de 2,5 micras de una marca concreta (publicidad de producto)", "Precio de reparaciones de 300 EUR o mas por descuido (sin base)", "Cualquier cifra legal: la guia no cita ninguna"]
+}
