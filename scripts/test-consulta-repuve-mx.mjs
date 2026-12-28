@@ -1,0 +1,22 @@
+import fs from 'fs';
+const s=fs.readFileSync(new URL('../mx/guias/consulta-repuve/index.html',import.meta.url),'utf8');
+const pure=s.split('/*PURE*/')[1].split('/*FIN*/')[0];
+const {validar,comparar,limpiar}=new Function(pure+';return {validar,comparar,limpiar}')();
+let fallos=0;
+function eq(a,b,m){if(JSON.stringify(a)!==JSON.stringify(b)){fallos++;console.error('FALLO',m,a,b);}else console.log('ok',m);}
+eq(validar('niv','ABC1234567890DEFG').ok,true,'NIV de 17');
+eq(validar('niv','ABC1234567890DEF').msg,'falta','NIV de 16');
+eq(validar('niv','ABC1234567890DEFGH').dif,1,'NIV de 18 sobra 1');
+eq(validar('nci','a1b2c3d4').ok,true,'NCI de 8 en minúsculas');
+eq(validar('nci','A1B2-C3D4').ok,true,'guion ignorado');
+eq(validar('niv','').msg,'vacio','vacío');
+eq(validar('niv','ABC!234567890DEFG').msg,'caracteres','símbolo');
+eq(validar('placa','ab 123-c').texto,'AB123C','placa sin espacios ni guiones');
+eq(comparar('ABC1234567890DEFG','ABC123456789ODEFG').difs,[13],'una diferencia en la posición 13');
+eq(comparar('ABC','ABC').igual,true,'iguales');
+eq(comparar('ABC','ABCD').mismoLargo,false,'largos distintos');
+eq(comparar('','').igual,false,'vacíos no son iguales');
+const d=JSON.parse(fs.readFileSync(new URL('../mx/guias/consulta-repuve/data.json',import.meta.url),'utf8'));
+eq(d.valores.find(x=>x.id==='gob_niv_17').valor,17,'data.json NIV 17');
+eq(d.valores.find(x=>x.id==='gob_nci_8').valor,8,'data.json NCI 8');
+process.exit(fallos?1:0);

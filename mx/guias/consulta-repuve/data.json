@@ -1,0 +1,247 @@
+{
+ "tema": "Consulta REPUVE: consulta ciudadana del Registro Público Vehicular por placa, NIV o NCI; qué es, qué registra, cómo leer un reporte de robo antes de comprar un auto usado, dónde está el NIV y cómo evitar sitios falsos",
+ "pais": "mx",
+ "slug": "consulta-repuve",
+ "tipo_pagina": "guia",
+ "issue": 153,
+ "fecha_consulta": "2026-12-28",
+ "investigacion": {
+  "herramienta": "curl + pdftotext sobre fuentes oficiales; Gemini (grounding de Google Search) solo para localizar fuentes candidatas",
+  "modelo": "gemini-3.5-flash",
+  "consultas_gemini": 1,
+  "nota": "Leídos: Ley del Registro Público Vehicular (PDF oficial de la Cámara de Diputados, texto vigente, última reforma DOF 20-05-2021) y la ficha oficial de la Secretaría de Gobernación en gob.mx. NO se pudieron leer: www2.repuve.gob.mx:8443/ciudadania/ (sin respuesta), www.repuve.gob.mx (página de error del WAF), DOF (sin respuesta; Reglamento y NOM del NIV), gob.mx/sesnsp (contenido dinámico sin texto útil). Todo lo que Gemini mencionó de esos documentos (campos del resultado, URLs del DOF) queda sin verificar y no se publica."
+ },
+ "vigencia_global": "Ley: texto vigente a 28-12-2026 según la versión de Diputados (última reforma 20-05-2021). La ficha de gob.mx es de 2017: si el portal cambió, la página lo avisa.",
+ "resumen_verificacion": "17 valores verificados de 22 (16 usados en la página; 1 leído y omitido); 4 eliminados por no poder leerse la fuente (campos del portal, Reglamento, NOM del NIV, costos); 1 criterio editorial marcado en la página como 'Criterio de esta guía'. 0 estimaciones de mercado.",
+ "valores": [
+  {
+   "id": "ley_naturaleza",
+   "descripcion": "Ley del Registro Público Vehicular (DOF 01-09-2004, última reforma DOF 20-05-2021), art. 1: el Registro es un instrumento de información del Sistema Nacional de Seguridad Pública.",
+   "valor": "instrumento de información del SNSP",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.diputados.gob.mx/LeyesBiblio/pdf/269_200521.pdf",
+   "fecha_consulta": "2026-12-28"
+  },
+  {
+   "id": "ley_contenido_registro",
+   "descripcion": "Art. 6: consta en el Registro la inscripción o altas, bajas, emplacamientos, infracciones, pérdidas, robos, recuperaciones y destrucción de vehículos; también brinda servicios de información al público.",
+   "valor": [
+    "inscripciones o altas",
+    "bajas",
+    "emplacamientos",
+    "infracciones",
+    "pérdidas",
+    "robos",
+    "recuperaciones",
+    "destrucción"
+   ],
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.diputados.gob.mx/LeyesBiblio/pdf/269_200521.pdf",
+   "fecha_consulta": "2026-12-28"
+  },
+  {
+   "id": "ley_consultas_gratuitas",
+   "descripcion": "Art. 6, párrafo tercero: la inscripción de vehículos, la presentación de avisos y las consultas en el Registro son gratuitas.",
+   "valor": "gratuitas",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.diputados.gob.mx/LeyesBiblio/pdf/269_200521.pdf",
+   "fecha_consulta": "2026-12-28"
+  },
+  {
+   "id": "ley_quien_consulta",
+   "descripcion": "Art. 11: cualquier persona puede consultar la información del Registro conforme al procedimiento y niveles de acceso del Reglamento; no se proporcionan datos personales salvo al propietario o a quien acredite interés jurídico y esté autorizado por éste.",
+   "valor": "cualquier persona; sin datos personales de terceros",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.diputados.gob.mx/LeyesBiblio/pdf/269_200521.pdf",
+   "fecha_consulta": "2026-12-28"
+  },
+  {
+   "id": "ley_origen_robos",
+   "descripcion": "Art. 7: el Secretariado Ejecutivo incorpora al Registro la información que le proporcionan las Fiscalías o Procuradurías sobre robos, recuperaciones y destrucción de vehículos (párrafo reformado DOF 20-05-2021). Las autoridades también suministran altas, bajas, cambio de propietario, emplacamientos, infracciones, pérdidas, robos, recuperaciones, pago de tenencias y contribuciones, destrucción, gravámenes.",
+   "valor": "Fiscalías -> Secretariado Ejecutivo -> Registro",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.diputados.gob.mx/LeyesBiblio/pdf/269_200521.pdf",
+   "fecha_consulta": "2026-12-28"
+  },
+  {
+   "id": "ley_validacion_secretariado",
+   "descripcion": "Art. 9: el Secretariado Ejecutivo validará y corroborará la información conforme a los sistemas y procedimientos informáticos aplicables y, en su caso, solicitará las aclaraciones pertinentes.",
+   "valor": "el Secretariado Ejecutivo valida y corrobora la información con sus procedimientos",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.diputados.gob.mx/LeyesBiblio/pdf/269_200521.pdf",
+   "fecha_consulta": "2026-12-28"
+  },
+  {
+   "id": "ley_presuncion",
+   "descripcion": "Art. 12: la inscripción presume la existencia del vehículo, su pertenencia a quien aparece como propietario y la validez de los actos jurídicos que constan, salvo prueba en contrario.",
+   "valor": "presunción salvo prueba en contrario",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.diputados.gob.mx/LeyesBiblio/pdf/269_200521.pdf",
+   "fecha_consulta": "2026-12-28"
+  },
+  {
+   "id": "ley_niv",
+   "descripcion": "Arts. 13-14: fabricantes, ensambladores y blindadores asignan un número de identificación vehicular (NIV) integrado conforme a la norma oficial mexicana; en documentos relacionados con vehículos éstos se identifican por su NIV.",
+   "valor": "NIV como elemento de identificación",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.diputados.gob.mx/LeyesBiblio/pdf/269_200521.pdf",
+   "fecha_consulta": "2026-12-28"
+  },
+  {
+   "id": "ley_constancia_enajenacion",
+   "descripcion": "Art. 17: en las enajenaciones de vehículos debe transmitirse la constancia de inscripción; en caso de extravío, robo o pérdida se puede solicitar reposición conforme al Reglamento.",
+   "valor": "la constancia se transmite al vender",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.diputados.gob.mx/LeyesBiblio/pdf/269_200521.pdf",
+   "fecha_consulta": "2026-12-28"
+  },
+  {
+   "id": "ley_comercializadoras",
+   "descripcion": "Art. 20: comercializadoras, arrendadoras, instituciones de crédito, de seguros y fianzas deben exigir la acreditación de la inscripción en el Registro al celebrar actos jurídicos con vehículos.",
+   "valor": "exigir acreditación de inscripción",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.diputados.gob.mx/LeyesBiblio/pdf/269_200521.pdf",
+   "fecha_consulta": "2026-12-28"
+  },
+  {
+   "id": "ley_acreditacion_nci",
+   "descripcion": "Art. 22: la inscripción se acredita con la constancia de inscripción o, en trámites electrónicos, especificando su número.",
+   "valor": "constancia o su número",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.diputados.gob.mx/LeyesBiblio/pdf/269_200521.pdf",
+   "fecha_consulta": "2026-12-28"
+  },
+  {
+   "id": "gob_criterios_consulta",
+   "descripcion": "Página oficial de la Secretaría de Gobernación (fechada 27-nov-2017): se ingresa a www.repuve.gob.mx, opción «Conoce la Situación de tu Vehículo»; se captura solo uno de estos criterios: número de placa (sin espacios ni guiones), NIV o NCI; luego se copia el texto distorsionado de la imagen en minúsculas y sin espacios.",
+   "valor": [
+    "placa sin espacios ni guiones",
+    "NIV",
+    "NCI"
+   ],
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.gob.mx/segob/acciones-y-programas/consulta-al-registro-publico-vehicular",
+   "fecha_consulta": "2026-12-28",
+   "vigencia": "La página es de 2017 y no se pudo contrastar con el portal actual (www.repuve.gob.mx devolvió una página de error al consultarlo desde nuestro entorno el 28-12-2026)."
+  },
+  {
+   "id": "gob_niv_17",
+   "descripcion": "Misma página: el NIV tiene 17 caracteres alfanuméricos e identifica a vehículos de modelos posteriores a 1998; antes de 1998 se le llamaba «serie».",
+   "valor": 17,
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.gob.mx/segob/acciones-y-programas/consulta-al-registro-publico-vehicular",
+   "fecha_consulta": "2026-12-28",
+   "unidad": "caracteres"
+  },
+  {
+   "id": "gob_niv_ubicacion",
+   "descripcion": "Misma página: el NIV se encuentra normalmente en la parte superior del tablero o en el marco de las puertas, generalmente del lado del conductor; en modelos anteriores a 1998 la serie suele estar en la puerta izquierda.",
+   "valor": "tablero superior o marco de puertas, lado del conductor",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.gob.mx/segob/acciones-y-programas/consulta-al-registro-publico-vehicular",
+   "fecha_consulta": "2026-12-28"
+  },
+  {
+   "id": "gob_nci_8",
+   "descripcion": "Misma página: el NCI es el número único e irrepetible de 8 caracteres alfanuméricos asignado al vehículo al inscribirse en el Registro.",
+   "valor": 8,
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.gob.mx/segob/acciones-y-programas/consulta-al-registro-publico-vehicular",
+   "fecha_consulta": "2026-12-28",
+   "unidad": "caracteres"
+  },
+  {
+   "id": "gob_quien_consulta",
+   "descripcion": "Misma página: pueden consultar la ciudadanía en general desde www.repuve.gob.mx; dudas por correo a repuve@secretariadoejecutivo.gob.mx.",
+   "valor": "ciudadanía en general",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.gob.mx/segob/acciones-y-programas/consulta-al-registro-publico-vehicular",
+   "fecha_consulta": "2026-12-28"
+  },
+  {
+   "id": "portal_campos_resultado",
+   "descripcion": "Qué campos exactamente muestra hoy la consulta ciudadana (marca, modelo, estatus de robo, etc.).",
+   "valor": null,
+   "tipo": "legal",
+   "verificado": false,
+   "fuente": "https://www2.repuve.gob.mx:8443/ciudadania/",
+   "fecha_consulta": "2026-12-28",
+   "motivo": "El portal no respondió (conexión rechazada) y repuve.gob.mx devolvió página de error; la página gob.mx solo dice que permite «conocer el estatus» del vehículo. Se elimina la descripción de pantallas.",
+   "accion_pagina": "eliminar; la página solo cita la ley (art. 6) y dice que no pudo leer el portal"
+  },
+  {
+   "id": "reglamento_rpv",
+   "descripcion": "Reglamento de la Ley (procedimiento, niveles de acceso, plazos de reposición de constancia, plazos de avisos).",
+   "valor": null,
+   "tipo": "legal",
+   "verificado": false,
+   "fuente": "https://www.dof.gob.mx/nota_detalle.php?codigo=5072023&fecha=05/12/2007",
+   "fecha_consulta": "2026-12-28",
+   "motivo": "DOF no respondió desde nuestro entorno; la URL solo la sugirió Gemini y no se leyó. No se afirma nada del Reglamento.",
+   "accion_pagina": "eliminar"
+  },
+  {
+   "id": "nom_niv",
+   "descripcion": "Norma Oficial Mexicana del NIV (caracteres permitidos, estructura, ubicación obligatoria).",
+   "valor": null,
+   "tipo": "legal",
+   "verificado": false,
+   "fuente": "https://www.dof.gob.mx/nota_detalle.php?codigo=5128182&fecha=13/01/2010",
+   "fecha_consulta": "2026-12-28",
+   "motivo": "DOF no respondió; URL solo sugerida por Gemini y no leída. La página no afirma qué letras se excluyen ni cómo se calcula el dígito verificador.",
+   "accion_pagina": "eliminar"
+  },
+  {
+   "id": "costos_reposicion_constancia",
+   "descripcion": "Costo y plazo de reposición de constancia de inscripción.",
+   "valor": null,
+   "tipo": "legal",
+   "verificado": false,
+   "fuente": null,
+   "fecha_consulta": "2026-12-28",
+   "motivo": "Sin fuente leída.",
+   "accion_pagina": "eliminar"
+  },
+  {
+   "id": "multas_ley",
+   "descripcion": "Multas de los arts. 25-26 de la Ley (a sujetos obligados, no a ciudadanos que consultan).",
+   "valor": "no se usa",
+   "tipo": "legal",
+   "verificado": true,
+   "fuente": "https://www.diputados.gob.mx/LeyesBiblio/pdf/269_200521.pdf",
+   "fecha_consulta": "2026-12-28",
+   "motivo": "Leídas, pero afectan a sujetos obligados (fabricantes, aseguradoras...), no a quien consulta; no aportan a la guía y su base es el salario mínimo del antiguo Distrito Federal. No se publican.",
+   "accion_pagina": "omitir"
+  },
+  {
+   "id": "criterios_interpretacion_reporte",
+   "descripcion": "Cómo actuar ante un reporte de robo, recuperación o datos que no coinciden al comprar un auto usado.",
+   "valor": "criterio editorial",
+   "tipo": "tecnico_mercado",
+   "verificado": false,
+   "fuente": null,
+   "fecha_consulta": "2026-12-28",
+   "motivo": "No existe norma leída que lo prescriba; son recomendaciones de prudencia derivadas de los arts. 7, 9, 12 y 17 de la Ley.",
+   "accion_pagina": "publicar con sello 'Criterio de esta guía'"
+  }
+ ],
+ "dudas": [
+  "La ficha de gob.mx (2017) y la URL del portal ciudadano sugerida (www2.repuve.gob.mx:8443/ciudadania/) podrían no coincidir con el portal actual; la página enlaza a la ficha oficial y dice que no pudimos abrir el portal."
+ ]
+}
