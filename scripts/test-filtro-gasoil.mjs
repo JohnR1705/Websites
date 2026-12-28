@@ -1,0 +1,24 @@
+import fs from "node:fs";
+import assert from "node:assert";
+const h=fs.readFileSync("es/guias/filtro-gasoil/index.html","utf8");
+const code=h.split("/*<puras>*/")[1].split("/*</puras>*/")[0];
+const f=new Function(code+";return{diagnostico,plazo,coste,nivelAgua}")();
+let n=0;const t=(x,fn)=>{fn();n++;console.log("ok",x)};
+t("sin sintomas",()=>assert.equal(f.diagnostico(["","","","",""]).nivel,"ok"));
+t("tirones",()=>assert.equal(f.diagnostico(["tirones"]).nivel,"alto"));
+t("ralenti",()=>assert.equal(f.diagnostico(["ralenti"]).nivel,"medio"));
+t("testigo",()=>assert.equal(f.diagnostico(["testigo"]).nivel,"alto"));
+t("ejemplo 15000/28000",()=>{const p=f.plazo(15000,28000);assert.equal(p.rMin,12000);assert.equal(p.rMax,32000);assert.equal(p.mMin.toFixed(1),"9.6");assert.equal(p.mMax.toFixed(1),"25.6");assert.equal(p.estado,"ok")});
+t("borde 0 km",()=>{const p=f.plazo(10000,0);assert.equal(p.rMin,40000);assert.equal(p.pct,0)});
+t("zona 45000",()=>assert.equal(f.plazo(10000,45000).estado,"zona"));
+t("pasado 70000",()=>{const p=f.plazo(10000,70000);assert.equal(p.estado,"pasado");assert.equal(p.rMax,0);assert.equal(p.pct,100)});
+t("invalidos",()=>{assert.ok(f.plazo(0,1).error);assert.ok(f.plazo(100001,1).error);assert.ok(f.plazo(1,-1).error);assert.ok(f.plazo(NaN,1).error)});
+t("max km 100000",()=>assert.ok(!f.plazo(100000,300000).error));
+t("coste",()=>{assert.ok(!/Motor\.es/.test(f.coste("comun").d.replace(/Motor\.es no da precio/,"")));assert.equal(f.coste("comun").mn,15);assert.equal(f.coste("comun").mx,40);assert.equal(f.coste("amplio").mn,5);assert.equal(f.coste("taller").mx,130);assert.equal(f.coste("x"),null)});
+t("agua",()=>{const x=f.nivelAgua(0),y=f.nivelAgua(100);assert.ok(x&&x.t);assert.equal(x.t,f.nivelAgua(30).t);assert.equal(x.t,y.t);assert.ok(!/%|testigo|inyecci/i.test(x.d));assert.equal(f.nivelAgua(101),null);assert.equal(f.nivelAgua(-1),null)});
+// FAQ identica
+const ld=JSON.parse([...h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m=>m[1]).find(x=>x.includes("FAQPage")));
+const dec=s=>s.replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">");
+ld.mainEntity.forEach(q=>{assert.ok(h.includes("<summary>"+q.name+"</summary><p>"+q.acceptedAnswer.text+"</p>"))});
+console.log("FAQ identica",ld.mainEntity.length);
+console.log(n,"casos OK");
