@@ -1,0 +1,323 @@
+{
+ "tema": "Consulta del RUNT por placa y por cédula (Colombia)",
+ "pais": "co",
+ "slug": "guias/consulta-runt-por-placa",
+ "fecha_consulta": "2026-12-28",
+ "investigacion": {
+  "herramienta": "curl + lectura directa de runt.gov.co (Gemini con Google Search solo para localizar fuentes)",
+  "modelo": "gemini-3.5-flash",
+  "consultas": 1,
+  "nota": "Gemini no es fuente: sus afirmaciones sobre dominio oficial, gratuidad y alertas de fraude no se pudieron confirmar en runt.gov.co y se eliminaron (ver 'eliminados'). Los módulos de consulta (portalpublico.runt.gov.co) son una aplicación web con captcha; no se interactuó con ellos, por lo que la página no describe pantallas ni pasos internos del formulario."
+ },
+ "fuentes_leidas": [
+  "https://www.runt.gov.co/actores/ciudadano/consulta-de-vehiculos-por-placa",
+  "https://www.runt.gov.co/actores/ciudadano/consulta-por-tipo-de-documento",
+  "https://www.runt.gov.co/actores/ciudadano/consulta-historico-vehicular",
+  "https://www.runt.gov.co/actores/ciudadano/consulta-historico-conductor",
+  "https://www.runt.gov.co/actores/ciudadano/actualizacion-de-datos-en-runt",
+  "https://www.runt.gov.co/actores/ciudadano/app-runt",
+  "https://www.runt.gov.co/actores/ciudadano/consulta-de-infracciones-de-transito",
+  "https://www.runt.gov.co/actores/ciudadano/fqa?tipo_actor=11",
+  "https://www.runt.gov.co/actores/ciudadano/comunicados?tipo_de_actor=11",
+  "https://www.runt.gov.co/",
+  "https://www.mintransporte.gov.co/ (portada, 200; sin dato utilizado)"
+ ],
+ "datos": [
+  {
+   "id": "placa_requisitos",
+   "dato": "Para la consulta de vehículos por placa se ingresan la placa y el documento de identidad del propietario",
+   "valor": "placa + documento del propietario",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/fqa?tipo_actor=11",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal",
+   "nota": "FAQ RUNT, 'Cómo verifico el resultado de la revisión técnico mecánica': 'es necesario ingresar número de placa y documento de identidad del propietario'."
+  },
+  {
+   "id": "placa_contenido",
+   "dato": "Qué muestra la consulta del vehículo por placa",
+   "valor": [
+    "Número de licencia de tránsito",
+    "Tipo de servicio",
+    "Estado y clase del vehículo",
+    "Información general y datos técnicos",
+    "Vigencia de la póliza SOAT",
+    "Vigencia de la Revisión Técnico Mecánica",
+    "Solicitudes",
+    "Información de blindaje",
+    "Certificado de revisión de la DIJIN y de revisión física",
+    "Compromiso de desintegración física total y pólizas de caución",
+    "Tarjeta de operación",
+    "Limitaciones a la propiedad",
+    "Garantías a favor de Garantías Mobiliarias",
+    "Permiso de circulación restringida (PCR)"
+   ],
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/fqa?tipo_actor=11",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal",
+   "nota": "Lista abreviada de la FAQ oficial '¿Qué información se puede obtener de la consulta del Vehículo por Placa?'."
+  },
+  {
+   "id": "placa_aviso",
+   "dato": "La información corresponde a lo reportado por los distintos actores; solo el Organismo de Tránsito puede modificar los datos del vehículo",
+   "valor": "texto",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/consulta-de-vehiculos-por-placa",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  {
+   "id": "remolque_vin",
+   "dato": "Para remolques y semirremolques se elige la opción VIN en la misma consulta",
+   "valor": "texto",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/consulta-de-vehiculos-por-placa",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  {
+   "id": "documento_contenido",
+   "dato": "Qué muestra la consulta por documento de identidad",
+   "valor": [
+    "Datos del conductor",
+    "Estado del conductor (activo o inactivo)",
+    "Número y fecha de inscripción al RUNT",
+    "Licencias de conducción",
+    "Si tiene multas e infracciones",
+    "Certificados médicos vigentes",
+    "Certificados de aptitud en conducción",
+    "Información de solicitudes y de validación de identidad"
+   ],
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/fqa?tipo_actor=11",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  {
+   "id": "documento_inscripcion",
+   "dato": "Si la consulta por documento responde 'No se ha encontrado información asociada al ciudadano' (o estado SIN REGISTRO), la persona no está inscrita; la inscripción es presencial en un Organismo de Tránsito o Dirección Territorial del Ministerio de Transporte",
+   "valor": "texto",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/actualizacion-de-datos-en-runt",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal",
+   "nota": "Confirmado también en la FAQ (sección Sede Electrónica e Inscripción)."
+  },
+  {
+   "id": "solo_placa",
+   "dato": "Con solo la placa se puede solicitar el histórico vehicular",
+   "valor": "texto",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/fqa?tipo_actor=11",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  {
+   "id": "historico_contenido",
+   "dato": "El histórico vehicular informa de: accidentes registrados y su tipo, embargos o prendas, histórico de propietarios, vigencia de RTM y SOAT, limitaciones judiciales y características (motor, chasis, cilindraje, marca)",
+   "valor": "texto",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/consulta-historico-vehicular",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  {
+   "id": "historico_tarifa",
+   "dato": "Costo del histórico vehicular (IVA incluido), según la página oficial",
+   "valor": "COP 41037",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/consulta-historico-vehicular",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal",
+   "unidad": "COP",
+   "vigencia": "valor publicado en la página a la fecha de consulta; el RUNT puede cambiarlo"
+  },
+  {
+   "id": "historico_propietarios",
+   "dato": "Para ver la información de propietarios e identificación en el histórico hay que marcar SÍ en el enunciado de derecho de petición (art. 23 C.P.)",
+   "valor": "texto",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/consulta-historico-vehicular",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  {
+   "id": "historico_conductor",
+   "dato": "El histórico del conductor lo autoriza el titular por correo registrado en RUNT; incluye accidentes e infracciones de 5 años, licencias, reincidencias y retenciones/suspensiones/cancelaciones",
+   "valor": "texto",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/consulta-historico-conductor",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  {
+   "id": "correccion_vehiculo",
+   "dato": "La corrección de datos del vehículo se pide al Organismo de Tránsito donde está radicada la matrícula; el ciudadano no puede pedirla directamente al RUNT",
+   "valor": "texto",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/fqa?tipo_actor=11",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  {
+   "id": "correccion_licencia",
+   "dato": "La corrección de datos de una licencia de conducción se pide al Organismo de Tránsito que reportó la información",
+   "valor": "texto",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/fqa?tipo_actor=11",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  {
+   "id": "no_cargado",
+   "dato": "Un vehículo o licencia puede no figurar por dos causas: el Organismo de Tránsito no ha reportado la información, o la recibida no cumplió los criterios de validación; en el primer caso se solicita al organismo que la reporte",
+   "valor": "texto",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/fqa?tipo_actor=11",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  {
+   "id": "rtm_cda",
+   "dato": "Quien carga el resultado de la revisión técnico-mecánica en el RUNT es el Centro de Diagnóstico Automotor; el certificado impreso debe verificarse en la Consulta por Placa; si no pasa, hay 15 días para repetir sin costo extra",
+   "valor": "texto",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/fqa?tipo_actor=11",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  {
+   "id": "soat_aseguradora",
+   "dato": "Expedir el SOAT y registrarlo en el RUNT corresponde a las aseguradoras, no al RUNT",
+   "valor": "texto",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/fqa?tipo_actor=11",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  {
+   "id": "multas_simit",
+   "dato": "El RUNT no brinda información sobre multas y comparendos: la da el SIMIT (y en Bogotá la Secretaría Distrital de Movilidad)",
+   "valor": "texto",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/fqa?tipo_actor=11",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  {
+   "id": "impuestos_no",
+   "dato": "El RUNT no valida el pago ni el estado de cuenta de impuestos vehiculares; lo verifica el organismo de tránsito con la secretaría de hacienda o equivalente",
+   "valor": "texto",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/fqa?tipo_actor=11",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  {
+   "id": "actualizacion_tarifa",
+   "dato": "Tarifa de actualización de datos de notificación por la web del RUNT (Resolución 20253040021045 de 30-05-2025)",
+   "valor": "COP 2400",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/actualizacion-de-datos-en-runt",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal",
+   "unidad": "COP",
+   "vigencia": "según la resolución citada por el RUNT"
+  },
+  {
+   "id": "actualizacion_reglas",
+   "dato": "La actualización web es solo para personas naturales inscritas; 3 intentos de validación (luego 5 horas de espera) y máximo 3 actualizaciones al mes; nombres, apellidos, biometría y fecha de nacimiento se cambian presencialmente",
+   "valor": "texto",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/actualizacion-de-datos-en-runt",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal",
+   "nota": "Lo de nombres/biometría está en la FAQ."
+  },
+  {
+   "id": "ley1843",
+   "dato": "Según la Ley 1843 de 2017 (citada por el RUNT), la dirección en el RUNT es la única válida para notificar fotocomparendos y actualizar los datos de notificación es responsabilidad del ciudadano",
+   "valor": "texto",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/actualizacion-de-datos-en-runt",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  {
+   "id": "app_runt",
+   "dato": "La App RUNT (iOS y Android) permite consultar vehículos y licencias propias, multas (vía SIMIT) y QR del certificado de RTM; exige estar inscrito y tener el correo actualizado",
+   "valor": "texto",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/app-runt",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  {
+   "id": "simit_enlace",
+   "dato": "La consulta de infracciones del RUNT remite al SIMIT, que integra el registro de infractores a nivel nacional",
+   "valor": "texto",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/consulta-de-infracciones-de-transito",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  {
+   "id": "contacto_runt",
+   "dato": "Canales del RUNT: línea nacional 018000930060, Bogotá (601) 4232221, formulario https://www.runt.gov.co/contactenos/ciudadanos",
+   "valor": "texto",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/fqa?tipo_actor=11",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal"
+  },
+  {
+   "id": "ventana_mantenimiento",
+   "dato": "El RUNT publica comunicados de ventanas de mantenimiento en la web; las consultas ciudadanas pueden no estar disponibles en esos periodos",
+   "valor": "texto",
+   "fuente": "https://www.runt.gov.co/actores/ciudadano/comunicados?tipo_de_actor=11",
+   "fecha_consulta": "2026-12-28",
+   "verificado": true,
+   "tipo": "legal",
+   "nota": "Último comunicado listado: n.º 252 de 2026 (22-12-2026). No se cita ninguna fecha concreta de corte."
+  }
+ ],
+ "eliminados": [
+  {
+   "dato": "Que runt.gov.co sea el 'único dominio oficial' y que el dominio runt.com.co sea imitado o falso",
+   "motivo": "Afirmación de Gemini no confirmada. Además el propio RUNT usa el correo concesionrunt@runt.com.co (FAQ), así que no se afirma nada sobre .com.co.",
+   "pista_gemini": "Gemini dijo que desde agosto de 2023 runt.gov.co es el único dominio oficial.",
+   "verificado": false,
+   "tipo": "legal"
+  },
+  {
+   "dato": "Que la consulta ciudadana por placa y cédula sea gratuita",
+   "motivo": "No aparece en ninguna página oficial leída. La guía solo dice que en la página oficial de la consulta no figura tarifa a la fecha de consulta.",
+   "pista_gemini": "Gemini afirmó que es gratuita.",
+   "verificado": false,
+   "tipo": "legal"
+  },
+  {
+   "dato": "Comunicados oficiales del RUNT o de MinTransporte sobre páginas web falsas, correos maliciosos o suplantación",
+   "motivo": "No se encontró ninguno en los comunicados leídos de runt.gov.co (solo mantenimiento y novedades de servicio). Gemini los citó sin URL exacta. Sección de portales falsos limitada a recomendaciones de prudencia, marcadas como tales.",
+   "pista_gemini": "Gemini habló de alertas sobre phishing y de un pronunciamiento de MinTransporte sobre correos falsos.",
+   "verificado": false,
+   "tipo": "legal"
+  },
+  {
+   "dato": "Sanciones por circular con SOAT o RTM vencidos",
+   "motivo": "Cifra y norma legal no abiertas en fuente oficial; se remite a la calculadora de comparendos del sitio y al SIMIT.",
+   "verificado": false,
+   "tipo": "legal"
+  },
+  {
+   "dato": "Periodicidad de la RTM de motocicletas (texto cortado al extraer la FAQ)",
+   "motivo": "No se usa en la página; para RTM se enlaza la calculadora propia.",
+   "verificado": false,
+   "tipo": "legal"
+  }
+ ],
+ "dudas": [
+  "Las páginas oficiales no detallan cómo se ve el formulario del portal ni si la consulta por placa tiene costo; no se afirma ni una cosa ni otra."
+ ]
+}
