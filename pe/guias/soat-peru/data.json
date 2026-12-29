@@ -1,0 +1,52 @@
+{
+ "tema": "Guía: SOAT en Perú (qué es, coberturas en UIT, consulta de vigencia por placa y qué pasa si no lo tienes)",
+ "pais": "pe",
+ "slug": "guias/soat-peru",
+ "issue": 155,
+ "fecha_consulta": "2026-12-29",
+ "investigacion": {
+  "herramienta": "WebSearch + curl/pdftotext (lectura de HTML y PDF); Gemini con Google Search solo como pista",
+  "modelo": "gemini-3.5-flash (pista, 1 consulta)",
+  "consultas_gemini": 1,
+  "nota": "Gemini coincidió en las coberturas en UIT y en la infracción M28, pero ninguna cifra se tomó de él: todo se confirmó en las fuentes citadas. Gemini dio el número de SMS 90900; la web de APESEG-Dime que tienes seguro dice 9090: contradicción, el número se eliminó."
+ },
+ "valores": {
+  "uit_2026": {
+   "valor": 5500.0, "unidad": "soles", "norma": "D.S. 301-2025-EF (firmado 16-12-2025)",
+   "fuente": "https://busquedas.elperuano.pe/api/visor_html/2469116-1",
+   "vigencia": "solo año 2026; para 2027 falta el decreto del MEF",
+   "fecha_consulta": "2026-12-29", "verificado": true
+  },
+  "cobertura_muerte_uit": {
+   "valor": 4, "unidad": "UIT por persona", "norma": "Art. 29 del TUO del Reglamento (D.S. 024-2002-MTC), texto modificado por D.S. 001-2004-MTC y D.S. 021-2005-MTC; se paga el íntegro",
+   "fuente": "https://www3.congreso.gob.pe/Docs/DGP/DIDP/files/nir_7_asisp_soat_vehicular_y_cobertura_de_accidentes_de_transito.pdf",
+   "corroboracion": "Nota Técnica SOAT Q1 2026 de una aseguradora (https://imagescdn.rimac.com/blt62b4860d7ed84def/69f8f7dfb2944f84649d4074/Nota_T%C3%A9cnica_SOAT_Q1_2026.pdf): mismas cinco coberturas. No es organismo oficial.",
+   "nota": "Transcripción del artículo en una nota del Congreso de la República (11-05-2023). No pude abrir el PDF del MTC (transparencia.mtc.gob.pe no respondió) ni el SPIJ; no encontré modificación posterior del artículo 29.",
+   "fecha_consulta": "2026-12-29", "verificado": true
+  },
+  "cobertura_invalidez_permanente_uit": { "valor": 4, "unidad": "UIT por persona, hasta; según tabla del anexo del Reglamento", "fuente": "https://www3.congreso.gob.pe/Docs/DGP/DIDP/files/nir_7_asisp_soat_vehicular_y_cobertura_de_accidentes_de_transito.pdf", "fecha_consulta": "2026-12-29", "verificado": true },
+  "cobertura_incapacidad_temporal_uit": { "valor": 1, "unidad": "UIT por persona, hasta", "pago_diario": "1/30 de la Remuneración Mínima Vital vigente al otorgarse la prestación, hasta el tope", "fuente": "https://www3.congreso.gob.pe/Docs/DGP/DIDP/files/nir_7_asisp_soat_vehicular_y_cobertura_de_accidentes_de_transito.pdf", "fecha_consulta": "2026-12-29", "verificado": true },
+  "cobertura_gastos_medicos_uit": { "valor": 5, "unidad": "UIT por persona, hasta", "fuente": "https://www3.congreso.gob.pe/Docs/DGP/DIDP/files/nir_7_asisp_soat_vehicular_y_cobertura_de_accidentes_de_transito.pdf", "fecha_consulta": "2026-12-29", "verificado": true },
+  "cobertura_gastos_sepelio_uit": { "valor": 1, "unidad": "UIT por persona, hasta", "fuente": "https://www3.congreso.gob.pe/Docs/DGP/DIDP/files/nir_7_asisp_soat_vehicular_y_cobertura_de_accidentes_de_transito.pdf", "fecha_consulta": "2026-12-29", "verificado": true },
+  "vigencia_anual": { "valor": "1 año", "fuente": "Art. 12 del TUO del Reglamento y Ley 27181 art. 30.4 (periodicidad anual), en https://www3.congreso.gob.pe/Docs/DGP/DIDP/files/nir_7_asisp_soat_vehicular_y_cobertura_de_accidentes_de_transito.pdf", "fecha_consulta": "2026-12-29", "verificado": true },
+  "definicion_mtc": { "valor": "Seguro obligatorio para los propietarios de vehículos automotores; cubre muerte y lesiones de ocupantes y peatones; independiente de cualquier otro seguro; atención inmediata e incondicional", "fuente": "https://www.gob.pe/202-seguro-obligatorio-de-accidentes-de-transito-soat", "fecha_consulta": "2026-12-29", "verificado": true },
+  "infraccion_M28": { "valor": { "multa_soles": 660.0, "pct_uit": 12, "puntos": 50, "medida": "Retención del vehículo", "pronto_pago": "la tabla muestra 660,00 en las dos columnas: sin descuento" }, "fuente": "https://www.sat.gob.pe/WebSiteV8/Modulos/contenidos/mult_Papeletas_ti_rntv2.aspx", "descripcion": "Conducir un vehículo sin contar con la póliza del SOAT o CAT, o que no esté vigente", "fecha_consulta": "2026-12-29", "verificado": true },
+  "infraccion_G25": { "valor": { "multa_soles": 440.0, "pct_uit": 8, "puntos": 20, "medida": "Retención del vehículo" }, "fuente": "https://www.sat.gob.pe/WebSiteV8/Modulos/contenidos/mult_Papeletas_ti_rntv2.aspx", "descripcion": "Conducir sin portar el certificado SOAT físico (salvo certificado electrónico) o que no corresponda al uso del vehículo", "fecha_consulta": "2026-12-29", "verificado": true },
+  "retencion_vehiculo": { "valor": "El vehículo sin SOAT queda inhabilitado para circular; la autoridad lo retiene y lo interna hasta que se acredite el seguro", "fuente": "Ley 27181 art. 31 y Reglamento art. 38, en https://www3.congreso.gob.pe/Docs/DGP/DIDP/files/nir_7_asisp_soat_vehicular_y_cobertura_de_accidentes_de_transito.pdf", "fecha_consulta": "2026-12-29", "verificado": true },
+  "consulta_por_placa": { "valor": "APESEG: se escribe la placa y muestra si el certificado está activo, la compañía actual y las anteriores", "fuente": "https://www.apeseg.org.pe/consultas-soat/", "nota": "El formulario necesita JavaScript; no lo probé con una placa real. SBS (sbs.gob.pe) responde con bloqueo Incapsula (sin acceso para clientes automáticos): no se cita su consulta como leída.", "fecha_consulta": "2026-12-29", "verificado": true },
+  "soat_digital": { "valor": "Vigente desde 2017; vale igual que el físico; la policía consulta la placa en la base del MTC", "fuente": "https://www.dimequetienesseguro.com/soat-digital-consulta-de-soat/", "tipo_fuente": "campaña de APESEG (gremio de aseguradoras), no organismo oficial", "fecha_consulta": "2026-12-29", "verificado": true }
+ },
+ "derivados_calculo_propio": {
+  "base": "UIT 2026 = 5.500 soles; coberturas del Reglamento en UIT",
+  "muerte_soles": 22000, "invalidez_permanente_hasta_soles": 22000, "incapacidad_temporal_hasta_soles": 5500, "gastos_medicos_hasta_soles": 27500, "sepelio_hasta_soles": 5500,
+  "aviso": "Equivalencias orientativas con la UIT de 2026; no son un dato publicado por un organismo."
+ },
+ "eliminados_o_no_verificados": [
+  { "dato": "Prima (precio) del SOAT por tipo de vehículo", "tipo": "tecnico_mercado", "motivo": "No hay fuente oficial leída; se omite en la página y se remite a la aseguradora o al comparador de la SBS." },
+  { "dato": "Número de SMS gratuito para consultar por placa", "tipo": "tecnico_mercado", "motivo": "Gemini dice 90900 y la campaña de APESEG dice 9090; APESEG no lo lista en su página: eliminado." },
+  { "dato": "Valor de la UIT de 2027", "tipo": "legal", "motivo": "No publicado/leído aún; la página vale solo para 2026." },
+  { "dato": "Consulta oficial de la SBS", "tipo": "acceso", "motivo": "sbs.gob.pe bloquea el acceso automático (respuesta Incapsula); no leída." },
+  { "dato": "Texto original del D.S. 024-2002-MTC (PDF del MTC)", "tipo": "acceso", "motivo": "transparencia.mtc.gob.pe no respondió desde mi sistema; se usó la transcripción oficial del Congreso." }
+ ],
+ "dudas": ["Valor de la UIT que se aplica a un siniestro (el del año del accidente u otro): no leído en norma; la página no lo afirma.", "SMS gratuito: 9090 frente a 90900."]
+}
