@@ -120,7 +120,7 @@ ul,ol{padding-left:22px}li{margin:4px 0}
         <label><input type="checkbox" id="txe" style="width:20px;height:20px;vertical-align:middle"> Electric vehicle (annual EV fee)</label>
       </div>
       <div id="fFL" hidden>
-        <label for="flw">Vehicle net weight, lb</label>
+        <label for="flw">Automobile net weight, lb (not for trucks)</label>
         <input id="flw" type="number" inputmode="numeric" min="500" max="12000" step="50" value="3200">
         <label><input type="checkbox" id="fli" checked style="width:20px;height:20px;vertical-align:middle"> Initial registration fee applies (no previous Florida plate or record in your name)</label>
         <label><input type="checkbox" id="flp" checked style="width:20px;height:20px;vertical-align:middle"> New license plate</label>
@@ -179,11 +179,11 @@ ul,ol{padding-left:22px}li{margin:4px 0}
   <p>The Texas page we read gives no deadline or steps for new residents, so we do not state one. Start at <a href="https://www.txdmv.gov/motorists/register-your-vehicle" rel="noopener">Texas DMV, register your vehicle</a>. Fee chart: <a href="https://www.txdmv.gov/sites/default/files/body-files/FeeChart_1C.pdf" rel="noopener">Texas registration fees 2026</a>. The 2027 chart was not yet available to us.</p></details>
 
   <details open><summary>Florida (FLHSMV)</summary>
-  <div class="tw"><table><caption class="src">Florida fees, FLHSMV. The page gives no effective date and says the registration amounts are the base vehicle tax only.</caption>
+  <div class="tw"><table><caption class="src">Florida fees, FLHSMV. The base tax rows are for automobiles; trucks have different weight tiers on the FLHSMV page. The page gives no effective date and says the registration amounts are the base vehicle tax only.</caption>
   <thead><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead><tbody>
-  <tr><td>Base tax, up to 2,499 lb</td><td>$14.50</td></tr>
-  <tr><td>Base tax, 2,500 to 3,499 lb</td><td>$22.50</td></tr>
-  <tr><td>Base tax, 3,500 lb or more</td><td>$32.50</td></tr>
+  <tr><td>Base tax, automobiles, up to 2,499 lb</td><td>$14.50</td></tr>
+  <tr><td>Base tax, automobiles, 2,500 to 3,499 lb</td><td>$22.50</td></tr>
+  <tr><td>Base tax, automobiles, 3,500 lb or more</td><td>$32.50</td></tr>
   <tr><td>Initial registration fee</td><td>$225.00 (no plate or registration record in your name for a previously owned Florida vehicle)</td></tr>
   <tr><td>License plate, original or replacement</td><td>$28.00</td></tr>
   <tr><td>Title, electronic: original new / original used / transfer or duplicate</td><td>$77.25 / $85.25 / $75.25 ($2.50 handling to print a paper title)</td></tr>
@@ -222,7 +222,7 @@ ul,ol{padding-left:22px}li{margin:4px 0}
     <li><b>Texas:</b> online up to 90 days before expiration and, with no expired-registration citation, up to 12 months after; the sticker prints after a two-business-day hold, and mailing can take up to three weeks.</li>
     <li><b>Florida:</b> up to three months before expiration, for one or two years. Online renewal arrives by mail in 7 to 10 business days; the MyFlorida app can renew up to five vehicles, for $4.00 by card or $3.75 by checking account.</li>
     <li><b>New York:</b> renew with form MV-82 or online at the DMV renewal site.</li>
-    <li><b>California:</b> the DMV must send notice of renewal fees at least 60 days before the date (an extract we could not fully confirm), so we publish no renewal steps here. Check the DMV directly.</li>
+    <li><b>California:</b> we could not read the DMV's renewal steps, so we publish none here. Check the DMV directly.</li>
   </ul>
   <p>Insurance matters at renewal too: Texas asks for proof of liability insurance by mail or in person, and Florida will not renew without electronic insurance verification. When you move, you register again in the new state rather than renew in the old one.</p>
 </section>
@@ -301,7 +301,7 @@ var boxes=document.querySelectorAll("#chk input");
 function upd(){var n=0;boxes.forEach(function(b){if(b.checked)n++});$("bar").style.width=(n/boxes.length*100)+"%";$("chkout").innerHTML="<b>"+n+" of "+boxes.length+"</b> items ready."+(n===boxes.length?" You are set to go.":"");}
 boxes.forEach(function(b){b.addEventListener("change",upd)});upd();
 // Estimator
-var why={CA:"Does not include the county or district fee, smog fees, weight fees or use tax. The VLF drops in later years.",TX:"Does not include the inspection, processing or other fees. The county fee is set by your county (2026 chart).",FL:"Base tax only, plus the initial fee and plate you tick. Title, mail and other statutory fees are not included."};
+var why={CA:"Does not include the county or district fee, smog fees, weight fees or use tax. The VLF drops in later years.",TX:"Does not include the inspection, processing or other fees. The county fee is set by your county (2026 chart).",FL:"For automobiles only (trucks have different weight tiers). Base tax only, plus the initial fee and plate you tick. Title, mail and other statutory fees are not included."};
 function calc(){
   var s=$("st").value,e=$("e2"),r=null;
   ["CA","TX","FL"].forEach(function(k){$("f"+k).hidden=(k!==s)});
