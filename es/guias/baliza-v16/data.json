@@ -1,0 +1,86 @@
+{
+  "pais": "es",
+  "slug": "guias/baliza-v16",
+  "tipo": "guia",
+  "fecha_consulta": "2026-12-29",
+  "investigacion": {"herramienta": "Gemini con Google Search (solo pista) + API de legislacion consolidada del BOE + WebSearch/WebFetch", "modelo": "gemini-3.5-flash", "consultas": 1, "nota": "Gemini no es fuente. Su respuesta citaba mal el BOE (dijo RD 1030/2022 = BOE-A-2022-21681, que es otro real decreto; el correcto es BOE-A-2022-21683), daba 40-80 candelas (vigente: 40-700) y 200 EUR de multa (la fuente oficial leida dice 80 EUR, leve). Se descarto todo lo que no se pudo confirmar en fuente oficial."},
+  "cifras": {
+    "obligatoriedad_1_enero_2026": {
+      "valor": "Hasta el 1 de enero de 2026 se podian seguir usando los dispositivos V-16 antiguos; desde esa fecha la V-16 conectada es el unico dispositivo de preseñalizacion valido",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-4194",
+      "detalle": "Real Decreto 159/2021, disposicion transitoria primera (texto leido en la API del BOE). Confirmado por nota de Interior/DGT 25-11-2025.",
+      "fecha_consulta": "2026-12-29", "verificado": true, "tipo": "legal"
+    },
+    "dotacion_obligatoria": {
+      "valor": "Anexo XII del Reglamento General de Vehiculos: turismos, mixtos y furgonetas hasta 3.500 kg llevan el dispositivo luminoso V-16 (ya no cita triangulos) y chaleco reflectante",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "detalle": "RD 2822/1998, Anexo XII apartado 1 a). Texto consolidado, actualizado 09-12-2026, leido en la API del BOE.",
+      "fecha_consulta": "2026-12-29", "verificado": true, "tipo": "legal"
+    },
+    "uso_art_130_rgc": {
+      "valor": "Art. 130.4 RGC: ante accidente o averia, todo conductor debera emplear el dispositivo de preseñalizacion de peligro reglamentario; art. 130.3: los ocupantes salen por el lado contrario al trafico si hay lugar seguro fuera de la plataforma; si no, permanecen en el habitaculo con el cinturon abrochado",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "fecha_consulta": "2026-12-29", "verificado": true, "tipo": "legal"
+    },
+    "colocacion": {
+      "valor": "V-16: color amarillo auto, en la parte mas alta posible del vehiculo inmovilizado",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "fecha_consulta": "2026-12-29", "verificado": true, "tipo": "legal"
+    },
+    "caracteristicas_tecnicas_v16": {
+      "valor": "luz de 360 grados; intensidad mantenida al menos 30 minutos; IP54; destello entre 0,8 y 2 Hz; funcionamiento de -10 a 50 C; alimentacion autonoma que garantice su uso a los 18 meses; envia ubicacion cada 100 segundos hasta la desactivacion; comunicaciones incluidas en el precio y garantizadas al menos 12 años; todo el equipo dentro de la carcasa, sin depender de aplicaciones de movil; fecha de caducidad del servicio en el envase y en el dispositivo; sin funcionalidades adicionales",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "detalle": "RD 2822/1998, Anexo XI, seccion V-16, apartados 3 a 12 (version dada por RD 159/2021 y RD 1030/2022, BOE-A-2022-21683).",
+      "fecha_consulta": "2026-12-29", "verificado": true, "tipo": "legal"
+    },
+    "listado_homologadas": {
+      "valor": "La norma dice que el listado de marcas y modelos validos lo publica la DGT; el laboratorio acreditado emite un certificado e indica las marcas que identifican el dispositivo en la tulipa. La DGT publica una tabla de modelos certificados (fecha, numero de certificado IDIADA o LCOE, modelo, marca, solicitante, PDF) y una seccion de certificados caducados.",
+      "fuente": "https://www.dgt.es/muevete-con-seguridad/tecnologia-e-innovacion-en-carretera/Dispositivos-de-presenalizacion-V16/index.html",
+      "detalle": "Leido con WebFetch (copia del 20-12-2026; la pagina indica actualizacion 16-12-2026). No se cita el numero total de modelos: cambia y no se pudo contar con fiabilidad.",
+      "fecha_consulta": "2026-12-29", "verificado": true, "tipo": "legal"
+    },
+    "multa_80_leve": {
+      "valor": "80 EUR, infraccion leve, igual que la de no llevar triangulos (y la nota desmiente la cifra de 'hasta 30.000 EUR')",
+      "fuente": "https://www.interior.gob.es/opencms/es/detalle/articulo/DGT-recuerda-la-obligacion-de-disponer-de-la-baliza-V-16-para-senalizar-averias-y-accidentes-en-carretera/",
+      "detalle": "Nota de la DGT del 25-11-2025 publicada por el Ministerio del Interior. La copia en dgt.es devolvio una pagina de mantenimiento y curl recibe 403 en interior.gob.es; se leyo con WebFetch. El BOE (RDL 6/2015, art. 80) solo fija que las leves van hasta 100 EUR; no lista esta infraccion concreta. Se publica atribuida a la nota y se avisa de que el BOE no la desglosa.",
+      "fecha_consulta": "2026-12-29", "verificado": true, "tipo": "legal"
+    },
+    "escala_multas_lsv": {
+      "valor": "leves hasta 100 EUR",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "detalle": "RDL 6/2015, art. 80.1.",
+      "fecha_consulta": "2026-12-29", "verificado": true, "tipo": "legal"
+    },
+    "nota_interior_uso_y_privacidad": {
+      "valor": "Se enciende y coloca desde el interior en la parte mas alta posible; guardar cargada en la guantera o sitio accesible; obligatoria en turismos, furgonetas, autobuses, mixtos, camiones; en motos no es obligatoria pero se recomienda; SIM integrada; sin cobertura sigue funcionando como luz; no llama al 112 ni a la grua; datos anonimizados, la DGT solo conoce la ubicacion cuando esta activada; valida en paises de la Convencion de Viena; colocar un triangulo obligaba a caminar al menos 100 m por la calzada",
+      "fuente": "https://www.interior.gob.es/opencms/es/detalle/articulo/DGT-recuerda-la-obligacion-de-disponer-de-la-baliza-V-16-para-senalizar-averias-y-accidentes-en-carretera/",
+      "fecha_consulta": "2026-12-29", "verificado": true, "tipo": "legal"
+    },
+    "dgt_30_min_18_meses_dgt3": {
+      "valor": "Luz 360 grados al menos 30 minutos, bateria minima 18 meses, se conecta a la plataforma DGT 3.0 para enviar la ubicacion en tiempo real; el V16 conectado es el unico dispositivo legal de preseñalizacion desde el 1-1-2026",
+      "fuente": "https://www.dgt.es/muevete-con-seguridad/tecnologia-e-innovacion-en-carretera/Dispositivos-de-presenalizacion-V16/index.html",
+      "fecha_consulta": "2026-12-29", "verificado": true, "tipo": "legal"
+    },
+    "ejemplo_calculos_propios": {
+      "valor": "30 min x 60 s / 100 s = 18 envios de posicion; compra dic-2026 + 12 años = al menos dic-2038",
+      "detalle": "Operaciones propias sobre cifras oficiales (100 s, 30 min, 12 años).",
+      "verificado": true, "tipo": "calculo_propio"
+    }
+  },
+  "eliminadas": {
+    "precio_balizas": {"valor": null, "motivo": "Sin fuente oficial; no se muestran precios.", "tipo": "tecnico_mercado"},
+    "numero_total_modelos_homologados": {"valor": null, "motivo": "Cambia; la tabla de la DGT se pudo leer solo parcialmente. La pagina remite al listado.", "tipo": "legal"},
+    "pista_gemini_200_eur": {"valor": null, "pista_gemini": "200 EUR grave", "motivo": "Contradice la fuente oficial leida (80 EUR leve). Descartada.", "verificado": false, "tipo": "legal"},
+    "pista_gemini_40_80_candelas": {"valor": null, "pista_gemini": "40-80 cd", "motivo": "El BOE consolidado vigente dice 40-700 cd; la pagina no cita la intensidad en candelas.", "verificado": false, "tipo": "legal"},
+    "reciclaje_triangulos": {"valor": null, "pista_gemini": "llevarlos a un punto limpio", "motivo": "No se leyo norma oficial; la pagina remite al ayuntamiento.", "verificado": false, "tipo": "legal"},
+    "perdida_puntos": {"valor": null, "motivo": "No leida en fuente oficial; no se menciona.", "tipo": "legal"},
+    "circulacion_internacional_detalle": {"valor": null, "motivo": "Existe una instruccion DGT (24-01-2025) cuyo texto no se leyo; solo se cita la frase de la nota de Interior.", "tipo": "legal"}
+  },
+  "estimaciones": {
+    "revisar_carga_cada_6_meses": {"valor": "revisar la carga o las pilas cada 6 meses y tras cada uso", "motivo": "Criterio editorial prudente; la norma solo exige que la bateria garantice su uso a los 18 meses. Sello Estimacion en la pagina.", "tipo": "tecnico_mercado"}
+  },
+  "dudas": [
+    "dgt.es y revista.dgt.es devolvian una pagina de mantenimiento en varias URL; la multa se ha leido en la copia del Ministerio del Interior de la misma nota.",
+    "Gemini dijo que el RD 1030/2022 es BOE-A-2022-21681; la API del BOE muestra que ese id es el RD 1021/2022. El correcto es BOE-A-2022-21683 (referencia vista en el texto consolidado del RGV)."
+  ]
+}
