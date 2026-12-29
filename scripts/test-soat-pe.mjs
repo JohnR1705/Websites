@@ -1,0 +1,22 @@
+// Prueba la lógica pura de pe/guias/soat-peru/index.html (/*LOGIC*/.../*FIN*/), la coherencia con data.json y FAQ visible = JSON-LD.
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+const html = readFileSync(new URL("../pe/guias/soat-peru/index.html", import.meta.url), "utf8");
+const data = JSON.parse(readFileSync(new URL("../pe/guias/soat-peru/data.json", import.meta.url), "utf8")).valores;
+const { coberturas, soles, vencimiento } = new Function(html.split("/*LOGIC*/")[1].split("/*FIN*/")[0] + "; return {coberturas,soles,vencimiento};")();
+let fallo = 0;
+const t = (n, f) => { try { f(); console.log("OK   " + n); } catch (e) { fallo = 1; console.log("FALLO " + n + " -> " + e.message); } };
+t("1. UIT 2026 5500: coberturas = 22000/22000/5500/27500/5500", () => { assert.deepEqual(coberturas(data.uit_2026.valor, 1).map(f => f.porPersona), [22000, 22000, 5500, 27500, 5500]); });
+t("2. UIT de la cobertura = data.json (4/4/1/5/1)", () => { const d = data; assert.deepEqual(coberturas(1, 1).map(f => f.uit), [d.cobertura_muerte_uit.valor, d.cobertura_invalidez_permanente_uit.valor, d.cobertura_incapacidad_temporal_uit.valor, d.cobertura_gastos_medicos_uit.valor, d.cobertura_gastos_sepelio_uit.valor]); });
+t("3. 3 personas: total gastos médicos 82500 (ejemplo resuelto)", () => { assert.equal(coberturas(5500, 3)[3].total, 82500); assert.equal(coberturas(5500, 3)[0].total, 66000); });
+t("4. porcentaje de barra: 5 UIT -> 100, 4 -> 80, 1 -> 20", () => { const r = coberturas(5500, 1); assert.equal(r[3].pct, 100); assert.equal(r[0].pct, 80); assert.equal(r[2].pct, 20); });
+t("5. entradas inválidas -> null (UIT 0, negativa, NaN; 0 personas)", () => { assert.equal(coberturas(0, 1), null); assert.equal(coberturas(-5, 1), null); assert.equal(coberturas("x", 1), null); assert.equal(coberturas(5500, 0), null); });
+t("6. decimales: UIT 5350,5 con coma/punto -> redondeo a 2 decimales", () => { assert.equal(coberturas(5350.5, 1)[0].porPersona, 21402); assert.equal(coberturas(1234.567, 1)[2].porPersona, 1234.57); });
+t("7. formato soles: 22000 -> S/ 22 000, 1234.57 -> S/ 1 234,57, 0 -> S/ 0", () => { assert.equal(soles(22000), "S/ 22 000"); assert.equal(soles(1234.57), "S/ 1 234,57"); assert.equal(soles(0), "S/ 0"); });
+t("8. vencimiento: 2026-03-15 -> 2027-03-15; días desde 2026-12-29", () => { const r = vencimiento("2026-03-15", new Date(2026, 11, 29)); assert.equal(r.fin, "2027-03-15"); assert.equal(r.dias, 76); });
+t("9. vencimiento bisiesto: 2024-02-29 -> 2025-02-28; vencido da días negativos", () => { const r = vencimiento("2024-02-29", new Date(2026, 11, 29)); assert.equal(r.fin, "2025-02-28"); assert.ok(r.dias < 0); });
+t("10. vencimiento: fecha inválida o vacía -> null", () => { assert.equal(vencimiento("", new Date()), null); assert.equal(vencimiento("2026-02-30", new Date()), null); assert.equal(vencimiento("abc", new Date()), null); });
+t("11. M28 y G25 de la página coinciden con data.json (660 = 12 % de 5500; 440 = 8 %)", () => { assert.equal(data.infraccion_M28.valor.multa_soles, data.uit_2026.valor * 0.12); assert.equal(data.infraccion_G25.valor.multa_soles, data.uit_2026.valor * 0.08); assert.ok(html.includes("S/ 660 (12 %") && html.includes("S/ 440 (8 %")); });
+t("12. FAQ visible idéntico al JSON-LD (4-6 preguntas)", () => { const lds = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m => JSON.parse(m[1])); const f = lds.find(x => x["@type"] === "FAQPage").mainEntity; assert.ok(f.length >= 4 && f.length <= 6); for (const q of f) { assert.ok(html.includes("<h3>" + q.name.replace(/&/g, "&amp;") + "</h3>")); assert.ok(html.includes("<p>" + q.acceptedAnswer.text.replace(/&/g, "&amp;") + "</p>")); } });
+t("13. data.json: toda cifra usada tiene verificado:true", () => { for (const v of Object.values(data)) assert.equal(v.verificado, true); });
+process.exit(fallo);
