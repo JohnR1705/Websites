@@ -1,0 +1,20 @@
+// Pruebas de las funciones puras de es/guias/baliza-v16/index.html
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+const html = readFileSync(new URL("../es/guias/baliza-v16/index.html", import.meta.url), "utf8");
+const f = html.match(/\/\*FN\*\/([\s\S]*?)\/\*FN-END\*\//)[1];
+const { evaluarBaliza, conectividad } = new Function(f + "\nreturn {evaluarBaliza,conectividad};")();
+assert.equal(evaluarBaliza("", "si", "si", "si").estado, "invalido");
+assert.equal(evaluarBaliza("si", "si", "si", "si").estado, "ok");
+assert.equal(evaluarBaliza("no", "si", "si", "si").estado, "urgente");
+assert.equal(evaluarBaliza("si", "si", "si", "no").estado, "urgente");
+assert.equal(evaluarBaliza("si", "no", "si", "si").estado, "urgente");
+assert.equal(evaluarBaliza("si", "si", "no", "si").estado, "plan");
+assert.equal(evaluarBaliza("ns", "si", "si", "si").estado, "plan");
+assert.deepEqual(conectividad("2026-12-29", 30), { hasta: 2038, mes: 12, envios: 18 });
+assert.equal(conectividad("2026-12-29", 10).envios, 6);
+assert.equal(conectividad("2026-12-29", 60).envios, 36);
+assert.equal(conectividad("", 30), null);
+assert.equal(conectividad("2026-13-01", 30), null);
+assert.equal(conectividad("2026-12-29", 0), null);
+console.log("test-baliza-v16: OK");
