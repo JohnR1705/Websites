@@ -1,0 +1,305 @@
+{
+  "tema": "Dar de baja un coche en la DGT",
+  "pais": "es",
+  "slug": "dar-de-baja-coche",
+  "issue": 168,
+  "fecha_consulta": "2026-12-30",
+  "investigacion": {
+    "herramienta": "API de legislación consolidada del BOE (datosabiertos), WebFetch y WebSearch; sin Gemini",
+    "modelo": null,
+    "consultas": "7 documentos BOE por API, 3 WebFetch (2 DGT sin lectura, Barcelona y Madrid leídas), 2 WebSearch",
+    "gemini": "No usado: investigación hecha con fuentes oficiales directas. No se imprimió la clave."
+  },
+  "valores_verificados": [
+    {
+      "clave": "baja_definitiva_casos",
+      "valor": [
+        "voluntad expresa del titular (o tercero que acredite propiedad) de retirarlo permanentemente",
+        "de oficio por peligro (informe de Industria)",
+        "de oficio por abandono",
+        "traslado a otro país",
+        "de oficio por presunción de inexistencia: sin ITV obligatoria ni seguro obligatorio en los últimos diez años"
+      ],
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "RGV (RD 2822/1998) art. 35, texto consolidado leído vía API BOE; apartado 5 vigente desde 2021-04-15 (RD 265/2021)."
+    },
+    {
+      "clave": "baja_definitiva_efecto",
+      "valor": "El permiso de circulación se anula; la baja definitiva puede rehabilitarse si el vehículo es declarado apto por el órgano de Industria",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "RGV arts. 37.1 y 38."
+    },
+    {
+      "clave": "baja_temporal_voluntaria_duracion",
+      "valor": "Hasta 1 año (duración máxima; excepción: vehículos agrícolas) desde la fecha de solicitud; pasado ese plazo sin pedir prórroga, termina la baja y el vehículo vuelve a situación activa",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "RGV art. 36.1.a, redacción dada por RD 265/2021 y RD 892/2024 (vigente desde 2024-10-01).",
+      "vigencia": "vigente desde 2024-10-01"
+    },
+    {
+      "clave": "baja_temporal_prorroga",
+      "valor": "La prórroga puede solicitarse como máximo 2 meses antes de la fecha de finalización de la baja temporal",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "RGV art. 36.1.a (versión vigente desde 2024-10-01)."
+    },
+    {
+      "clave": "baja_temporal_otros_casos",
+      "valor": "Por sustracción (con denuncia); entrega a compraventa para su venta (solicitar en 10 días); fin de arrendamiento con opción de compra o largo plazo",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "RGV arts. 33.1 y 36.2.a (entrega a compraventa, 10 días; documentos del anexo XIV); art. 36.1.b (sustracción, anexo XV); art. 36.2.b (arrendamiento, anexo XV)."
+    },
+    {
+      "clave": "baja_temporal_efecto",
+      "valor": "El vehículo no puede circular; se retienen el permiso de circulación y la tarjeta ITV/ficha técnica hasta que se pida su devolución",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "RGV art. 37.2; art. 36.2.b dice 'no podrán circular' expresamente para el caso del arrendador; el art. 37.2 fija la retención de documentos."
+    },
+    {
+      "clave": "documentos_baja_definitiva_y_temporal",
+      "valor": [
+        "solicitud en impreso oficial",
+        "tasa (si procede)",
+        "documentos de identidad y representación",
+        "permiso de circulación y tarjeta ITV/certificado de características (si extravío o robo: manifestación escrita y copia de denuncia)",
+        "justificante del último recibo del IVTM o de su exención (según anexo XV)",
+        "impreso de baja del IVTM",
+        "si fallece el titular: declaración de herederos, testamento o cuaderno particional con adjudicación del vehículo"
+      ],
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "RGV anexo XV, apartados A y B. Ver duda sobre IVTM."
+    },
+    {
+      "clave": "alta_tras_baja_temporal_documentos",
+      "valor": [
+        "solicitud en impreso oficial",
+        "tasa (si procede)",
+        "documentos de identidad y representación",
+        "impreso de alta del IVTM, autoliquidación o justificante de exención",
+        "si la ficha técnica/ITV no está en vigor, pasar ITV y entonces se devuelve el permiso de circulación"
+      ],
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "RGV anexo XV apartado C."
+    },
+    {
+      "clave": "rehabilitacion_baja_definitiva",
+      "valor": "Posible con solicitud, tasas, identidad, informe/inspección del órgano de Industria con nueva tarjeta ITV y autoliquidación del IVTM",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "RGV art. 38 y anexo XV apartado D."
+    },
+    {
+      "clave": "cat_obligacion_titular",
+      "valor": "Quien desecha un vehículo debe acreditar que su destino final fue un Centro Autorizado de Tratamiento (CAT); puede entregarlo directamente o a una instalación de recepción",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5868",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "RD 265/2021 art. 5.1."
+    },
+    {
+      "clave": "cat_entrega_gratuita",
+      "valor": "Gratis para automóviles sin valor de mercado o con valor negativo, si contienen al menos carrocería y grupo motopropulsor, sin otros elementos ajenos ni desmontajes previos",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5868",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "RD 265/2021 art. 5.1. Confirmado también en https://www.comunidad.madrid/medio-ambiente/vehiculos-final-su-vida-util-neumaticos-fuera-uso (copia almacenada del 2026-12-28)."
+    },
+    {
+      "clave": "cat_tramita_baja_y_certificado",
+      "valor": "El CAT tramita electrónicamente la baja definitiva en el Registro de Vehículos de la DGT y entrega al titular el certificado de destrucción (o de tratamiento medioambiental)",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5868",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "RD 265/2021 art. 6.1."
+    },
+    {
+      "clave": "cat_instalacion_recepcion_plazo",
+      "valor": "10 días naturales para entregar el vehículo al CAT y facilitar el certificado al titular",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5868",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "RD 265/2021 art. 6.1."
+    },
+    {
+      "clave": "cat_descontaminacion_plazo",
+      "valor": "30 días naturales desde la emisión del certificado",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5868",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "RD 265/2021 art. 6.2."
+    },
+    {
+      "clave": "cat_certificado_otro_estado_ue",
+      "valor": "Un certificado de destrucción de otro Estado miembro vale para la baja, pero el titular debe formalizarla ante la Jefatura de Tráfico con los requisitos del anexo XV",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-5868",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "RD 265/2021 art. 6.3."
+    },
+    {
+      "clave": "tasa_baja_definitiva_en_cat",
+      "valor": "Exenta de tasa de tráfico la baja definitiva de un vehículo por entrega en un establecimiento autorizado para su destrucción",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1979-23768",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "Ley 16/1979 art. 5.1.e), texto consolidado leído vía API BOE (versión vigente desde 2007-06-24). Exenta también la baja temporal por sustracción y cancelación por aparición (art. 5.1.f)."
+    },
+    {
+      "clave": "baja_por_traslado_otro_pais",
+      "valor": "Tras tramitar la baja por traslado a otro país, el traslado efectivo debe hacerse en 3 meses; si sigue circulando en España se rehabilita de oficio. Vehículos de más de 4 años exigen ITV favorable en los 30 días previos",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "RGV art. 35.4 y anexo XV A.11."
+    },
+    {
+      "clave": "ivtm_devengo",
+      "valor": "El impuesto se devenga el primer día del período impositivo (1 de enero para vehículos ya matriculados); el período coincide con el año natural",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-4214",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "TRLRHL (RDL 2/2004) art. 96.1-2."
+    },
+    {
+      "clave": "ivtm_prorrateo",
+      "valor": "La cuota se prorratea por trimestres naturales en primera adquisición y baja definitiva; también en baja temporal por sustracción o robo. La baja temporal voluntaria no figura entre los casos de prorrateo",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-4214",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "TRLRHL art. 96.3."
+    },
+    {
+      "clave": "ivtm_barcelona_ejemplo",
+      "valor": "Ajuntament de Barcelona: paga todo el año quien es propietario el 1 de enero aunque cambie después; en baja definitiva se paga la parte proporcional a los trimestres de alta y se pueden pedir de vuelta los trimestres posteriores a la baja",
+      "fuente": "https://ajuntament.barcelona.cat/hisenda/es/tramites-gestiones/ivtm-impuesto-sobre-vehiculos-de-traccion-mecanica?profile=1",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "Ejemplo municipal; cada ayuntamiento tiene su ordenanza. La página no dice qué ocurre con el IVTM en baja temporal voluntaria."
+    },
+    {
+      "clave": "ivtm_gestion",
+      "valor": "Gestiona y cobra el IVTM el ayuntamiento del domicilio que consta en el permiso de circulación",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-4214",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "TRLRHL art. 97."
+    },
+    {
+      "clave": "seguro_obligatorio_baja",
+      "valor": "Se exceptúan de la obligación de aseguramiento los vehículos que requieran autorización administrativa para circular pero que no se usen como medio de transporte, y que hayan sido dados de baja, temporal o definitiva, del registro de vehículos de la DGT",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-18911",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "RDL 8/2004 (texto refundido de la Ley sobre responsabilidad civil y seguro en la circulación de vehículos a motor), art. 2.8.a, versión vigente desde 2025-07-26 (Ley 5/2025). El art. 1.1 del RD 1507/2008 ya no contiene esta excepción. Leído en la API de legislación consolidada del BOE el 2026-12-30."
+    },
+    {
+      "clave": "seguro_baja_tras_transmision",
+      "valor": "En transmisión del vehículo asegurado solo puede comunicarse la baja del seguro tras extinguirse el contrato conforme a la Ley de Contrato de Seguro",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-14915",
+      "fecha_consulta": "2026-12-30",
+      "verificado": true,
+      "nota": "RD 1507/2008, art. 24.5 (texto vigente, sin modificaciones posteriores a 2008-10-13), leído en la API del BOE el 2026-12-30. Se dice 'transmisión', no baja de vehículo; no usar para baja sin venta."
+    }
+  ],
+  "valores_no_verificados": [
+    {
+      "clave": "importe_tasa_baja_temporal_y_alta",
+      "valor": null,
+      "tipo": "legal",
+      "verificado": false,
+      "fuente": null,
+      "fecha_consulta": "2026-12-30",
+      "motivo": "La sede de la DGT (sede.dgt.gob.es) no se pudo leer: WebFetch devolvió ROBOTS_UNREACHABLE y curl falló por el proxy; dgt.es mostraba aviso de mantenimiento. Las páginas de tasas de la DGT no se leyeron.",
+      "pista_boe": "Ley 16/1979 art. 6 Grupo IV tarifa 1 (anotaciones de cualquier clase) aparece como 8,50 EUR en el texto consolidado (última modificación 2018), pero no se pudo confirmar que sea la tarifa aplicada ni su actualización posterior. No publicar importe.",
+      "accion": "ELIMINAR cifra; remitir a la DGT / sede electrónica (asistente de tasas)."
+    },
+    {
+      "clave": "tramitacion_online_pasos_y_cita_previa",
+      "valor": null,
+      "tipo": "legal",
+      "verificado": false,
+      "fuente": null,
+      "fecha_consulta": "2026-12-30",
+      "motivo": "Sede DGT ilegible; no se puede confirmar qué bajas se pueden tramitar online ni requisitos de cl@ve/certificado.",
+      "accion": "ELIMINAR detalle; decir solo, con RGV art. 35-36, ante qué Jefatura se presenta, y que el CAT tramita la baja definitiva electrónicamente (verificado en RD 265/2021)."
+    },
+    {
+      "clave": "baja_sin_desguace_procedimiento",
+      "valor": null,
+      "tipo": "legal",
+      "verificado": false,
+      "fuente": null,
+      "fecha_consulta": "2026-12-30",
+      "motivo": "Verificado solo el marco normativo (RGV art. 35.1: baja definitiva por voluntad del titular; art. 36.1.a baja temporal; art. 35.4 exportación; art. 35.5 baja de oficio). La página DGT 'baja de vehículos que ya no existen materialmente' no se pudo leer.",
+      "accion": "Publicar solo las vías verificadas; no afirmar que se pueda dar de baja un vehículo inexistente sin consultar DGT."
+    },
+    {
+      "clave": "plazo_para_pedir_baja_definitiva",
+      "valor": null,
+      "tipo": "legal",
+      "verificado": false,
+      "fuente": null,
+      "fecha_consulta": "2026-12-30",
+      "motivo": "El RGV no fija un plazo general para pedir la baja voluntaria (solo 10 días en entrega a compraventa y arrendador). No inventar.",
+      "accion": "ELIMINAR."
+    },
+    {
+      "clave": "multa_circular_o_no_tener_seguro_tras_baja",
+      "valor": null,
+      "tipo": "legal",
+      "verificado": false,
+      "fuente": null,
+      "fecha_consulta": "2026-12-30",
+      "motivo": "No se leyó el cuadro de sanciones (LSV/RDL 6/2015, RD 8/2004) para esta guía.",
+      "accion": "ELIMINAR cualquier importe de multa."
+    },
+    {
+      "clave": "precio_que_paga_desguace_por_coche",
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "verificado": false,
+      "fuente": null,
+      "fecha_consulta": "2026-12-30",
+      "motivo": "Sin fuente oficial; depende del CAT y del peso/chatarra.",
+      "accion": "Si se menciona, solo como estimación orientativa sin cifra, o eliminar. No hay precio verificado."
+    },
+    {
+      "clave": "coste_gestoria",
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "verificado": false,
+      "fuente": null,
+      "fecha_consulta": "2026-12-30",
+      "motivo": "Precio de mercado, no leído.",
+      "accion": "Eliminar o decir que varía."
+    }
+  ],
+  "dudas": [
+    "RGV anexo XV exige justificante de pago del último recibo del IVTM y su impreso de baja, pero el art. 99 del TRLRHL vigente desde 2006-12-01 (Ley 36/2006) ya no contiene la exigencia de acreditar el pago del IVTM en la baja (versión anterior exceptuaba bajas de vehículos de 15 o más años). El anexo XV conserva el requisito. No se resuelve: indicar que el ayuntamiento/DGT puede pedirlo y consultar.",
+    "RDL 8/2004 art. 2.8.a (vigente desde 2025-07-26, Ley 5/2025): la excepción de asegurar solo alcanza a vehículos que no se usen como medio de transporte y estén de baja; no afirmar que todo coche de baja queda exento. Cómo se cancela o suspende el contrato con cada aseguradora depende de la póliza y de la Ley de Contrato de Seguro (no leída). No afirmar derecho a devolución de prima.",
+    "WebFetch de la página de Madrid devolvió copia almacenada del 2026-12-28; el contenido coincide con el art. 5-6 del RD 265/2021 leído por mí en el BOE.",
+    "El enunciado del issue dice 'sin llevarlo al desguace' (consulta en alza): la vía documentada es baja voluntaria ante Tráfico (art. 35.1), baja temporal (art. 36.1.a) o exportación (art. 35.4); el texto de las páginas DGT no se pudo leer.",
+    "La Ley 16/1979 art. 5.1.e muestra versiones contradictorias en el consolidado (suprimida y reintroducida); se usa la última vigente (2007-06-24)."
+  ],
+  "resumen": {
+    "verificados": 23,
+    "no_verificados": 7,
+    "total": 30
+  }
+}
