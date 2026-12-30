@@ -1,0 +1,162 @@
+{
+  "pais": "cl",
+  "slug": "transferencia-auto",
+  "tema": "Costo de transferir un auto usado en Chile (issue #171)",
+  "fecha_consulta": "2026-12-30",
+  "investigacion": {
+    "herramienta": "Gemini API (grounding Google Search) + WebSearch + WebFetch",
+    "modelo": "gemini-3.5-flash",
+    "consultas_gemini": 1,
+    "nota": "Gemini solo sirvio para localizar la base legal (DL 3.063 art. 41 n.7). Ninguna cifra procede de Gemini: todas se leyeron en la fuente oficial citada."
+  },
+  "correccion_al_enunciado": "El impuesto de 1,5 % NO es impuesto de timbres (DL 3.475 / Ley 20.780): el texto de timbres del SII no lo menciona. Es un impuesto municipal (beneficio municipal) de la Ley de Rentas Municipales, DL 3.063, art. 41 n.7. Desde 1-1-1999 lo gestionan los municipios (Ley 19.506), no el SII. La pagina no debe llamarlo 'impuesto de timbres'.",
+  "valores": {
+    "impuesto_transferencia_tasa": {
+      "valor": 0.015,
+      "unidad": "fraccion (1,5 %)",
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://www.sii.cl/pagina/jurisprudencia/dl3063.htm",
+      "fuentes_adicionales": [
+        "https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_0706.htm",
+        "https://www.sii.cl/pagina/jurisprudencia/adminis/2000/ventas/ja4472.htm",
+        "https://www.chileatiende.gob.cl/fichas/3343/1/pdf"
+      ],
+      "fecha_consulta": "2026-12-30",
+      "nota": "DL 3.063 art. 41 n.7: 'Transferencia de vehiculos con permiso de circulacion, 1,5 % sobre el precio de venta'. La copia del SII es el texto refundido actualizado a 26-11-1999; el texto vigente en bcn.cl no se pudo leer. SII FAQ y ChileAtiende (actualizada 01-04-2026) confirman 1,5 % hoy."
+    },
+    "impuesto_transferencia_base": {
+      "valor": "Precio de venta, con el precio corriente en plaza (tasacion fiscal SII) como minimo segun el SII",
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_0706.htm",
+      "fecha_consulta": "2026-12-30",
+      "nota": "SII FAQ: se aplica 'al mayor valor que resulte entre el precio de venta o el avaluo fiscal fijado por el SII'. Ver dudas: la ley dice 'precio de venta' y el art. 38 fija el precio corriente en plaza como minimo salvo prueba en contrario; ChileAtiende dice '1,5 % del valor de venta'."
+    },
+    "quien_paga_impuesto": {
+      "valor": null,
+      "tipo": "legal",
+      "verificado": false,
+      "fuente": null,
+      "fecha_consulta": "2026-12-30",
+      "nota": "Ninguna fuente oficial leida dice quien paga. SII dl3063.htm no lo identifica. Pista_gemini (no verificada): el art. 41 n.7 diria 'de cargo del vendedor, salvo pacto en contrario'; no aparece en el texto leido.",
+      "pista_gemini": "de cargo del vendedor, salvo pacto en contrario"
+    },
+    "arancel_inscripcion_transferencia_vehiculo_usado": {
+      "valor": 39240,
+      "moneda": "CLP",
+      "descripcion": "Anotacion de transferencia de vehiculos usados, incluido el certificado (Registro Civil)",
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/03/25/44409/01/2782656.pdf",
+      "fuentes_adicionales": [
+        "https://www.chileatiende.gob.cl/fichas/3343/1/pdf",
+        "https://www.chileatiende.gob.cl/fichas/3409/1/pdf"
+      ],
+      "fecha_consulta": "2026-12-30",
+      "vigencia": "Rige desde 1-4-2026 (Resolucion Min. Justicia, Diario Oficial 25-3-2026, n. 44.409). Antes $36.030. Se reajusta cada ano: hay que revisar la resolucion de 2027."
+    },
+    "arancel_declaracion_conjunta_consensual": {
+      "valor": 9610,
+      "moneda": "CLP",
+      "descripcion": "Certificacion y autorizacion de la declaracion conjunta (acto consensual) ante oficial civil, en lugar de contrato notarial",
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/03/25/44409/01/2782656.pdf",
+      "fuentes_adicionales": ["https://www.chileatiende.gob.cl/fichas/3343/1/pdf"],
+      "fecha_consulta": "2026-12-30",
+      "vigencia": "Desde 1-4-2026 (antes $8.820)."
+    },
+    "arancel_certificado_padron_duplicado": {
+      "valor": 1560,
+      "moneda": "CLP",
+      "descripcion": "Duplicado de certificado de inscripcion de dominio (padron) y certificados de hechos/actuaciones del Registro de Vehiculos Motorizados",
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/03/25/44409/01/2782656.pdf",
+      "fecha_consulta": "2026-12-30",
+      "vigencia": "Desde 1-4-2026 (antes $1.430)."
+    },
+    "arancel_inscripcion_dominio_vehiculo_nuevo": {
+      "valor": 56090,
+      "moneda": "CLP",
+      "descripcion": "Inscripcion de dominio (vehiculo nuevo / primera inscripcion). No aplica a usados; solo contexto.",
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/03/25/44409/01/2782656.pdf",
+      "fecha_consulta": "2026-12-30",
+      "vigencia": "Desde 1-4-2026."
+    },
+    "costo_notaria_contrato": {
+      "valor": null,
+      "tipo": "legal",
+      "verificado": false,
+      "fuente": null,
+      "fecha_consulta": "2026-12-30",
+      "nota": "Arancel notarial por autorizar el contrato de compraventa: no se encontro ni leyo fuente oficial. La pagina debe eliminarlo y decir que se consulte a la notaria."
+    },
+    "tasacion_fiscal_vehiculo": {
+      "valor": null,
+      "tipo": "legal",
+      "verificado": true,
+      "fuente": "https://www.sii.cl/destacados/tasacion_vehiculos/2026/en_que_consiste.html",
+      "fuentes_adicionales": [
+        "https://www.sii.cl/destacados/tasacion_vehiculos/2026/normativa_vigente.html",
+        "https://www.sii.cl/normativa_legislacion/resoluciones/2026/reso6.pdf"
+      ],
+      "fecha_consulta": "2026-12-30",
+      "nota": "No hay una cifra unica: es un valor por vehiculo (marca, modelo, ano) que el usuario debe consultar en el buscador del SII. Es el dato de entrada de la calculadora. El SII la fija cada ano desde el 1 de enero (Res. Ex. SII n. 6 y 7 de 14-1-2026; n. 96 la rectifica). Las resoluciones y el buscador no se leyeron entero.",
+      "vigencia": "Ano 2026; hay que usar la tasacion 2027 desde enero de 2027."
+    }
+  },
+  "documentos": {
+    "tipo": "tecnico_mercado",
+    "verificado": true,
+    "fuente": "https://www.chileatiende.gob.cl/fichas/3343/1/pdf",
+    "fuentes_adicionales": ["https://www.chileatiende.gob.cl/fichas/3409/1/pdf"],
+    "fecha_consulta": "2026-12-30",
+    "ultima_actualizacion_fuente": "2026-04-01",
+    "lista": [
+      "Cedula de identidad de comprador y vendedor",
+      "Certificado de inscripcion del vehiculo",
+      "Poder o mandato notarial si alguna parte actua por un tercero",
+      "Documento de representacion legal si una parte es persona juridica",
+      "Permiso de circulacion al dia",
+      "Certificado de la Tesoreria General de la Republica sobre impuesto al gas como combustible (Ley 20.052), segun ficha 3343",
+      "Transporte de carga o pasajeros: formulario 1816 del SII y ultimo pago del permiso de circulacion",
+      "Via notarial (ficha 3409): contrato de compraventa autorizado ante notario, o declaracion consensual ante el SRCeI; acreditar pago del impuesto municipal de transferencia"
+    ]
+  },
+  "pasos": {
+    "verificado": true,
+    "fuente": "https://www.chileatiende.gob.cl/fichas/3343/1/pdf",
+    "fecha_consulta": "2026-12-30",
+    "lista": [
+      "Reservar hora en el Registro Civil con ClaveUnica (https://solicitudeswebrc.srcei.cl/ReservaDeHoraSRCEI/web/init.srcei)",
+      "Reunir documentos",
+      "Ir a la oficina agendada y solicitar la transferencia; pagar el impuesto en banco o Tesoreria (TGR)",
+      "En oficinas con ingreso directo el nuevo dueno queda registrado al instante y se puede obtener el certificado de inscripcion vigente"
+    ],
+    "opcion_online": "Solo la reserva de hora es en linea; la transferencia es presencial segun ChileAtiende (fichas 3343 y 3409, actualizadas 01-04-2026). No se confirmo en registrocivil.cl si existe alguna via 100 % online."
+  },
+  "formula": {
+    "descripcion": "Total = impuesto 1,5 % x base + arancel Registro Civil (anotacion $39.240) + (consensual: $9.610 | notarial: costo notarial no verificado)",
+    "ejemplo_consensual": "Precio $8.000.000, tasacion $7.000.000: impuesto 120.000 + 39.240 + 9.610 = 168.850 (la base usada es la mayor, segun SII FAQ; ver dudas)",
+    "tipo": "calculo_propio"
+  },
+  "dudas": [
+    "Base del 1,5 %: SII FAQ dice 'mayor entre precio de venta y avaluo fiscal'; DL 3.063 art. 41 n.7 (copia SII, a 1999) dice 'precio de venta', con art. 38 fijando el precio corriente en plaza como minimo salvo prueba en contrario; oficio SII ja4472 dice que lo resuelven los municipios; ChileAtiende dice '1,5 % del valor de venta'. No elegido: la pagina debe explicar que el SII indica el mayor valor y recomendar confirmar en Registro Civil o municipalidad.",
+    "Enunciado del issue habla de 'impuesto de timbres': es incorrecto; es impuesto municipal DL 3.063 art. 41 n.7.",
+    "Quien paga el impuesto: sin fuente oficial leida.",
+    "Ficha 3343 cobra $9.610 + $39.240 (consensual); ficha 3409 solo muestra $39.240 (via notarial): no se contradicen, pero la pagina debe separar ambas vias.",
+    "Lectura parcial: texto vigente en bcn.cl, chileatiende.gob.cl (HTML, fallo de acceso; se leyo el PDF de la ficha) y registrocivil.cl no se pudieron leer directamente. Los PDFs de ChileAtiende y el Diario Oficial se leyeron via WebFetch (copia en cache)."
+  ],
+  "resumen": {
+    "verificados": 7,
+    "nota_conteo": "7 de 9 cifras; ademas documentos y pasos verificados (ChileAtiende)",
+    "totales": 9,
+    "eliminar_legales_sin_fuente": ["quien_paga_impuesto", "costo_notaria_contrato"],
+    "estimacion": [],
+    "solo_un_ano": ["arancel_*  (desde 1-4-2026)", "tasacion_fiscal_vehiculo (2026)"]
+  }
+}
