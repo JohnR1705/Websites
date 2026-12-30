@@ -1,0 +1,103 @@
+{
+ "tema": "Guía: revisión técnica vehicular en Perú (frecuencia, calendario por último dígito de placa, consulta de vigencia, qué se revisa y multa M27)",
+ "pais": "pe",
+ "slug": "guias/revision-tecnica-peru",
+ "issue": 169,
+ "fecha_consulta": "2026-12-30",
+ "investigacion": {
+  "herramienta": "WebSearch + curl (lectura de HTML de gob.pe y SAT); Gemini con Google Search solo como pista",
+  "modelo": "gemini-3.5-flash (pista, 1 consulta)",
+  "consultas_gemini": 1,
+  "nota": "Gemini coincidió con las fuentes oficiales en frecuencia, calendario y multa M27 (50% UIT), pero ninguna cifra se tomó de él: todo se copió de las páginas oficiales leídas. Los precios que dio Gemini no se pudieron confirmar y no se usan."
+ },
+ "valores": {
+  "uit_2026": {
+   "valor": 5500.0, "unidad": "soles", "norma": "D.S. 301-2025-EF (art. 1)",
+   "fuente": "https://busquedas.elperuano.pe/api/visor_html/2469116-1",
+   "vigencia": "solo año 2026; para 2027 falta el decreto del MEF",
+   "fecha_consulta": "2026-12-30", "verificado": true
+  },
+  "quien_debe_pasarla": {
+   "valor": "Todos los vehículos inscritos en el Registro de Propiedad Vehicular que circulan por vías públicas. Exonerados: categorías L1 y L2 (bicimotos, tricimotos, ciclomotores y scooters de baja potencia), matrícula extranjera y vehículos de colección.",
+   "fuente": "https://www.gob.pe/397-revision-tecnica-vehicular",
+   "fecha_consulta": "2026-12-30", "verificado": true
+  },
+  "primera_revision_particulares": {
+   "valor": "A partir del cuarto año contado desde la fecha de fabricación; después, frecuencia anual",
+   "fuente": "https://www.gob.pe/397-revision-tecnica-vehicular",
+   "corroboracion": "https://www.gob.pe/institucion/sutran/noticias/1427340-antes-de-iniciar-un-viaje-verifica-que-tu-vehiculo-cuente-con-un-certificado-de-inspeccion-tecnica-vehicular-citv-vigente (SUTRAN, 7-08-2026: particulares una vez al año)",
+   "fecha_consulta": "2026-12-30", "verificado": true
+  },
+  "primera_revision_servicios": {
+   "valor": "Vehículos que prestan servicio (taxi, transporte público, carga, etc.): primera inspección a partir del tercer año desde la fecha de fabricación; después cada 6 meses",
+   "fuente": "https://www.gob.pe/397-revision-tecnica-vehicular",
+   "corroboracion": "https://www.gob.pe/institucion/sutran/noticias/1413033-sutran-los-vehiculos-cuya-placa-termina-en-5-deben-pasar-por-su-primera-revision-tecnica-en-julio (SUTRAN, 2-07-2026, cita taxi, turístico, público y materiales peligrosos)",
+   "fecha_consulta": "2026-12-30", "verificado": true
+  },
+  "transporte_personas_mas_20_anios": {
+   "valor": "Vehículos con más de 20 años de antigüedad dedicados al transporte terrestre de personas: inspección cada 4 meses",
+   "fuente": "https://www.gob.pe/397-revision-tecnica-vehicular",
+   "fecha_consulta": "2026-12-30", "verificado": true
+  },
+  "calendario_primera_inspeccion_por_ultimo_digito": {
+   "valor": {"0": "enero y febrero", "1": "marzo", "2": "abril", "3": "mayo", "4": "junio", "5": "julio y agosto", "6": "septiembre", "7": "octubre", "8": "noviembre", "9": "diciembre"},
+   "alcance": "Según gob.pe, es el cronograma de la PRIMERA inspección (Reglamento Nacional de Inspecciones Técnicas Vehiculares). Las siguientes siguen el vencimiento del certificado; esto último es deducción de la frecuencia, no texto leído.",
+   "fuente": "https://www.gob.pe/397-revision-tecnica-vehicular",
+   "corroboracion": "https://www.gob.pe/institucion/sutran/noticias/1413033-sutran-los-vehiculos-cuya-placa-termina-en-5-deben-pasar-por-su-primera-revision-tecnica-en-julio (mismos meses para dígitos 5 a 9)",
+   "fecha_consulta": "2026-12-30", "verificado": true
+  },
+  "norma_reglamento": {
+   "valor": "D.S. 025-2008-MTC (22-08-2008), Reglamento Nacional de Inspecciones Técnicas Vehiculares; modificado por varios decretos entre 2008 y 2019 (p. ej. 041-2008, 024-2009, 006-2010, 015-2010, 005/006/010-2012, 007-2013, 009-2015, 009/015-2016, 012/016-2017, 001-2019, 020-2019-MTC)",
+   "fuente": "https://www.gob.pe/institucion/mtc/normas-legales/344932-025-2008-mtc",
+   "nota": "Leí la ficha con la lista de modificatorias; no abrí el texto de los artículos (PDF) ni el cronograma modificado por R.D. 38-2020-MTC/18 (solo vista en título de lpderecho.pe, no oficial). No se citan números de artículo.",
+   "fecha_consulta": "2026-12-30", "verificado": true
+  },
+  "que_se_revisa": {
+   "valor": "Funcionamiento de los principales sistemas: frenos, dirección, suspensión, neumáticos, luces y emisiones contaminantes",
+   "fuente": "https://www.gob.pe/institucion/sutran/noticias/1427340-antes-de-iniciar-un-viaje-verifica-que-tu-vehiculo-cuente-con-un-certificado-de-inspeccion-tecnica-vehicular-citv-vigente",
+   "nota": "Lista de una nota de prensa de SUTRAN, no del articulado ni del manual de inspección; no es lista exhaustiva.",
+   "fecha_consulta": "2026-12-30", "verificado": true
+  },
+  "infraccion_M27": {
+   "valor": {"multa_soles": 2750.0, "pct_uit": 50, "calificacion": "Muy grave", "puntos": 50, "medida": "Internamiento del vehículo", "responsable_solidario": "propietario", "pronto_pago": "la tabla muestra 2750,00 en las dos columnas: sin descuento"},
+   "descripcion": "Conducir un vehículo que no cuente con el certificado de aprobación de inspección técnica vehicular (no aplica a vehículos L5)",
+   "fuente": "https://www.sat.gob.pe/WebSiteV8/Modulos/contenidos/mult_Papeletas_ti_rntv2.aspx",
+   "corroboracion": "https://www.gob.pe/397-revision-tecnica-vehicular (S/ 2.750 = 50% de una UIT, 50 puntos e internamiento) y SUTRAN 7-08-2026. 50% x 5.500 = 2.750: coherente.",
+   "nota": "El código M27 lo leí en la tabla del SAT (Lima), que reproduce la tabla del Reglamento Nacional de Tránsito; no abrí el decreto en El Peruano.",
+   "fecha_consulta": "2026-12-30", "verificado": true,
+   "vigencia": "con UIT 2026; cambia con la UIT de 2027"
+  },
+  "infraccion_M42": {
+   "valor": {"multa_soles": 275.0, "calificacion": "Muy grave", "puntos": 50, "medida": "Internamiento del vehículo"},
+   "descripcion": "Conducir un vehículo de categoría L5 sin certificado de inspección técnica vehicular",
+   "fuente": "https://www.sat.gob.pe/WebSiteV8/Modulos/contenidos/mult_Papeletas_ti_rntv2.aspx",
+   "fecha_consulta": "2026-12-30", "verificado": true,
+   "vigencia": "con UIT 2026"
+  },
+  "centros_autorizados": {
+   "valor": "Lista de CITV autorizados (verificados por la DGTT) filtrable por región, en la página de SUTRAN en gob.pe",
+   "fuente": "https://www.gob.pe/12138-consultar-cuales-son-los-centros-de-inspeccion-tecnica-vehicular-citv",
+   "fecha_consulta": "2026-12-30", "verificado": true
+  },
+  "consulta_vigencia_por_placa": {
+   "valor": "SUTRAN indica que basta ingresar la placa en el sistema de consulta del MTC",
+   "fuente": "https://www.gob.pe/institucion/sutran/noticias/1427340-antes-de-iniciar-un-viaje-verifica-que-tu-vehiculo-cuente-con-un-certificado-de-inspeccion-tecnica-vehicular-citv-vigente",
+   "url_portal_candidata": "https://portal.mtc.gob.pe/reportedgtt/form/frmconsultaplacaitv.aspx",
+   "nota": "La URL del portal vino de Gemini; devuelve 403 (Cloudflare) a mi cliente, así que NO pude abrirla ni confirmar que sea la vigente. El hecho de que MTC ofrece la consulta sí está en SUTRAN. Para el enlace, la página puede usar gob.pe/397-revision-tecnica-vehicular o decir 'busca Consulta de CITV por placa en el MTC' sin URL profunda.",
+   "fecha_consulta": "2026-12-30", "verificado": true
+  }
+ },
+ "eliminados_o_no_verificados": [
+  { "dato": "Precio de la revisión técnica (tarifa)", "tipo": "tecnico_mercado", "valor": null, "pista_gemini": "Gemini dio rangos orientativos (autos S/ 80-120, taxis S/ 60-90, pesados S/ 120-250, motos S/ 30-60) y dice que cada CITV fija su tarifa. No lo confirmé en ninguna fuente que haya leído.", "verificado": false, "motivo": "No encontré tarifa oficial ni fuente de mercado leída. Recomendación: eliminar la cifra y decir que cada centro autorizado fija su precio y conviene comparar; si se quiere un rango, solo tras leer una fuente fiable y con sello Estimación." },
+  { "dato": "Frecuencia y cronograma para motos y mototaxis (categoría L distinta de L1/L2)", "tipo": "legal", "valor": null, "pista_gemini": "Gemini: motos particulares desde 3.er año; mototaxis anual.", "verificado": false, "motivo": "No leí el articulado; eliminar o limitarse a decir que L1 y L2 están exonerados y consultar al MTC." },
+  { "dato": "Frecuencia anual del transporte de carga y de materiales peligrosos", "tipo": "legal", "valor": null, "verificado": false, "motivo": "gob.pe agrupa 'carga' con servicios (6 meses tras el 3.er año); la nota SUTRAN de agosto habla de personas y materiales peligrosos cada 6 meses. Gemini dijo carga anual. Ver dudas." },
+  { "dato": "Texto y números de artículo del D.S. 025-2008-MTC", "tipo": "acceso", "motivo": "Solo leí la ficha oficial; no abrí el PDF del decreto. No citar artículos." },
+  { "dato": "Portal MTC de consulta por placa (URL exacta)", "tipo": "acceso", "motivo": "403 Cloudflare; no verificada." },
+  { "dato": "Valor de la UIT de 2027", "tipo": "legal", "motivo": "No publicado/leído aún; multa vale solo para 2026." }
+ ],
+ "dudas": [
+  "Transporte de carga: gob.pe (ficha de trámite, último cambio 16-01-2022) lo incluye entre los servicios con revisión cada 6 meses desde el 3.er año; Gemini dijo anual. No elegí: la página no debe afirmar la frecuencia de carga.",
+  "gob.pe dice que la ficha del trámite se modificó por última vez en 2022; el cronograma por dígito aplica a la primera inspección, no está leído para renovaciones.",
+  "Particulares: gob.pe habla del 'cuarto año desde la fecha de fabricación' (dato de la ficha, ya que el Reglamento puede usar otra redacción); no contrastado con el articulado."
+ ]
+}
