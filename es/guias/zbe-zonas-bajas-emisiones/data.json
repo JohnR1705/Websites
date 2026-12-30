@@ -1,0 +1,304 @@
+{
+  "pais": "es",
+  "slug": "guias/zbe-zonas-bajas-emisiones",
+  "tipo": "guia",
+  "fecha_consulta": "2026-12-29",
+  "investigacion": {
+    "herramienta": "WebFetch/curl de texto oficial del BOE (HTML consolidado) y MITECO + Gemini con Google Search solo como pista",
+    "modelo": "gemini-3.5-flash",
+    "consultas": 1,
+    "nota": "Gemini coincide en 200 EUR, 100 EUR por pronto pago y art. 76.z3, pero esas cifras salen de la lectura directa del BOE. Su mención de un 'recargo de hasta el 30 % en episodios de alta contaminación' no se ha confirmado en ninguna fuente leída y se descarta. La API de legislación consolidada no hizo falta: boe.es respondió 200 en todas las URLs."
+  },
+  "cifras": {
+    "definicion_zbe": {
+      "valor": "ámbito delimitado por una Administración pública, de carácter continuo, con restricciones de acceso, circulación y estacionamiento de vehículos para mejorar la calidad del aire y mitigar las emisiones de gases de efecto invernadero, según la clasificación de vehículos del Reglamento General de Vehículos",
+      "alcance": "Definición legal de ZBE",
+      "fuente": "https://www.boe.es/eli/es/l/2021/05/20/7/con",
+      "detalle": "Ley 7/2021, art. 14.3, último párrafo (texto consolidado, última actualización publicada 30/06/2026). Cita casi literal permitida.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "vigencia": "Vigente"
+    },
+    "municipios_obligados_50000": {
+      "valor": "municipios de más de 50.000 habitantes y territorios insulares",
+      "alcance": "Deben adoptar planes de movilidad urbana sostenible que incluyan, al menos, el establecimiento de ZBE antes de 2023",
+      "fuente": "https://www.boe.es/eli/es/l/2021/05/20/7/con",
+      "detalle": "Ley 7/2021, art. 14.3.a). La ley fija el plazo 'antes de 2023' (ya vencido). El número exacto de municipios obligados no está en la ley ni se ha contado aquí.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "vigencia": "Vigente"
+    },
+    "municipios_obligados_20000": {
+      "valor": "municipios de más de 20.000 habitantes cuando se superen los valores límite de contaminantes del Real Decreto 102/2011",
+      "alcance": "Misma obligación que los de más de 50.000 habitantes",
+      "fuente": "https://www.boe.es/eli/es/l/2021/05/20/7/con",
+      "detalle": "Ley 7/2021, art. 14.3, párrafo posterior a la letra i). MITECO lo confirma en su página sobre ZBE.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "vigencia": "Vigente",
+      "fuente_secundaria_oficial": "https://www.miteco.gob.es/es/calidad-y-evaluacion-ambiental/temas/movilidad/zonas_de_bajas_emisiones_en_espana.html"
+    },
+    "competencia_local": {
+      "valor": "las ZBE las delimitan y regulan las entidades locales en su normativa municipal",
+      "alcance": "Quién fija perímetro, horarios, vehículos permitidos y excepciones",
+      "fuente": "https://www.boe.es/eli/es/rd/2022/12/27/1052",
+      "detalle": "RD 1052/2022, art. 2.2 y 2.3. Consecuencia: no hay una regla nacional única de qué vehículos entran; depende de la ordenanza de cada ciudad.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "vigencia": "Vigente"
+    },
+    "rd_1052_objeto": {
+      "valor": "regula los requisitos mínimos que deben cumplir las ZBE que establezcan las entidades locales conforme al art. 14.3 de la Ley 7/2021",
+      "alcance": "Real Decreto 1052/2022, de 27-12-2022 (BOE núm. 311, 28-12-2022; BOE-A-2022-22689)",
+      "fuente": "https://www.boe.es/eli/es/rd/2022/12/27/1052",
+      "detalle": "Art. 1. Entrada en vigor el día siguiente a su publicación (disp. final cuarta).",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "vigencia": "Vigente (modificado por RD 953/2026)"
+    },
+    "clasificacion_ambiental_base": {
+      "valor": "las restricciones usan la clasificación ambiental del anexo II.E del Reglamento General de Vehículos (RD 2822/1998) y sus actualizaciones",
+      "alcance": "Base para decidir qué vehículos pueden acceder",
+      "fuente": "https://www.boe.es/eli/es/rd/2022/12/27/1052",
+      "detalle": "RD 1052/2022, art. 5.2: las restricciones afectarán prioritariamente a los vehículos con más potencial contaminante y deben ser proporcionales y motivadas.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "vigencia": "Vigente"
+    },
+    "excepciones_regla": {
+      "valor": "solo en casos debidamente justificados, y siempre que se garantice el cumplimiento de los objetivos de calidad del aire y de delimitación",
+      "alcance": "Excepciones a las restricciones",
+      "fuente": "https://www.boe.es/eli/es/rd/2022/12/27/1052",
+      "detalle": "RD 1052/2022, art. 5.3. El preámbulo cita como ejemplo el acceso excepcional de vehículos que presten servicios públicos básicos, como emergencias o recogida de basuras. La lista concreta de excepciones (residentes, PMR, servicios, etc.) la fija cada ordenanza: NO está verificada aquí.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "vigencia": "Vigente"
+    },
+    "distintivo_0": {
+      "valor": "Distintivo 0 emisiones (fondo azul)",
+      "alcance": "Vehículos L, M1, N1, M2, M3, N2, N3 clasificados como BEV, REEV, hidrógeno, pila de combustible, o PHEV con autonomía mínima de 40 km (NEDC)",
+      "fuente": "https://www.boe.es/eli/es/rd/1998/12/23/2822/con",
+      "detalle": "Reglamento General de Vehículos, anexo II.E.2.a (texto consolidado, actualización 26/06/2026) y anexo XI, V-25 para el color del adhesivo.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "vigencia": "Vigente"
+    },
+    "distintivo_ECO": {
+      "valor": "Distintivo ECO (fondo verde y azul)",
+      "alcance": "Turismos y furgonetas (M1, N1): híbridos enchufables con autonomía <40 km, híbridos no enchufables (HEV), gas natural, GNC o GLP; además deben cumplir los criterios C",
+      "fuente": "https://www.boe.es/eli/es/rd/1998/12/23/2822/con",
+      "detalle": "Reglamento General de Vehículos, anexo II.E.2.b.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "vigencia": "Vigente"
+    },
+    "distintivo_C": {
+      "valor": "Distintivo C (fondo verde)",
+      "alcance": "M1 y N1: gasolina Euro 4/5/6 o diésel Euro 6",
+      "fuente": "https://www.boe.es/eli/es/rd/1998/12/23/2822/con",
+      "detalle": "Reglamento General de Vehículos, anexo II.E.2.c. Para motos (L): Euro 4 y Euro 3. Para M2, M3, N2, N3: gasolina o diésel Euro VI/6.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "vigencia": "Vigente"
+    },
+    "distintivo_B": {
+      "valor": "Distintivo B (fondo amarillo)",
+      "alcance": "M1 y N1: gasolina Euro 3 o diésel Euro 4 y 5",
+      "fuente": "https://www.boe.es/eli/es/rd/1998/12/23/2822/con",
+      "detalle": "Reglamento General de Vehículos, anexo II.E.2.d. Motos: Euro 2.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "vigencia": "Vigente"
+    },
+    "sin_distintivo_A": {
+      "valor": "categoría A: sin distintivo",
+      "alcance": "Todo vehículo que no cumple los requisitos de 0, ECO, C o B",
+      "fuente": "https://www.boe.es/eli/es/rd/1998/12/23/2822/con",
+      "detalle": "Anexo II.E.2.e y anexo XI, V-25.1: 'No se crea distintivo para la categoría A'. Por tanto 'sin etiqueta' equivale a A.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "vigencia": "Vigente"
+    },
+    "distintivo_colocacion": {
+      "valor": "parabrisas delantero, ángulo inferior derecho, cara interior; circular, máx. 97 mm",
+      "alcance": "Cómo se coloca el distintivo",
+      "fuente": "https://www.boe.es/eli/es/rd/1998/12/23/2822/con",
+      "detalle": "RGV anexo XI, V-25.3 y 4. La obligatoriedad de colocarlo la puede fijar la administración competente (V-25.2); no es obligatorio en todo el país por esta norma.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "vigencia": "Vigente"
+    },
+    "que_vehiculos_entran": {
+      "valor": null,
+      "alcance": "Qué distintivos pueden entrar en una ZBE concreta",
+      "fuente": "https://www.boe.es/eli/es/rd/2022/12/27/1052",
+      "detalle": "No existe una regla estatal única: depende de cada ordenanza (RD 1052/2022, art. 2.3 y 5). Hay que remitir a la ordenanza municipal. Ciudades concretas NO incluidas (no se leyó ninguna ordenanza oficial).",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": false,
+      "vigencia": "Depende de cada ayuntamiento"
+    },
+    "senalizacion": {
+      "valor": "señal de la Instrucción MOV 21/3 de la DGT (2-06-2021)",
+      "alcance": "Cómo se señaliza una ZBE en los accesos",
+      "fuente": "https://www.boe.es/eli/es/rd/2022/12/27/1052",
+      "detalle": "RD 1052/2022, art. 14.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "vigencia": "Vigente"
+    },
+    "control_acceso": {
+      "valor": "cada municipio establece su sistema de control de accesos; el RD 953/2026 exige acreditar su efectiva aplicación",
+      "alcance": "Cómo se controla",
+      "fuente": "https://www.boe.es/eli/es/rd/2026/11/04/953",
+      "detalle": "RD 953/2026 (BOE-A-2026-23268, publicado 6-11-2026, en vigor 26-11-2026) modifica el art. 10.3 del RD 1052/2022: las entidades locales deben remitir al MITECO y a la CCAA, entre otros, la normativa municipal vigente, documentación de la efectiva entrada en vigor de las restricciones, de la efectiva aplicación del sistema de control de accesos, la integración con el Punto de Acceso Nacional de Tráfico y Movilidad de la DGT y la efectiva aplicación del régimen sancionador, 'que excluirá cualquier sistema transitorio de avisos'. Mientras no se reciba esa documentación, la ZBE no se considera correctamente implantada. NO se verificó el tipo de tecnología (cámaras de lectura de matrículas, etc.): la norma estatal no lo especifica; depende de la ordenanza.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "vigencia": "En vigor desde 26-11-2026"
+    },
+    "info_dgt": {
+      "valor": "las ZBE deben informar a la DGT del contorno, horarios y vehículos permitidos en el plazo de un mes; la DGT lo publica en el Punto de Acceso Nacional de Tráfico y Movilidad",
+      "alcance": "Dónde consultar el contorno y vehículos permitidos",
+      "fuente": "https://www.boe.es/eli/es/rd/2022/12/27/1052",
+      "detalle": "RD 1052/2022, art. 10.2. Útil como pista para el lector (navegadores y apps).",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "vigencia": "Vigente"
+    },
+    "consulta_ordenanza": {
+      "valor": "mapa interactivo de ZBE del MITECO con tabla por ZBE: restricciones, excepciones, calendario, enlaces a la normativa y a la web oficial",
+      "alcance": "Cómo consultar la ordenanza de cada ciudad",
+      "fuente": "https://www.miteco.gob.es/es/calidad-y-evaluacion-ambiental/temas/movilidad/zonas_de_bajas_emisiones_en_espana.html",
+      "detalle": "Página de MITECO leída. El mapa interactivo no se pudo leer (contenido dinámico), solo la descripción. Se clasifica ZBE en cuatro categorías de implantación, incluidas ZBE vigentes y conformes al RD 953/2026. Recomendación editorial: buscar también la ordenanza en la sede electrónica o web del ayuntamiento.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "vigencia": "Consultado 2026-12-29"
+    },
+    "revision_zbe": {
+      "valor": "revisión del proyecto de ZBE a los 3 años de su establecimiento y después cada 4 años",
+      "alcance": "Calendario de revisión",
+      "fuente": "https://www.boe.es/eli/es/rd/2022/12/27/1052",
+      "detalle": "RD 1052/2022, art. 10.4.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "vigencia": "Vigente"
+    },
+    "informacion_publica": {
+      "valor": "no inferior a 30 días",
+      "alcance": "Información pública del proyecto de ZBE antes de aprobarlo",
+      "fuente": "https://www.boe.es/eli/es/rd/2022/12/27/1052",
+      "detalle": "RD 1052/2022, art. 11.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "vigencia": "Vigente"
+    },
+    "infraccion_tipo": {
+      "valor": "infracción grave: no respetar las restricciones de circulación derivadas de los protocolos ante episodios de contaminación y de las zonas de bajas emisiones",
+      "alcance": "Tipificación de la infracción",
+      "fuente": "https://www.boe.es/eli/es/rdlg/2015/10/30/6/con",
+      "detalle": "RDL 6/2015, art. 76.z3 (añadido por Ley 18/2021, efectos 21-03-2022). RD 1052/2022, art. 15, remite al título V del texto refundido.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "vigencia": "Vigente"
+    },
+    "multa_importe": {
+      "valor": 200,
+      "alcance": "Multa base por infracción grave de tráfico, aplicable a la infracción por incumplir restricciones de ZBE (art. 76.z3). Unidad: euros",
+      "fuente": "https://www.boe.es/eli/es/rdlg/2015/10/30/6/con",
+      "detalle": "RDL 6/2015, art. 80.1: 'las graves, con multa de 200 euros' (texto consolidado, última actualización publicada 26/06/2026; art. 80 vigente desde 21-03-2022). Art. 80.2 no prevé cuantía distinta para el art. 76.z3. No se leyó ninguna ordenanza municipal.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "unidad": "EUR",
+      "vigencia": "Vigente a 2026-12-29"
+    },
+    "multa_pronto_pago": {
+      "valor": 100,
+      "alcance": "Importe con reducción del 50 % si se paga en el acto o en 20 días naturales desde el día siguiente a la notificación. Unidad: euros",
+      "fuente": "https://www.boe.es/eli/es/rdlg/2015/10/30/6/con",
+      "detalle": "RDL 6/2015, art. 94: reducción del 50 % (200 EUR x 50 % = 100 EUR, cálculo propio), renuncia a alegaciones y terminación del procedimiento. Debe mostrarse con esas condiciones.",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "unidad": "EUR",
+      "vigencia": "Vigente"
+    },
+    "multa_puntos": {
+      "valor": 0,
+      "alcance": "Puntos que se pierden: la infracción 76.z3 no aparece en el anexo II del texto refundido (la búsqueda de 'z3' solo encuentra el artículo 76), por tanto no se detrae puntos",
+      "fuente": "https://www.boe.es/eli/es/rdlg/2015/10/30/6/con",
+      "detalle": "Comprobado por búsqueda de texto en el consolidado leído: 'z3' aparece una sola vez (art. 76). Conclusión por ausencia; la página debe formularlo con prudencia ('no figura entre las infracciones que restan puntos').",
+      "tipo": "legal",
+      "fecha_consulta": "2026-12-29",
+      "verificado": true,
+      "vigencia": "Vigente"
+    }
+  },
+  "normas_leidas": {
+    "Ley 7/2021": {
+      "url": "https://www.boe.es/eli/es/l/2021/05/20/7/con",
+      "id": "BOE-A-2021-8447",
+      "estado": "leída; consolidado actualizado 30/06/2026"
+    },
+    "RD 1052/2022": {
+      "url": "https://www.boe.es/eli/es/rd/2022/12/27/1052",
+      "id": "BOE-A-2022-22689",
+      "estado": "leído texto original; la modificación posterior (art. 10.3) se leyó en el RD 953/2026"
+    },
+    "RD 953/2026": {
+      "url": "https://www.boe.es/eli/es/rd/2026/11/04/953",
+      "id": "BOE-A-2026-23268",
+      "estado": "leído íntegro"
+    },
+    "RDL 6/2015": {
+      "url": "https://www.boe.es/eli/es/rdlg/2015/10/30/6/con",
+      "id": "BOE-A-2015-11722",
+      "estado": "leídos arts. 76, 80 y 94"
+    },
+    "RD 2822/1998 (RGV)": {
+      "url": "https://www.boe.es/eli/es/rd/1998/12/23/2822/con",
+      "id": "BOE-A-1999-1826",
+      "estado": "leídos anexo II.E y V-25"
+    },
+    "MITECO": {
+      "url": "https://www.miteco.gob.es/es/calidad-y-evaluacion-ambiental/temas/movilidad/zonas_de_bajas_emisiones_en_espana.html",
+      "estado": "leída (mapa interactivo no legible)"
+    }
+  },
+  "eliminadas": [
+    "Listado de ciudades con ZBE y sus reglas concretas (horarios, perímetros, vehículos permitidos, multas locales): no se leyó ninguna ordenanza oficial.",
+    "Número total de municipios obligados: no figura en la ley; el mapa del MITECO es dinámico y no se pudo leer.",
+    "Recargos o multas locales distintas de 200 EUR (dato de Gemini, no confirmado).",
+    "Calendarios de moratorias por ciudad (por ejemplo, fechas de inicio de sanciones): sin fuente oficial leída."
+  ],
+  "estimaciones": [
+    "Ninguna cifra va como estimación. Todo dato numérico de la página debe salir de 'cifras' con verificado:true."
+  ],
+  "dudas": [
+    "La fuente oficial fija 200 EUR para la infracción grave (art. 80.1 RDL 6/2015). Algunas ordenanzas o prensa citan otras cuantías o recargos; no se resolvió y no se elige: la página debe mostrar 200 EUR como multa base de la ley de tráfico y remitir a la ordenanza local.",
+    "'Sin etiqueta' = categoría A (verificado), pero qué hace cada ciudad con A, B, C, ECO y 0 depende de su ordenanza (no leída).",
+    "El art. 94 RDL 6/2015 aplica el 50 % de pronto pago; la ordenanza o el procedimiento local podría tener plazos distintos: no se comprobó.",
+    "Sin pérdida de puntos: conclusión por ausencia en anexo II; confirmar con fuente de la DGT antes de afirmar con rotundidad.",
+    "RD 953/2026 solo entró en vigor el 26-11-2026: el estado de cumplimiento por municipio (MITECO distingue 'vigentes y conformes' de 'en trámite') no se pudo leer en el mapa."
+  ]
+}
