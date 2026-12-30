@@ -225,7 +225,9 @@ function evaluar(e,s){
  if(!et&&!si)return {estado:"neutro",titulo:"Elige una etiqueta y una situación",d:"",c:[],cierre:"Mientras no elijas, la respuesta segura es la misma: las reglas las fija la ordenanza de tu municipio."};
  if(!et)return {estado:"neutro",titulo:"Falta tu etiqueta",d:"",c:si.c,cierre:"Elige la etiqueta para ver su definición oficial. El acceso lo decide siempre la ordenanza."};
  if(!si)return {estado:"neutro",titulo:"Etiqueta "+et.n,d:et.d,c:[],cierre:"Elige una situación para ver qué comprobar. El acceso lo decide siempre la ordenanza."};
- return {estado:"ok",titulo:"Etiqueta "+et.n+": "+si.n,d:et.d,c:si.c,cierre:"Consulta la ordenanza de tu municipio: ahí está si tu etiqueta puede acceder. Si incumples sus restricciones, la multa base de la ley de tráfico es de 200 euros (100 euros si se paga en el acto o en 20 días naturales desde el día siguiente a la notificación y se renuncia a alegar)."};
+ var base="Consulta la ordenanza de tu municipio: ahí está si tu etiqueta puede acceder. ";
+ var multa=(s==="circular")?"Si circulas incumpliendo sus restricciones, la multa base de la ley de tráfico es de 200 euros (100 euros si se paga en el acto o en 20 días naturales desde el día siguiente a la notificación y se renuncia a alegar).":"Esta guía solo confirma la multa base de 200 euros para circular incumpliendo las restricciones; la sanción por otras situaciones la fija la ordenanza o la norma aplicable, así que consúltala.";
+ return {estado:"ok",titulo:"Etiqueta "+et.n+": "+si.n,d:et.d,c:si.c,cierre:base+multa};
 }
 function resumen(r){return r.titulo+". "+(r.d?r.d+" ":"")+(r.c.length?"Comprueba en tu ordenanza: "+r.c.join(" ")+" ":"")+r.cierre;}
 /*FN-END*/
