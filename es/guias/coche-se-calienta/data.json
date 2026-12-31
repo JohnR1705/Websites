@@ -1,0 +1,20 @@
+{
+  "pais": "es",
+  "slug": "guias/coche-se-calienta",
+  "tipo": "guia",
+  "fecha_consulta": "2026-12-31",
+  "investigacion": {"herramienta": "WebSearch para localizar fuentes; Gemini no usado (no era necesario: pasos verificados en manuales de fabricante)", "modelo": null, "consultas": 2},
+  "nota": "Guia de seguridad. Los pasos de actuacion salen de dos manuales de propietario de fabricante leidos el 2026-12-31 (Hyundai y Kia). La pagina de DGT citada en el issue (revista.dgt.es mantenimiento-invernal) devolvio una pagina de bloqueo (HTTP 200 sin contenido del articulo): no verificada, no se cita. No se publica ninguna cifra de coste, temperatura ni intervalo.",
+  "cifras": {
+    "paso_parar_en_lugar_seguro": {"valor": "Detener el vehiculo en lugar seguro, fuera de la calzada; cambio en P (automatico) o N (manual), freno de estacionamiento, aire acondicionado apagado", "tipo": "tecnico_mercado", "fuente": "https://ownersmanual.kia.com/full_webhelp/CD/2024/es_ES/topics/chapter8_5.html", "organismo": "Kia (manual de propietario)", "fecha_consulta": "2026-12-31", "verificado": true},
+    "paso_vapor_o_fuga_apagar": {"valor": "Si hay fuga de refrigerante o vapor por el capo: apagar el motor y no abrir el capo hasta que cese. Sin fuga ni vapor: dejar el motor encendido y comprobar que el ventilador funciona", "tipo": "tecnico_mercado", "fuente": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2025/es_ES/id1671956dd5a.html", "organismo": "Hyundai (manual de propietario)", "fecha_consulta": "2026-12-31", "verificado": true},
+    "advertencia_tapon": {"valor": "No retirar el tapon del radiador/refrigerante con el motor caliente: puede salir refrigerante o vapor a presion y causar quemaduras graves", "tipo": "tecnico_mercado", "fuente": "https://ownersmanual.kia.com/full_webhelp/CD/2024/es_ES/topics/chapter8_5.html", "fuente_2": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2025/es_ES/id1671956dd5a.html", "fecha_consulta": "2026-12-31", "verificado": true},
+    "rellenar_despacio": {"valor": "Con el motor frio, anadir refrigerante despacio y en pequenas cantidades (hacerlo de golpe puede agrietar el motor); ambos manuales indican llegar a la marca intermedia del deposito", "tipo": "tecnico_mercado", "fuente": "https://ownersmanual.hyundai.com/full_webhelp/SX2HEV/2025/es_ES/id1671956dd5a.html", "fuente_2": "https://ownersmanual.kia.com/full_webhelp/CD/2024/es_ES/topics/chapter8_5.html", "fecha_consulta": "2026-12-31", "verificado": true},
+    "revisar_fugas_correa_bomba": {"valor": "Revisar fugas en radiador, mangueras y bajo el coche; Kia indica revisar la correa de la bomba de agua; perdida considerable de refrigerante = fuga que debe revisar un taller; si vuelve a sobrecalentarse, acudir al taller", "tipo": "tecnico_mercado", "fuente": "https://ownersmanual.kia.com/full_webhelp/CD/2024/es_ES/topics/chapter8_5.html", "fecha_consulta": "2026-12-31", "verificado": true},
+    "causas_listado": {"valor": "Termostato, electroventilador, radiador/tapon, junta de culata como causas posibles", "tipo": "tecnico_mercado", "fuente": null, "verificado": false, "uso_en_pagina": "Tabla de causas con sello Estimacion (orientativo); fuga/ventilador/bomba/radiador respaldados parcialmente por los manuales"},
+    "costes_reparacion": {"valor": null, "tipo": "tecnico_mercado", "verificado": false, "motivo": "Sin fuente fiable leida. No se publica ningun rango de costes; la pagina explica factores y remite a presupuesto cerrado y a la guia de la junta de culata."},
+    "dgt_mantenimiento": {"valor": null, "tipo": "tecnico_mercado", "fuente": "https://revista.dgt.es/es/reportajes/2013/mantenimiento-invernal.shtml", "verificado": false, "motivo": "La URL devolvio una pagina de bloqueo sin el articulo; no se cita como fuente."},
+    "cifras_legales": {"valor": null, "tipo": "legal", "motivo": "Ninguna cifra legal usada."}
+  },
+  "dudas": ["Fuente DGT del issue no legible (pagina de bloqueo)."]
+}
