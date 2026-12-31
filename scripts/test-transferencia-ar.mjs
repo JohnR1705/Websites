@@ -43,5 +43,9 @@ t('Entradas inválidas -> null (0, negativo, vacío, modo raro)',
 t('Coma decimal y miles: "1.234.567,89", "20.000.000", "1234,5", "abc", ""', numAR('1.234.567,89') === 1234567.89 && numAR('20.000.000') === 20000000 && numAR('1234,5') === 1234.5 && isNaN(numAR('abc')) && isNaN(numAR('')));
 r = calcular(D, { ...base, declarado: 1234567.89, mrpa: 1 });
 t('Redondeo a centavos: 1 % de 1.234.567,89 = 12.345,68', r.arancel === 12345.68);
+r = calcular(D, { ...base, declarado: 15000000, tabla: 12000000, lectura: 'tabla' });
+t('Lectura B: tabla 12.000.000 aunque el declarado sea mayor: arancel 120.000', r.arancel === 120000 && r.origen === 'tabla');
+r = calcular(D, { ...base, declarado: 15000000, lectura: 'tabla' });
+t('Lectura B sin tabla: usa el declarado (150.000)', r.arancel === 150000);
 console.log(ok + '/' + n + ' casos correctos');
 process.exit(ok === n ? 0 : 1);

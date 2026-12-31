@@ -18,7 +18,8 @@
       "fuente_indice": "https://www.dnrpa.gov.ar/portal_dnrpa/aranceles2.php",
       "fecha_consulta": "2026-12-31",
       "vigencia": "Aranceles con vigencia 05/11/2026 según el índice del DNRPA (RESOL-2026-586)",
-      "verificado": true
+      "verificado": true,
+      "base_de_calculo": "No verificada: depende de la lectura de la nota del anexo (ver base_valor_registral). Porcentaje y mínimo en MRPA: verificados."
     },
     "arancel_transferencia_digital_runa": {
       "valor": "0,80% del valor, mínimo 26 MRPA (arancel 2D, transferencia remota por RUNA)",
@@ -29,7 +30,8 @@
       "fuente_secundaria_oficial": "https://www.argentina.gob.ar/noticias/runa-ciudadano-como-transferir-un-vehiculo-en-cinco-pasos (dice 0,8% frente al 1% presencial)",
       "fecha_consulta": "2026-12-31",
       "verificado": true,
-      "nota": "0,8 frente a 1 = 20 % menos de arancel (no 20 % del precio del auto)."
+      "nota": "0,8 frente a 1 = 20 % menos de arancel (no 20 % del precio del auto).",
+      "base_de_calculo": "No verificada: depende de la lectura de la nota del anexo (ver base_valor_registral). Porcentaje y mínimo en MRPA: verificados."
     },
     "otros_aranceles_transferencia": {
       "valor": "2B transporte pasajeros/carga 169 MRPA; 2C 70 MRPA (fila ambigua); reducción 10 % si el transmitente es comerciante habitualista y pide dentro de 90 días. La fila 8A (certificación de firma, 3 MRPA por persona física) NO se suma en transferencias: el anexo dice del arancel 2 «En todos los casos, se encuentran incluidos: DOS (2) certificaciones de firmas/Validación remota»; 8A solo aplicaría, sin confirmar, a firmas adicionales.",
@@ -76,13 +78,19 @@
       "nota": "La página muestra $39,60 sin fecha; la Res. 540/2026 (anexos de formularios, no leídos) puede haberlo cambiado. No usar el importe. Dato verificado: la 08 no se paga si ambas partes certifican firmas en el Registro."
     },
     "base_valor_registral": {
-      "valor": "Nota * del anexo Res. 586/2026: base = valor de la tabla de valuación de la Dirección Nacional «o, en su defecto, del valor declarado en la 08, lo que resulte mayor». Disp. 160/2026: tabla vigente desde 01/08/2026; modelos/años que no figuran: valor del año anterior + 8 %.",
+      "valor": "Nota * del anexo Res. 586/2026 (texto literal, verificado): base = valor de la tabla de valuación de la Dirección Nacional «o, en su defecto, del valor declarado en la 08, lo que resulte mayor». Disp. 160/2026: tabla vigente desde 01/08/2026; modelos/años que no figuran: valor del año anterior + 8 %.",
       "tipo": "legal",
       "fuente": "https://www.dnrpa.gov.ar/portal_dnrpa/guia_tramites/transferencia.htm ; https://www.boletinoficial.gob.ar/detalleAviso/primera/345437/20260805",
       "fecha_consulta": "2026-12-31",
       "vigencia": "Disp. 160/2026 desde 01/08/2026; el anexo con la tabla no se publica en el BO (está en dnrpa.gov.ar) y puede haber sido reemplazado",
-      "verificado": true,
-      "nota": "La calculadora lee la nota del anexo como el mayor entre tabla y declarado (también el criterio de sellos CABA, Res. AGIP 55/2026 art. 9). Se cita el texto del anexo y se recomienda confirmar en el Registro."
+      "verificado": false,
+      "nota": "El TEXTO de la nota es oficial, pero su INTERPRETACIÓN es ambigua (dos lecturas) y no está verificada: no presentar ninguna lectura como dato oficial. La página muestra el cálculo con ambas, usa la A como supuesto y recomienda confirmar en el DNRPA o Registro Seccional. El criterio de CABA (mayor entre declarado y tabla) es otra norma, Res. AGIP 55/2026 art. 9.",
+      "interpretacion_no_verificada": true,
+      "uso_en_pagina": "Solo como supuesto marcado Estimación/Sin verificar; no usar como dato oficial.",
+      "lecturas": {
+        "A": "mayor entre tabla y declarado (supuesto de la calculadora, estimación)",
+        "B": "la tabla; el declarado solo si el modelo no figura en ella"
+      }
     },
     "sellos_pba_usados": {
       "valor": "30 por mil (3 %); 10 por mil (1 %) si la compraventa está respaldada por factura de agencia/concesionario inscripto como comerciante habitualista",
@@ -94,7 +102,9 @@
       "fecha_consulta": "2026-12-31",
       "vigencia": "Ejercicio 2026; falta la Ley Impositiva 2027 para el año que viene",
       "verificado": true,
-      "nota": "Base imponible y exenciones (ej. mitad por vendedor y comprador, exención por valor) no leídas: no calcular exenciones."
+      "nota": "Alícuota verificada (Ley 15.558). Base imponible y exenciones no leídas: la página aplica la alícuota al declarado marcado Estimación y lo explica; no se calculan exenciones.",
+      "base_imponible_usada": "Valor declarado en la 08 (supuesto, estimación). La base imponible de PBA no se leyó en fuente oficial; difiere a propósito de la base del arancel (ver base_valor_registral).",
+      "base_verificada": false
     },
     "sellos_caba_base_y_exenciones": {
       "valor": "Base: el mayor entre el monto declarado en la 08 y el valor de la Tabla de Marcas y Valuaciones. No alcanzados/exentos: declaratoria de herederos, disolución/liquidación de sociedades, fideicomiso (transmisión del dominio fiduciario).",
@@ -140,7 +150,8 @@
     "Precio de la Solicitud Tipo 08 ($39,60 en la página) posiblemente desactualizado respecto a Res. 540/2026.",
     "Sellos PBA: no se leyó la base imponible ni las exenciones; en CABA no se obtuvo la alícuota.",
     "Boletín Oficial devolvió client_error en dos avisos (344105 y 351241 del 02/12/2026, posiblemente nuevo cambio); el cuatrimestre actual del MRPA y la tabla de valuación podrían haberse actualizado.",
-    "Base del arancel: la nota * del anexo dice «tabla... o, en su defecto, del valor declarado en la 08, lo que resulte mayor»; la página la interpreta como el mayor entre ambos y lo atribuye al anexo.",
-    "Fila 8A (3 MRPA por firma): el anexo incluye DOS certificaciones de firma en el arancel 2; no se suma. Alcance para firmas adicionales sin confirmar."
+    "Base del arancel: la nota * del anexo dice «tabla... o, en su defecto, del valor declarado en la 08, lo que resulte mayor»; admite dos lecturas (A: mayor entre ambos; B: tabla y declarado solo si no figura). Interpretación NO verificada: la página muestra ambas, usa A como supuesto y recomienda confirmar en el DNRPA/Registro Seccional.",
+    "Fila 8A (3 MRPA por firma): el anexo incluye DOS certificaciones de firma en el arancel 2; no se suma. Alcance para firmas adicionales sin confirmar.",
+    "Bases distintas: arancel (lectura dudosa de la nota del anexo), sellos PBA (declarado, base imponible no leída, estimación) y sellos CABA (mayor entre declarado y tabla, Res. AGIP 55/2026 art. 9, verificado). La página lo explica."
   ]
 }
