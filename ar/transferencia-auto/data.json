@@ -1,0 +1,146 @@
+{
+  "tema": "Costo de transferir un auto usado en Argentina (arancel DNRPA, sellos PBA y CABA, RUNA digital)",
+  "pais": "ar",
+  "slug": "transferencia-auto",
+  "fecha_consulta": "2026-12-31",
+  "investigacion": {
+    "herramienta": "WebSearch + WebFetch (fuentes oficiales leídas por el investigador)",
+    "modelo": "Gemini no usado (hubo clave, pero no hizo falta; no es fuente)",
+    "consultas": 0
+  },
+  "valores": {
+    "arancel_transferencia_presencial": {
+      "valor": "1% del valor, mínimo 32 MRPA (arancel 2A)",
+      "porcentaje": 1.0,
+      "minimo_mrpa": 32,
+      "tipo": "legal",
+      "fuente": "https://www.dnrpa.gov.ar/portal_dnrpa/guia_tramites/RESOL-2026-586-anexo1_7866588.pdf",
+      "fuente_indice": "https://www.dnrpa.gov.ar/portal_dnrpa/aranceles2.php",
+      "fecha_consulta": "2026-12-31",
+      "vigencia": "Aranceles con vigencia 05/11/2026 según el índice del DNRPA (RESOL-2026-586)",
+      "verificado": true
+    },
+    "arancel_transferencia_digital_runa": {
+      "valor": "0,80% del valor, mínimo 26 MRPA (arancel 2D, transferencia remota por RUNA)",
+      "porcentaje": 0.8,
+      "minimo_mrpa": 26,
+      "tipo": "legal",
+      "fuente": "https://www.dnrpa.gov.ar/portal_dnrpa/guia_tramites/RESOL-2026-586-anexo1_7866588.pdf",
+      "fuente_secundaria_oficial": "https://www.argentina.gob.ar/noticias/runa-ciudadano-como-transferir-un-vehiculo-en-cinco-pasos (dice 0,8% frente al 1% presencial)",
+      "fecha_consulta": "2026-12-31",
+      "verificado": true,
+      "nota": "0,8 frente a 1 = 20 % menos de arancel (no 20 % del precio del auto)."
+    },
+    "otros_aranceles_transferencia": {
+      "valor": "2B transporte pasajeros/carga 169 MRPA; 2C 70 MRPA (fila ambigua); reducción 10 % si el transmitente es comerciante habitualista y pide dentro de 90 días. La fila 8A (certificación de firma, 3 MRPA por persona física) NO se suma en transferencias: el anexo dice del arancel 2 «En todos los casos, se encuentran incluidos: DOS (2) certificaciones de firmas/Validación remota»; 8A solo aplicaría, sin confirmar, a firmas adicionales.",
+      "tipo": "legal",
+      "fuente": "https://www.dnrpa.gov.ar/portal_dnrpa/guia_tramites/RESOL-2026-586-anexo1_7866588.pdf",
+      "fecha_consulta": "2026-12-31",
+      "verificado": true,
+      "nota": "2C no se etiqueta con claridad: no usarlo. 8A: alcance para firmas adicionales no confirmado, la calculadora no lo usa. Revisión del revisor, ronda 1."
+    },
+    "mrpa_definicion": {
+      "valor": "MRPA = 0,5 UVA, redondeado hacia abajo al múltiplo de 10; se actualiza cada cuatrimestre con la UVA del BCRA del día hábil anterior",
+      "tipo": "legal",
+      "fuente": "https://www.colegio-escribanos.org.ar/noticias/2026_07_07-Min-Jus-Res-308-26.pdf",
+      "nota_fuente": "Copia de la Resolución MJ 308/2026 (BO 07/07/2026) en el sitio del Colegio de Escribanos; el texto oficial está en https://www.boletinoficial.gob.ar/detalleAviso/primera/344105/20260707 (no se dejó leer: client_error).",
+      "fecha_consulta": "2026-12-31",
+      "verificado": true
+    },
+    "mrpa_valor_en_pesos_vigente": {
+      "valor": null,
+      "tipo": "legal",
+      "motivo": "El Anexo con el valor del módulo en pesos no se pudo leer en fuente oficial (Res. 412/2026 lo publica en la edición web del Boletín Oficial; el DNRPA no lo muestra en las páginas leídas). Se actualiza cada cuatrimestre.",
+      "pista_no_oficial": {
+        "valor": 1010,
+        "fuente": "https://www.cronista.com/economia-politica/registro-del-automotor-cuanto-va-a-costar-transferir-un-vehiculo-con-el-nuevo-esquema-arancelario/",
+        "nota": "Prensa, julio 2026 (UVA 2.022,45 del 5/7/2026). Solo pista: puede haber cambiado con los reajustes cuatrimestrales."
+      },
+      "verificado": false,
+      "uso_en_pagina": "No mostrarlo como oficial. Pedir al usuario el valor del MRPA (campo editable con enlace al DNRPA) o presentarlo como estimación."
+    },
+    "arancel_transferencia_pagina_dnrpa_antigua": {
+      "valor": "1,5% (nacional) / 2% (importado)",
+      "tipo": "legal",
+      "fuente": "https://www.dnrpa.gov.ar/portal_dnrpa/guia_tramites/transferencia.htm",
+      "verificado": false,
+      "nota": "CONTRADICE al anexo Res. 586/2026 (1%). Parece desactualizada: no usar. Ver dudas."
+    },
+    "precio_solicitud_tipo_08": {
+      "valor": null,
+      "pista": 39.6,
+      "tipo": "legal",
+      "fuente": "https://www.dnrpa.gov.ar/portal_dnrpa/guia_tramites/informacion/gt_precio_st_y_form.htm",
+      "fecha_consulta": "2026-12-31",
+      "verificado": false,
+      "nota": "La página muestra $39,60 sin fecha; la Res. 540/2026 (anexos de formularios, no leídos) puede haberlo cambiado. No usar el importe. Dato verificado: la 08 no se paga si ambas partes certifican firmas en el Registro."
+    },
+    "base_valor_registral": {
+      "valor": "Nota * del anexo Res. 586/2026: base = valor de la tabla de valuación de la Dirección Nacional «o, en su defecto, del valor declarado en la 08, lo que resulte mayor». Disp. 160/2026: tabla vigente desde 01/08/2026; modelos/años que no figuran: valor del año anterior + 8 %.",
+      "tipo": "legal",
+      "fuente": "https://www.dnrpa.gov.ar/portal_dnrpa/guia_tramites/transferencia.htm ; https://www.boletinoficial.gob.ar/detalleAviso/primera/345437/20260805",
+      "fecha_consulta": "2026-12-31",
+      "vigencia": "Disp. 160/2026 desde 01/08/2026; el anexo con la tabla no se publica en el BO (está en dnrpa.gov.ar) y puede haber sido reemplazado",
+      "verificado": true,
+      "nota": "La calculadora lee la nota del anexo como el mayor entre tabla y declarado (también el criterio de sellos CABA, Res. AGIP 55/2026 art. 9). Se cita el texto del anexo y se recomienda confirmar en el Registro."
+    },
+    "sellos_pba_usados": {
+      "valor": "30 por mil (3 %); 10 por mil (1 %) si la compraventa está respaldada por factura de agencia/concesionario inscripto como comerciante habitualista",
+      "porcentaje": 3.0,
+      "porcentaje_reducido": 1.0,
+      "tipo": "legal",
+      "fuente": "https://normas.gba.gob.ar/documentos/JleWRvhy.html",
+      "descripcion_fuente": "Ley 15.558 (Impositiva 2026), art. 39 inc. A subinc. 12",
+      "fecha_consulta": "2026-12-31",
+      "vigencia": "Ejercicio 2026; falta la Ley Impositiva 2027 para el año que viene",
+      "verificado": true,
+      "nota": "Base imponible y exenciones (ej. mitad por vendedor y comprador, exención por valor) no leídas: no calcular exenciones."
+    },
+    "sellos_caba_base_y_exenciones": {
+      "valor": "Base: el mayor entre el monto declarado en la 08 y el valor de la Tabla de Marcas y Valuaciones. No alcanzados/exentos: declaratoria de herederos, disolución/liquidación de sociedades, fideicomiso (transmisión del dominio fiduciario).",
+      "tipo": "legal",
+      "fuente": "https://boletinoficial.buenosaires.gob.ar/normativaba/norma/838971",
+      "descripcion_fuente": "Res. AGIP 55/2026 (BOCBA 7303, 10/02/2026, vigente desde 01/01/2026)",
+      "fecha_consulta": "2026-12-31",
+      "verificado": true
+    },
+    "sellos_caba_alicuota_usados": {
+      "valor": null,
+      "tipo": "legal",
+      "motivo": "La Res. AGIP 55/2026 remite a la Ley Impositiva vigente; las leyes 6926, 6927 y 6928 (BOCBA) se leyeron y el anexo con la alícuota no figura en las páginas accesibles (separata BO 7269 no leída).",
+      "verificado": false,
+      "uso_en_pagina": "Eliminar la cifra de CABA: explicar la base (verificada) y remitir a AGIP para la alícuota."
+    },
+    "tiempo_registro_runa": {
+      "valor": "hasta 24 horas hábiles tras el pago; VEP válido 24 h; pago por Link, Banelco o Interbanking; ambos firman digitalmente",
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.argentina.gob.ar/noticias/runa-ciudadano-como-transferir-un-vehiculo-en-cinco-pasos",
+      "fecha_consulta": "2026-12-31",
+      "verificado": true
+    },
+    "deudas_patente_multas": {
+      "valor": "Patentes impagas y multas no impiden la transferencia pero siguen debiéndose (conviene consultarlas antes)",
+      "tipo": "legal",
+      "fuente": "https://www.argentina.gob.ar/noticias/runa-ciudadano-como-transferir-un-vehiculo-en-cinco-pasos",
+      "fecha_consulta": "2026-12-31",
+      "verificado": true
+    },
+    "informe_arba_sellos": {
+      "valor": null,
+      "tipo": "legal",
+      "fuente": "https://web.arba.gov.ar/tramites-abm-automotor",
+      "motivo": "La página de ARBA leída no trae alícuota de sellos; solo enlaza trámites (informar trámites DNRPA a partir de 15 días hábiles). La alícuota PBA se verificó en Ley 15.558.",
+      "verificado": false
+    }
+  },
+  "dudas": [
+    "Contradicción: DNRPA transferencia.htm dice 1,5 % (2 % importados, anexo 2023) frente a 1 % presencial y 0,8 % RUNA del anexo Res. 586/2026 y argentina.gob.ar. Se toma el anexo 2026 (más reciente, vigencia 05/11/2026) y se descarta la página antigua; confirmar.",
+    "Valor en pesos del MRPA (0,5 UVA, cuatrimestral) no verificado en fuente oficial; el anexo con la tabla de valuación (Disp. 160/2026) tampoco se leyó y puede cambiar.",
+    "El anexo Res. 586/2026 se leyó mediante un extractor de texto; fila 2C ambigua. Recomendado contrastar los números de MRPA (32 y 26) con el PDF antes de publicar.",
+    "Precio de la Solicitud Tipo 08 ($39,60 en la página) posiblemente desactualizado respecto a Res. 540/2026.",
+    "Sellos PBA: no se leyó la base imponible ni las exenciones; en CABA no se obtuvo la alícuota.",
+    "Boletín Oficial devolvió client_error en dos avisos (344105 y 351241 del 02/12/2026, posiblemente nuevo cambio); el cuatrimestre actual del MRPA y la tabla de valuación podrían haberse actualizado.",
+    "Base del arancel: la nota * del anexo dice «tabla... o, en su defecto, del valor declarado en la 08, lo que resulte mayor»; la página la interpreta como el mayor entre ambos y lo atribuye al anexo.",
+    "Fila 8A (3 MRPA por firma): el anexo incluye DOS certificaciones de firma en el arancel 2; no se suma. Alcance para firmas adicionales sin confirmar."
+  ]
+}
