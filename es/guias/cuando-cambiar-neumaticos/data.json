@@ -1,0 +1,199 @@
+{
+  "pais": "es",
+  "slug": "guias/cuando-cambiar-neumaticos",
+  "tipo": "guia",
+  "fecha_consulta": "2026-12-31",
+  "nota": "Guia de cuando cambiar los neumaticos en Espana. Enlazar con /es/guias/presion-neumaticos/ y /es/calculadora-precio-itv/.",
+  "cifras": {
+    "profundidad_minima_dibujo_mm": {
+      "valor": 1.6,
+      "unidad": "mm",
+      "alcance": "Categorias M1, N1, O1 y O2 (turismos y furgonetas ligeras), en las ranuras principales de la banda de rodadura, durante toda su utilizacion en vias publicas. Categorias M2, M3, N2, N3, O3 y O4: 1,0 mm.",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "detalle": "RD 2822/1998 (Reglamento General de Vehiculos), Anexo VII apartado 2. Texto consolidado leido en el BOE (ultima actualizacion 26/06/2026). La Orden PJC/528/2026 (BOE-A-2026-11580) modifica los apartados 2 y 5 del anexo VII con efectos desde el 30/05/2026; el texto leido ya la incorpora y mantiene 1,6 mm para turismos.",
+      "fecha_consulta": "2026-12-31",
+      "verificado": true,
+      "tipo": "oficial"
+    },
+    "indicadores_desgaste_obligatorios": {
+      "valor": "los neumaticos de turismo y sus remolques deben tener indicadores de desgaste (TWI) que senalan que las ranuras principales han llegado a la profundidad minima",
+      "unidad": "requisito",
+      "alcance": "Neumaticos homologados segun Reglamento ECE n.30 o Directiva 92/23/CEE en turismos y remolques",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "detalle": "RGV Anexo VII apartado 3. Las ranuras principales son las longitudinales y transversales del dibujo principal (apartado 2).",
+      "fecha_consulta": "2026-12-31",
+      "verificado": true,
+      "tipo": "oficial"
+    },
+    "condiciones_minimas_estado": {
+      "valor": "sin ampollas, deformaciones anormales, roturas ni signos de despegue de capa; sin cables al descubierto, grietas ni sintomas de rotura de la carcasa; conservar inscripciones reglamentarias",
+      "unidad": "requisito",
+      "alcance": "Neumaticos nuevos o recauchutados",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "detalle": "RGV Anexo VII apartado 4.",
+      "fecha_consulta": "2026-12-31",
+      "verificado": true,
+      "tipo": "oficial"
+    },
+    "itv_profundidad_dibujo": {
+      "valor": "defecto grave (DG) si la profundidad de las ranuras principales no cumple lo reglamentario",
+      "unidad": "calificacion",
+      "alcance": "Inspeccion de vehiculos de categorias M, N y O, apartado 8.3 del Manual de procedimiento de inspeccion de las estaciones ITV",
+      "fuente": "https://www.mintur.gob.es/es-ES/servicios/Documentacion/DocumInteres/Manual_ITV_V710-Junio2016.pdf",
+      "detalle": "Defecto 5 de la tabla de interpretacion de defectos, columna DG (comprobado en la pagina 5 de 5 del apartado 8.3 renderizada). Revision 7.1.0 de junio de 2016 publicada por el Ministerio de Industria; puede existir una version posterior no localizada. Un defecto grave implica ITV desfavorable y nueva inspeccion.",
+      "fecha_consulta": "2026-12-31",
+      "verificado": true,
+      "tipo": "oficial",
+      "vigencia": "Manual rev. 7.1.0 (junio 2016); confirmar si hay revision posterior"
+    },
+    "itv_desgaste_irregular": {
+      "valor": "defecto grave (DG) si el desgaste irregular de la banda de rodadura es excesivo",
+      "unidad": "calificacion",
+      "alcance": "Mismo apartado 8.3 del Manual ITV",
+      "fuente": "https://www.mintur.gob.es/es-ES/servicios/Documentacion/DocumInteres/Manual_ITV_V710-Junio2016.pdf",
+      "detalle": "Defecto 7, columna DG. El metodo incluye comprobar la inexistencia de desgaste irregular. Cables al descubierto o grietas en carcasa y ampollas con peligro de reventon son defecto muy grave (DMG).",
+      "fecha_consulta": "2026-12-31",
+      "verificado": true,
+      "tipo": "oficial",
+      "vigencia": "Manual rev. 7.1.0 (junio 2016)"
+    },
+    "sancion_neumaticos_desgastados": {
+      "valor": 200,
+      "unidad": "EUR",
+      "alcance": "Infraccion grave: circular con un vehiculo que incumpla las condiciones tecnicas reglamentariamente establecidas (art. 76.o LTSV); las graves se sancionan con 200 EUR (art. 80.1)",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722",
+      "detalle": "RDL 6/2015, texto consolidado leido en el BOE. La ley no menciona los neumaticos por nombre: la aplicacion a un neumatico por debajo de 1,6 mm es consecuencia de que el RGV Anexo VII es una condicion tecnica reglamentaria. Importe por infraccion; no se ha encontrado fuente oficial que diga 'por rueda' ni que fije puntos para este caso.",
+      "fecha_consulta": "2026-12-31",
+      "verificado": true,
+      "tipo": "legal",
+      "nota_interpretacion": "La pagina debe decir 'infraccion grave, 200 EUR segun la ley' sin afirmar 'por rueda' ni perdida de puntos."
+    },
+    "fecha_dot": {
+      "valor": "las 4 ultimas cifras del codigo DOT: 2 primeras = semana (01-53), 2 ultimas = ano. Ejemplo: DOT ...2714 = semana 27 de 2014",
+      "unidad": "formato",
+      "alcance": "Neumaticos fabricados desde 2000 (4 cifras); antes de 2000 eran 3 cifras",
+      "fuente": "https://www.continental-tires.com/tire-knowledge/replacing-tires/",
+      "detalle": "Continental (fabricante). Confirmado tambien en RACE https://www.race.es/fecha-fabricacion-neumatico (ejemplo semana 26 de 2014) y en Kia Espana.",
+      "fecha_consulta": "2026-12-31",
+      "verificado": true,
+      "tipo": "tecnico_fabricante"
+    },
+    "antiguedad_maxima_anos": {
+      "valor": 10,
+      "unidad": "anos",
+      "alcance": "Desde la fecha de fabricacion (no de montaje), incluida la rueda de repuesto, aunque parezca en buen estado. Si el fabricante del vehiculo indica otra edad, se sigue la suya.",
+      "fuente": "https://www.continental-tires.com/tire-knowledge/replacing-tires/",
+      "detalle": "Continental: 'todos los neumaticos (incluidos los de repuesto) de mas de diez anos deben retirarse'. RACE cita la recomendacion de ETRTO de no superar 10 anos desde fabricacion y revisar visualmente cada ano. No existe limite legal de antiguedad en el RGV Anexo VII leido.",
+      "fecha_consulta": "2026-12-31",
+      "verificado": true,
+      "tipo": "recomendacion_fabricante"
+    },
+    "cambio_recomendado_antes_del_limite_mm": {
+      "valor": 3,
+      "unidad": "mm",
+      "alcance": "Recomendacion de considerar el cambio, sobre todo por el agarre en mojado, aunque la ley permita llegar a 1,6 mm",
+      "fuente": "https://www.kia.com/es/todo-sobre-kia/territorio-kia/mantenimiento-y-cuidado-del-vehiculo/desgaste-neumaticos-kia/",
+      "detalle": "Kia Espana (fabricante de vehiculos). Recomendacion, no obligacion legal; la pagina debe presentarla como consejo del fabricante.",
+      "fecha_consulta": "2026-12-31",
+      "verificado": true,
+      "tipo": "recomendacion_fabricante"
+    },
+    "cambio_por_pares_o_juego": {
+      "valor": "recomendado cambiar los cuatro juntos, mismo tamano y tipo; si solo se cambia uno, igualar el dibujo del otro del mismo eje; si se cambian dos, montar los nuevos en el eje trasero con el de mayor profundidad",
+      "unidad": "consejo",
+      "alcance": "Turismos; revisar el manual si el coche monta medidas distintas delante y detras",
+      "fuente": "https://www.continental-tires.com/tire-knowledge/replacing-tires/",
+      "detalle": "Continental (fabricante). La ITV exige ademas el mismo tipo de neumatico en el mismo eje (defecto 3 del Manual ITV, defecto grave).",
+      "fecha_consulta": "2026-12-31",
+      "verificado": true,
+      "tipo": "recomendacion_fabricante"
+    },
+    "desgaste_irregular_causas": {
+      "valor": "desgaste en ambos hombros: baja presion; en el centro: exceso de presion; zonas irregulares: alineacion, equilibrado o suspension",
+      "unidad": "diagnostico",
+      "alcance": "Orientativo; llevar el coche a un taller si es irregular",
+      "fuente": "https://www.continental-tires.com/tire-knowledge/replacing-tires/",
+      "detalle": "Continental y Kia Espana (https://www.kia.com/es/todo-sobre-kia/territorio-kia/mantenimiento-y-cuidado-del-vehiculo/desgaste-neumaticos-kia/) coinciden.",
+      "fecha_consulta": "2026-12-31",
+      "verificado": true,
+      "tipo": "recomendacion_fabricante"
+    },
+    "como_medir_con_twi": {
+      "valor": "los TWI son pequenos resaltes en el fondo de las ranuras principales; cuando la banda de rodadura llega a su nivel, el neumatico esta en el limite legal y hay que cambiarlo",
+      "unidad": "metodo",
+      "alcance": "Todos los neumaticos de turismo los tienen",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "detalle": "Obligacion: RGV Anexo VII apartado 3. Descripcion practica: Kia Espana y OCU (https://www.ocu.org/coches/neumaticos/noticias/neumaticos-en-buen-estado494284).",
+      "fecha_consulta": "2026-12-31",
+      "verificado": true,
+      "tipo": "oficial_y_fabricante"
+    },
+    "precio_orientativo_juego_4_neumaticos_eur": {
+      "valor": {
+        "utilitario_15_16_pulgadas": [
+          250,
+          400
+        ],
+        "compacto_16_17_pulgadas": [
+          350,
+          550
+        ],
+        "suv_o_18_pulgadas": [
+          500,
+          900
+        ],
+        "montaje_por_rueda": [
+          15,
+          25
+        ],
+        "equilibrado_4_ruedas": [
+          30,
+          60
+        ]
+      },
+      "unidad": "EUR",
+      "alcance": "Juego de 4 con montaje y equilibrado, talleres y cadenas de Espana, orientativo 2026. Los 19 pulgadas premium, runflat y SUV grandes quedan por encima.",
+      "fuente": "https://totalrenting.es/reparacion/mantenimiento/cuanto-cuesta-cambiar-ruedas/",
+      "detalle": "Blog de una empresa de renting (actualizado 14/12/2026). No es dato oficial ni tarifa publica; precios varian por marca, medida, taller y zona.",
+      "fecha_consulta": "2026-12-31",
+      "verificado": false,
+      "tipo": "tecnico_mercado",
+      "vigencia": "2026",
+      "como_mostrar": "Con sello 'Estimacion' y aviso de que no es dato oficial"
+    },
+    "prueba_de_la_moneda": {
+      "valor": null,
+      "unidad": null,
+      "alcance": "Medir 1,6 mm con una moneda",
+      "fuente": null,
+      "detalle": "No se encontro fuente fiable que fije que moneda y que borde equivalen a 1,6 mm. Recomendacion: medir con un medidor de profundidad barato o usar los TWI.",
+      "fecha_consulta": "2026-12-31",
+      "verificado": false,
+      "tipo": "tecnico_mercado",
+      "accion": "eliminar"
+    },
+    "multa_por_rueda_o_puntos": {
+      "valor": null,
+      "unidad": null,
+      "alcance": "Importe 'por rueda' (lo dicen Kia y prensa) y detraccion de puntos",
+      "fuente": null,
+      "detalle": "Ni la LTSV ni el RGV leidos lo recogen; prensa y un fabricante lo afirman sin base oficial hallada.",
+      "fecha_consulta": "2026-12-31",
+      "verificado": false,
+      "tipo": "legal",
+      "accion": "eliminar"
+    }
+  },
+  "investigacion": {
+    "herramienta": "WebSearch y WebFetch (sin GEMINI_API_KEY usada)",
+    "modelo": null,
+    "consultas": 5,
+    "nota": "Texto del BOE leido directamente. boe.es respondio 200; el manual ITV se leyo en PDF del Ministerio."
+  },
+  "dudas": [
+    "El Manual ITV disponible es la revision 7.1.0 de junio de 2016; puede haber una posterior. La calificacion DG de profundidad y desgaste irregular debe presentarse como 'segun el manual de inspeccion vigente que hemos consultado'.",
+    "La multa de 200 EUR sale de art. 76.o + 80.1 LTSV por analogia con 'condiciones tecnicas'; el BOE no nombra los neumaticos. Evitar 'por rueda' y puntos.",
+    "DGT: la URL candidata del issue (campana de vigilancia 2019) estaba en mantenimiento y no contiene datos de neumaticos; no se usa como fuente.",
+    "No hay limite legal de antiguedad: los 10 anos son recomendacion del fabricante (Continental/ETRTO)."
+  ]
+}
