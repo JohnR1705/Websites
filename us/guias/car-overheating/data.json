@@ -1,0 +1,68 @@
+{
+  "pagina": "us/guias/car-overheating",
+  "issue": 181,
+  "fecha_consulta": "2026-12-31",
+  "investigacion": {
+    "herramienta": "WebSearch + curl/WebFetch (Gemini no se uso: no hacia falta y Gemini no es fuente)",
+    "modelo": null,
+    "consultas": 6
+  },
+  "fuentes_bloqueadas": [
+    {"url": "https://www.nhtsa.gov/summer-driving-tips", "estado": "HTTP 403 el 2026-12-31 (tambien /road-safety/summer-driving-tips)", "uso": "NO usada; nada se marca como verificado con NHTSA"},
+    {"url": "https://www.oreillyauto.com/how-to-hub/cooling-system/overheating-issues", "estado": "HTTP 403 (Akamai)", "uso": "NO usada"}
+  ],
+  "valores": {
+    "honda_pilot_2025_pasos": {
+      "valor": "Aparcar en lugar seguro, apagar accesorios, intermitentes. Sin vapor: motor encendido y abrir capo. Con vapor o spray: apagar motor, esperar a que cese y abrir capo. Comprobar ventilador; si no funciona, parar el motor de inmediato. Con el motor frio revisar nivel y fugas; si deposito bajo, anadir hasta MAX. Reiniciar; si el aviso vuelve, taller. Seguir con la aguja en H puede danar el motor.",
+      "fuente": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15886.html",
+      "fecha_consulta": "2026-12-31", "verificado": true, "tipo": "tecnico_mercado"
+    },
+    "honda_pilot_2025_tapon": {
+      "valor": "Quitar el tapon del radiador en caliente puede hacer saltar el refrigerante y escaldar gravemente; dejar enfriar motor y radiador siempre. Vapor y spray pueden escaldar: no abrir el capo si sale vapor.",
+      "fuente": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15886.html",
+      "fecha_consulta": "2026-12-31", "verificado": true, "tipo": "tecnico_mercado"
+    },
+    "honda_pilot_2025_agua": {
+      "valor": "Agua solo como medida temporal de emergencia; que un concesionario purgue el sistema con anticongelante adecuado lo antes posible. Si hay fuga, concesionario.",
+      "fuente": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15886.html",
+      "fecha_consulta": "2026-12-31", "verificado": true, "tipo": "tecnico_mercado"
+    },
+    "kia_2024_sobrecalentamiento": {
+      "valor": "Parar en cuanto sea seguro, P y freno de mano, apagar A/C. Si sale refrigerante o vapor: parar motor y no abrir capo hasta que cese. Si no: dejar encendido y comprobar ventilador; si no gira, apagar. Revisar correa de la bomba y fugas. No quitar el tapon del radiador en caliente. Reponer lentamente en pequenas cantidades hasta la mitad del deposito; anadir de golpe puede agrietar el motor.",
+      "fuente": "https://ownersmanual.kia.com/full_webhelp/SK3/2024/en_US/topics/t00504.html",
+      "fecha_consulta": "2026-12-31", "verificado": true, "tipo": "tecnico_mercado"
+    },
+    "hyundai_2024_sobrecalentamiento": {
+      "valor": "Mismos pasos que Kia; nunca quitar tapon del radiador, del refrigerante ni el tapon de drenaje en caliente; con motor frio, toalla gruesa, girar lentamente hasta el primer tope y apartarse; reponer despacio, puede requerir varios ciclos.",
+      "fuente": "https://ownersmanual.hyundai.com/full_webhelp/CN7/2024/en_US/iddf7313777e5.html",
+      "fecha_consulta": "2026-12-31", "verificado": true, "tipo": "tecnico_mercado"
+    },
+    "mazda_mx5_2025_sobrecalentamiento": {
+      "valor": "Parar, P/neutral, freno de mano, apagar A/C. Con vapor: no acercarse a la parte delantera, parar motor, esperar a que se disipe y abrir capo. Sin vapor ni fuga: abrir capo y dejar al ralenti hasta que baje la temperatura y verificar ventilador; si no gira, parar y llamar a concesionario. No tocar ventilador ni correa; el ventilador puede seguir girando con el motor parado. No quitar ningun tapon del circuito en caliente. Con el motor frio revisar nivel y fugas.",
+      "fuente": "https://www.mazdausa.com/static/manuals/2025/mx-5/contents/68060100.html",
+      "fecha_consulta": "2026-12-31", "verificado": true, "tipo": "tecnico_mercado"
+    },
+    "firestone_causas": {
+      "valor": "Causas comunes: nivel bajo de refrigerante, fuga, ventilador o bomba de agua defectuosos, correas y mangueras, radiador, poco aceite, termostato (cerrado: sobrecalentamiento rapido tras arrancar). Seguir conduciendo puede deformar culata, agrietar bloque y quemar la junta de culata; senales: humo blanco, aceite lechoso, perdida rapida de refrigerante. No echar agua fria a un motor caliente.",
+      "fuente": "https://www.firestonecompleteautocare.com/blog/maintenance/when-car-overheats/",
+      "fecha_consulta": "2026-12-31", "verificado": true, "tipo": "tecnico_mercado",
+      "nota": "Fuente comercial (cadena de taller), no oficial; solo para causas, no para seguridad."
+    },
+    "coste_bomba_agua_costhelper_usd": {"valor": "300-750 (reemplazo profesional; pieza 50-100+, mano de obra 200-450)", "fuente": "https://cars.costhelper.com/water-pump.html", "fecha_consulta": "2026-12-31", "verificado": true, "tipo": "tecnico_mercado", "nota": "estimacion; sin fuente oficial"},
+    "coste_bomba_agua_kbb_usd": {"valor": "400-800", "fuente": "https://www.kbb.com/ownership-faq/water-pump-replacement-questions-answers/", "fecha_consulta": "2026-12-31", "verificado": true, "tipo": "tecnico_mercado", "nota": "estimacion; sin fuente oficial"},
+    "coste_termostato_kbb_usd": {"valor": "661-747 (promedio)", "fuente": "https://www.kbb.com/service-repair-guide/car-thermostat-replacement-costs", "fecha_consulta": "2026-12-31", "verificado": true, "tipo": "tecnico_mercado", "nota": "estimacion; sin fuente oficial"},
+    "coste_junta_culata_costhelper_usd": {"valor": "unos 1,000 (mano de obra 375-960; pieza 5-500); mas si hay que rectificar o cambiar la culata", "fuente": "https://cars.costhelper.com/head-gasket.html", "fecha_consulta": "2026-12-31", "verificado": true, "tipo": "tecnico_mercado", "nota": "estimacion; sin fuente oficial"},
+    "coste_flush_kbb_usd": {"valor": "131-209 (promedio)", "fuente": "https://www.kbb.com/ownership-faq/coolant-flush-questions-answers/", "fecha_consulta": "2026-12-31", "verificado": true, "tipo": "tecnico_mercado", "nota": "estimacion; sin fuente oficial"},
+    "coste_flush_costhelper_usd": {"valor": "40-200 profesional; 10-50 hacerlo uno mismo", "fuente": "https://cars.costhelper.com/radiator-flush.html", "fecha_consulta": "2026-12-31", "verificado": true, "tipo": "tecnico_mercado", "nota": "estimacion; sin fuente oficial"},
+    "coste_radiador": {"valor": null, "tipo": "tecnico_mercado", "verificado": false, "motivo": "No se leyo ninguna fuente con cifra; la pagina no da cifra y lo dice."},
+    "coste_ventilador": {"valor": null, "tipo": "tecnico_mercado", "verificado": false, "motivo": "No se leyo ninguna fuente con cifra; la pagina no da cifra y lo dice."},
+    "nhtsa_consejos_verano": {"valor": null, "tipo": "tecnico_mercado", "verificado": false, "motivo": "nhtsa.gov devolvio 403; no se uso ni se marca verificado."},
+    "truco_calefaccion": {"valor": null, "tipo": "tecnico_mercado", "verificado": false, "motivo": "Solo lo da una cadena de taller, ningun manual leido; se eliminó de la pagina."},
+    "cifras_legales": {"valor": null, "tipo": "legal", "verificado": false, "motivo": "La pagina no contiene ninguna cifra legal."}
+  },
+  "dudas": [
+    "Cada manual cubre un modelo y ano; los pasos varian (p. ej. Honda abre el capo con motor encendido; Hyundai y Kia usan 'mitad del deposito' como nivel).",
+    "Costes: fuentes de consumo, rangos distintos entre si; todos van como Estimate."
+  ],
+  "pista_gemini": null
+}
