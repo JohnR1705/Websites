@@ -1,0 +1,53 @@
+{
+  "pagina": "us/guias/brake-fluid",
+  "issue": 191,
+  "fecha_consulta": "2027-01-01",
+  "investigacion": {
+    "herramienta": "Gemini (grounding de Google Search) solo para localizar fuentes + WebSearch + WebFetch + curl",
+    "modelo": "gemini-3.5-flash",
+    "consultas": 1,
+    "nota": "Gemini no es fuente. Ninguna cifra procede de Gemini. El eCFR se leyo directamente (API versioner con Accept-Encoding gzip). Las demas paginas se leyeron con WebFetch, que devuelve un resumen de un modelo pequeno: las citas se copiaron de ese extracto, no del HTML en bruto."
+  },
+  "resumen": { "valores_con_valor_verificado": 24, "valores_totales": 24 },
+  "valores": {
+    "erbp_seco_dot3": { "valor": "401 F (205 C)", "fuente": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.116", "referencia": "S5.1.1(a)", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "legal" },
+    "erbp_seco_dot4": { "valor": "446 F (230 C)", "fuente": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.116", "referencia": "S5.1.1(b)", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "legal" },
+    "erbp_seco_dot5": { "valor": "500 F (260 C)", "fuente": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.116", "referencia": "S5.1.1(c)", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "legal" },
+    "erbp_humedo_dot3": { "valor": "284 F (140 C)", "fuente": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.116", "referencia": "S5.1.2(a)", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "legal" },
+    "erbp_humedo_dot4": { "valor": "311 F (155 C)", "fuente": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.116", "referencia": "S5.1.2(b)", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "legal" },
+    "erbp_humedo_dot5": { "valor": "356 F (180 C)", "fuente": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.116", "referencia": "S5.1.2(c); el texto impreso dice '1 180 C' (marca de nota suelta); el parentesis 356 F equivale a 180 C", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "legal" },
+    "color_dot3_dot4_dot51": { "valor": "colorless to amber", "fuente": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.116", "referencia": "S5.1.14", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "legal" },
+    "color_dot5_sbbf": { "valor": "purple", "fuente": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.116", "referencia": "S5.1.14", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "legal" },
+    "dot51_es_grado_dot5": { "valor": "DOT 5 grade labeled 'DOT 5 SILICONE BASE' or 'DOT 5.1 NON-SILICONE BASE'", "fuente": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.116", "referencia": "S5.2.2.1(b), S5.2.2.2(e). Inferencia: los minimos de DOT 5 se aplican a DOT 5.1", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "legal" },
+    "proposito_fmvss116": { "valor": "S2 texto literal", "fuente": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.116", "referencia": "S2", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "legal" },
+    "avisos_etiqueta": { "valor": "FOLLOW VEHICLE MANUFACTURER'S RECOMMENDATIONS WHEN ADDING BRAKE FLUID; KEEP BRAKE FLUID CLEAN AND DRY", "fuente": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.116", "referencia": "S5.2.2.2(g)", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "legal" },
+    "intervalo_jdpower": { "valor": "every two years or 20,000 miles (general)", "fuente": "https://www.jdpower.com/cars/shopping-guides/how-often-do-i-need-to-change-my-brake-fluid", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "tecnico_mercado", "nota": "Pagina de 13-oct-2022; el sello Estimate va en la pagina" },
+    "intervalo_cars_severo": { "valor": "every year or 15,000 miles (2012 Nissan Leaf, severe service)", "fuente": "https://www.cars.com/articles/how-often-do-i-need-to-change-my-brake-fluid-1420680336417/", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "tecnico_mercado" },
+    "intervalo_cars_normal": { "valor": "every two years or 30,000 miles (2012 Nissan Leaf, normal)", "fuente": "https://www.cars.com/articles/how-often-do-i-need-to-change-my-brake-fluid-1420680336417/", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "tecnico_mercado" },
+    "camry_2012_inspeccion": { "valor": "no replacement through 12 years / 120,000 miles, periodic inspection", "fuente": "https://www.cars.com/articles/can-brake-fluid-go-bad-1420676929212", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "tecnico_mercado" },
+    "mezcla_glicol": { "valor": "DOT 3, 4 and 5.1 compatible with each other and with all systems; DOT 5 silicone does not mix with glycol", "fuente": "https://www.brakeandfrontend.com/brake-fluid-dot-3-4-5-5-1-faq/", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "tecnico_mercado", "nota": "Fuente de prensa tecnica (2018, mod. 2020), no oficial; la FMVSS 116 no da una tabla de mezclas" },
+    "nivel_min_max": { "valor": "between MIN and MAX marks", "fuente": "https://ownersmanual.hyundai.com/full_webhelp/NE1N/2026/en_US/idd8698816963.html ; https://ownersmanual.kia.com/full_webhelp/KA4/2024/en_US/topics/t00686.html", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "tecnico_mercado", "nota": "Kia 2024 pide DOT 4 (solo ese modelo)" },
+    "sintomas_jdpower": { "valor": "brake/ABS light, spongy pedal, vibration/squeal, burning smell after hard braking, murky or dark fluid", "fuente": "https://www.jdpower.com/cars/shopping-guides/how-often-do-i-need-to-change-my-brake-fluid", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "tecnico_mercado" },
+    "sintomas_howstuffworks": { "valor": "spongy pedal or sinks to floor; level below minimum; level dropping = leak or worn pads", "fuente": "https://auto.howstuffworks.com/how-to-check-brake-fluid.htm", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "tecnico_mercado", "nota": "Sin fecha; el propio articulo dice que se creo con ayuda de IA y lo reviso un editor" },
+    "humedad_cars": { "valor": "hygroscopic, water lowers boiling point, mushy pedal, rust in lines", "fuente": "https://www.cars.com/articles/can-brake-fluid-go-bad-1420676929212", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "tecnico_mercado" },
+    "coste_carfax": { "valor": "$100 to $160 ($5-$10 fluid + $100-$150 labor)", "fuente": "https://www.carfax.com/maintenance/brake-fluid-change-cost", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "tecnico_mercado", "nota": "Sin fuente de datos nombrada; modificada jul-2026" },
+    "coste_kbb": { "valor": "$173 to $205", "fuente": "https://www.kbb.com/service-repair-guide/brake-fluid-flush-costs/", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "tecnico_mercado", "nota": "Sin fecha ni metodo" },
+    "coste_jdpower": { "valor": "$100 or less", "fuente": "https://www.jdpower.com/cars/shopping-guides/how-often-do-i-need-to-change-my-brake-fluid", "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "tecnico_mercado" }
+  },
+  "eliminado_o_no_incluido": [
+    "Porcentaje de agua absorbida por ano y caida del punto de ebullicion con la humedad: ninguna fuente leida da una cifra fiable.",
+    "Puntos de ebullicion reales de marcas concretas: no leidos; solo se muestran los minimos legales FMVSS 116.",
+    "Umbral de 3% de agua (Cars.com) y precio de probadores de humedad: omitidos."
+  ],
+  "fuentes_no_leidas": [
+    "https://www.ford.com/support/how-tos/more-vehicle-topics/brakes/how-to-add-brake-fluid/ (403 con curl; WebFetch devolvio solo la navegacion)",
+    "https://www.nhtsa.gov/interpretations/86-1.5 (403)",
+    "https://www.cars.com/... directo con curl (403; leido solo via WebFetch)",
+    "https://cluballiance.aaa.com/automotive/car-care/car-repair-and-maintenance-costs (404)",
+    "https://www.consumerreports.org/... (acceso de pago)"
+  ],
+  "dudas": [
+    "Las fuentes de coste difieren ($100 a $205): se muestran las tres, sin elegir una.",
+    "El eCFR imprime '1 180 C' para DOT 5 humedo; se usa 180 C / 356 F por el parentesis."
+  ]
+}
