@@ -1,0 +1,105 @@
+{
+ "tema": "Costo del traspaso de un vehículo en Colombia (derechos del organismo de tránsito, RUNT y retención en la fuente)",
+ "pais": "co",
+ "slug": "calculadora-traspaso-vehiculo",
+ "fecha_consulta": "2027-01-01",
+ "investigacion": {
+  "herramienta": "WebSearch + WebFetch + curl con ca-bundle + pdftotext (Gemini no usado)",
+  "modelo": null,
+  "consultas": 9,
+  "nota": "GEMINI_API_KEY existe pero no se usó; cada cifra sale de la página oficial leída."
+ },
+ "derechos_traspaso": [
+  {
+   "ciudad": "Bogotá D.C. (Ventanilla Única de Servicios, SDM)",
+   "clase": "Automóvil",
+   "valor_cop": 260300,
+   "valor_alterno_cop": 260400,
+   "nota": "Dos páginas oficiales de bogota.gov.co difieren en 100 pesos. La de tarifas 2026 da 260.300; la de pasos del traspaso da 260.400 y lo describe como 'Carro + (1 % sobre avalúo como retefuente comercial)'. No se sabe si el valor incluye el derecho, el RUNT u otro cargo; la página de tarifas no da desglose ni número de resolución.",
+   "fuente": "https://bogota.gov.co/mi-ciudad/movilidad/tarifas-de-tramites-de-transito-y-transporte-en-bogota-para-2026",
+   "fuente_alterna": "https://bogota.gov.co/mi-ciudad/movilidad/vendiste-tu-vehiculo-en-bogota-pasos-para-hacer-el-traspaso",
+   "fecha_consulta": "2027-01-01",
+   "verificado": true,
+   "tipo": "legal",
+   "vigencia": "2026 (ajustada con el aumento del SMLV 2026; falta la tarifa 2027)"
+  },
+  {
+   "ciudad": "Bogotá D.C. (Ventanilla Única de Servicios, SDM)",
+   "clase": "Motocicleta",
+   "valor_cop": 145400,
+   "valor_alterno_cop": 145500,
+   "nota": "Misma discrepancia de 100 pesos entre las dos páginas (145.400 en tarifas; 145.500 en pasos del traspaso).",
+   "fuente": "https://bogota.gov.co/mi-ciudad/movilidad/tarifas-de-tramites-de-transito-y-transporte-en-bogota-para-2026",
+   "fuente_alterna": "https://bogota.gov.co/mi-ciudad/movilidad/vendiste-tu-vehiculo-en-bogota-pasos-para-hacer-el-traspaso",
+   "fecha_consulta": "2027-01-01",
+   "verificado": true,
+   "tipo": "legal",
+   "vigencia": "2026 (falta la tarifa 2027)"
+  },
+  {
+   "ciudad": "Otras ciudades (Medellín, Cali, Barranquilla, etc.)",
+   "clase": "Automóvil y moto",
+   "valor_cop": null,
+   "nota": "No se leyó ninguna fuente oficial. Cada organismo de tránsito fija sus derechos. La página debe decir que se consulte al organismo de tránsito donde está matriculado el vehículo.",
+   "fuente": null,
+   "fecha_consulta": "2027-01-01",
+   "verificado": false,
+   "tipo": "legal",
+   "vigencia": "2026"
+  }
+ ],
+ "tarifa_runt": {
+  "concepto": "Traspaso de propiedad (ingreso de datos al RUNT, Registro Nacional Automotor)",
+  "valor_cop": 5600,
+  "nota": "Tabla RNA, ítem 2 'Traspaso de propiedad': $5.600. Mismo valor para 'traspaso a persona indeterminada'. Factor de ajuste 0,99 %, aplicable de septiembre de 2025 a septiembre de 2026. La Resolución 20243040045295 no se usó: está vigente la 20253040051705. No se sabe si el RUNT ya publicó la de 2027. No se confirmó si los $5.600 están incluidos en el valor que cobra Bogotá.",
+  "resolucion": "Resolución 20253040051705 de 17-12-2025 (Ministerio de Transporte)",
+  "fuente": "https://www.runt.gov.co/sites/default/files/normas/RESOLUCION%20%20NO%2020253040051705%20de%202025%20tarifas%202026%20RUNT.pdf",
+  "fecha_consulta": "2027-01-01",
+  "verificado": true,
+  "tipo": "legal",
+  "vigencia": "2026 (septiembre 2025 a septiembre 2026; posible actualización 2027 sin verificar)"
+ },
+ "retencion_en_la_fuente": {
+  "tarifa": 0.01,
+  "base": "Valor de enajenación (valor comercial, art. 90 ET). Si el Ministerio de Transporte fija un precio mínimo (avalúo), el precio pactado no puede ser inferior. Bogotá describe la base como 'avalúo'.",
+  "base_legal": "Art. 398 del Estatuto Tributario; Decreto 1625 de 2016, art. 1.2.4.5.1; art. 606 par. 4 ET (el vendedor persona natural no presenta declaración de retención, solo consigna). Pago en banco autorizado antes del traspaso, y el organismo de tránsito exige el recibo.",
+  "nota": "El texto del art. 398 ET no se pudo abrir (secretariasenado.gov.co y normograma de la DIAN bloqueados). La tarifa 1 % y la base legal salen del Oficio DIAN 12330 de 2025, que cita el artículo. Bogotá confirma el 1 %.",
+  "fuente": "https://normograma.dian.gov.co/dian/compilacion/docs/oficio_dian_12330_2025.htm",
+  "fuente_cruzada": "https://bogota.gov.co/mi-ciudad/movilidad/vendiste-tu-vehiculo-en-bogota-pasos-para-hacer-el-traspaso",
+  "fecha_consulta": "2027-01-01",
+  "verificado": true,
+  "tipo": "legal",
+  "vigencia": "Permanente (ley); sin año"
+ },
+ "requisitos": {
+  "organismo": "Bogotá, Ventanilla Única de Servicios (cita en ventanillamovilidad.com.co)",
+  "lista": [
+   "Documento de identidad original",
+   "Comprador y vendedor (y el tercero que tramite) inscritos en el RUNT",
+   "Vehículo matriculado en Bogotá e inscrito en el RUNT",
+   "SOAT y revisión técnico-mecánica (RTM) vigentes",
+   "Paz y salvo en multas de tránsito a nivel nacional de ambas partes",
+   "Paz y salvo del impuesto sobre el vehículo",
+   "Persona jurídica: certificado de existencia y representación legal (RUES)",
+   "Formulario de solicitud de trámite del Registro Nacional Automotor",
+   "Contrato de compraventa con improntas (o certificación DIJIN)",
+   "Recibo de pago de la retención en la fuente",
+   "Comprobante de pago de la tarifa del trámite en banco autorizado"
+  ],
+  "contrato_de_mandato": null,
+  "nota_mandato": "La página oficial de Bogotá no menciona el contrato de mandato. No se verificó; la página no debe afirmar que se exige.",
+  "fuente": "https://bogota.gov.co/mi-ciudad/movilidad/vendiste-tu-vehiculo-en-bogota-pasos-para-hacer-el-traspaso",
+  "fecha_consulta": "2027-01-01",
+  "verificado": true,
+  "tipo": "legal",
+  "vigencia": "Vigente a la fecha de consulta; el trámite puede cambiar"
+ },
+ "dudas": [
+  "Bogotá: 260.300 frente a 260.400 (carro) y 145.400 frente a 145.500 (moto) entre dos páginas oficiales; no se eligió. Sin desglose ni resolución.",
+  "No se sabe si el valor de Bogotá incluye los $5.600 del RUNT, ni la retención (la página de pasos dice '1 % sobre avalúo').",
+  "Base de la retención: valor comercial/avalúo (Bogotá) frente a valor de enajenación (DIAN); sin precio mínimo leído.",
+  "Tarifas de Bogotá y del RUNT solo para 2026; hoy es 2027-01-01 y falta verificar 2027.",
+  "Contrato de mandato no confirmado.",
+  "ventanillamovilidad.com.co/tarifas bloqueado por robots.txt; no se leyó."
+ ]
+}
