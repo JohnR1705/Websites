@@ -137,7 +137,9 @@
       "fecha_consulta": "2027-01-01",
       "verificado": true,
       "tipo": "tecnico_mercado",
-      "nota": "Fuente de prensa tecnica (2018, mod. 2020), no oficial; la FMVSS 116 no da una tabla de mezclas"
+      "nota": "Fuente de prensa tecnica (2018, mod. 2020), no oficial; la FMVSS 116 no da una tabla de mezclas",
+      "estimacion": true,
+      "oficial": false
     },
     "nivel_min_max": {
       "valor": "between MIN and MAX marks",
@@ -145,14 +147,18 @@
       "fecha_consulta": "2027-01-01",
       "verificado": true,
       "tipo": "tecnico_mercado",
-      "nota": "Kia 2024 pide DOT 4 (solo ese modelo)"
+      "nota": "Kia 2024 pide DOT 4 (solo ese modelo)",
+      "estimacion": true,
+      "oficial": false
     },
     "sintomas_jdpower": {
       "valor": "brake/ABS light, spongy pedal, vibration/squeal, burning smell after hard braking, murky or dark fluid",
       "fuente": "https://www.jdpower.com/cars/shopping-guides/how-often-do-i-need-to-change-my-brake-fluid",
       "fecha_consulta": "2027-01-01",
       "verificado": true,
-      "tipo": "tecnico_mercado"
+      "tipo": "tecnico_mercado",
+      "estimacion": true,
+      "oficial": false
     },
     "sintomas_howstuffworks": {
       "valor": "spongy pedal or sinks to floor; level below minimum; level dropping = leak or worn pads",
@@ -160,14 +166,18 @@
       "fecha_consulta": "2027-01-01",
       "verificado": true,
       "tipo": "tecnico_mercado",
-      "nota": "Sin fecha; el propio articulo dice que se creo con ayuda de IA y lo reviso un editor"
+      "nota": "Sin fecha; el propio articulo dice que se creo con ayuda de IA y lo reviso un editor",
+      "estimacion": true,
+      "oficial": false
     },
     "humedad_cars": {
       "valor": "hygroscopic, water lowers boiling point, mushy pedal, rust in lines",
       "fuente": "https://www.cars.com/articles/can-brake-fluid-go-bad-1420676929212",
       "fecha_consulta": "2027-01-01",
       "verificado": true,
-      "tipo": "tecnico_mercado"
+      "tipo": "tecnico_mercado",
+      "estimacion": true,
+      "oficial": false
     },
     "coste_carfax": {
       "valor": "$100 to $160 ($5-$10 fluid + $100-$150 labor)",
