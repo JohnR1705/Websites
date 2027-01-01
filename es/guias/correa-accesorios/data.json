@@ -1,0 +1,89 @@
+{
+  "pagina": "es/guias/correa-accesorios",
+  "issue": 189,
+  "fecha_consulta": "2027-01-01",
+  "investigacion": {
+    "herramienta": "WebSearch + WebFetch; Gemini no usado",
+    "modelo": null,
+    "consultas_gemini": 0,
+    "nota": "Ninguna cifra procede de Gemini. No existe fuente oficial (organismo público) de precios ni de intervalos: los intervalos los fija el manual de cada fabricante."
+  },
+  "cifras": {
+    "precio_solo_correa_eur": {
+      "valor": "unos 100",
+      "unidad": "EUR, correa y mano de obra, sin tensor",
+      "tipo": "tecnico_mercado",
+      "estimacion": true,
+      "fuente": "https://www.race.es/correa-servicio-coche-que-es",
+      "fecha_consulta": "2027-01-01",
+      "verificado": false,
+      "nota": "RACE (club de automovilistas), pagina publicada 31-03-2022 y modificada 09-10-2025. No es fuente oficial ni tarifa de taller."
+    },
+    "averia_por_rotura_eur": {
+      "valor": "unos 1.500",
+      "unidad": "EUR",
+      "tipo": "tecnico_mercado",
+      "estimacion": true,
+      "fuente": "https://www.race.es/correa-servicio-coche-que-es",
+      "fecha_consulta": "2027-01-01",
+      "verificado": false,
+      "nota": "Estimacion del RACE de los danos al motor si la correa se rompe."
+    },
+    "intervalo_con_cadena_km": {
+      "valor": "60.000-120.000",
+      "unidad": "km",
+      "tipo": "tecnico_mercado",
+      "estimacion": true,
+      "fuente": "https://www.race.es/correa-servicio-coche-que-es",
+      "fecha_consulta": "2027-01-01",
+      "verificado": false,
+      "nota": "RACE, motores con cadena de distribucion."
+    },
+    "intervalo_con_distribucion_km": {
+      "valor": "hacia 150.000",
+      "unidad": "km",
+      "tipo": "tecnico_mercado",
+      "estimacion": true,
+      "fuente": "https://www.race.es/correa-servicio-coche-que-es",
+      "fecha_consulta": "2027-01-01",
+      "verificado": false,
+      "nota": "RACE: se cambia junto con la correa de distribucion."
+    },
+    "intervalo_totalrenting_km": {
+      "valor": "60.000-100.000",
+      "unidad": "km",
+      "tipo": "tecnico_mercado",
+      "estimacion": true,
+      "fuente": "https://totalrenting.es/piezas/correa-de-accesorios-poli-v/",
+      "fecha_consulta": "2027-01-01",
+      "verificado": false,
+      "nota": "Empresa de renting; articulo publicado 31-07-2026, actualizado 14-08-2026. Sin plazo en anos."
+    }
+  },
+  "no_publicado": {
+    "precio_kit_con_tensor": {
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "motivo": "No se ha leido ninguna tarifa publicada de taller o fabricante para kit con tensor y rodillos. La pagina solo dice que sube respecto a la correa sola, sin cifra."
+    },
+    "intervalo_universal": {
+      "valor": null,
+      "motivo": "Depende del manual de cada fabricante; las fuentes leidas discrepan (60.000-150.000 km)."
+    },
+    "intervalo_gates": {
+      "valor": null,
+      "motivo": "Cifra de 4 años o 100.000 km de un folleto comercial de Gates retirada: no verificable de forma fiable y Autonocion atribuye a Gates otra pauta."
+    }
+  },
+  "cifras_legales": "Ninguna. La pagina no contiene cifras legales.",
+  "hechos_sin_cifra": {
+    "que_mueve": "Alternador, compresor del aire acondicionado, direccion asistida (bomba hidraulica) y, en algunos motores (RACE cita BMW y Mercedes), la bomba de agua. Fuentes: RACE, Totalrenting, Autonocion (22-11-2026).",
+    "sintomas": "Chirrido al arrancar en frio, grietas o deshilachado, brillos, testigo de bateria intermitente, direccion mas dura (Totalrenting); chirrido suele delatar tensor o rodillo en mal estado, revision visual de la zona central, testigo de bateria si se rompe (RACE).",
+    "distribucion": "La de accesorios es externa y su rotura no destruye el motor por si sola; la de distribucion es interna y sincroniza cigueñal y arbol de levas (Totalrenting, RACE, Autonocion).",
+    "matiz_restos": "Restos de una correa de servicio rota pueden dañar la distribución (RACE y NTN-SNR, citados por Autonocion, 22-11-2026)."
+  },
+  "dudas": [
+    "Las dos fuentes de intervalo (60.000-100.000 y 60.000-120.000/150.000 km) discrepan: se muestran como estimaciones con su fuente y se remite al manual.",
+    "Ninguna fuente es oficial; todas las cifras van como Estimacion."
+  ]
+}
