@@ -1,0 +1,90 @@
+{
+  "pais": "es",
+  "slug": "guias/cambiar-rueda-coche",
+  "tipo": "guia",
+  "fecha_consulta": "2027-01-01",
+  "investigacion": {"herramienta": "WebSearch + WebFetch + API de legislacion consolidada del BOE (sin Gemini: no habia GEMINI_API_KEY en esta ejecucion)", "modelo": null, "consultas": 0, "nota": "El texto del BOE se leyo completo con la API (curl a /datosabiertos/api/legislacion-consolidada). dgt.es y revista.dgt.es devolvieron una pagina de mantenimiento: no se pudo leer ninguna pagina de la DGT; la DGT no se cita como fuente de ninguna cifra."},
+  "cifras": {
+    "anexo_xii_dotacion_turismos": {
+      "valor": "Los turismos, y los mixtos y de mercancias hasta 3.500 kg, llevaran: a) el dispositivo luminoso V-16; b) un chaleco reflectante de alta visibilidad (UNE EN 471, minimo clase 2); c) una rueda completa de repuesto o una rueda de uso temporal, con las herramientas necesarias para el cambio de ruedas, o un sistema alternativo al cambio de las mismas que ofrezca suficientes garantias para la movilidad del vehiculo. En estos casos se circulara respetando las limitaciones propias de cada alternativa.",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+      "detalle": "RD 2822/1998, Anexo XII, apartado 1 a), b) y c). Texto consolidado actualizado el 09-12-2026, leido completo en la API del BOE. El articulo 19 remite a este anexo.",
+      "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "legal"
+    },
+    "rgc_art_130": {
+      "valor": "Art. 130 RGC: ante avería o emergencia el conductor o los ocupantes procurarán colocar el vehículo donde cause menor obstáculo (pudiendo usar el arcén si hace falta), encenderán la luz de emergencia y emplearán los dispositivos de preseñalización reglamentarios salvo que las condiciones de la circulación no lo permitan; si hay que pedir auxilio, el poste de socorro más próximo; en todo caso nadie debe invadir la calzada en cuanto sea posible.",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514",
+      "detalle": "Real Decreto 1428/2003, Reglamento General de Circulación, art. 130, apartados 1 a 4, leido en la API del BOE.",
+      "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "legal"
+    },
+    "v16_unico_desde_2026": {
+      "valor": "Hasta el 1 de enero de 2026 se podian seguir usando los dispositivos V-16 anteriores; desde esa fecha solo vale la V-16 conectada.",
+      "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-4194",
+      "detalle": "RD 159/2021, disposicion transitoria primera, leida en la API del BOE.",
+      "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "legal"
+    },
+    "orden_apriete_en_cruz_y_aflojar": {
+      "valor": "Manual de propietario de Kia: aflojar las tuercas en sentido antihorario sin quitarlas hasta que la rueda no toque el suelo; gato solo en los puntos de apoyo indicados bajo el bastidor y solo el gato del coche; calzar la rueda diagonalmente opuesta; limpiar suciedad entre rueda y cubo; apretar a mano, bajar el coche y apretar en estrella con la llave; no alargar el mango; volver a comprobar cada tuerca; comprobar la presion cuanto antes.",
+      "fuente": "https://ownersmanual.kia.com/full_webhelp/CD/2024/es_ES/topics/chapter8_8_3.html",
+      "detalle": "Manual de un fabricante concreto (Kia, edicion 2024). Se cita como ejemplo de practica de fabricante; cada coche tiene el suyo. Su par de apriete es de ese modelo y no se reproduce.",
+      "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "tecnico_fabricante"
+    },
+    "pasos_race": {
+      "valor": "RACE: parar en sitio llano y firme con freno de estacionamiento; luces de emergencia; chaleco antes de salir; cambiar por el lado contrario al tráfico; aflojar las tuercas antes de levantar; tornillo antirrobo con su adaptador; gato en el punto indicado en el manual; levantar hasta que la rueda apenas roce el suelo; dejar la rueda pinchada debajo del coche junto al gato; apretar a mano, bajar y apretar con la llave; comprobar la presion en una gasolinera lo antes posible.",
+      "fuente": "https://www.race.es/como-cambiar-una-rueda-en-5-pasos",
+      "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "tecnico_fabricante"
+    },
+    "pasos_motor_es": {
+      "valor": "Motor.es: apagar el motor y poner el freno de mano; elevar lo justo; dejar la rueda usada tumbada bajo el coche; poner primero las tuercas superiores; el kit repara pinchazos solo sirve para pinchazos en la banda de rodadura (clavo, tornillo), no en flanco ni reventones, y se recomienda no pasar de 80 km/h.",
+      "fuente": "https://www.motor.es/noticias/cambiar-rueda-coche-202285406.html",
+      "fecha_consulta": "2027-01-01", "verificado": true, "tipo": "tecnico_fabricante"
+    }
+  },
+  "estimaciones": {
+    "velocidad_rueda_emergencia_80": {
+      "valor": "80 km/h como maximo con rueda de emergencia (galleta); en cada coche manda la etiqueta de la rueda y el manual",
+      "fuente": "https://www.race.es/es-obligatorio-llevar-rueda-respuesto",
+      "fuentes_adicionales": ["https://trendydrivers.michelin.es/consejos/es-obligatorio-llevar-rueda-de-repuesto", "https://ownersmanual.kia.com/docview/webhelp/doc/3ff63cf2-e19d-4514-b635-8a719c329127/topics/chapter7_7_3.html"],
+      "motivo": "El RGV (anexo XII) no da ninguna velocidad: dice que se respeten las limitaciones de cada alternativa. 80 km/h sale de RACE, Michelin y del manual de un fabricante. Sello Estimacion.",
+      "vigencia": "valor orientativo, no oficial", "tipo": "tecnico_mercado"
+    },
+    "runflat_80_kmh_y_distancia": {
+      "valor": "80 km/h; distancia muy dispar segun fuente: 80 km (Michelin), unos 100 km (RACE, otro articulo), 200 km con carga o 400 km sin carga (RACE, pagina de reparacion)",
+      "fuente": "https://trendydrivers.michelin.es/consejos/es-obligatorio-llevar-rueda-de-repuesto",
+      "fuentes_adicionales": ["https://www.race.es/reparacion-neumaticos-pinchazo", "https://www.race.es/es-obligatorio-llevar-rueda-respuesto"],
+      "motivo": "Las fuentes discrepan en la distancia; la pagina da solo los 80 km/h y dice que la distancia la marca el fabricante del neumatico. Sello Estimacion.",
+      "tipo": "tecnico_mercado"
+    },
+    "kit_antipinchazos_limites": {
+      "valor": "Solo pinchazos en la banda de rodadura; RACE: solo si el daño mide menos de 3 mm; solucion temporal; el neumatico queda inutilizado segun RACE; el kit caduca a los 4 años segun Michelin",
+      "fuente": "https://www.race.es/reparacion-neumaticos-pinchazo",
+      "fuentes_adicionales": ["https://trendydrivers.michelin.es/consejos/es-obligatorio-llevar-rueda-de-repuesto", "https://www.motor.es/noticias/cambiar-rueda-coche-202285406.html", "https://www.flexicar.es/blog/mantenimiento/reparar-pinchazos/"],
+      "motivo": "Criterios de organizaciones y marcas, no normativa. Sello Estimacion.",
+      "tipo": "tecnico_mercado"
+    },
+    "reparable_criterios_race": {
+      "valor": "Reparable si el pinchazo esta en la banda de rodadura (no flanco ni hombro), el agujero mide menos de 6 mm, el neumatico tiene buen dibujo sin daños estructurales y menos de 5 años, y es un pinchazo unico",
+      "fuente": "https://www.race.es/reparacion-neumaticos-pinchazo",
+      "motivo": "Criterio del Departamento Tecnico del RACE; no es norma. Sello Estimacion.",
+      "tipo": "tecnico_mercado"
+    },
+    "precio_reparar_pinchazo": {
+      "valor": "Mecha: unos 10 EUR; parche interno (PRP): unos 30 EUR (RACE); parche PRP: 40-50 EUR (Flexicar, 30-09-2026)",
+      "fuente": "https://www.race.es/reparacion-neumaticos-pinchazo",
+      "fuentes_adicionales": ["https://www.flexicar.es/blog/mantenimiento/reparar-pinchazos/"],
+      "motivo": "Precios orientativos de medios/empresas, no tarifa oficial; varian con taller y zona. Sello Estimacion.",
+      "vigencia": "2026-2027; revisar cada año", "tipo": "tecnico_mercado"
+    }
+  },
+  "eliminadas": {
+    "multa_no_llevar_rueda_o_kit": {"valor": null, "motivo": "Varios medios y Michelin atribuyen a la DGT una multa de hasta/cerca de 200 EUR, pero no se pudo leer ninguna pagina de la DGT (mantenimiento) ni el BOE nombra esta infraccion concreta. Cifra legal sin fuente oficial leida: se elimina. La pagina remite a la DGT.", "tipo": "legal", "verificado": false},
+    "triangulos_autopista_1_julio_2023": {"valor": null, "motivo": "RACE lo dice pero no se leyo norma oficial; la pagina no lo cita (desde 2026 la V-16 es el dispositivo valido).", "tipo": "legal", "verificado": false},
+    "par_de_apriete_nm": {"valor": null, "motivo": "Depende de cada coche; ninguna fuente generica. La pagina remite al manual del vehiculo.", "tipo": "tecnico"},
+    "km_para_reapretar": {"valor": null, "motivo": "Ninguna fuente leida da una cifra; se remite al manual.", "tipo": "tecnico"}
+  },
+  "dudas": [
+    "Distancia maxima con neumatico run-flat: Michelin 80 km, RACE 100 km (un articulo) y 200/400 km (otro). No se elige: la pagina remite al fabricante del neumatico.",
+    "dgt.es y revista.dgt.es devolvian una pagina de mantenimiento: no se pudo leer ninguna fuente de la DGT (ni la pagina de equipamiento obligatorio ni multas).",
+    "La base legal se ha leido completa en el BOE, pero los limites de velocidad/distancia de las alternativas no estan en norma oficial."
+  ]
+}
