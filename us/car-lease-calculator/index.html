@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Lease Calculator: Payment, Money Factor, Tax</title>
+<meta name="description" content="Car lease calculator: monthly lease payment before and after tax, depreciation, finance charge, total lease cost and a comparison with buying.">
+<link rel="canonical" href="https://costetaller.com/us/car-lease-calculator/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="costetaller.com">
+<meta property="og:title" content="Car Lease Calculator: Payment, Money Factor, Tax">
+<meta property="og:description" content="Car lease calculator: monthly lease payment before and after tax, depreciation, finance charge, total lease cost and a comparison with buying.">
+<meta property="og:url" content="https://costetaller.com/us/car-lease-calculator/">
+<meta property="og:image" content="https://costetaller.com/og-imagen.png">
+<meta property="og:image:alt" content="CifraTaller, calculadoras del coche">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10231f">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Car lease calculator","url":"https://costetaller.com/us/car-lease-calculator/","description":"Car lease calculator: monthly lease payment before and after tax, depreciation, finance charge, total lease cost and a comparison with buying.","inLanguage":"en-US","applicationCategory":"FinanceApplication","operatingSystem":"Web","dateModified":"2027-01-02","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"CifraTaller","url":"https://costetaller.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is a car lease payment calculated?","acceptedAnswer":{"@type":"Answer","text":"You pay for the depreciation plus a finance charge. Monthly depreciation = (adjusted capitalized cost - residual value) / term in months. Monthly finance charge = (adjusted capitalized cost + residual value) x money factor. The base payment is the sum of the two, and sales tax is added according to your state's rule. This matches the Regulation M definition of a lease payment, where the rent charge is the total of the base payments minus depreciation."}},{"@type":"Question","name":"What is a money factor and how do I convert it to APR?","acceptedAnswer":{"@type":"Answer","text":"The money factor is the lease finance rate expressed as a small decimal such as 0.00125. Multiplying it by 2,400 gives an approximate APR, so 0.00125 is about 3.0%. This is a market convention: neither Regulation M nor the FTC use the term, so ask the dealer for the money factor in writing and check it against the rent charge in your lease disclosure."}},{"@type":"Question","name":"How is sales tax charged on a car lease?","acceptedAnswer":{"@type":"Answer","text":"It depends on the state. California taxes the monthly payments and the charges due at signing. New York collects tax up front on the total of payments plus the initial payment and fees when the lease is a year or longer. Texas does not tax the lease payments themselves because the lessor pays tax on buying the car. Georgia charges a one-time title ad valorem tax on depreciation plus amortized amounts. Pennsylvania adds a 3% tax on the total lease price for leases of 30 days or more."}},{"@type":"Question","name":"Is leasing a car cheaper than buying it?","acceptedAnswer":{"@type":"Answer","text":"Not automatically. A lease payment is usually lower than a loan payment because you pay only for the part of the car you use, but at the end you own nothing. This calculator compares the net cost over the lease term: money you put in, plus payments, plus what you would still owe on a loan, minus the car's value, which it assumes equals the residual. That value is an estimate, so treat the result as a guide."}},{"@type":"Question","name":"What residual value should I enter?","acceptedAnswer":{"@type":"Answer","text":"Use the residual value written in the lease quote, either as a dollar amount or as a percentage of MSRP. The lessor sets it, and a higher residual means lower depreciation and a lower payment. If you have no quote, the 60% default is only an example value and not a market figure."}},{"@type":"Question","name":"What extra costs can a lease have?","acceptedAnswer":{"@type":"Answer","text":"The FTC says most standard leases allow 15,000 miles a year or less, and that excess mileage, excess wear and early termination charges may apply. This calculator does not include mileage or wear charges, a disposition fee, insurance or registration, so add those from your own contract."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://costetaller.com/","name":"Maintenance cost calculator"}},{"@type":"ListItem","position":2,"item":{"@id":"https://costetaller.com/us/car-lease-calculator/","name":"Car lease calculator"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{--bg:#10231f;--pan:#17302b;--pan2:#1d3a34;--line:#2f5048;--tx:#f4efe2;--mut:#b9c7bf;--br:#e3b65b;--mint:#6fd3b6;--cor:#ff8c7a;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background-color:var(--bg);background-image:repeating-linear-gradient(135deg,rgba(244,239,226,.035) 0 2px,transparent 2px 9px)}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 40px}
+.hero{padding:16px 0 2px}
+.crumb{font-size:.86rem;color:var(--mut);margin:0}
+.kicker{font:600 13px "Barlow Condensed",system-ui,sans-serif;color:var(--br);margin:10px 0 0;letter-spacing:.1em;text-transform:uppercase}
+h1,h2{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:700;line-height:1.1;color:var(--tx);margin:0}
+h1{font-size:clamp(2rem,8vw,3rem);margin:6px 0 8px}
+h2{font-size:1.6rem;margin:0 0 10px}
+h3{font-size:1.05rem;margin:18px 0 4px;color:var(--br)}
+p{margin:0 0 10px}
+.lead{max-width:68ch}
+.fecha{font-size:.86rem;color:var(--mut)}
+a{color:#9fe3ff}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--br);outline-offset:2px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:16px}
+.card.calc{border-top:4px solid var(--br)}
+.tag{display:inline-block;font:600 12px "Barlow Condensed",system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;padding:1px 7px;border:2px dashed var(--br);color:var(--br);border-radius:4px;vertical-align:middle}
+.tag.of{border:2px solid var(--mint);color:var(--mint)}
+.tag.no{border:2px solid var(--cor);color:var(--cor)}
+.note{background:rgba(227,182,91,.1);border:1px dashed var(--br);border-radius:8px;padding:8px 10px;font-size:.9rem;margin:0 0 12px}
+.form{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.form .full{grid-column:1/-1}
+@media(min-width:700px){.form{grid-template-columns:repeat(3,minmax(0,1fr))}}
+label,.lg{display:block;font-weight:600;font-size:.95rem;margin-bottom:3px}
+input[type=text],select{width:100%;min-height:44px;padding:8px 10px;font:inherit;color:var(--tx);background:#0d1d1a;border:2px solid var(--line);border-radius:8px}
+input[aria-invalid=true]{border-color:var(--cor)}
+input[type=text]:focus,select:focus{border-color:var(--br)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--br)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}
+.chk input{width:22px;height:22px;accent-color:var(--br)}
+.terms{display:flex;flex-wrap:wrap;gap:8px}
+.terms label{position:relative;margin:0}
+.terms input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.terms span{display:flex;align-items:center;justify-content:center;min-width:56px;min-height:44px;padding:6px 12px;border:2px solid var(--line);border-radius:8px;background:#0d1d1a;font:700 1.1rem "Barlow Condensed",system-ui,sans-serif}
+.terms input:checked+span{border-color:var(--br);color:#2b1f00;background:var(--br)}
+.terms input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.err{color:var(--cor);font-size:.92rem;min-height:1.2em;margin:8px 0 0;font-weight:600}
+.hint{font-size:.84rem;color:var(--mut);margin:2px 0 0}
+.dock{position:sticky;bottom:0;z-index:2;margin:14px -4px 0;padding:10px 12px;background:#2a2410;border:2px solid var(--br);border-radius:10px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;box-shadow:0 -6px 14px rgba(0,0,0,.45)}
+.lcd{font:700 clamp(2.1rem,10vw,3rem) "Barlow Condensed",system-ui,sans-serif;color:var(--br);line-height:1.05}
+.dock small{color:var(--mut);display:block;font-size:.82rem}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.st{background:var(--pan2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.st b{display:block;font:700 1.35rem "Barlow Condensed",system-ui,sans-serif;word-break:break-word}
+.st span{font-size:.82rem;color:var(--mut)}
+.st.dep b{color:var(--mint)}.st.fin b{color:var(--cor)}
+.split{height:22px;border-radius:6px;overflow:hidden;display:flex;margin:12px 0 4px;border:1px solid var(--line)}
+.split i{display:block;height:100%}
+.split .d{background:var(--mint)}.split .f{background:var(--cor)}.split .t{background:var(--br)}
+.legend{font-size:.85rem;color:var(--mut)}
+.legend b{color:var(--tx)}
+.bars{margin-top:10px}
+.bar{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:center;margin:8px 0;font-size:.92rem}
+.bar .tr{background:#0d1d1a;border:1px solid var(--line);border-radius:6px;height:30px;position:relative;overflow:hidden}
+.bar .fill{display:block;height:100%;background:var(--mint)}
+.bar.b .fill{background:var(--br)}
+.bar .v{position:absolute;left:8px;top:0;line-height:30px;font-weight:700;color:var(--tx);text-shadow:0 0 3px #000,0 0 3px #000}
+.msg{margin-top:12px;padding:10px 12px;border-left:4px solid var(--br);background:rgba(227,182,91,.09);border-radius:6px;font-size:.93rem}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+caption{text-align:left;padding:8px 10px;font-weight:700;color:var(--br)}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+thead th{background:var(--pan2);color:var(--tx);font-size:.86rem}
+tbody th{font-weight:600}
+tr.sel td,tr.sel th{background:rgba(227,182,91,.14)}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details p{margin:4px 0 10px}
+.grid2{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}.wrap{padding:0 20px 48px}}
+.formula{font:600 1.1rem "Barlow Condensed",system-ui,sans-serif;letter-spacing:.02em;background:#0d1d1a;border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto}
+.aviso{font-size:.88rem;color:var(--mut)}
+.btn{min-height:44px;padding:8px 14px;font:inherit;font-weight:700;color:#2b1f00;background:var(--br);border:0;border-radius:8px;cursor:pointer}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.share input{flex:1 1 200px}
+ul.pasos,ol.pasos{padding-left:22px;margin:0 0 10px}
+ul.pasos li,ol.pasos li{margin-bottom:6px}
+.fuentes li{margin-bottom:6px;overflow-wrap:anywhere}
+footer{margin-top:24px;font-size:.92rem;text-align:center;color:var(--mut)}
+@media(prefers-reduced-motion:no-preference){.split i,.bar .fill{transition:width .35s}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2830642800156066" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-230DP62TQ4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-230DP62TQ4");</script>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <nav aria-label="Breadcrumb" class="crumb"><a href="/">Home</a> › United States › Car lease calculator</nav>
+  <p class="kicker">United States · Auto leasing · USD</p>
+  <h1>Car lease calculator</h1>
+  <p class="lead">Enter the numbers from a lease quote and see the monthly payment before and after sales tax, what goes to depreciation and what goes to the finance charge, the total cost of the lease and how it compares with buying the same car with a loan. Tax rules for leases differ by state, so the state you pick changes how tax is added.</p>
+  <p class="fecha">Reviewed <time datetime="2027-01-02">January 2, 2027</time> · Formulas follow Regulation M (12 CFR 1013.4)</p>
+</header>
+
+<section class="card calc" aria-labelledby="h-calc">
+  <h2 id="h-calc">Lease payment calculator</h2>
+  <p class="note"><span class="tag">Example values</span> The fields start with example numbers, not offers or market averages. Replace them with the figures on your own quote: the money factor and residual value come from the lessor.</p>
+  <form id="f" class="form" autocomplete="off" novalidate>
+    <div class="full"><label for="st">State where you will register the car</label>
+      <select id="st"><option value="ca">California</option><option value="ny">New York</option><option value="tx">Texas</option><option value="ga">Georgia</option><option value="pa">Pennsylvania (3% lease tax only)</option><option value="other">Another state, including Florida and Virginia (enter rate and method)</option></select></div>
+    <div id="wl"><label for="lo">Local or district tax rate (%)</label><input id="lo" type="text" inputmode="decimal" value="0"><p class="hint">Not built in: add your own city, county or district rate.</p></div>
+    <div id="wm" hidden><label for="mr">Your state tax rate (%)</label><input id="mr" type="text" inputmode="decimal" value="0"></div>
+    <div id="wme" hidden><label for="mm">How your state taxes a lease</label><select id="mm"><option value="monthly">On each monthly payment</option><option value="upfront">Up front, on total payments plus initial payment</option><option value="none">Not taxed on the lease payments</option></select></div>
+    <div><label for="ms">MSRP ($)</label><input id="ms" type="text" inputmode="decimal" value="35000"></div>
+    <div><label for="pr">Negotiated price, cap cost ($)</label><input id="pr" type="text" inputmode="decimal" value="33500"></div>
+    <div><label for="dn">Down payment, cap cost reduction ($)</label><input id="dn" type="text" inputmode="decimal" value="2000"></div>
+    <div class="full"><label for="dns">Down payment slider</label><input id="dns" type="range" min="0" max="16750" step="250" value="2000"></div>
+    <div><label for="tr">Trade-in credit ($)</label><input id="tr" type="text" inputmode="decimal" value="0"></div>
+    <div><label for="rm">Residual value entered as</label><select id="rm"><option value="pct">Percent of MSRP</option><option value="usd">Dollar amount</option></select></div>
+    <div><label for="rv" id="rvl">Residual value (% of MSRP)</label><input id="rv" type="text" inputmode="decimal" value="60"></div>
+    <div class="full" id="rsw"><label for="rvs">Residual percent slider</label><input id="rvs" type="range" min="30" max="80" step="1" value="60"></div>
+    <div><label for="mf">Money factor</label><input id="mf" type="text" inputmode="decimal" value="0.00125"><p class="hint" id="apr">Approximate APR: 3.00%</p></div>
+    <div class="full"><span class="lg" id="tl">Lease term (months)</span>
+      <div class="terms" role="radiogroup" aria-labelledby="tl">
+        <label><input type="radio" name="tm" value="24"><span>24</span></label>
+        <label><input type="radio" name="tm" value="36" checked><span>36</span></label>
+        <label><input type="radio" name="tm" value="39"><span>39</span></label>
+        <label><input type="radio" name="tm" value="48"><span>48</span></label>
+        <label><input type="radio" name="tm" value="60"><span>60</span></label></div></div>
+    <div><label for="aq">Acquisition fee ($)</label><input id="aq" type="text" inputmode="decimal" value="0"></div>
+    <div><label for="dc">Documentation fee ($)</label><input id="dc" type="text" inputmode="decimal" value="0"></div>
+    <div class="full"><label class="chk"><input id="cf" type="checkbox"> Roll acquisition and doc fees into the lease (capitalize them)</label></div>
+    <div class="full"><h3>Compare with buying</h3><p class="hint">Enter the loan you would take. The comparison is the same car, held for the lease term.</p></div>
+    <div><label for="br">Sales tax rate if you buy (%)</label><input id="br" type="text" inputmode="decimal" value="7.25"></div>
+    <div><label for="la">Loan APR (%)</label><input id="la" type="text" inputmode="decimal" value="7"></div>
+    <div><label for="lt">Loan term (months)</label><input id="lt" type="text" inputmode="numeric" value="60"></div>
+  </form>
+  <p class="err" id="err" role="alert"></p>
+  <div class="dock" id="out" aria-live="polite">
+    <div><span class="lcd" id="o-pay">$0.00</span><small>Monthly payment after tax</small></div>
+    <div><b id="o-pre">$0.00</b><small>Before tax</small></div>
+    <div><b id="o-due">$0.00</b><small>Due at signing</small></div>
+  </div>
+  <div id="snote" class="msg"></div>
+
+  <div class="stats">
+    <div class="st dep"><b id="s-dep">-</b><span>Depreciation per month</span></div>
+    <div class="st fin"><b id="s-fin">-</b><span>Finance charge per month</span></div>
+    <div class="st"><b id="s-tax">-</b><span>Tax on each payment</span></div>
+    <div class="st"><b id="s-up">-</b><span>Tax paid up front</span></div>
+    <div class="st"><b id="s-adj">-</b><span>Adjusted cap cost</span></div>
+    <div class="st"><b id="s-res">-</b><span>Residual value</span></div>
+    <div class="st"><b id="s-tot">-</b><span>Total cost of the lease</span></div>
+    <div class="st"><b id="s-apr">-</b><span>Approximate APR <span class="tag">Estimation</span></span></div>
+  </div>
+  <div class="split" aria-hidden="true"><i class="d" id="b-d"></i><i class="f" id="b-f"></i><i class="t" id="b-t"></i></div>
+  <p class="legend"><b>Where each monthly payment goes:</b> <span style="color:var(--mint)">depreciation</span> · <span style="color:var(--cor)">finance charge</span> · <span style="color:var(--br)">sales tax</span></p>
+
+  <h3>Lease or buy: net cost over the lease term</h3>
+  <div class="bars" id="cmp"></div>
+  <p class="aviso" id="cmpnote"></p>
+  <p class="aviso">Loan comparison: see our <a href="/us/car-loan-calculator/">car loan calculator</a> for the full amortization, and our <a href="/us/car-sales-tax-calculator/">car sales tax calculator by state</a> for the tax when you buy.</p>
+
+  <div class="share"><input type="text" id="lnk" readonly aria-label="Link to this calculation"><button type="button" class="btn" id="cp">Copy link</button></div>
+</section>
+
+<section class="card" aria-labelledby="h-term">
+  <h2 id="h-term">Same quote, different terms</h2>
+  <div class="tw"><table><caption>Payment for each term, using your other inputs (residual kept the same)</caption><thead><tr><th>Term</th><th class="n">Before tax</th><th class="n">After tax</th><th class="n">Lease cost</th></tr></thead><tbody id="tt"></tbody></table></div>
+  <p class="aviso">Lessors quote a different residual and money factor for each term, so a real quote for 24 or 48 months will differ from this table.</p>
+</section>
+
+<section class="card" aria-labelledby="h-use">
+  <h2 id="h-use">How to use it and read the result</h2>
+  <ol class="pasos">
+    <li><b>Pick the state</b> where the car will be registered. For Florida, Virginia or any state not listed, choose "Another state" and type the rate and method from your state revenue department.</li>
+    <li><b>Enter the price you negotiated</b> (the capitalized cost), not the sticker price, and the MSRP only if the residual is a percent of MSRP.</li>
+    <li><b>Copy the residual and money factor</b> from the quote. If the dealer gives an APR instead, divide it by 2,400 to get an approximate money factor.</li>
+    <li><b>Add your down payment and trade-in.</b> Both lower the amount you lease but are money you lose if the car is totaled early, so many buyers keep them small.</li>
+    <li><b>Read the three numbers</b> in the bar: the payment after tax, the amount due at signing and the total cost of the lease. The total is what you actually put into the car over the term, and you own nothing at the end.</li>
+  </ol>
+</section>
+
+<section class="card" aria-labelledby="h-how">
+  <h2 id="h-how">How the lease payment is calculated</h2>
+  <p>Regulation M (the federal consumer leasing rule) defines the adjusted capitalized cost as the gross capitalized cost minus the capitalized cost reduction. The depreciation and amortized amounts are the adjusted capitalized cost minus the residual value, and the rent charge is the total of the base periodic payments minus that figure. The base payment is the depreciation plus the rent charge, divided by the number of payments.</p>
+  <div class="formula">Depreciation per month = (adjusted cap cost - residual) / months<br>Finance charge per month = (adjusted cap cost + residual) x money factor<br>Base payment = depreciation + finance charge<br>Approximate APR = money factor x 2,400</div>
+  <p class="aviso"><span class="tag">Estimation</span> The money factor formula and the 2,400 conversion are market convention. They are not written in Regulation M or in the FTC guidance, so check them against the rent charge on your lease disclosure.</p>
+  <h3>Worked example</h3>
+  <p>A $30,000 negotiated price, no down payment or trade-in, an $18,000 residual, a money factor of 0.00125 and 36 months, with no fees. Depreciation is ($30,000 - $18,000) / 36 = $333.33 per month. The finance charge is ($30,000 + $18,000) x 0.00125 = $60.00. The base payment is $393.33 before tax.</p>
+  <p>Add California tax on the payment at 7.25% state plus a 1.00% district rate (8.25%): tax is $32.45 and the payment is $425.78. Over 36 payments the lease costs $15,328.08. Buying the same car with 8.25% sales tax and a 60-month loan at a 7% example APR gives a loan of $32,475.00 and a payment of $643.04. After 36 months you would still owe $14,362.45, and if the car is worth the $18,000 residual, the net cost of buying over the same 36 months is $19,511.89. On these inputs leasing costs $4,183.81 less over the 36 months, but the buyer still owns the car at the end.</p>
+
+  <h3>How each state's lease tax is handled</h3>
+  <div class="tw"><table><caption>Lease sales tax treatment used by the calculator. State sources checked January 2, 2027</caption><thead><tr><th>State</th><th class="n">Rate</th><th>Treatment</th><th>Status</th></tr></thead><tbody>
+    <tr><th>California</th><td class="n">7.25% + your district rate</td><td>Tax on each rental payment; cap cost reductions and acquisition fees taxed as charges at signing</td><td><span class="tag of">Official</span></td></tr>
+    <tr><th>New York</th><td class="n">4% + your local rate</td><td>Leases of one year or more: tax collected at the start on total payments plus the initial payment and initial fees. The 4% state rate comes from the NY Tax Department rates page</td><td><span class="tag of">Official</span></td></tr>
+    <tr><th>Texas</th><td class="n">6.25% (not charged on payments)</td><td>The lease itself is not taxed; the lessor pays tax on the car. Use tax may apply to a car brought in from another state</td><td><span class="tag of">Official</span></td></tr>
+    <tr><th>Georgia</th><td class="n">7% title tax</td><td>One-time tax on depreciation plus amortized amounts, including initial payments, for leases from January 1, 2018</td><td><span class="tag of">Official</span></td></tr>
+    <tr><th>Pennsylvania</th><td class="n">3% lease tax</td><td>3% on the total lease price for leases of 30 days or more, including the initial and accelerated payments. Regular sales tax on the payments is not included</td><td><span class="tag no">Partly verified</span></td></tr>
+    <tr><th>Florida, Virginia</th><td class="n">You enter it</td><td>We could not confirm whether tax applies to the payments or to the price, so no rule is built in</td><td><span class="tag no">Not verified</span></td></tr>
+  </tbody></table></div>
+  <p class="aviso">The California treatment applies when the car is registered to the lessor. The Georgia 7% rate is the TAVT rate stated on the Georgia DOR title tax page (checked January 2, 2027). New York Publication 839 is dated July 2010 and has an insert added in December 2022, so check the current rules for your lease. Local taxes in California and New York are not tabulated. Trade-in credit is treated like any other cap cost reduction, which we could not verify state by state.</p>
+</section>
+
+<section class="card" aria-labelledby="h-ref">
+  <h2 id="h-ref">What federal sources say about leasing</h2>
+  <div class="tw"><table><caption>Federal references, checked January 2, 2027</caption><thead><tr><th>Source</th><th>What it says</th><th>Status</th></tr></thead><tbody>
+    <tr><th>CFPB, Regulation M, 12 CFR 1013.4(f)</th><td>Defines adjusted capitalized cost, depreciation and amortized amounts, rent charge and the base periodic payment</td><td><span class="tag of">Official</span></td></tr>
+    <tr><th>FTC, Financing or leasing a car</th><td>You pay expected depreciation plus a rent charge, taxes and fees. Most standard leases allow 15,000 miles a year or less. Excess mileage, excess wear and early termination charges may apply</td><td><span class="tag of">Official</span></td></tr>
+    <tr><th>Money factor and APR = money factor x 2,400</th><td>Market convention, not in the two sources above</td><td><span class="tag">Estimation</span></td></tr>
+  </tbody></table></div>
+  <p>This page does not use any average money factor, residual percentage or lease deal, because we found no official source for them. Those figures come from your quote.</p>
+</section>
+
+<section class="card" aria-labelledby="h-faq">
+  <h2 id="h-faq">Frequently asked questions</h2>
+  <details><summary>How is a car lease payment calculated?</summary><p>You pay for the depreciation plus a finance charge. Monthly depreciation = (adjusted capitalized cost - residual value) / term in months. Monthly finance charge = (adjusted capitalized cost + residual value) x money factor. The base payment is the sum of the two, and sales tax is added according to your state's rule. This matches the Regulation M definition of a lease payment, where the rent charge is the total of the base payments minus depreciation.</p></details>
+  <details><summary>What is a money factor and how do I convert it to APR?</summary><p>The money factor is the lease finance rate expressed as a small decimal such as 0.00125. Multiplying it by 2,400 gives an approximate APR, so 0.00125 is about 3.0%. This is a market convention: neither Regulation M nor the FTC use the term, so ask the dealer for the money factor in writing and check it against the rent charge in your lease disclosure.</p></details>
+  <details><summary>How is sales tax charged on a car lease?</summary><p>It depends on the state. California taxes the monthly payments and the charges due at signing. New York collects tax up front on the total of payments plus the initial payment and fees when the lease is a year or longer. Texas does not tax the lease payments themselves because the lessor pays tax on buying the car. Georgia charges a one-time title ad valorem tax on depreciation plus amortized amounts. Pennsylvania adds a 3% tax on the total lease price for leases of 30 days or more.</p></details>
+  <details><summary>Is leasing a car cheaper than buying it?</summary><p>Not automatically. A lease payment is usually lower than a loan payment because you pay only for the part of the car you use, but at the end you own nothing. This calculator compares the net cost over the lease term: money you put in, plus payments, plus what you would still owe on a loan, minus the car's value, which it assumes equals the residual. That value is an estimate, so treat the result as a guide.</p></details>
+  <details><summary>What residual value should I enter?</summary><p>Use the residual value written in the lease quote, either as a dollar amount or as a percentage of MSRP. The lessor sets it, and a higher residual means lower depreciation and a lower payment. If you have no quote, the 60% default is only an example value and not a market figure.</p></details>
+  <details><summary>What extra costs can a lease have?</summary><p>The FTC says most standard leases allow 15,000 miles a year or less, and that excess mileage, excess wear and early termination charges may apply. This calculator does not include mileage or wear charges, a disposition fee, insurance or registration, so add those from your own contract.</p></details>
+</section>
+
+<section class="card" aria-labelledby="h-src">
+  <h2 id="h-src">Sources and limits</h2>
+  <ul class="fuentes">
+    <li><a href="https://www.ecfr.gov/current/title-12/chapter-X/part-1013" rel="noopener">Regulation M, 12 CFR part 1013 (eCFR)</a>, consulted January 2, 2027.</li>
+    <li><a href="https://consumer.ftc.gov/articles/financing-or-leasing-car" rel="noopener">FTC, Financing or leasing a car</a>, consulted January 2, 2027.</li>
+    <li>California: <a href="https://cdtfa.ca.gov/formspubs/pub34.pdf" rel="noopener">CDTFA Publication 34</a> and <a href="https://cdtfa.ca.gov/industry/rental-companies/leases-in-general.htm" rel="noopener">leases in general</a>; <a href="https://cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm" rel="noopener">CDTFA tax rates</a>.</li>
+    <li>New York: <a href="https://www.tax.ny.gov/pdf/publications/sales/pub839.pdf" rel="noopener">Publication 839</a> (7/10, with an insert dated December 7, 2022) and <a href="https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/sales_tax_rates_additional_sales_taxes_and_fees.htm" rel="noopener">sales tax rates</a> for the 4% state rate.</li>
+    <li>Texas: <a href="https://comptroller.texas.gov/taxes/motor-vehicle/faq.php" rel="noopener">Texas Comptroller, motor vehicle FAQ</a>.</li>
+    <li>Georgia: <a href="https://dor.georgia.gov/tavt-calculation-new-leased-vehicles-hb-340-2017" rel="noopener">Georgia DOR, TAVT for new leased vehicles</a> and <a href="https://dor.georgia.gov/motor-vehicles/vehicle-registration-license-plates/vehicle-taxes-title-ad-valorem-tax-tavt-and" rel="noopener">TAVT rate</a> (7.0%).</li>
+    <li>Pennsylvania: <a href="https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/tire-and-vehicle-rental-taxes" rel="noopener">Department of Revenue, tire and vehicle rental taxes</a>.</li>
+  </ul>
+  <p class="aviso">This calculator is for information only; it is not financial or tax advice and not a lease offer. It does not include mileage or wear charges, disposition fee, insurance, registration or title fees, or local taxes you do not type in. Your lease contract controls. CifraTaller pages are prepared with AI assistance and checked against official sources; see <a href="/sobre-nosotros/">how we work</a>.</p>
+</section>
+
+<footer>
+  <p><a href="/">Home: car maintenance calculator</a> · <a href="/us/car-loan-calculator/">Car loan calculator</a> · <a href="/us/car-sales-tax-calculator/">Car sales tax calculator by state</a> · <a href="/us/gas-cost-calculator/">Gas cost calculator for a trip</a></p>
+  <p><a href="/sobre-nosotros/">Sobre CifraTaller</a> · <a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad y cookies</a> · <a href="/contacto/">Contacto</a></p>
+  <p>© costetaller.com</p>
+</footer>
+</div>
+<script>(function(){var h=0;function f(e){if(h||!e.target.matches||!e.target.matches("input,select,textarea"))return;h=1;if(typeof gtag==="function")gtag("event","calculadora_uso",{pagina:location.pathname});}document.addEventListener("change",f,true);document.addEventListener("input",f,true);})();</script>
+<script>
+(function(){
+"use strict";
+var RATES={ca:{r:7.25,m:"monthly",ti:true,local:true},ny:{r:4.0,m:"upfront",local:true},tx:{r:6.25,m:"none"},ga:{r:7.0,m:"depr"},pa:{r:3.0,m:"monthly",ti:true,local:false},other:{r:null,m:null}};
+function r2(x){return Math.round((x+1e-9)*100)/100}
+function pmt(L,apr,n){var r=apr/1200;if(n<=0)return NaN;if(r===0)return L/n;return L*r/(1-Math.pow(1+r,-n))}
+function bal(L,apr,n,k){var r=apr/1200,p=pmt(L,apr,n);if(k>=n)return 0;if(r===0)return L-p*k;var g=Math.pow(1+r,k);return L*g-p*(g-1)/r}
+function lease(o){
+ var n=o.term,s=RATES[o.state];
+ if(!s)return {error:"Choose a state."};
+ var nums=["msrp","price","down","trade","mf","term","acq","doc","local","manRate","buyRate","apr","loanTerm"];
+ for(var i=0;i<nums.length;i++){var v=o[nums[i]];if(typeof v!=="number"||!isFinite(v)||v<0)return {error:"Check the "+nums[i]+" field.",field:nums[i]};}
+ if(!(n>=1&&n<=96&&n===Math.floor(n)))return {error:"Term must be 1 to 96 whole months.",field:"term"};
+ if(o.price<=0)return {error:"Enter the negotiated price.",field:"price"};
+ var fees=o.acq+o.doc,cap=!!o.capFees,capRed=o.down+o.trade;
+ var gross=o.price+(cap?fees:0),adj=gross-capRed;
+ var resid=o.resMode==="usd"?o.resVal:o.msrp*o.resVal/100;
+ if(o.resMode!=="usd"&&o.resVal>100)return {error:"Residual percent cannot exceed 100.",field:"resVal"};
+ if(adj<=0)return {error:"Down payment and trade-in cover the whole price; nothing is left to lease.",field:"down"};
+ if(resid>=adj)return {error:"Residual value must be lower than the adjusted capitalized cost ("+adj.toFixed(2)+").",field:"resVal"};
+ var dep=r2((adj-resid)/n),fin=r2((adj+resid)*o.mf),base=r2(dep+fin);
+ var method=s.m,rate=s.r,ti=!!s.ti;
+ if(o.state==="other"){method=o.manMethod;rate=o.manRate;ti=false;if(method!=="monthly"&&method!=="upfront"&&method!=="none")return {error:"Choose how your state taxes leases.",field:"manMethod"};}
+ var loc=s.local?o.local:0,tr=(rate===null?0:rate+loc)/100,uncap=cap?0:fees;
+ var tm=0,up=0;
+ if(method==="monthly"){tm=r2(base*tr);if(ti)up=r2(tr*(capRed+uncap));}
+ else if(method==="upfront"){up=r2(tr*(n*base+capRed+uncap));}
+ else if(method==="depr"){up=r2(tr*(gross-resid));}
+ var after=r2(base+tm),due=r2(o.down+uncap+up+after);
+ var total=r2(capRed+uncap+up+n*after);
+ var L=o.price+r2(o.price*o.buyRate/100)-capRed,buy=null;
+ if(L>0&&o.loanTerm>=1){var p=r2(pmt(L,o.apr,o.loanTerm)),paid=p*Math.min(n,o.loanTerm),b=r2(bal(L,o.apr,o.loanTerm,n));buy={loan:r2(L),payment:p,balance:b,net:r2(capRed+paid+b-resid),tax:r2(o.price*o.buyRate/100)};}
+ return {adj:r2(adj),gross:r2(gross),capRed:r2(capRed),resid:r2(resid),dep:dep,fin:fin,base:base,tm:tm,up:up,after:after,due:due,total:total,aprApprox:r2(o.mf*2400),rate:r2(tr*100),method:method,buy:buy,uncap:r2(uncap)};
+}
+
+if(typeof document==="undefined"){if(typeof module!=="undefined")module.exports={lease:lease,pmt:pmt};return}
+var NAMES={msrp:"MSRP",price:"negotiated price",down:"down payment",trade:"trade-in",mf:"money factor",term:"term",acq:"acquisition fee",doc:"documentation fee",local:"local tax rate",manRate:"state tax rate",buyRate:"purchase tax rate",apr:"loan APR",loanTerm:"loan term",resVal:"residual value"};
+var NOTES={
+ ca:"California: tax is added to each payment and also charged on the down payment and fees due at signing. Enter your district rate for the local part.",
+ ny:"New York: for leases of one year or more the tax is collected at the start on the total of the payments plus the initial payment and fees, so the monthly payment shows no tax. Enter your local rate. Publication 839, the source for this treatment, is dated July 2010 with an insert from December 2022.",
+ tx:"Texas: the lease payments are not taxed; the lessor pays tax when buying the car. Lessors may pass that cost into the payment, and no official figure exists for it, so the payment above is only the base quote.",
+ ga:"Georgia: a one-time title ad valorem tax of 7% is charged on depreciation plus amortized amounts, including initial payments. It is shown as tax paid up front.",
+ pa:"Pennsylvania: only the 3% lease tax is included. Sales tax on the lease payments could not be verified, so it is not added. Use 'Another state' and type a rate if you need it.",
+ other:"Another state: no rule was verified for this state, so the tax follows the rate and method you type. Check them with your state revenue department."
+};
+var $=function(i){return document.getElementById(i)};
+function num(id){var s=$(id).value.replace(/[$,\s%]/g,"");return s===""?NaN:Number(s)}
+function usd(x){return x.toLocaleString("en-US",{style:"currency",currency:"USD"})}
+var FIELDS={ms:"msrp",pr:"price",dn:"down",tr:"trade",mf:"mf",aq:"acq",dc:"doc",lo:"local",mr:"manRate",br:"buyRate",la:"apr",lt:"loanTerm",rv:"resVal"};
+function read(){
+ var o={state:$("st").value,resMode:$("rm").value,capFees:$("cf").checked,manMethod:$("mm").value};
+ for(var k in FIELDS)o[FIELDS[k]]=num(k);
+ var t=document.querySelector('input[name="tm"]:checked');o.term=t?Number(t.value):NaN;
+ return o;
+}
+function setErr(e){
+ $("err").textContent=e&&e.error?e.error:"";
+ for(var k in FIELDS)$(k).removeAttribute("aria-invalid");
+ if(e&&e.field){for(var j in FIELDS)if(FIELDS[j]===e.field)$(j).setAttribute("aria-invalid","true")}
+}
+function checkNaN(o){
+ for(var k in FIELDS){var v=o[FIELDS[k]];if(!isFinite(v)||v<0){var vis=(k==="lo"&&$("wl").hidden)||((k==="mr")&&$("wm").hidden);if(vis)o[FIELDS[k]]=0;else return {error:"Enter a number of 0 or more in the "+NAMES[FIELDS[k]]+" field.",field:FIELDS[k]}}}
+ return null;
+}
+function bar(label,val,max,cls){return '<div class="bar '+cls+'"><span>'+label+'</span><span class="tr"><span class="fill" style="width:'+Math.max(2,Math.round(val/max*100))+'%"></span><span class="v">'+usd(val)+'</span></span></div>'}
+function update(){
+ var o=read();
+ var st=o.state;
+ $("wl").hidden=!(st==="ca"||st==="ny");$("wm").hidden=$("wme").hidden=st!=="other";
+ $("rvl").textContent=o.resMode==="pct"?"Residual value (% of MSRP)":"Residual value ($)";
+ $("rsw").hidden=o.resMode!=="pct";
+ $("snote").textContent=NOTES[st];
+ var mfv=o.mf;$("apr").textContent=isFinite(mfv)?"Approximate APR: "+(mfv*2400).toFixed(2)+"%":"Approximate APR: enter a money factor";
+ var bad=checkNaN(o);
+ var r=bad||lease(o);
+ setErr(r.error?r:null);
+ if(r.error){$("o-pay").textContent="-";$("o-pre").textContent="-";$("o-due").textContent="-";return}
+ $("o-pay").textContent=usd(r.after);$("o-pre").textContent=usd(r.base);$("o-due").textContent=usd(r.due);
+ $("s-dep").textContent=usd(r.dep);$("s-fin").textContent=usd(r.fin);$("s-tax").textContent=usd(r.tm);$("s-up").textContent=usd(r.up);
+ $("s-adj").textContent=usd(r.adj);$("s-res").textContent=usd(r.resid);$("s-tot").textContent=usd(r.total);$("s-apr").textContent=r.aprApprox.toFixed(2)+"%";
+ var tot=r.after||1;$("b-d").style.width=(r.dep/tot*100)+"%";$("b-f").style.width=(r.fin/tot*100)+"%";$("b-t").style.width=(r.tm/tot*100)+"%";
+ var c=$("cmp"),cn=$("cmpnote");
+ if(r.buy){var mx=Math.max(r.total,r.buy.net,1);
+  c.innerHTML=bar("Lease",r.total,mx,"l")+bar("Buy",Math.max(r.buy.net,0),mx,"b");
+  var d=r.total-r.buy.net;
+  cn.textContent="Loan of "+usd(r.buy.loan)+" at "+usd(r.buy.payment)+" a month; after "+o.term+" months you would owe "+usd(r.buy.balance)+" and, by assumption, own a car worth the residual ("+usd(r.resid)+"), an estimate. Over this term leasing costs "+usd(Math.abs(d))+(d>0?" more":" less")+" than buying, but with a lease you own nothing at the end.";
+ }else{c.innerHTML="";cn.textContent="Down payment and trade-in cover the price, so there is no loan to compare."}
+ var rows="";[24,36,39,48,60].forEach(function(t){var p=lease(Object.assign({},o,{term:t}));if(p.error)rows+='<tr><th>'+t+' months</th><td class="n" colspan="3">'+p.error+'</td></tr>';else rows+='<tr'+(t===o.term?' class="sel"':'')+'><th>'+t+' months</th><td class="n">'+usd(p.base)+'</td><td class="n">'+usd(p.after)+'</td><td class="n">'+usd(p.total)+'</td></tr>'});
+ $("tt").innerHTML=rows;
+ share(o);
+}
+var KEYS={st:"s",ms:"m",pr:"p",dn:"d",tr:"t",rm:"rm",rv:"r",mf:"f",aq:"a",dc:"c",lo:"l",mr:"mr",mm:"mm",br:"b",la:"i",lt:"n"};
+function share(o){
+ var q=new URLSearchParams();
+ for(var k in KEYS)q.set(KEYS[k],$(k).value);
+ q.set("tm",o.term);q.set("cf",o.capFees?1:0);
+ try{history.replaceState(null,"","?"+q.toString())}catch(x){}
+ $("lnk").value=location.origin+location.pathname+"?"+q.toString();
+}
+function load(){
+ var q=new URLSearchParams(location.search);
+ for(var k in KEYS){var v=q.get(KEYS[k]);if(v!==null&&v.length<30){if($(k).tagName==="SELECT"){var ok=false;for(var i=0;i<$(k).options.length;i++)if($(k).options[i].value===v)ok=true;if(ok)$(k).value=v}else $(k).value=v}}
+ var tm=q.get("tm");if(tm){var e=document.querySelector('input[name="tm"][value="'+tm.replace(/[^0-9]/g,"")+'"]');if(e)e.checked=true}
+ if(q.get("cf")==="1")$("cf").checked=true;
+}
+function syncDn(){var p=num("pr");$("dns").max=isFinite(p)&&p>0?Math.round(p/2/250)*250:16750}
+$("dns").addEventListener("input",function(){$("dn").value=$("dns").value;update()});
+$("rvs").addEventListener("input",function(){$("rv").value=$("rvs").value;update()});
+$("dn").addEventListener("input",function(){var v=num("dn");if(isFinite(v))$("dns").value=v});
+$("rv").addEventListener("input",function(){var v=num("rv");if($("rm").value==="pct"&&isFinite(v))$("rvs").value=v});
+$("pr").addEventListener("input",syncDn);
+$("rm").addEventListener("change",function(){if($("rm").value==="usd"&&num("ms")>0)$("rv").value=Math.round(num("ms")*(num("rvs")||60)/100);else $("rv").value=$("rvs").value;update()});
+var BUY={ca:7.25,ny:4,tx:6.25,ga:7,pa:0,other:0};
+$("st").addEventListener("change",function(){$("br").value=BUY[$("st").value]});
+$("f").addEventListener("input",update);$("f").addEventListener("change",update);
+$("f").addEventListener("submit",function(e){e.preventDefault()});
+$("cp").addEventListener("click",function(){var l=$("lnk");l.select();try{if(navigator.clipboard)navigator.clipboard.writeText(l.value);else document.execCommand("copy")}catch(x){}$("cp").textContent="Copied";setTimeout(function(){$("cp").textContent="Copy link"},1500)});
+load();syncDn();update();
+})();
+</script>
+</body>
+</html>

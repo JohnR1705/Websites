@@ -1,0 +1,116 @@
+{
+  "pagina": "us/car-lease-calculator",
+  "fecha_consulta": "2027-01-02",
+  "investigacion": {
+    "herramienta": "WebFetch + WebSearch (sin GEMINI_API_KEY; Gemini no usado)",
+    "modelo": null,
+    "consultas": 17
+  },
+  "federal": {
+    "reg_m": {
+      "valor": "Reg M 12 CFR 1013.4(f): adjusted capitalized cost = gross cap cost - cap cost reduction; depreciation and amortized amounts = adjusted cap cost - residual value; rent charge = total of base periodic payments - depreciation and amortized amounts; base periodic payment = (depreciation + rent charge) / number of payments",
+      "fuente": "https://www.ecfr.gov/current/title-12/chapter-X/part-1013",
+      "verificado": true,
+      "tipo": "legal"
+    },
+    "ftc": {
+      "valor": "You pay expected depreciation plus a rent charge, taxes and fees; annual mileage limit in most standard leases is 15,000 or less; excess mileage/wear and early termination charges may apply",
+      "fuente": "https://consumer.ftc.gov/articles/financing-or-leasing-car",
+      "verificado": true,
+      "tipo": "legal",
+      "nota": "La página de la FTC no menciona money factor, cap cost ni residual."
+    }
+  },
+  "formula_matematica": {
+    "nota": "Matemática estándar, no dato legal. Coherente con Reg M 1013.4(f). Factor de dinero y APR≈MF×2400 no aparecen en Reg M ni FTC: convención de mercado.",
+    "depreciacion_mensual": "(adjusted_cap_cost - residual) / plazo",
+    "cargo_financiero_mensual": "(adjusted_cap_cost + residual) * money_factor",
+    "pago_base": "depreciacion_mensual + cargo_financiero_mensual",
+    "apr_aproximado": "money_factor * 2400",
+    "verificado": false,
+    "tipo": "tecnico_mercado"
+  },
+  "estados": {
+    "CA": {
+      "tasa_estatal_pct": 7.25,
+      "tasa_fuente": "reutilizada de /us/car-sales-tax-calculator (https://cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm)",
+      "tratamiento_leasing": "sobre los pagos de alquiler (rental receipts), no sobre el precio; cap cost reductions y acquisition fees se gravan como cargos iniciales; más impuesto de distrito local",
+      "base": "pagos_mensuales_mas_cargos_iniciales",
+      "fuente": [
+        "https://cdtfa.ca.gov/formspubs/pub34.pdf",
+        "https://cdtfa.ca.gov/industry/rental-companies/leases-in-general.htm"
+      ],
+      "verificado": true,
+      "dudas": "Pub 34 se leyó solo en los primeros 100.000 caracteres; el tratamiento aplica si el vehículo está registrado a nombre del arrendador."
+    },
+    "NY": {
+      "tasa_estatal_pct": 4.0,
+      "tasa_fuente": "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/sales_tax_rates_additional_sales_taxes_and_fees.htm (state rate 'currently 4%'; leida y confirmada 2027-01-02)",
+      "tratamiento_leasing": "arrendamientos de 1 año o más: impuesto por adelantado, al inicio, sobre el total de pagos (cuota x meses) más pago inicial y tasas iniciales; el tipo es el del condado/ciudad del arrendatario",
+      "base": "total_pagos_mas_inicial_al_inicio",
+      "fuente": [
+        "https://www.tax.ny.gov/pdf/publications/sales/pub839.pdf",
+        "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/sales_tax_rates_additional_sales_taxes_and_fees.htm"
+      ],
+      "verificado": true,
+      "dudas": "Tasa local no tabulada; el usuario debe introducirla.",
+      "fecha_consulta_tasa": "2027-01-02",
+      "nota_pub839": "Pub. 839 es de julio de 2010 (7/10) con un inserto añadido el 7-12-2022; leida 2027-01-02."
+    },
+    "TX": {
+      "tasa_estatal_pct": 6.25,
+      "tasa_fuente": "https://comptroller.texas.gov/taxes/motor-vehicle/faq.php (6.25 %)",
+      "tratamiento_leasing": "el impuesto recae sobre el arrendador al comprar el vehículo; el contrato de leasing en sí no se grava. Si se trae de otro estado, el arrendatario debe impuesto de uso sobre el precio que pagó el arrendador",
+      "base": "ninguna_sobre_cuotas",
+      "fuente": [
+        "https://comptroller.texas.gov/taxes/motor-vehicle/faq.php"
+      ],
+      "verificado": true,
+      "dudas": "Los arrendadores suelen repercutir el coste en la cuota; no hay cifra oficial para ello. La FAQ no trató el umbral de 180 días."
+    },
+    "GA": {
+      "tasa_estatal_pct": 7.0,
+      "tasa_fuente": "https://dor.georgia.gov/motor-vehicles/vehicle-registration-license-plates/vehicle-taxes-title-ad-valorem-tax-tavt-and ('The current TAVT rate is 7.0% of the fair market value of the vehicle'; leida 2027-01-02)",
+      "tratamiento_leasing": "TAVT sobre depreciación más importes amortizados, incluidos los pagos iniciales (método 'Depreciation Plus Any Amortized Amounts'), para leasings nuevos desde 1-1-2018; pago único",
+      "base": "depreciacion_mas_amortizados_mas_inicial",
+      "fuente": [
+        "https://dor.georgia.gov/tavt-calculation-new-leased-vehicles-hb-340-2017",
+        "https://dor.georgia.gov/motor-vehicles/vehicle-registration-license-plates/vehicle-taxes-title-ad-valorem-tax-tavt-and"
+      ],
+      "verificado": true,
+      "dudas": "Tipo 7 % ahora confirmado en la pagina oficial de TAVT de Georgia DOR (2027-01-02).",
+      "fecha_consulta_tasa": "2027-01-02"
+    },
+    "PA": {
+      "tasa_estatal_pct": 6.0,
+      "tasa_fuente": "reutilizada de /us/car-sales-tax-calculator",
+      "tratamiento_leasing": "verificado solo el impuesto PTA de leasing: 3 % sobre el precio total del arrendamiento (30 días o más), incluido el pago inicial y pagos acelerados, adicional al sales/use tax. Cómo grava el sales tax estatal las cuotas: no leído",
+      "pta_lease_tax_pct": 3.0,
+      "base_sales_tax": null,
+      "tipo_base_sales_tax": "legal",
+      "fuente": [
+        "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/tire-and-vehicle-rental-taxes",
+        "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/taxlawpoliciesbulletinsnotices/auditmanuals/documents/sut_audit_manual.pdf"
+      ],
+      "verificado": "parcial",
+      "dudas": "Recomendado: incluir solo el 3 % PTA y avisar de que el sales tax sobre cuotas no está verificado, o excluir PA."
+    }
+  },
+  "estados_excluidos": {
+    "FL": "Rule 12A-1.007 confirma que leasings de 12+ meses registrados en FL son gravables pero la base (cuota vs precio) no aparece en lo leído; la 12A-1.071 remite a la 007. No verificado: null, tipo legal.",
+    "VA": "La página del DMV solo habla del SUT al titular a nombre del arrendador y a la recompra; no da base ni tasa para cuotas. No verificado: null, tipo legal.",
+    "otros": "Estado no listado: el usuario introduce su propio tipo y método (cuota vs por adelantado) con aviso."
+  },
+  "valores": {
+    "verificados": 10,
+    "total": 14,
+    "detalle": "federal 2/2, CA 1/1, NY 1/1, TX 1/1, GA 1/1 (+tipo 7 % reutilizado), PA 0,5/1 parcial, FL 0/1, VA 0/1; formula_matematica no cuenta como dato"
+  },
+  "dudas": [
+    "PA: sales tax sobre cuotas no leído; solo 3 % PTA verificado.",
+    "TX: lessee no paga impuesto directo sobre cuotas según la FAQ; coste repercutido no cuantificable.",
+    "Los tipos locales (CA distrito, NY local) los introduce el usuario.",
+    "Money factor y APR≈MF×2400 son convención de mercado (ni Reg M ni FTC la citan)."
+  ],
+  "bloqueos": "Ningún sitio oficial dio 403. comptroller.texas.gov/taxes/sales/vehicle.php falló con client_error (se usó /taxes/motor-vehicle/faq.php)."
+}
