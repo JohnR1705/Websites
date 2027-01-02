@@ -1,0 +1,311 @@
+{
+ "tema": "Guía: brevete en Perú (sacar licencia A-I, examen médico y de reglas, revalidación, duplicado, brevete electrónico, consulta en el MTC y costos)",
+ "pais": "pe",
+ "slug": "guias/brevete-peru",
+ "issue": 199,
+ "fecha_consulta": "2027-01-02",
+ "investigacion": {
+  "herramienta": "curl + lectura de HTML de gob.pe (MTC) y SAT Lima; WebSearch para localizar páginas; Gemini con Google Search solo como pista",
+  "modelo": "gemini-3.5-flash (pista, 1 consulta)",
+  "consultas_gemini": 1,
+  "nota": "Gemini coincidió en 6,70 / 14,70 soles y códigos 1601/1602, pero ninguna cifra se tomó de él: todo se copió de las páginas oficiales citadas. Todas las páginas de gob.pe respondieron bien; no hubo bloqueos."
+ },
+ "valores": {
+  "requisitos_edad": {
+   "valor": "Ser mayor de 18 años; desde los 16 si es casado o tiene título oficial que permita ejercer profesión u oficio (A-I); no estar privado por resolución judicial de conducir",
+   "fuente": "https://www.gob.pe/136-obtener-primera-licencia-de-conducir-brevete-realizar-examen-medico-para-obtener-licencia-de-conducir",
+   "ultimo_cambio_en_la_fuente": "14 enero 2024",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "examenes_primera_licencia_AI": {
+   "valor": "Para la primera licencia A-I: certificado de salud aprobado, examen de conocimientos (reglas) aprobado y examen de habilidades en la conducción aprobado, todos registrados en el Sistema Nacional de Conductores; pago del derecho de trámite; declaración jurada de no estar privado judicialmente de conducir",
+   "fuente": "https://www.gob.pe/22732-pasos-para-obtener-tu-licencia-de-conducir-clase-a-categoria-i",
+   "ultimo_cambio_en_la_fuente": "26 setiembre 2023",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "categoria_AI_vehiculos": {
+   "valor": "Clase A categoría I: vehículos de transporte de personas de uso particular (M1 y M2) y de mercancías (N1)",
+   "fuente": "https://www.gob.pe/22732-pasos-para-obtener-tu-licencia-de-conducir-clase-a-categoria-i",
+   "ultimo_cambio_en_la_fuente": "26 setiembre 2023",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "vigencia_licencia_AI": {
+   "valor": "10 años desde la emisión; 5 años si en los últimos 10 años hubo inhabilitación temporal por infracciones al Reglamento Nacional de Tránsito",
+   "fuente": "https://www.gob.pe/22732-pasos-para-obtener-tu-licencia-de-conducir-clase-a-categoria-i",
+   "ultimo_cambio_en_la_fuente": "26 setiembre 2023",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "adultos_mayores_AI": {
+   "valor": "Desde los 70 años: 5 años de vigencia de 70 a 75; 3 años de 75 a 81; 2 años desde los 81",
+   "fuente": "https://www.gob.pe/22732-pasos-para-obtener-tu-licencia-de-conducir-clase-a-categoria-i",
+   "corroboracion": "https://www.gob.pe/137-obtener-primera-licencia-de-conducir-brevete-realizar-examen-medico-para-obtener-licencia-de-conducir",
+   "ultimo_cambio_en_la_fuente": "26 setiembre 2023",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "derecho_emision_fisico_soles": {
+   "valor": 14.7,
+   "fuente": "https://www.gob.pe/22732-pasos-para-obtener-tu-licencia-de-conducir-clase-a-categoria-i",
+   "unidad": "soles",
+   "codigo_pago": "1602",
+   "corroboracion": [
+    "https://www.gob.pe/674-renovar-o-revalidar-la-licencia-de-conducir-brevete-revalidar-licencia-de-conducir-en-lima",
+    "https://www.gob.pe/670-duplicado-de-licencia-de-conducir-brevete-sacar-duplicado-en-lima"
+   ],
+   "nota": "Tarifa de Lima Metropolitana; puede variar en otras regiones (indicado por el MTC en P674).",
+   "ultimo_cambio_en_la_fuente": "26 setiembre 2023",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "derecho_emision_electronico_soles": {
+   "valor": 6.7,
+   "fuente": "https://www.gob.pe/22732-pasos-para-obtener-tu-licencia-de-conducir-clase-a-categoria-i",
+   "unidad": "soles",
+   "codigo_pago": "1601",
+   "corroboracion": "https://www.gob.pe/674-renovar-o-revalidar-la-licencia-de-conducir-brevete-revalidar-licencia-de-conducir-en-lima",
+   "nota": "La nota de prensa del MTC de 2021 decía 6,80 (física 14,80): superada por las páginas de trámite actuales.",
+   "ultimo_cambio_en_la_fuente": "26 setiembre 2023",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "medios_de_pago": {
+   "valor": "Online solo con tarjeta Visa (duplicado) o Visa/MasterCard en Págalo.pe o en el portal de licencias; o en cualquier oficina del Banco de la Nación antes del trámite",
+   "fuente": "https://www.gob.pe/674-renovar-o-revalidar-la-licencia-de-conducir-brevete-revalidar-licencia-de-conducir-en-lima",
+   "corroboracion": "https://www.gob.pe/670-duplicado-de-licencia-de-conducir-brevete-sacar-duplicado-en-lima",
+   "ultimo_cambio_en_la_fuente": "02 febrero 2022",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "examen_medico": {
+   "valor": "Certificado Médico de Aptitud Psicosomática en una entidad (ECSAL) autorizada por el MTC; cinco pruebas: laboratorio (alcoholimetría, drogas, grupo sanguíneo), psicológica, visual, auditiva y clínica; identificación biométrica; vigencia de 6 meses desde la emisión para completar el trámite",
+   "fuente": "https://www.gob.pe/institucion/mtc/noticias/86957-conoce-los-pasos-para-tramitar-el-certificado-medico-y-obtener-tu-licencia-de-conducir",
+   "nota": "El precio del examen médico no figura en fuente oficial leída: ver eliminados.",
+   "ultimo_cambio_en_la_fuente": "nota de prensa del MTC del 5-03-2020",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "verificar_centro_medico": {
+   "valor": "Lista de centros médicos autorizados (ECSAL): https://rec.mtc.gob.pe/LicenciaConducir/ArCentroMedicoConfiguracion",
+   "fuente": "https://www.gob.pe/institucion/mtc/noticias/86957-conoce-los-pasos-para-tramitar-el-certificado-medico-y-obtener-tu-licencia-de-conducir",
+   "nota": "Enlace citado por el MTC en su nota; no lo abrí.",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "examen_reglas": {
+   "valor": {
+    "preguntas": 40,
+    "duracion_max_min": 40,
+    "aciertos_minimos": 35,
+    "intentos": 2,
+    "requisito_previo": "haber aprobado el examen médico",
+    "lima": "Touring y Automóvil Club del Perú, cita en su web o al (01) 615-9315",
+    "provincias": "Centro de Evaluación de la Dirección Regional de Transporte Terrestre"
+   },
+   "fuente": "https://www.gob.pe/196-rendir-examen-de-reglas-de-transito-para-obtener-licencia-de-conducir-brevete",
+   "ultimo_cambio_en_la_fuente": "12 setiembre 2023",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "examen_reglas_y_manejo_costo_lima_touring_soles": {
+   "valor": {
+    "nuevo": 67.32,
+    "revalidacion_clase_A": 25.0,
+    "recategorizacion": 67.32,
+    "canje_extranjero": 67.32
+   },
+   "fuente": "https://www.gob.pe/196-rendir-examen-de-reglas-de-transito-para-obtener-licencia-de-conducir-brevete",
+   "unidad": "soles; pago único para examen de reglas y de manejo en el Touring de Lima",
+   "nota": "En regiones el costo lo fija cada centro de evaluación; no publicado.",
+   "ultimo_cambio_en_la_fuente": "12 setiembre 2023",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "examen_manejo": {
+   "valor": {
+    "intentos": 2,
+    "requisito_previo": "aprobar el examen de reglas",
+    "vehiculo": "automático o mecánico",
+    "lima": "Touring, sede Conchán, Av. Panamericana Sur km 21.5",
+    "llegar_con": "1 hora de anticipación; si no vas a la cita pierdes ese intento",
+    "simulacro_lima_particular_soles": 15.0,
+    "simulacro_lima_profesional_soles": 20.0
+   },
+   "fuente": "https://www.gob.pe/140-obtener-primera-licencia-de-conducir-brevete-examen-practico-de-manejo",
+   "ultimo_cambio_en_la_fuente": "12 setiembre 2023",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "solicitud_primera_licencia_lima": {
+   "valor": "Con los tres exámenes aprobados, solicitud en el Módulo de Atención al Ciudadano: Jr. Antenor Orrego 1923 (Cercado de Lima) o Av. César Vallejo 603 (Lince); teléfono (01) 615-7900",
+   "fuente": "https://www.gob.pe/22732-pasos-para-obtener-tu-licencia-de-conducir-clase-a-categoria-i",
+   "ultimo_cambio_en_la_fuente": "26 setiembre 2023",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "curso_escuela_conductores": {
+   "valor": {
+    "A_I": "opcional (obligatorio para licencias profesionales)",
+    "duracion_primer_brevete_A1": "20 a 22 horas",
+    "precio_referencial_soles": "75 a 100",
+    "nota": "precio que fija cada escuela, no el Estado; no reemplaza el examen de reglas"
+   },
+   "fuente": "https://www.gob.pe/institucion/mtc/pages/195-llevar-curso-de-conductores-para-obtener-licencia-de-conducir-brevete",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "revalidacion": {
+   "valor": {
+    "quien": "conductor con brevete vencido o por vencer, sin suspensión ni retención, sin multas pendientes, no privado de conducir",
+    "requisitos": "DNI o documento de identidad vigente, brevete, examen médico aprobado; examen de reglas NO se exige en clase A categoría I; no se exige examen práctico de manejo",
+    "online": "solo desde Lima, con examen médico ya aprobado; entrega en 24 a 48 horas en oficinas del MTC Lince o Cercado de Lima",
+    "presencial": "en un Centro de Emisión de Licencias; entrega máxima en 20 minutos en Lima; se entrega la licencia vencida"
+   },
+   "fuente": "https://www.gob.pe/674-renovar-o-revalidar-la-licencia-de-conducir-brevete-revalidar-licencia-de-conducir-en-lima",
+   "ultimo_cambio_en_la_fuente": "02 febrero 2022",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "revalidacion_adultos_mayores": {
+   "valor": "70-75 años: AII/AIII cada año; 75-81: AI cada 3 años y AII/AIII cada 6 meses; más de 81: AI cada 2 años y no se renueva AII/AIII",
+   "fuente": "https://www.gob.pe/674-renovar-o-revalidar-la-licencia-de-conducir-brevete-revalidar-licencia-de-conducir-en-lima",
+   "nota": "La página P22 (26-09-2023) da para AI: 5 años de 70 a 75; 3 de 75 a 81; 2 desde 81. Ver dudas.",
+   "ultimo_cambio_en_la_fuente": "02 febrero 2022",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "duplicado": {
+   "valor": {
+    "online": "solo Lima; recoger con la constancia impresa en Lince o Cercado de Lima; emisión máxima 48 horas",
+    "costo_soles": 14.7,
+    "requisitos": "no estar suspendido ni con licencia retenida, sin multas pendientes, no privado de conducir; constancia de grupo sanguíneo si la licencia no lo trae impreso; fotografía tamaño pasaporte con fondo blanco si se tiene carnet de extranjería o similar",
+    "recogida": "solo el titular; en duplicado por deterioro se entrega el documento deteriorado",
+    "provincias": "presencial"
+   },
+   "fuente": "https://www.gob.pe/670-duplicado-de-licencia-de-conducir-brevete-sacar-duplicado-en-lima",
+   "ultimo_cambio_en_la_fuente": "15 febrero 2022",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "licencia_electronica": {
+   "valor": "Misma validez y eficacia jurídica que el brevete físico; se tramita online y se descarga en celular, computadora o tableta; lleva código QR que permite a la autoridad ver si está vigente, suspendida o cancelada; para nueva licencia, revalidación, recategorización o duplicado; requiere casilla electrónica del MTC",
+   "fuente": "https://www.gob.pe/institucion/mtc/noticias/349558-licencia-de-conducir-electronica-ya-esta-a-disposicion-de-la-ciudadania",
+   "nota": "Se implantó en Lima Metropolitana; el precio de la nota (6,80) está superado por 6,70 de las páginas de trámite.",
+   "ultimo_cambio_en_la_fuente": "nota de prensa del MTC del 23-03-2021",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "consulta_estado_licencia_MTC": {
+   "valor": "Con solo el DNI, código de seguridad y aceptar términos se consulta si la licencia está registrada en el MTC, sistema de puntos, récord del conductor y papeletas impagas",
+   "fuente": "https://www.gob.pe/77644-consultar-el-estado-de-mi-licencia-de-conducir-en-el-mtc",
+   "nota": "Esta ficha la publica la DRTC Moquegua en gob.pe; la URL de la plataforma no la abrí.",
+   "ultimo_cambio_en_la_fuente": "26 diciembre 2024",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "consulta_record_conductor": {
+   "valor": "Plataforma 'Récord de conductor' del MTC: filtra por número de documento o de récord; muestra infracciones, estado de la sanción, consecuencia e historial de trámites",
+   "fuente": "https://www.gob.pe/341-consulta-tu-record-de-conductor",
+   "ultimo_cambio_en_la_fuente": "19 setiembre 2024",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "licencia_por_puntos": {
+   "valor": {
+    "leves": "5 a 20 puntos",
+    "graves": "20 a 50",
+    "muy_graves": "50 a 100",
+    "100_puntos": "1.ª vez suspensión 6 meses; 2.ª vez 1 año; 3.ª vez cancelación e inhabilitación definitiva",
+    "vigencia_puntos": "2 años",
+    "bonificacion": "20 puntos tras 24 meses sin infracciones (vigencia 2 años, no acumulable)",
+    "curso_seguridad_vial": "descuenta 30 puntos; una vez cada 2 años"
+   },
+   "fuente": "https://www.gob.pe/343-sistema-de-licencia-de-conducir-por-puntos",
+   "ultimo_cambio_en_la_fuente": "14 enero 2024",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "multa_M03_sin_licencia": {
+   "valor": {
+    "multa_soles": 2850.0,
+    "sancion": "Multa e inhabilitación para obtener licencia por 3 años",
+    "medida": "Internamiento del vehículo",
+    "descripcion": "Conducir un vehículo automotor sin tener licencia de conducir o permiso provisional"
+   },
+   "fuente": "https://www.sat.gob.pe/WebSiteV8/Modulos/contenidos/mult_Papeletas_ti_rntv2.aspx",
+   "nota": "Tabla del SAT de Lima (administración tributaria municipal) con el cuadro del Reglamento Nacional de Tránsito; no leí el decreto en El Peruano. Valor de 2026 (UIT 5.500); puede cambiar en 2027 con la UIT.",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "multa_G58_no_portar_licencia": {
+   "valor": {
+    "multa_soles": 456.0,
+    "pronto_pago_soles": 77.52,
+    "puntos": 20,
+    "medida": "Retención del vehículo",
+    "descripcion": "No presentar la licencia de conducir, salvo que sea electrónica, TIV y/o DNI"
+   },
+   "fuente": "https://www.sat.gob.pe/WebSiteV8/Modulos/contenidos/mult_Papeletas_ti_rntv2.aspx",
+   "nota": "Confirma que la licencia electrónica exime de portarla físicamente. Valor de 2026 (UIT 5.500).",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  },
+  "infraccion_M40_licencia_vencida": {
+   "valor": "Conducir con la licencia vencida es infracción muy grave M40 con multa progresiva (1.ª, 2.ª y 3.ª vez) más S/ 50 por cada mes sin revalidar, e internamiento del vehículo; la 3.ª vez añade inhabilitación de 1 año",
+   "fuente": "https://www.sat.gob.pe/WebSiteV8/Modulos/contenidos/mult_Papeletas_ti_rntv2.aspx",
+   "nota": "La tabla expresa la multa en % de la UIT (5%, 30%, 60%) con texto antiguo; no se convierte a soles porque no hay importe publicado en la tabla: solo se cita el texto.",
+   "fecha_consulta": "2027-01-02",
+   "verificado": true
+  }
+ },
+ "derivados_calculo_propio": {
+  "aviso": "Ninguno. No se suman tasas en un total porque el examen médico y los costos regionales no tienen fuente oficial leída."
+ },
+ "eliminados_o_no_verificados": [
+  {
+   "dato": "Precio del examen médico (certificado de salud) en centros autorizados",
+   "tipo": "tecnico_mercado",
+   "motivo": "Lo fija cada ECSAL; no hay tarifa oficial leída. La página no da cifra o lo marca como orientativo sin fuente."
+  },
+  {
+   "dato": "Derecho de emisión de primera licencia A-I (S/ 24,50)",
+   "tipo": "legal",
+   "motivo": "La página 685 de gob.pe (provincias) indica 24,50 para la primera licencia en Lima; la ficha 22732 indica 14,70 (física) y 6,70 (electrónica). Contradicción entre dos páginas del MTC: no se usa 24,50 ni se elige."
+  },
+  {
+   "dato": "Costos de exámenes de reglas y manejo fuera de Lima",
+   "tipo": "legal",
+   "motivo": "Los fija cada Dirección Regional; sin fuente leída."
+  },
+  {
+   "dato": "Tasas del TUPA del MTC (texto del D.S. / El Peruano)",
+   "tipo": "acceso",
+   "motivo": "No leí el TUPA ni la norma en El Peruano; las tasas se toman de las fichas de trámite del MTC en gob.pe."
+  },
+  {
+   "dato": "Tabla de categorías A-II y A-III y requisitos de recategorización (edades, años de experiencia)",
+   "tipo": "legal",
+   "motivo": "No leída; la guía se limita a A-I."
+  },
+  {
+   "dato": "Importe en soles de la multa M40 (licencia vencida)",
+   "tipo": "legal",
+   "motivo": "La tabla solo da % de la UIT con texto antiguo; no se publica cifra."
+  },
+  {
+   "dato": "Puntos de la infracción M03",
+   "tipo": "legal",
+   "motivo": "La columna de puntos de la tabla SAT muestra 0; no está claro y no se cita."
+  }
+ ],
+ "dudas": [
+  "Adultos mayores en revalidación: la ficha de revalidación (02-02-2022) y la de pasos A-I (26-09-2023) dan vigencias distintas para AI de 70 a 75 años (la primera habla de plazos distintos para AII/AIII; la segunda 5/3/2 años para AI). No hay contradicción directa para AI salvo el lenguaje; la página usa las cifras de 22732 (más reciente).",
+  "Derecho de emisión de la primera licencia: 14,70 (ficha 22732) frente a 24,50 (ficha de provincias).",
+  "Las fichas de gob.pe tienen 'último cambio' entre 2022 y 2024: no hay confirmación de que 6,70 y 14,70 sigan vigentes en 2027; las fuentes oficiales son la única referencia leída.",
+  "Las multas del SAT dependen de la UIT 2026; en 2027 pueden cambiar.",
+  "Estado de 2027: no leí norma de 2027 que cambie trámites de brevete."
+ ]
+}
