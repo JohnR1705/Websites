@@ -1,0 +1,233 @@
+{
+  "tema": "Bomba de agua del coche: síntomas, diferencia con el termostato, cambio junto a la distribución y coste",
+  "pais": "es",
+  "slug": "bomba-de-agua-coche",
+  "tipo_pagina": "articulo",
+  "issue": 201,
+  "fecha_consulta": "2027-01-02",
+  "investigacion": {
+    "herramienta": "WebSearch + WebFetch (GEMINI_API_KEY presente pero no usada)",
+    "modelo": null,
+    "consultas_gemini": 0,
+    "consultas_web": 3,
+    "nota": "No hay fuente oficial de precios ni manuales de fabricante leídos; todo es tipo tecnico_mercado y se muestra como estimación."
+  },
+  "valores": [
+    {
+      "id": "intervalo_bomba_km",
+      "descripcion": "Intervalo orientativo de cambio de la bomba (km); rige el manual del fabricante",
+      "valor": {
+        "km_min": 80000,
+        "km_max": 160000
+      },
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/cada-cuanto-cambiar-bomba-de-agua-coche",
+      "fecha_consulta": "2027-01-02",
+      "verificado": false,
+      "nota": "Carwow: 'entre los 80.000 y los 160.000 km, o entre los 7 y los 10 años, lo que ocurra antes'. Estimación de medio.",
+      "oficial": false,
+      "nota_oficial": "Dato de medio (RACE, Carwow, motor.es, Mapfre o Bumper), no oficial; la página lo muestra como orientativo o estimación."
+    },
+    {
+      "id": "intervalo_bomba_anos",
+      "descripcion": "Intervalo orientativo de cambio de la bomba (años)",
+      "valor": {
+        "anos_min": 7,
+        "anos_max": 10
+      },
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/cada-cuanto-cambiar-bomba-de-agua-coche",
+      "fecha_consulta": "2027-01-02",
+      "verificado": false,
+      "nota": "Estimación de medio.",
+      "oficial": false,
+      "nota_oficial": "Dato de medio (RACE, Carwow, motor.es, Mapfre o Bumper), no oficial; la página lo muestra como orientativo o estimación."
+    },
+    {
+      "id": "bomba_cada_dos_correas",
+      "descripcion": "RACE: los fabricantes recomiendan cambiar la bomba cada dos cambios de distribución. Carwow: si la mueve la correa de distribución o está detrás, casi siempre se cambia junto al kit para no pagar dos veces la mano de obra.",
+      "valor": "cualitativo",
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.race.es/problemas-bomba-agua-sintomas-averias",
+      "fecha_consulta": "2027-01-02",
+      "verificado": false,
+      "nota": "Carwow: https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/cada-cuanto-cambiar-bomba-de-agua-coche",
+      "oficial": false,
+      "nota_oficial": "Dato de medio (RACE, Carwow, motor.es, Mapfre o Bumper), no oficial; la página lo muestra como orientativo o estimación."
+    },
+    {
+      "id": "bomba_movida_por_correa",
+      "descripcion": "La bomba suele girar accionada por la correa de distribución; en otros motores la mueve la correa de accesorios.",
+      "valor": "cualitativo",
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.motor.es/que-es/bomba-agua",
+      "fecha_consulta": "2027-01-02",
+      "verificado": false,
+      "oficial": false,
+      "nota_oficial": "Dato de medio (RACE, Carwow, motor.es, Mapfre o Bumper), no oficial; la página lo muestra como orientativo o estimación."
+    },
+    {
+      "id": "bomba_electrica",
+      "descripcion": "Algunos coches llevan una bomba eléctrica auxiliar además de la mecánica (con batería, según temperatura); los eléctricos usan bombas eléctricas sin correa.",
+      "valor": "cualitativo",
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.race.es/problemas-bomba-agua-sintomas-averias",
+      "fecha_consulta": "2027-01-02",
+      "verificado": false,
+      "nota": "Eléctricos: https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/cada-cuanto-cambiar-bomba-de-agua-coche",
+      "oficial": false,
+      "nota_oficial": "Dato de medio (RACE, Carwow, motor.es, Mapfre o Bumper), no oficial; la página lo muestra como orientativo o estimación."
+    },
+    {
+      "id": "precio_pieza_bomba_eur",
+      "descripcion": "Precio de la bomba (solo pieza)",
+      "valor": {
+        "min_eur": 40,
+        "max_eur": 250,
+        "otras_fuentes": {
+          "bumper_2024-09-24": "60-150",
+          "motor.es": "60-160",
+          "race": "~130 si está en zona de distribución"
+        }
+      },
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/cada-cuanto-cambiar-bomba-de-agua-coche",
+      "fecha_consulta": "2027-01-02",
+      "verificado": false,
+      "nota": "Fuentes con rangos distintos; se muestra el rango amplio como estimación. https://www.bumper.co/es/blog/coste-bomba-agua-espana ; https://www.motor.es/que-es/bomba-agua ; https://www.race.es/problemas-bomba-agua-sintomas-averias",
+      "oficial": false,
+      "nota_oficial": "Dato de medio (RACE, Carwow, motor.es, Mapfre o Bumper), no oficial; la página lo muestra como orientativo o estimación."
+    },
+    {
+      "id": "coste_cambio_solo_bomba_eur",
+      "descripcion": "Coste total orientativo (pieza + mano de obra) de cambiar solo la bomba",
+      "valor": {
+        "min_eur": 150,
+        "max_eur": 500
+      },
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/cada-cuanto-cambiar-bomba-de-agua-coche",
+      "fecha_consulta": "2027-01-02",
+      "verificado": false,
+      "nota": "Más alto en SUV y motores transversales.",
+      "oficial": false,
+      "nota_oficial": "Dato de medio (RACE, Carwow, motor.es, Mapfre o Bumper), no oficial; la página lo muestra como orientativo o estimación."
+    },
+    {
+      "id": "coste_cambio_con_kit_eur",
+      "descripcion": "Coste medio orientativo de cambiar bomba junto al kit de distribución",
+      "valor": {
+        "media_eur": 480,
+        "nota": "mucho más en coches grandes o motores complejos"
+      },
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.carwow.es/editorial/consejos-conductores/mantenimiento-reparaciones-cuidado-coche/cada-cuanto-cambiar-bomba-de-agua-coche",
+      "fecha_consulta": "2027-01-02",
+      "verificado": false,
+      "oficial": false,
+      "nota_oficial": "Dato de medio (RACE, Carwow, motor.es, Mapfre o Bumper), no oficial; la página lo muestra como orientativo o estimación."
+    },
+    {
+      "id": "montaje_taller_eur",
+      "descripcion": "motor.es: montaje en taller 'del orden de 400 euros'",
+      "valor": {
+        "aprox_eur": 400
+      },
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.motor.es/que-es/bomba-agua",
+      "fecha_consulta": "2027-01-02",
+      "verificado": false,
+      "nota": "Difiere de Carwow; ver dudas.",
+      "oficial": false,
+      "nota_oficial": "Dato de medio (RACE, Carwow, motor.es, Mapfre o Bumper), no oficial; la página lo muestra como orientativo o estimación."
+    },
+    {
+      "id": "termostato_apertura_c",
+      "descripcion": "El termostato empieza a abrirse hacia 80 ºC y se abre del todo hacia 87 ºC",
+      "valor": {
+        "inicio_c": 80,
+        "apertura_total_c": 87
+      },
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.race.es/averia-termostato-coche",
+      "fecha_consulta": "2027-01-02",
+      "verificado": false,
+      "nota": "Varía por modelo (87, 92 ºC...). Mapfre dice 'aproximadamente 90 ºC': https://www.motor.mapfre.es/consejos-practicos/consejos-de-mantenimiento/que-es-como-funciona-termostato-motor/",
+      "oficial": false,
+      "nota_oficial": "Dato de medio (RACE, Carwow, motor.es, Mapfre o Bumper), no oficial; la página lo muestra como orientativo o estimación."
+    },
+    {
+      "id": "temperatura_funcionamiento_c",
+      "descripcion": "Temperatura normal de funcionamiento del refrigerante",
+      "valor": {
+        "min_c": 85,
+        "max_c": 90,
+        "diesel_aprox_c": 85,
+        "gasolina_aprox_c": 90
+      },
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.race.es/averia-termostato-coche",
+      "fecha_consulta": "2027-01-02",
+      "verificado": false,
+      "oficial": false,
+      "nota_oficial": "Dato de medio (RACE, Carwow, motor.es, Mapfre o Bumper), no oficial; la página lo muestra como orientativo o estimación."
+    },
+    {
+      "id": "termostato_cerrado",
+      "descripcion": "Termostato atascado cerrado: la temperatura sube poco a poco por encima de 90 ºC",
+      "valor": "cualitativo",
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.race.es/averia-termostato-coche",
+      "fecha_consulta": "2027-01-02",
+      "verificado": false,
+      "oficial": false,
+      "nota_oficial": "Dato de medio (RACE, Carwow, motor.es, Mapfre o Bumper), no oficial; la página lo muestra como orientativo o estimación."
+    },
+    {
+      "id": "termostato_abierto",
+      "descripcion": "Termostato atascado abierto: el motor no alcanza temperatura (<60 ºC), más consumo y emisiones, calefacción deficiente",
+      "valor": "cualitativo",
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.race.es/averia-termostato-coche",
+      "fecha_consulta": "2027-01-02",
+      "verificado": false,
+      "oficial": false,
+      "nota_oficial": "Dato de medio (RACE, Carwow, motor.es, Mapfre o Bumper), no oficial; la página lo muestra como orientativo o estimación."
+    },
+    {
+      "id": "coste_termostato_eur",
+      "descripcion": "Coste de sustituir el termostato: pieza ~40 €; total ~200 € (RACE) o hasta ~150 € (Mapfre)",
+      "valor": {
+        "pieza_eur": 40,
+        "total_race_eur": 200,
+        "total_mapfre_eur": 150
+      },
+      "tipo": "tecnico_mercado",
+      "fuente": "https://www.race.es/averia-termostato-coche",
+      "fecha_consulta": "2027-01-02",
+      "verificado": false,
+      "nota": "Mapfre: https://www.motor.mapfre.es/consejos-practicos/consejos-de-mantenimiento/que-es-como-funciona-termostato-motor/",
+      "oficial": false,
+      "nota_oficial": "Dato de medio (RACE, Carwow, motor.es, Mapfre o Bumper), no oficial; la página lo muestra como orientativo o estimación."
+    },
+    {
+      "id": "horas_mano_obra",
+      "descripcion": "Horas de mano de obra y tarifa/hora: sin cifra en las fuentes leídas",
+      "valor": null,
+      "tipo": "tecnico_mercado",
+      "fuente": null,
+      "fecha_consulta": "2027-01-02",
+      "verificado": false,
+      "nota": "No se muestra.",
+      "oficial": false,
+      "nota_oficial": "Dato de medio (RACE, Carwow, motor.es, Mapfre o Bumper), no oficial; la página lo muestra como orientativo o estimación."
+    }
+  ],
+  "dudas": [
+    "Precio de la pieza: 40-250 (Carwow) vs 60-150 (Bumper) vs 60-160 (motor.es) vs ~130 (RACE).",
+    "Mano de obra: motor.es ~400 € de montaje; Carwow total 150-500 €.",
+    "Termostato: 87 ºC (RACE) vs ~90 ºC (Mapfre); depende del modelo.",
+    "Mapfre sobre la bomba (motor.mapfre.es/.../bomba-del-agua/) dio error al abrirse."
+  ],
+  "cifras_legales": "Ninguna"
+}
