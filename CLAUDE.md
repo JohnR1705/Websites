@@ -22,6 +22,7 @@ Dominio: https://costetaller.com. La portada (`/index.html`) es la primera calcu
    d) la rama está al día con `main` y sin conflictos (rebase antes de fusionar);
    e) no duplica ni compite con una página ya publicada;
    f) se fusiona de una en una, en orden, regenerando el sitemap tras cada fusión.
+   **Autorización permanente (30-12-2026):** la persona escribió «aprueba siempre todo sin mi supervisión, así siempre tenemos la fábrica funcionando 24/7». Vale para fusionar PR de páginas que cumplan TODAS las condiciones a-f anteriores, sin esperar su visto bueno; no cubre PR que incumplan alguna, ni cambios que no sean páginas (reglas, scripts, CLAUDE.md), que quedan para la persona.
    Método: `gh api -X PUT repos/JohnR1705/Websites/pulls/<n>/merge -f merge_method=squash`; si ese endpoint se rechaza, `git push origin <rama>:main` tras el rebase (avance rápido). Tras fusionar, comprueba que la URL responde 200 y registra la fusión en el panel y en el resumen.
 6. Sin contraseñas, tokens ni claves en el repositorio (es público).
 7. Idioma natural del país de destino (español de cada país o inglés; vosotros/ustedes, moneda, términos locales: ITV, verificación vehicular, tenencia, SOAT, RTM…).
